@@ -75,6 +75,11 @@ vif_excluded_routes:
 vif_hairpin_addresses:
 - 10.7.0.1
 
+# ==================== DNS ====================
+# 国内优化：三套 DNS 各司其职
+#   DIRECT-DNS  国内域名 → 国内解析，拿到就近国内节点
+#   PROXY-DNS   需代理的域名 → 国内优先、国外兜底
+#   GLOBAL-DNS  纯境外域名 → 境外 DoH，避免污染
 dns:
   bootstrap:
   - 223.5.5.5
@@ -99,78 +104,278 @@ dns:
     - https://dns.google/dns-query
     - https://cloudflare-dns.com/dns-query
   forward:
+  # --- 国内直连：国内 DNS ---
   - proxy_rule_set:
-      match: https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/refs/heads/master/rule/Loon/WeChat/WeChat.list
+      match: https://raw.githubusercontent.com/Valiumlove/MultiClientProxyCore/refs/heads/main/rules/Egern/WeChat.yaml
       value: DIRECT-DNS
       update_interval: 2592000
       disabled: false
   - proxy_rule_set:
-      match: https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/refs/heads/master/rule/Loon/Apple/Apple.list
+      match: https://raw.githubusercontent.com/Valiumlove/MultiClientProxyCore/refs/heads/main/rules/Egern/AppleDirect.yaml
       value: DIRECT-DNS
       update_interval: 2592000
       disabled: false
   - proxy_rule_set:
-      match: https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/refs/heads/master/rule/Loon/Apple/Apple_Domain.list
+      match: https://raw.githubusercontent.com/Valiumlove/MultiClientProxyCore/refs/heads/main/rules/Egern/China.yaml
       value: DIRECT-DNS
       update_interval: 2592000
       disabled: false
   - proxy_rule_set:
-      match: https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/refs/heads/master/rule/Loon/Telegram/Telegram.list
-      value: GLOBAL-DNS
-      update_interval: 2592000
-      disabled: false
-  - proxy_rule_set:
-      match: https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/refs/heads/master/rule/Loon/Twitter/Twitter.list
-      value: GLOBAL-DNS
-      update_interval: 2592000
-      disabled: false
-  - proxy_rule_set:
-      match: https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/refs/heads/master/rule/Loon/GitHub/GitHub.list
-      value: GLOBAL-DNS
-      update_interval: 2592000
-      disabled: false
-  - proxy_rule_set:
-      match: https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/refs/heads/master/rule/Loon/Cloudflare/Cloudflare.list
-      value: GLOBAL-DNS
-      disabled: false
-  - proxy_rule_set:
-      match: https://raw.githubusercontent.com/pangmf/Rules/refs/heads/master/Loon/rules/AI.list
-      value: GLOBAL-DNS
-      update_interval: 2592000
-      disabled: false
-  - proxy_rule_set:
-      match: https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/refs/heads/master/rule/Loon/Global/Global.list
-      value: GLOBAL-DNS
-      update_interval: 2592000
-      disabled: false
-  - proxy_rule_set:
-      match: https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/refs/heads/master/rule/Loon/Global/Global_Domain.list
-      value: GLOBAL-DNS
-      update_interval: 2592000
-      disabled: false
-  - proxy_rule_set:
-      match: https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/refs/heads/master/rule/Loon/ChinaMax/ChinaMax.list
+      match: https://raw.githubusercontent.com/Valiumlove/MultiClientProxyCore/refs/heads/main/rules/Egern/ChinaMedia.yaml
       value: DIRECT-DNS
       update_interval: 2592000
       disabled: false
+  # --- Apple 主集：走代理侧解析 ---
   - proxy_rule_set:
-      match: https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/refs/heads/master/rule/Loon/ChinaMax/ChinaMax_Domain.list
-      value: DIRECT-DNS
+      match: https://raw.githubusercontent.com/Valiumlove/MultiClientProxyCore/refs/heads/main/rules/Egern/Apple.yaml
+      value: PROXY-DNS
+      update_interval: 2592000
+      disabled: false
+  # --- 境外专项：境外 DNS ---
+  - proxy_rule_set:
+      match: https://raw.githubusercontent.com/Valiumlove/MultiClientProxyCore/refs/heads/main/rules/Egern/Telegram.yaml
+      value: GLOBAL-DNS
       update_interval: 2592000
       disabled: false
   - proxy_rule_set:
-      match: https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/refs/heads/master/rule/Loon/ChinaASN/ChinaASN.list
-      value: DIRECT-DNS
+      match: https://raw.githubusercontent.com/Valiumlove/MultiClientProxyCore/refs/heads/main/rules/Egern/Twitter.yaml
+      value: GLOBAL-DNS
       update_interval: 2592000
       disabled: false
+  - proxy_rule_set:
+      match: https://raw.githubusercontent.com/Valiumlove/MultiClientProxyCore/refs/heads/main/rules/Egern/GitHub.yaml
+      value: GLOBAL-DNS
+      update_interval: 2592000
+      disabled: false
+  - proxy_rule_set:
+      match: https://raw.githubusercontent.com/Valiumlove/MultiClientProxyCore/refs/heads/main/rules/Egern/Cloudflare.yaml
+      value: GLOBAL-DNS
+      update_interval: 2592000
+      disabled: false
+  - proxy_rule_set:
+      match: https://raw.githubusercontent.com/Valiumlove/MultiClientProxyCore/refs/heads/main/rules/Egern/GlobalMedia.yaml
+      value: GLOBAL-DNS
+      update_interval: 2592000
+      disabled: false
+  - proxy_rule_set:
+      match: https://raw.githubusercontent.com/Valiumlove/MultiClientProxyCore/refs/heads/main/rules/Egern/Global.yaml
+      value: GLOBAL-DNS
+      update_interval: 2592000
+      disabled: false
+  # --- 兜底：未知域名按国内解析 ---
   - domain_wildcard:
       match: '*'
-      value: GLOBAL-DNS
+      value: DIRECT-DNS
       disabled: false
-  proxy_nameservers:
-  - PROXY-DNS
-  
-# 指定特定的主机，其网络流量应绕过 Tunnel 的 HTTP 代理，而选择直接通过虚拟网络接口进行路由。。默认值是空数组
+
+
+# ==================== 分流规则 ====================
+# 规则集全部来自 Valiumlove/MultiClientProxyCore (rules/Egern)
+# 匹配顺序设计（国内优先，境外在后）：
+#   局域网 → 广告 → 国内直连域 → 国内媒体 → 国内游戏 → Apple直连 → Apple
+#   → Apple智能 → AI → 境外媒体 → 通讯 → 支付/工具 → 全球兜底
+#   → 国内IP/ASN兜底 → 地理位置 → 默认
+#
+# 顺序关键点：
+#   1. 国内域规则必须在 Global 之前，否则 3.2 万条的 Global 会吞掉国内流量
+#   2. 专项集（Telegram/Facebook/AmazonCloud 等）必须在 Global 之前，
+#      否则它们的 IP 段会被 Global 统一处理，失去专项分流价值
+#   3. IP 类规则放最后，域名规则命中更精确且无需 DNS 查询
+rules:
+  # ---------- 1. 局域网 ----------
+  - rule_set:
+      match: https://raw.githubusercontent.com/Valiumlove/MultiClientProxyCore/refs/heads/main/rules/Egern/Lan.yaml
+      policy: DIRECT
+      update_interval: 2592000
+
+  # ---------- 2. 广告拦截 ----------
+  # 用 AdvertisingLite：剔除大量 IP-CIDR/ASN 的 REJECT 规则，避免误伤同 IP 正常服务
+  - rule_set:
+      match: https://raw.githubusercontent.com/Valiumlove/MultiClientProxyCore/refs/heads/main/rules/Egern/AdvertisingLite.yaml
+      policy: ADs
+      update_interval: 2592000
+
+  # ---------- 3. 国内直连（域名层，最优先判定）----------
+  - rule_set:
+      match: https://raw.githubusercontent.com/Valiumlove/MultiClientProxyCore/refs/heads/main/rules/Egern/WeChat.yaml
+      policy: DIRECT
+      update_interval: 2592000
+  - rule_set:
+      match: https://raw.githubusercontent.com/Valiumlove/MultiClientProxyCore/refs/heads/main/rules/Egern/Direct.yaml
+      policy: DIRECT
+      update_interval: 2592000
+  - rule_set:
+      match: https://raw.githubusercontent.com/Valiumlove/MultiClientProxyCore/refs/heads/main/rules/Egern/China.yaml
+      policy: DIRECT
+      update_interval: 2592000
+
+  # ---------- 4. 国内媒体 / 游戏 ----------
+  - rule_set:
+      match: https://raw.githubusercontent.com/Valiumlove/MultiClientProxyCore/refs/heads/main/rules/Egern/ChinaMedia.yaml
+      policy: DIRECT
+      update_interval: 2592000
+  # ChinaGame 的 314 条域名已被 China 全覆盖，无需单独引用；
+  # 若需要游戏独立策略，把此行取消注释并注释掉 China 之外的对应项
+  # - rule_set:
+  #     match: https://raw.githubusercontent.com/Valiumlove/MultiClientProxyCore/refs/heads/main/rules/Egern/ChinaGame.yaml
+  #     policy: AsianMedia
+  #     update_interval: 2592000
+
+  # ---------- 5. Apple ----------
+  # AppleDirect 含 apple.com.cn/aaplimg 等国内边缘域，必须直连
+  - rule_set:
+      match: https://raw.githubusercontent.com/Valiumlove/MultiClientProxyCore/refs/heads/main/rules/Egern/AppleDirect.yaml
+      policy: DIRECT
+      update_interval: 2592000
+  - rule_set:
+      match: https://raw.githubusercontent.com/Valiumlove/MultiClientProxyCore/refs/heads/main/rules/Egern/Apple.yaml
+      policy: Apple
+      update_interval: 2592000
+  - rule_set:
+      match: https://raw.githubusercontent.com/Valiumlove/MultiClientProxyCore/refs/heads/main/rules/Egern/AppleIntelligence.yaml
+      policy: AppleAI
+      update_interval: 2592000
+
+  # ---------- 6. AI ----------
+  # 保留原 AI.list（pangmf/Rules），覆盖 OpenAI/Claude/Gemini/Perplexity/
+  # Copilot/MetaAI/xAI/Cursor，比单独引用专项集更全
+  - rule_set:
+      name: AI
+      match: https://raw.githubusercontent.com/pangmf/Rules/refs/heads/master/Loon/rules/AI.list
+      policy: AI
+      update_interval: 2592000
+
+  # ---------- 7. 境外流媒体 ----------
+  - rule_set:
+      match: https://raw.githubusercontent.com/Valiumlove/MultiClientProxyCore/refs/heads/main/rules/Egern/Netflix.yaml
+      policy: GlobalMedia
+      update_interval: 2592000
+  - rule_set:
+      match: https://raw.githubusercontent.com/Valiumlove/MultiClientProxyCore/refs/heads/main/rules/Egern/YouTube.yaml
+      policy: YouTube
+      update_interval: 2592000
+  - rule_set:
+      match: https://raw.githubusercontent.com/Valiumlove/MultiClientProxyCore/refs/heads/main/rules/Egern/YouTubeMusic.yaml
+      policy: YouTube
+      update_interval: 2592000
+  - rule_set:
+      match: https://raw.githubusercontent.com/Valiumlove/MultiClientProxyCore/refs/heads/main/rules/Egern/Spotify.yaml
+      policy: Spotify
+      update_interval: 2592000
+  - rule_set:
+      match: https://raw.githubusercontent.com/Valiumlove/MultiClientProxyCore/refs/heads/main/rules/Egern/TikTok.yaml
+      policy: TikTok
+      update_interval: 2592000
+  - rule_set:
+      match: https://raw.githubusercontent.com/Valiumlove/MultiClientProxyCore/refs/heads/main/rules/Egern/Disney.yaml
+      policy: GlobalMedia
+      update_interval: 2592000
+  - rule_set:
+      match: https://raw.githubusercontent.com/Valiumlove/MultiClientProxyCore/refs/heads/main/rules/Egern/HBO.yaml
+      policy: GlobalMedia
+      update_interval: 2592000
+  - rule_set:
+      match: https://raw.githubusercontent.com/Valiumlove/MultiClientProxyCore/refs/heads/main/rules/Egern/AmazonPrimeVideo.yaml
+      policy: GlobalMedia
+      update_interval: 2592000
+  - rule_set:
+      match: https://raw.githubusercontent.com/Valiumlove/MultiClientProxyCore/refs/heads/main/rules/Egern/AsianMedia.yaml
+      policy: AsianMedia
+      update_interval: 2592000
+
+  # ---------- 8. 通讯 / 社交 ----------
+  # 这些专项集含 IP 段与 ASN，必须在 Global 之前才能生效
+  - rule_set:
+      match: https://raw.githubusercontent.com/Valiumlove/MultiClientProxyCore/refs/heads/main/rules/Egern/Telegram.yaml
+      policy: Global
+      update_interval: 2592000
+  - rule_set:
+      match: https://raw.githubusercontent.com/Valiumlove/MultiClientProxyCore/refs/heads/main/rules/Egern/Twitter.yaml
+      policy: Global
+      update_interval: 2592000
+  - rule_set:
+      match: https://raw.githubusercontent.com/Valiumlove/MultiClientProxyCore/refs/heads/main/rules/Egern/Facebook.yaml
+      policy: Global
+      update_interval: 2592000
+  - rule_set:
+      match: https://raw.githubusercontent.com/Valiumlove/MultiClientProxyCore/refs/heads/main/rules/Egern/Whatsapp.yaml
+      policy: Global
+      update_interval: 2592000
+  - rule_set:
+      match: https://raw.githubusercontent.com/Valiumlove/MultiClientProxyCore/refs/heads/main/rules/Egern/Line.yaml
+      policy: Global
+      update_interval: 2592000
+  - rule_set:
+      match: https://raw.githubusercontent.com/Valiumlove/MultiClientProxyCore/refs/heads/main/rules/Egern/Naver.yaml
+      policy: Global
+      update_interval: 2592000
+
+  # ---------- 9. 支付 / 开发 / 云 ----------
+  - rule_set:
+      match: https://raw.githubusercontent.com/Valiumlove/MultiClientProxyCore/refs/heads/main/rules/Egern/PayPal.yaml
+      policy: PayPal
+      update_interval: 2592000
+  - rule_set:
+      match: https://raw.githubusercontent.com/Valiumlove/MultiClientProxyCore/refs/heads/main/rules/Egern/GoogleVoice.yaml
+      policy: GoogleVoice
+      update_interval: 2592000
+  - rule_set:
+      match: https://raw.githubusercontent.com/Valiumlove/MultiClientProxyCore/refs/heads/main/rules/Egern/GitHub.yaml
+      policy: Global
+      update_interval: 2592000
+  - rule_set:
+      match: https://raw.githubusercontent.com/Valiumlove/MultiClientProxyCore/refs/heads/main/rules/Egern/Google.yaml
+      policy: Global
+      update_interval: 2592000
+  - rule_set:
+      match: https://raw.githubusercontent.com/Valiumlove/MultiClientProxyCore/refs/heads/main/rules/Egern/Microsoft.yaml
+      policy: Microsoft
+      update_interval: 2592000
+  # Steam 放最前：它含 12 条专属 IP 段，GlobalGame 未覆盖；
+  # 其余 EA/Ubisoft/Riot/PS/Xbox/Nintendo 等已被 GlobalGame 覆盖 90%+
+  - rule_set:
+      match: https://raw.githubusercontent.com/Valiumlove/MultiClientProxyCore/refs/heads/main/rules/Egern/Steam.yaml
+      policy: GlobalGame
+      update_interval: 2592000
+  - rule_set:
+      match: https://raw.githubusercontent.com/Valiumlove/MultiClientProxyCore/refs/heads/main/rules/Egern/GlobalGame.yaml
+      policy: GlobalGame
+      update_interval: 2592000
+  # AmazonCloud：5157 条 AWS/CloudFront IP 段，Global 主集完全没有覆盖
+  - rule_set:
+      match: https://raw.githubusercontent.com/Valiumlove/MultiClientProxyCore/refs/heads/main/rules/Egern/AmazonCloud.yaml
+      policy: Global
+      update_interval: 2592000
+
+  # ---------- 10. 全球兜底（域名层）----------
+  # 必须在所有国内与专项规则之后
+  - rule_set:
+      match: https://raw.githubusercontent.com/Valiumlove/MultiClientProxyCore/refs/heads/main/rules/Egern/Global.yaml
+      policy: Global
+      update_interval: 2592000
+
+  # ---------- 11. 国内 IP / ASN 兜底 ----------
+  # 域名未覆盖的国内 IP 再判一次直连
+  - rule_set:
+      match: https://raw.githubusercontent.com/Valiumlove/MultiClientProxyCore/refs/heads/main/rules/Egern/ChinaIPs.yaml
+      policy: DIRECT
+      update_interval: 2592000
+  - rule_set:
+      match: https://raw.githubusercontent.com/Valiumlove/MultiClientProxyCore/refs/heads/main/rules/Egern/ChinaASN.yaml
+      policy: DIRECT
+      update_interval: 2592000
+
+  # 地理位置兜底
+  - geoip:
+      match: CN
+      policy: DIRECT
+      no_resolve: true
+
+  # ---------- 默认策略 ----------
+  - default:
+      policy: Final
+
+
 bypass_tunnel_proxy:
 - 192.168.0.0/16
 - 10.0.0.0/8
@@ -234,6 +439,21 @@ policy_groups:
     latency_test_url: http://www.gstatic.com/generate_204
     icon: https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Apple.png
 - select:
+    name: Microsoft
+    policies:
+    - DIRECT
+    - 手动选择
+    - 香港节点
+    - 台湾节点
+    - 日本节点
+    - 韩国节点
+    - 美国节点
+    - 新加坡节点
+    - 欧洲节点
+    - 其他节点
+    latency_test_url: http://www.gstatic.com/generate_204
+    icon: https://raw.githubusercontent.com/Orz-3/mini/master/Color/Microsoft.png
+- select:
     name: AI
     policies:
     - 香港节点
@@ -294,7 +514,7 @@ policy_groups:
     latency_test_url: http://www.gstatic.com/generate_204
     icon: https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/TikTok_1.png
 - select:
-    name: Netflix
+    name: GlobalMedia
     policies:
     - 香港节点
     - 台湾节点
@@ -304,8 +524,24 @@ policy_groups:
     - 新加坡节点
     - 欧洲节点
     - 其他节点
+    - DIRECT
     latency_test_url: http://www.gstatic.com/generate_204
     icon: https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Netflix.png
+- select:
+    name: GlobalGame
+    policies:
+    - 手动选择
+    - 香港节点
+    - 台湾节点
+    - 日本节点
+    - 韩国节点
+    - 美国节点
+    - 新加坡节点
+    - 欧洲节点
+    - 其他节点
+    - DIRECT
+    latency_test_url: http://www.gstatic.com/generate_204
+    icon: https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Game.png
 - select:
     name: YouTube
     policies:
@@ -462,107 +698,6 @@ policy_groups:
     hidden: true
 
 # 代理规则列表
-rules:
-  # 规则集
-  - rule_set:
-      match: https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/refs/heads/master/rule/Loon/Lan/Lan.list
-      policy: DIRECT
-      update_interval: 2592000
-  - rule_set:
-      match: https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/refs/heads/master/rule/Loon/Advertising/Advertising.list
-      policy: ADs
-      update_interval: 2592000
-  - rule_set:
-      match: https://raw.githubusercontent.com/ddgksf2013/Filter/refs/heads/master/AppleIntelligence.list
-      policy: AppleAI
-      update_interval: 2592000     
-  - rule_set:
-      match: https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/refs/heads/master/rule/Loon/Apple/Apple.list
-      policy: Apple
-      update_interval: 2592000
-  - rule_set:
-      match: https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/refs/heads/master/rule/Loon/Apple/Apple_Domain.list
-      policy: Apple
-      update_interval: 2592000
-  - rule_set:
-      match: https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/refs/heads/master/rule/Loon/WeChat/WeChat.list
-      policy: DIRECT
-      update_interval: 2592000
-  - rule_set:
-      name: AI
-      match: https://raw.githubusercontent.com/pangmf/Rules/refs/heads/master/Loon/rules/AI.list
-      policy: AI
-      update_interval: 2592000
-  - rule_set:
-      match: https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/refs/heads/master/rule/Loon/TikTok/TikTok.list
-      policy: TikTok
-      update_interval: 2592000
-  - rule_set:
-      match: https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/refs/heads/master/rule/Loon/Netflix/Netflix.list
-      policy: Netflix
-      update_interval: 2592000
-  - rule_set:
-      match: https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/refs/heads/master/rule/Loon/GoogleVoice/GoogleVoice.list
-      policy: GoogleVoice
-      update_interval: 2592000
-  - rule_set:
-      match: https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/refs/heads/master/rule/Loon/Spotify/Spotify.list
-      policy: Spotify
-      update_interval: 2592000
-  - rule_set:
-      match: https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/refs/heads/master/rule/Loon/YouTube/YouTube.list
-      policy: YouTube
-      update_interval: 2592000
-  - rule_set:
-      match: https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/refs/heads/master/rule/Loon/YouTubeMusic/YouTubeMusic.list
-      policy: YouTube
-      update_interval: 2592000
-  - rule_set:
-      match: https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/refs/heads/master/rule/Loon/AsianMedia/AsianMedia.list
-      policy: AsianMedia
-      update_interval: 2592000
-  - rule_set:
-      match: https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/refs/heads/master/rule/Loon/PayPal/PayPal.list
-      policy: PayPal
-      update_interval: 2592000
-  - rule_set:
-      match: https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/refs/heads/master/rule/Loon/GitHub/GitHub.list
-      policy: Global
-      update_interval: 2592000
-  - rule_set:
-      match: https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/refs/heads/master/rule/Loon/Global/Global.list
-      policy: Global
-      update_interval: 2592000
-  - rule_set:
-      match: https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/refs/heads/master/rule/Loon/Global/Global_Domain.list
-      policy: Global
-      update_interval: 2592000
-  - rule_set:
-      match: https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/refs/heads/master/rule/Loon/ChinaMax/ChinaMax.list
-      policy: DIRECT
-      update_interval: 2592000
-  - rule_set:
-      match: https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/refs/heads/master/rule/Loon/ChinaMax/ChinaMax_Domain.list
-      policy: DIRECT
-      update_interval: 2592000
-  - rule_set:
-      match: https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/refs/heads/master/rule/Loon/ChinaASN/ChinaASN.list
-      policy: DIRECT
-      update_interval: 2592000
-  # 地理位置规则
-  - geoip:
-      # 匹配的地理位置
-      match: CN
-      # 使用的策略
-      policy: DIRECT
-      no_resolve: true
-  # 默认策略
-  - default:
-      # 使用的策略
-      policy: Final
-      
-
-# 脚本配置列表
 scriptings:
   # 定时任务脚本
   - schedule:

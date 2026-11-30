@@ -876,7 +876,7 @@ modules:
   - url: https://raw.githubusercontent.com/pangmf/Rules/refs/heads/master/Loon/Plugin/BaiduTieba.lpx
     update_interval: 0
     enabled: true
-  - url: https://loon.103516.xyz/Plugin/NeteaseMusic.lpx
+  - url: https://raw.githubusercontent.com/Yu9191/NeteasemusicAd/main/wyy.lpx
     update_interval: 0
     enabled: true
   - url: https://loon.103516.xyz/Plugin/PinDuoDuo.lpx

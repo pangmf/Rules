@@ -480,6 +480,19 @@ policy_groups:
     latency_test_url: http://www.gstatic.com/generate_204
     icon: https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/TikTok_1.png
 - select:
+    name: YouTube
+    policies:
+    - 香港节点
+    - 台湾节点
+    - 日本节点
+    - 韩国节点
+    - 美国节点
+    - 新加坡节点
+    - 欧洲节点
+    - 其他节点
+    latency_test_url: http://www.gstatic.com/generate_204
+    icon: https://raw.githubusercontent.com/Orz-3/mini/master/Color/YouTube.png
+- select:
     name: GlobalMedia
     policies:
     - 香港节点
@@ -508,19 +521,6 @@ policy_groups:
     - DIRECT
     latency_test_url: http://www.gstatic.com/generate_204
     icon: https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Game.png
-- select:
-    name: YouTube
-    policies:
-    - 香港节点
-    - 台湾节点
-    - 日本节点
-    - 韩国节点
-    - 美国节点
-    - 新加坡节点
-    - 欧洲节点
-    - 其他节点
-    latency_test_url: http://www.gstatic.com/generate_204
-    icon: https://raw.githubusercontent.com/Orz-3/mini/master/Color/YouTube.png
 - select:
     name: AsianMedia
     policies:

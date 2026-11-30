@@ -276,6 +276,19 @@ proxy-groups:
       - "其他节点"
     icon: https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/TikTok_1.png
 
+  - name: "YouTube"
+    type: select
+    proxies:
+      - "香港节点"
+      - "台湾节点"
+      - "日本节点"
+      - "韩国节点"
+      - "美国节点"
+      - "新加坡节点"
+      - "欧洲节点"
+      - "其他节点"
+    icon: https://raw.githubusercontent.com/Orz-3/mini/master/Color/YouTube.png
+
   - name: "GlobalMedia"
     type: select
     proxies:
@@ -304,19 +317,6 @@ proxy-groups:
       - "其他节点"
       - DIRECT
     icon: https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Game.png
-
-  - name: "YouTube"
-    type: select
-    proxies:
-      - "香港节点"
-      - "台湾节点"
-      - "日本节点"
-      - "韩国节点"
-      - "美国节点"
-      - "新加坡节点"
-      - "欧洲节点"
-      - "其他节点"
-    icon: https://raw.githubusercontent.com/Orz-3/mini/master/Color/YouTube.png
 
   - name: "AsianMedia"
     type: select
@@ -448,6 +448,10 @@ proxy-groups:
 
 # ==================== 规则集 ====================
 # 引用 blackmatrix7 的 Clash 版 .yaml
+
+# ==================== 规则集 ====================
+
+# ==================== 规则集 ====================
 
 # ==================== 规则集 ====================
 

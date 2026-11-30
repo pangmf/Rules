@@ -161,8 +161,8 @@ proxy-groups:
   - name: "ADs"
     type: select
     proxies:
-      - "REJECT"
-      - "DIRECT"
+      - REJECT
+      - DIRECT
     icon: https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Advertising.png
 
   - name: "Global"
@@ -183,7 +183,7 @@ proxy-groups:
   - name: "AppleAI"
     type: select
     proxies:
-      - "DIRECT"
+      - DIRECT
       - "香港节点"
       - "台湾节点"
       - "日本节点"
@@ -197,7 +197,7 @@ proxy-groups:
   - name: "Apple"
     type: select
     proxies:
-      - "DIRECT"
+      - DIRECT
       - "香港节点"
       - "台湾节点"
       - "日本节点"
@@ -211,7 +211,7 @@ proxy-groups:
   - name: "Microsoft"
     type: select
     proxies:
-      - "DIRECT"
+      - DIRECT
       - "手动选择"
       - "香港节点"
       - "台湾节点"
@@ -236,17 +236,10 @@ proxy-groups:
       - "其他节点"
     icon: https://raw.githubusercontent.com/fmz200/wool_scripts/main/icons/apps/ChatGPT4.png
 
-  - name: "GoogleVoice"
-    type: select
-    proxies:
-      - "美国节点"
-      - "手动选择"
-    icon: https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Google_Search.png
-
   - name: "PayPal"
     type: select
     proxies:
-      - "DIRECT"
+      - DIRECT
       - "香港节点"
       - "台湾节点"
       - "日本节点"
@@ -294,8 +287,23 @@ proxy-groups:
       - "新加坡节点"
       - "欧洲节点"
       - "其他节点"
-      - "DIRECT"
+      - DIRECT
     icon: https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Netflix.png
+
+  - name: "GlobalGame"
+    type: select
+    proxies:
+      - "手动选择"
+      - "香港节点"
+      - "台湾节点"
+      - "日本节点"
+      - "韩国节点"
+      - "美国节点"
+      - "新加坡节点"
+      - "欧洲节点"
+      - "其他节点"
+      - DIRECT
+    icon: https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Game.png
 
   - name: "YouTube"
     type: select
@@ -310,25 +318,10 @@ proxy-groups:
       - "其他节点"
     icon: https://raw.githubusercontent.com/Orz-3/mini/master/Color/YouTube.png
 
-  - name: "GlobalGame"
-    type: select
-    proxies:
-      - "手动选择"
-      - "香港节点"
-      - "台湾节点"
-      - "日本节点"
-      - "韩国节点"
-      - "美国节点"
-      - "新加坡节点"
-      - "欧洲节点"
-      - "其他节点"
-      - "DIRECT"
-    icon: https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Game.png
-
   - name: "AsianMedia"
     type: select
     proxies:
-      - "DIRECT"
+      - DIRECT
       - "香港节点"
       - "台湾节点"
     icon: https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/bilibili.png
@@ -336,7 +329,7 @@ proxy-groups:
   - name: "Final"
     type: select
     proxies:
-      - "DIRECT"
+      - DIRECT
       - "Global"
       - "香港节点"
       - "台湾节点"
@@ -457,6 +450,8 @@ proxy-groups:
 # 引用 blackmatrix7 的 Clash 版 .yaml
 
 # ==================== 规则集 ====================
+
+# ==================== 规则集 ====================
 rule-providers:
   lan:
     type: http
@@ -528,12 +523,12 @@ rule-providers:
     url: "https://raw.githubusercontent.com/pangmf/Rules/refs/heads/master/Loon/rules/AI.list"
     path: ./ruleset/ai.list
     interval: 2592000
-  netflix:
+  paypal:
     type: http
     behavior: classical
     format: yaml
-    url: "https://raw.githubusercontent.com/Valiumlove/MultiClientProxyCore/refs/heads/main/rules/Mihomo/Netflix.yaml"
-    path: ./ruleset/netflix.yaml
+    url: "https://raw.githubusercontent.com/Valiumlove/MultiClientProxyCore/refs/heads/main/rules/Mihomo/PayPal.yaml"
+    path: ./ruleset/paypal.yaml
     interval: 2592000
   youtube:
     type: http
@@ -563,6 +558,20 @@ rule-providers:
     url: "https://raw.githubusercontent.com/Valiumlove/MultiClientProxyCore/refs/heads/main/rules/Mihomo/TikTok.yaml"
     path: ./ruleset/tiktok.yaml
     interval: 2592000
+  asianmedia:
+    type: http
+    behavior: classical
+    format: yaml
+    url: "https://raw.githubusercontent.com/Valiumlove/MultiClientProxyCore/refs/heads/main/rules/Mihomo/AsianMedia.yaml"
+    path: ./ruleset/asianmedia.yaml
+    interval: 2592000
+  netflix:
+    type: http
+    behavior: classical
+    format: yaml
+    url: "https://raw.githubusercontent.com/Valiumlove/MultiClientProxyCore/refs/heads/main/rules/Mihomo/Netflix.yaml"
+    path: ./ruleset/netflix.yaml
+    interval: 2592000
   disney:
     type: http
     behavior: classical
@@ -583,13 +592,6 @@ rule-providers:
     format: yaml
     url: "https://raw.githubusercontent.com/Valiumlove/MultiClientProxyCore/refs/heads/main/rules/Mihomo/AmazonPrimeVideo.yaml"
     path: ./ruleset/amazonprimevideo.yaml
-    interval: 2592000
-  asianmedia:
-    type: http
-    behavior: classical
-    format: yaml
-    url: "https://raw.githubusercontent.com/Valiumlove/MultiClientProxyCore/refs/heads/main/rules/Mihomo/AsianMedia.yaml"
-    path: ./ruleset/asianmedia.yaml
     interval: 2592000
   telegram:
     type: http
@@ -633,20 +635,6 @@ rule-providers:
     url: "https://raw.githubusercontent.com/Valiumlove/MultiClientProxyCore/refs/heads/main/rules/Mihomo/Naver.yaml"
     path: ./ruleset/naver.yaml
     interval: 2592000
-  paypal:
-    type: http
-    behavior: classical
-    format: yaml
-    url: "https://raw.githubusercontent.com/Valiumlove/MultiClientProxyCore/refs/heads/main/rules/Mihomo/PayPal.yaml"
-    path: ./ruleset/paypal.yaml
-    interval: 2592000
-  googlevoice:
-    type: http
-    behavior: classical
-    format: yaml
-    url: "https://raw.githubusercontent.com/Valiumlove/MultiClientProxyCore/refs/heads/main/rules/Mihomo/GoogleVoice.yaml"
-    path: ./ruleset/googlevoice.yaml
-    interval: 2592000
   github:
     type: http
     behavior: classical
@@ -660,6 +648,13 @@ rule-providers:
     format: yaml
     url: "https://raw.githubusercontent.com/Valiumlove/MultiClientProxyCore/refs/heads/main/rules/Mihomo/Google.yaml"
     path: ./ruleset/google.yaml
+    interval: 2592000
+  googlevoice:
+    type: http
+    behavior: classical
+    format: yaml
+    url: "https://raw.githubusercontent.com/Valiumlove/MultiClientProxyCore/refs/heads/main/rules/Mihomo/GoogleVoice.yaml"
+    path: ./ruleset/googlevoice.yaml
     interval: 2592000
   microsoft:
     type: http
@@ -713,7 +708,7 @@ rule-providers:
 
 # ==================== 分流规则 ====================
 rules:
-  # 顺序即优先级：国内优先，专项集在 Global 之前，IP/ASN 兜底在最后
+  # 顺序同 Egern：国内优先，AmazonCloud 在 Global 之前
   - RULE-SET,lan,DIRECT,no-resolve
   - RULE-SET,advertisinglite,ADs,no-resolve
   - RULE-SET,wechat,DIRECT,no-resolve
@@ -724,25 +719,25 @@ rules:
   - RULE-SET,apple,Apple,no-resolve
   - RULE-SET,appleintelligence,AppleAI,no-resolve
   - RULE-SET,ai,AI,no-resolve
-  - RULE-SET,netflix,GlobalMedia,no-resolve
+  - RULE-SET,paypal,PayPal,no-resolve
   - RULE-SET,youtube,YouTube,no-resolve
   - RULE-SET,youtubemusic,YouTube,no-resolve
   - RULE-SET,spotify,Spotify,no-resolve
   - RULE-SET,tiktok,TikTok,no-resolve
+  - RULE-SET,asianmedia,AsianMedia,no-resolve
+  - RULE-SET,netflix,GlobalMedia,no-resolve
   - RULE-SET,disney,GlobalMedia,no-resolve
   - RULE-SET,hbo,GlobalMedia,no-resolve
   - RULE-SET,amazonprimevideo,GlobalMedia,no-resolve
-  - RULE-SET,asianmedia,AsianMedia,no-resolve
   - RULE-SET,telegram,Global,no-resolve
   - RULE-SET,twitter,Global,no-resolve
   - RULE-SET,facebook,Global,no-resolve
   - RULE-SET,whatsapp,Global,no-resolve
   - RULE-SET,line,Global,no-resolve
   - RULE-SET,naver,Global,no-resolve
-  - RULE-SET,paypal,PayPal,no-resolve
-  - RULE-SET,googlevoice,GoogleVoice,no-resolve
   - RULE-SET,github,Global,no-resolve
   - RULE-SET,google,Global,no-resolve
+  - RULE-SET,googlevoice,美国节点,no-resolve
   - RULE-SET,microsoft,Microsoft,no-resolve
   - RULE-SET,steam,GlobalGame,no-resolve
   - RULE-SET,globalgame,GlobalGame,no-resolve

@@ -182,20 +182,17 @@ dns:
 #      否则它们的 IP 段会被 Global 统一处理，失去专项分流价值
 #   3. IP 类规则放最后，域名规则命中更精确且无需 DNS 查询
 rules:
-  # ---------- 1. 局域网 ----------
+  # 分支顺序按上传版；AmazonCloud 插在 Global 之前
+  # ---------- 1. 局域网 / 广告 ----------
   - rule_set:
       match: https://raw.githubusercontent.com/Valiumlove/MultiClientProxyCore/refs/heads/main/rules/Egern/Lan.yaml
       policy: DIRECT
       update_interval: 2592000
-
-  # ---------- 2. 广告拦截 ----------
-  # 用 AdvertisingLite：剔除大量 IP-CIDR/ASN 的 REJECT 规则，避免误伤同 IP 正常服务
   - rule_set:
       match: https://raw.githubusercontent.com/Valiumlove/MultiClientProxyCore/refs/heads/main/rules/Egern/AdvertisingLite.yaml
       policy: ADs
       update_interval: 2592000
-
-  # ---------- 3. 国内直连（域名层，最优先判定）----------
+  # ---------- 2. 国内直连 ----------
   - rule_set:
       match: https://raw.githubusercontent.com/Valiumlove/MultiClientProxyCore/refs/heads/main/rules/Egern/WeChat.yaml
       policy: DIRECT
@@ -208,21 +205,11 @@ rules:
       match: https://raw.githubusercontent.com/Valiumlove/MultiClientProxyCore/refs/heads/main/rules/Egern/China.yaml
       policy: DIRECT
       update_interval: 2592000
-
-  # ---------- 4. 国内媒体 / 游戏 ----------
   - rule_set:
       match: https://raw.githubusercontent.com/Valiumlove/MultiClientProxyCore/refs/heads/main/rules/Egern/ChinaMedia.yaml
       policy: DIRECT
       update_interval: 2592000
-  # ChinaGame 的 314 条域名已被 China 全覆盖，无需单独引用；
-  # 若需要游戏独立策略，把此行取消注释并注释掉 China 之外的对应项
-  # - rule_set:
-  #     match: https://raw.githubusercontent.com/Valiumlove/MultiClientProxyCore/refs/heads/main/rules/Egern/ChinaGame.yaml
-  #     policy: AsianMedia
-  #     update_interval: 2592000
-
-  # ---------- 5. Apple ----------
-  # AppleDirect 含 apple.com.cn/aaplimg 等国内边缘域，必须直连
+  # ---------- 3. Apple ----------
   - rule_set:
       match: https://raw.githubusercontent.com/Valiumlove/MultiClientProxyCore/refs/heads/main/rules/Egern/AppleDirect.yaml
       policy: DIRECT
@@ -235,20 +222,16 @@ rules:
       match: https://raw.githubusercontent.com/Valiumlove/MultiClientProxyCore/refs/heads/main/rules/Egern/AppleIntelligence.yaml
       policy: AppleAI
       update_interval: 2592000
-
-  # ---------- 6. AI ----------
-  # 保留原 AI.list（pangmf/Rules），覆盖 OpenAI/Claude/Gemini/Perplexity/
-  # Copilot/MetaAI/xAI/Cursor，比单独引用专项集更全
+  # ---------- 4. AI ----------
   - rule_set:
       name: AI
       match: https://raw.githubusercontent.com/pangmf/Rules/refs/heads/master/Loon/rules/AI.list
       policy: AI
       update_interval: 2592000
-
-  # ---------- 7. 境外流媒体 ----------
+  # ---------- 5. 支付 / 流媒体 ----------
   - rule_set:
-      match: https://raw.githubusercontent.com/Valiumlove/MultiClientProxyCore/refs/heads/main/rules/Egern/Netflix.yaml
-      policy: GlobalMedia
+      match: https://raw.githubusercontent.com/Valiumlove/MultiClientProxyCore/refs/heads/main/rules/Egern/PayPal.yaml
+      policy: PayPal
       update_interval: 2592000
   - rule_set:
       match: https://raw.githubusercontent.com/Valiumlove/MultiClientProxyCore/refs/heads/main/rules/Egern/YouTube.yaml
@@ -267,6 +250,14 @@ rules:
       policy: TikTok
       update_interval: 2592000
   - rule_set:
+      match: https://raw.githubusercontent.com/Valiumlove/MultiClientProxyCore/refs/heads/main/rules/Egern/AsianMedia.yaml
+      policy: AsianMedia
+      update_interval: 2592000
+  - rule_set:
+      match: https://raw.githubusercontent.com/Valiumlove/MultiClientProxyCore/refs/heads/main/rules/Egern/Netflix.yaml
+      policy: GlobalMedia
+      update_interval: 2592000
+  - rule_set:
       match: https://raw.githubusercontent.com/Valiumlove/MultiClientProxyCore/refs/heads/main/rules/Egern/Disney.yaml
       policy: GlobalMedia
       update_interval: 2592000
@@ -278,13 +269,7 @@ rules:
       match: https://raw.githubusercontent.com/Valiumlove/MultiClientProxyCore/refs/heads/main/rules/Egern/AmazonPrimeVideo.yaml
       policy: GlobalMedia
       update_interval: 2592000
-  - rule_set:
-      match: https://raw.githubusercontent.com/Valiumlove/MultiClientProxyCore/refs/heads/main/rules/Egern/AsianMedia.yaml
-      policy: AsianMedia
-      update_interval: 2592000
-
-  # ---------- 8. 通讯 / 社交 ----------
-  # 这些专项集含 IP 段与 ASN，必须在 Global 之前才能生效
+  # ---------- 6. 境外通讯 ----------
   - rule_set:
       match: https://raw.githubusercontent.com/Valiumlove/MultiClientProxyCore/refs/heads/main/rules/Egern/Telegram.yaml
       policy: Global
@@ -309,16 +294,6 @@ rules:
       match: https://raw.githubusercontent.com/Valiumlove/MultiClientProxyCore/refs/heads/main/rules/Egern/Naver.yaml
       policy: Global
       update_interval: 2592000
-
-  # ---------- 9. 支付 / 开发 / 云 ----------
-  - rule_set:
-      match: https://raw.githubusercontent.com/Valiumlove/MultiClientProxyCore/refs/heads/main/rules/Egern/PayPal.yaml
-      policy: PayPal
-      update_interval: 2592000
-  - rule_set:
-      match: https://raw.githubusercontent.com/Valiumlove/MultiClientProxyCore/refs/heads/main/rules/Egern/GoogleVoice.yaml
-      policy: GoogleVoice
-      update_interval: 2592000
   - rule_set:
       match: https://raw.githubusercontent.com/Valiumlove/MultiClientProxyCore/refs/heads/main/rules/Egern/GitHub.yaml
       policy: Global
@@ -327,12 +302,15 @@ rules:
       match: https://raw.githubusercontent.com/Valiumlove/MultiClientProxyCore/refs/heads/main/rules/Egern/Google.yaml
       policy: Global
       update_interval: 2592000
+  # ---------- 7. 工具 / 游戏 ----------
+  - rule_set:
+      match: https://raw.githubusercontent.com/Valiumlove/MultiClientProxyCore/refs/heads/main/rules/Egern/GoogleVoice.yaml
+      policy: 美国节点
+      update_interval: 2592000
   - rule_set:
       match: https://raw.githubusercontent.com/Valiumlove/MultiClientProxyCore/refs/heads/main/rules/Egern/Microsoft.yaml
       policy: Microsoft
       update_interval: 2592000
-  # Steam 放最前：它含 12 条专属 IP 段，GlobalGame 未覆盖；
-  # 其余 EA/Ubisoft/Riot/PS/Xbox/Nintendo 等已被 GlobalGame 覆盖 90%+
   - rule_set:
       match: https://raw.githubusercontent.com/Valiumlove/MultiClientProxyCore/refs/heads/main/rules/Egern/Steam.yaml
       policy: GlobalGame
@@ -341,21 +319,17 @@ rules:
       match: https://raw.githubusercontent.com/Valiumlove/MultiClientProxyCore/refs/heads/main/rules/Egern/GlobalGame.yaml
       policy: GlobalGame
       update_interval: 2592000
-  # AmazonCloud：5157 条 AWS/CloudFront IP 段，Global 主集完全没有覆盖
+  # ---------- 8. 全球兜底（含 AWS IP 段）----------
+  # AmazonCloud：5157 条 AWS/CloudFront IP 段，Global 主集不覆盖
   - rule_set:
       match: https://raw.githubusercontent.com/Valiumlove/MultiClientProxyCore/refs/heads/main/rules/Egern/AmazonCloud.yaml
       policy: Global
       update_interval: 2592000
-
-  # ---------- 10. 全球兜底（域名层）----------
-  # 必须在所有国内与专项规则之后
   - rule_set:
       match: https://raw.githubusercontent.com/Valiumlove/MultiClientProxyCore/refs/heads/main/rules/Egern/Global.yaml
       policy: Global
       update_interval: 2592000
-
-  # ---------- 11. 国内 IP / ASN 兜底 ----------
-  # 域名未覆盖的国内 IP 再判一次直连
+  # ---------- 9. 国内 IP / ASN 兜底 ----------
   - rule_set:
       match: https://raw.githubusercontent.com/Valiumlove/MultiClientProxyCore/refs/heads/main/rules/Egern/ChinaIPs.yaml
       policy: DIRECT
@@ -364,14 +338,13 @@ rules:
       match: https://raw.githubusercontent.com/Valiumlove/MultiClientProxyCore/refs/heads/main/rules/Egern/ChinaASN.yaml
       policy: DIRECT
       update_interval: 2592000
-
   # 地理位置兜底
   - geoip:
       match: CN
       policy: DIRECT
       no_resolve: true
 
-  # ---------- 默认策略 ----------
+  # 默认策略
   - default:
       policy: Final
 

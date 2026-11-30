@@ -440,13 +440,6 @@ policy_groups:
     latency_test_url: http://www.gstatic.com/generate_204
     icon: https://raw.githubusercontent.com/fmz200/wool_scripts/main/icons/apps/ChatGPT4.png
 - select:
-    name: GoogleVoice
-    policies:
-    - 美国节点
-    - 手动选择
-    latency_test_url: http://www.gstatic.com/generate_204
-    icon: https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Google_Search.png
-- select:
     name: PayPal
     policies:
     - DIRECT

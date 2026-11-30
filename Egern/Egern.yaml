@@ -167,7 +167,8 @@ dns:
       match: '*'
       value: DIRECT-DNS
       disabled: false
-
+  proxy_nameservers:
+  - PROXY-DNS
 
 # ==================== 分流规则 ====================
 # 规则集全部来自 Valiumlove/MultiClientProxyCore (rules/Egern)
@@ -198,7 +199,7 @@ rules:
       policy: DIRECT
       update_interval: 2592000
   - rule_set:
-      match: https://raw.githubusercontent.com/Valiumlove/MultiClientProxyCore/refs/heads/main/rules/Egern/Direct.yaml
+      match: https://raw.githubusercontent.com/Valiumlove/MultiClientProxyCore/refs/heads/main/rules/Loon/Direct.list
       policy: DIRECT
       update_interval: 2592000
   - rule_set:
@@ -211,16 +212,16 @@ rules:
       update_interval: 2592000
   # ---------- 3. Apple ----------
   - rule_set:
+      match: https://raw.githubusercontent.com/Valiumlove/MultiClientProxyCore/refs/heads/main/rules/Egern/AppleIntelligence.yaml
+      policy: AppleAI
+      update_interval: 2592000
+  - rule_set:
       match: https://raw.githubusercontent.com/Valiumlove/MultiClientProxyCore/refs/heads/main/rules/Egern/AppleDirect.yaml
       policy: DIRECT
       update_interval: 2592000
   - rule_set:
       match: https://raw.githubusercontent.com/Valiumlove/MultiClientProxyCore/refs/heads/main/rules/Egern/Apple.yaml
       policy: Apple
-      update_interval: 2592000
-  - rule_set:
-      match: https://raw.githubusercontent.com/Valiumlove/MultiClientProxyCore/refs/heads/main/rules/Egern/AppleIntelligence.yaml
-      policy: AppleAI
       update_interval: 2592000
   # ---------- 4. AI ----------
   - rule_set:
@@ -503,22 +504,13 @@ policy_groups:
     - 新加坡节点
     - 欧洲节点
     - 其他节点
-    - DIRECT
     latency_test_url: http://www.gstatic.com/generate_204
     icon: https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Netflix.png
 - select:
     name: GlobalGame
     policies:
-    - 手动选择
-    - 香港节点
-    - 台湾节点
-    - 日本节点
-    - 韩国节点
-    - 美国节点
-    - 新加坡节点
-    - 欧洲节点
-    - 其他节点
     - DIRECT
+    - 手动选择
     latency_test_url: http://www.gstatic.com/generate_204
     icon: https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Game.png
 - select:

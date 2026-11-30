@@ -306,16 +306,8 @@ proxy-groups:
   - name: "GlobalGame"
     type: select
     proxies:
-      - "手动选择"
-      - "香港节点"
-      - "台湾节点"
-      - "日本节点"
-      - "韩国节点"
-      - "美国节点"
-      - "新加坡节点"
-      - "欧洲节点"
-      - "其他节点"
       - DIRECT
+      - "手动选择"
     icon: https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Game.png
 
   - name: "AsianMedia"
@@ -456,6 +448,8 @@ proxy-groups:
 # ==================== 规则集 ====================
 
 # ==================== 规则集 ====================
+
+# ==================== 规则集 ====================
 rule-providers:
   lan:
     type: http
@@ -499,6 +493,13 @@ rule-providers:
     url: "https://raw.githubusercontent.com/Valiumlove/MultiClientProxyCore/refs/heads/main/rules/Mihomo/ChinaMedia.yaml"
     path: ./ruleset/chinamedia.yaml
     interval: 2592000
+  appleintelligence:
+    type: http
+    behavior: classical
+    format: yaml
+    url: "https://raw.githubusercontent.com/Valiumlove/MultiClientProxyCore/refs/heads/main/rules/Mihomo/AppleIntelligence.yaml"
+    path: ./ruleset/appleintelligence.yaml
+    interval: 2592000
   appledirect:
     type: http
     behavior: classical
@@ -512,13 +513,6 @@ rule-providers:
     format: yaml
     url: "https://raw.githubusercontent.com/Valiumlove/MultiClientProxyCore/refs/heads/main/rules/Mihomo/Apple.yaml"
     path: ./ruleset/apple.yaml
-    interval: 2592000
-  appleintelligence:
-    type: http
-    behavior: classical
-    format: yaml
-    url: "https://raw.githubusercontent.com/Valiumlove/MultiClientProxyCore/refs/heads/main/rules/Mihomo/AppleIntelligence.yaml"
-    path: ./ruleset/appleintelligence.yaml
     interval: 2592000
   ai:
     type: http
@@ -719,9 +713,9 @@ rules:
   - RULE-SET,direct,DIRECT,no-resolve
   - RULE-SET,china,DIRECT,no-resolve
   - RULE-SET,chinamedia,DIRECT,no-resolve
+  - RULE-SET,appleintelligence,AppleAI,no-resolve
   - RULE-SET,appledirect,DIRECT,no-resolve
   - RULE-SET,apple,Apple,no-resolve
-  - RULE-SET,appleintelligence,AppleAI,no-resolve
   - RULE-SET,ai,AI,no-resolve
   - RULE-SET,paypal,PayPal,no-resolve
   - RULE-SET,youtube,YouTube,no-resolve

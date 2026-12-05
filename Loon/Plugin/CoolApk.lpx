@@ -1,5 +1,5 @@
 #!name=酷安去广告
-#!desc=去除酷安开屏广告、首页信息流、话题热议、搜索热词、我的页面推广卡片、帖子详情好物/赞助卡及评论区广告卡。Loon 专用，无外部脚本
+#!desc=去除酷安开屏广告、首页信息流、话题热议、搜索热词、我的页面推广卡片、帖子详情好物/赞助卡及评论区广告卡。
 #!author=转换自 ZenmoFeiShi / 怎么肥事、walala，feed/detail 与 replyList 补自 myouhi / xiaomaoJT 的公开去广告逻辑
 #!icon=https://raw.githubusercontent.com/sooyaaabo/IconLibrary/main/App/CoolApk.png
 #!tag=去广告

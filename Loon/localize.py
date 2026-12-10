@@ -1,0 +1,166 @@
+#!/usr/bin/env python3
+"""把插件引用的第三方脚本镜像到本仓库 Loon/Script/ 下，并维护 URL -> 本地路径映射。
+
+适配自 harmonizr/loon-plugins 的 localize.py。相对上游的修正：
+无参数时自动扫描 Loon/Plugin/*.lpx 提取引用（上游需外部先生成 refs.json）；
+映射表与已有 scripts-mapping.json 合并而非覆盖清空（上游每轮覆盖，
+导致 rewrite.py 失效）。
+
+用法:
+    python3 Loon/localize.py              # 扫描插件引用并镜像
+    python3 Loon/localize.py refs.json    # 从指定的 refs.json 读取引用
+"""
+import glob
+import hashlib
+import json
+import os
+import re
+import ssl
+import sys
+import time
+import urllib.request
+from urllib.parse import urlparse
+
+HERE = os.path.dirname(os.path.abspath(__file__))          # .../Loon
+ROOT = os.path.dirname(HERE)                               # 仓库根目录
+PLUGIN_DIR = os.path.join(HERE, "Plugin")
+SCRIPT_DIR = os.path.join(HERE, "Script")
+MAPPING_PATH = os.path.join(HERE, "scripts-mapping.json")
+LOON_UA = "Loon/3.5.2(1005) CFNetwork/3826 Darwin/24.0.0"
+
+# 需要镜像的托管域名
+MIRROR_HOSTS = {
+    "raw.githubusercontent.com", "loon.103516.xyz", "rucu6.pages.dev",
+    "kelee.one", "ddgksf2013.top", "reven.jsforbaby.workers.dev",
+    "github.com", "devchristian1337.github.io",
+}
+OWN_REPO = "pangmf/Rules"
+
+ctx = ssl.create_default_context()
+ctx.check_hostname = False
+ctx.verify_mode = ssl.CERT_NONE
+
+
+def is_mirrorable(u):
+    p = urlparse(u)
+    # 绝不镜像本仓库自己的地址（否则每次同步都会自我复制一份）
+    if OWN_REPO in p.path:
+        return False
+    if p.netloc not in MIRROR_HOSTS:
+        return False
+    if "${" in u or "$1" in u:
+        return False
+    path = p.path.lower()
+    if re.search(r"\.(png|jpe?g|gif|webp|ico|svg)$", path):
+        return False
+    # github.com 只镜像 release 里的 bundle 之类
+    if p.netloc == "github.com" and "/releases/" not in path:
+        return False
+    return True
+
+
+def local_name(u):
+    """上游 URL -> 仓库根相对路径 Loon/Script/<域名>/<路径>。"""
+    p = urlparse(u)
+    host = p.netloc
+    if host == "raw.githubusercontent.com":
+        parts = [x for x in p.path.strip("/").split("/") if x]
+        if len(parts) >= 4 and parts[2] == "refs":
+            repo = f"{parts[0]}__{parts[1]}"
+            rest = parts[4:]
+        elif len(parts) >= 2:
+            repo = f"{parts[0]}__{parts[1]}"
+            rest = parts[2:]
+        else:
+            repo, rest = host, parts
+        sub = "/".join(rest[:-1]) if len(rest) > 1 else ""
+        name = rest[-1] if rest else "index"
+        rel = f"{host}/{repo}/{sub}".rstrip("/") + "/" + name
+    elif host == "github.com":
+        rel = host + p.path.strip("/")
+    else:
+        rel = host + p.path.rstrip("/")
+    rel = re.sub(r"[^\w./\-@]", "_", rel)
+    if not os.path.splitext(rel)[1] and not rel.endswith(".js"):
+        rel += ".js"
+    return "Loon/Script/" + rel
+
+
+def scan_refs():
+    refs = {}
+    for f in glob.glob(os.path.join(PLUGIN_DIR, "*.lpx")):
+        for line in open(f, encoding="utf-8", errors="replace"):
+            if line.lstrip().startswith("#"):
+                continue
+            for m in re.finditer(r"https?://[^\s\"'`,()]+", line):
+                refs.setdefault(m.group(0).rstrip(".,;"), set()).add(os.path.basename(f))
+    return refs
+
+
+def fetch(u, retries=4):
+    last = None
+    for i in range(retries):
+        req = urllib.request.Request(u, headers={"User-Agent": LOON_UA, "Accept": "*/*",
+                                                 "Accept-Encoding": "identity"})
+        try:
+            with urllib.request.urlopen(req, timeout=45, context=ctx) as r:
+                data = r.read()
+                if r.status == 200 and data:
+                    return data
+                last = f"HTTP {r.status}"
+        except Exception as e:  # noqa: BLE001
+            last = repr(e)
+        time.sleep(1.2 * (i + 1))
+    raise RuntimeError(f"{u}: {last}")
+
+
+def main():
+    if len(sys.argv) > 1:
+        refs = json.load(open(sys.argv[1]))
+    else:
+        refs = scan_refs()
+    targets = sorted(u for u in refs if is_mirrorable(u))
+    print(f"待镜像 {len(targets)} 个 URL")
+    os.makedirs(SCRIPT_DIR, exist_ok=True)
+
+    # 与已有映射合并，保留历史条目
+    mapping = {}
+    if os.path.exists(MAPPING_PATH):
+        try:
+            mapping = json.load(open(MAPPING_PATH))
+        except Exception:  # noqa: BLE001
+            mapping = {}
+
+    failed = []
+    for i, u in enumerate(targets, 1):
+        rel = mapping.get(u, {}).get("path") or local_name(u)
+        dest = os.path.join(ROOT, rel)
+        if os.path.isdir(dest):
+            rel += ".index.js"
+            dest = os.path.join(ROOT, rel)
+        try:
+            if os.path.exists(dest) and os.path.getsize(dest) > 0:
+                data = open(dest, "rb").read()
+            else:
+                data = fetch(u)
+                os.makedirs(os.path.dirname(dest), exist_ok=True)
+                open(dest, "wb").write(data)
+            mapping[u] = {"path": rel, "bytes": len(data),
+                          "sha256": hashlib.sha256(data).hexdigest()}
+        except Exception as e:  # noqa: BLE001
+            print("  FAIL", u[:90], e)
+            failed.append(u)
+        if i % 25 == 0 or i == len(targets):
+            print(f"  [{i}/{len(targets)}] 映射共 {len(mapping)} 条，失败 {len(failed)}", flush=True)
+        time.sleep(0.2)
+
+    json.dump(mapping, open(MAPPING_PATH, "w"), ensure_ascii=False, indent=1)
+    print(f"完成：映射共 {len(mapping)} 条，失败 {len(failed)}")
+    if failed:
+        print("失败列表:")
+        for f in failed:
+            print("  ", f)
+
+
+if __name__ == "__main__":
+    main()

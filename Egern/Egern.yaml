@@ -4,7 +4,7 @@ auto_update:
   interval: -1
 
 # 是否启用 IPv6。默认值是 false
-ipv6: true
+ipv6: false
 
 # 全局阻断 QUIC，强制走 TCP。默认值是 false
 # 不阻断的话 App 走 QUIC 会绕过 MITM，需要解密响应的模块对它们等于失效

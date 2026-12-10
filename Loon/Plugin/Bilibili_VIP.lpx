@@ -1,0 +1,21 @@
+#!name = 哔哩哔哩VIP
+#!desc = 哔哩哔哩大会员
+#!openUrl = https://apps.apple.com/app/id736536022
+#!author = ddgksf2013[https://github.com/ddgksf2013]
+#!tag = 去广告
+#!system = 
+#!system_version = 
+#!loon_version = 3.5.2(1005)
+#!homepage = https://github.com/harmonizr/loon-plugins
+#!icon = https://raw.githubusercontent.com/sooyaaabo/IconLibrary/main/App/BilibiliBlue.png
+#!date = 2026-10-05 00:00
+
+# https://ddgksf2013.top/module/BiliBili.Surge.Vip.sgmodule
+
+[Script]
+request if ${url} ~= /^https:\/\/(grpc\.biliapi\.net|app\.bilibili\.com)\/bilibili\.app\.playerunite\.v1\.Player\/PlayViewUnite/i then script("https://raw.githubusercontent.com/pangmf/Rules/master/Loon/Script/ddgksf2013.top/scripts/bilibili.vip.js") with tag="[哔哩哔哩]大会员Crack_Request", timeout=60, requires_body=true, binary_body_mode=true
+
+response if ${url} ~= /^https?:\/\/app\.bilibili\.com\/x\/v2\/account\//i then script("https://raw.githubusercontent.com/pangmf/Rules/master/Loon/Script/ddgksf2013.top/scripts/bili_myinfo_vip.js") with tag="[哔哩哔哩]大会员Crack_Respone", timeout=60, requires_body=true
+
+[MitM]
+hostname = grpc.biliapi.net, app.bilibili.com

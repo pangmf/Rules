@@ -6,7 +6,7 @@
 #!system = 
 #!system_version = 
 #!loon_version = 3.5.2(1005)
-#!homepage = https://loonlab.103516.xyz/Plugin/
+#!homepage = https://github.com/harmonizr/loon-plugins
 #!icon = https://raw.githubusercontent.com/sooyaaabo/IconLibrary/main/App/WeChat.png
 #!date = 2026-10-02 12:00
 
@@ -431,66 +431,66 @@ request if ${url} ~= /^https?:\/\/www\.didapinche\.com\/app\/adstat\//i then rej
 
 [Script]
 # --------------- 微信外部链接解锁 --------------- #
-response if ${url} ~= /^https\:\/\/(?:weixin110\.qq|security\.wechat)\.com\/cgi-bin\/mmspamsupport-bin\/newredirectconfirmcgi\?/i then script("https://raw.githubusercontent.com/mihoyo-typ/KeleeOne/master/Script/Weixin_external_links_unlock.js") with enable=${UnblockURLinWeChat_script}, tag="[微信]外部链接解锁", requires_body=true
+response if ${url} ~= /^https\:\/\/(?:weixin110\.qq|security\.wechat)\.com\/cgi-bin\/mmspamsupport-bin\/newredirectconfirmcgi\?/i then script("https://raw.githubusercontent.com/pangmf/Rules/master/Loon/Script/kelee.one/Resource/JavaScript/Weixin/Weixin_external_links_unlock.js") with enable=${UnblockURLinWeChat_script}, tag="[微信]外部链接解锁", requires_body=true
 
 # --------------- 微信公众号 --------------- #
-# response if ${url} ~= /^https?:\/\/mp\.weixin\.qq\.com\/mp\/getappmsgad/i then script("https://raw.githubusercontent.com/mihoyo-typ/KeleeOne/master/Script/Weixin_Official_Accounts_remove_ads.js") with tag="[微信]移除公众号广告", requires_body=true
+# response if ${url} ~= /^https?:\/\/mp\.weixin\.qq\.com\/mp\/getappmsgad/i then script("https://kelee.one/Resource/JavaScript/Weixin/Weixin_Official_Accounts_remove_ads.js") with tag="[微信]移除公众号广告", requires_body=true
 
 # --------------- 微信小程序 --------------- #
 # 企迈点单系统 //webapi.qmai.cn, images.qmai.cn
-response if ${url} ~= /^https:\/\/webapi\.qmai\.cn\/web\/catering\/design\/homePage-Config/i then script("https://raw.githubusercontent.com/mihoyo-typ/KeleeOne/master/Script/kff.js") with tag="[微信]移除企迈点单系统广告", requires_body=true
+response if ${url} ~= /^https:\/\/webapi\.qmai\.cn\/web\/catering\/design\/homePage-Config/i then script("https://raw.githubusercontent.com/pangmf/Rules/master/Loon/Script/kelee.one/Resource/JavaScript/WexinMiniPrograms/kff/kff.js") with tag="[微信]移除企迈点单系统广告", requires_body=true
 
 # EMS中国邮政物流速递 @TEAXS //ec.ems.com.cn, ump.ems.com.cn
-response if ${url} ~= /^https?:\/\/ec\.ems\.com\.cn\/ecr-qry-web\/redis\/pageInfoByChannel/i then script("https://raw.githubusercontent.com/zirawell/R-Store/main/Res/Scripts/AntiAd/wechatApplet.js") with tag="[微信]移除EMS中国邮政物流速递广告", requires_body=true
-response if ${url} ~= /^https?:\/\/ump\.ems\.com\.cn\/new-generation-extend\/redis\/pageInfoByChannel/i then script("https://raw.githubusercontent.com/zirawell/R-Store/main/Res/Scripts/AntiAd/wechatApplet.js") with tag="[微信]移除EMS中国邮政物流速递广告", requires_body=true
-response if ${url} ~= /^https:\/\/ump\.ems\.com\.cn\/new-generation-extend\/redis\/pageInfoByChannel/i then script("https://raw.githubusercontent.com/mihoyo-typ/KeleeOne/master/Script/ems.js") with tag="[微信]移除EMS中国邮政物流速递广告", requires_body=true
+response if ${url} ~= /^https?:\/\/ec\.ems\.com\.cn\/ecr-qry-web\/redis\/pageInfoByChannel/i then script("https://raw.githubusercontent.com/pangmf/Rules/master/Loon/Script/raw.githubusercontent.com/zirawell__R-Store/main/Res/Scripts/AntiAd/wechatApplet.js") with tag="[微信]移除EMS中国邮政物流速递广告", requires_body=true
+response if ${url} ~= /^https?:\/\/ump\.ems\.com\.cn\/new-generation-extend\/redis\/pageInfoByChannel/i then script("https://raw.githubusercontent.com/pangmf/Rules/master/Loon/Script/raw.githubusercontent.com/zirawell__R-Store/main/Res/Scripts/AntiAd/wechatApplet.js") with tag="[微信]移除EMS中国邮政物流速递广告", requires_body=true
+response if ${url} ~= /^https:\/\/ump\.ems\.com\.cn\/new-generation-extend\/redis\/pageInfoByChannel/i then script("https://raw.githubusercontent.com/pangmf/Rules/master/Loon/Script/kelee.one/Resource/JavaScript/WexinMiniPrograms/ems/ems.js") with tag="[微信]移除EMS中国邮政物流速递广告", requires_body=true
 
 # 小兔充充 @TEAXS //mapi.xiaotucc.com
-response if ${url} ~= /^https:\/\/mapi\.xiaotucc\.com\/(mall\/main|main_page\/index\/getActivity)/i then script("https://raw.githubusercontent.com/mihoyo-typ/KeleeOne/master/Script/xiaotucc.js") with tag="[微信]移除小兔充充广告", requires_body=true
+response if ${url} ~= /^https:\/\/mapi\.xiaotucc\.com\/(mall\/main|main_page\/index\/getActivity)/i then script("https://raw.githubusercontent.com/pangmf/Rules/master/Loon/Script/kelee.one/Resource/JavaScript/WexinMiniPrograms/xiaotucc/xiaotucc.js") with tag="[微信]移除小兔充充广告", requires_body=true
 
 # 全家微会员 //minifm.maxxipoint.com
-response if ${url} ~= /^https:\/\/minifm\.maxxipoint\.com\/banner\/list/i then script("https://raw.githubusercontent.com/mihoyo-typ/KeleeOne/master/Script/FamilyMart.js") with tag="[微信]移除全家微会员广告", requires_body=true
+response if ${url} ~= /^https:\/\/minifm\.maxxipoint\.com\/banner\/list/i then script("https://raw.githubusercontent.com/pangmf/Rules/master/Loon/Script/kelee.one/Resource/JavaScript/WexinMiniPrograms/FamilyMart/FamilyMart.js") with tag="[微信]移除全家微会员广告", requires_body=true
 
 # 罗森点点 //lawsonapi.yorentown.com, plt.yorentown.com
-response if ${url} ~= /^https:\/\/lawsonapi\.yorentown\.com\/area\/sh-lawson\/app\/v1\/home/i then script("https://raw.githubusercontent.com/mihoyo-typ/KeleeOne/master/Script/lawson.js") with tag="[微信]移除罗森点点广告", requires_body=true
+response if ${url} ~= /^https:\/\/lawsonapi\.yorentown\.com\/area\/sh-lawson\/app\/v1\/home/i then script("https://raw.githubusercontent.com/pangmf/Rules/master/Loon/Script/kelee.one/Resource/JavaScript/WexinMiniPrograms/lawson/lawson.js") with tag="[微信]移除罗森点点广告", requires_body=true
 
 # 茶颜悦色 //miniapp.sexytea2013.com
-response if ${url} ~= /^https:\/\/miniapp\.sexytea2013\.com\/cms\/slot\/queryByCodes\?codes=INDEX_TOP_BANNER/i then script("https://raw.githubusercontent.com/mihoyo-typ/KeleeOne/master/Script/chayanyuese_remove_ads.js") with tag="[微信]移除茶颜悦色广告", requires_body=true
+response if ${url} ~= /^https:\/\/miniapp\.sexytea2013\.com\/cms\/slot\/queryByCodes\?codes=INDEX_TOP_BANNER/i then script("https://raw.githubusercontent.com/pangmf/Rules/master/Loon/Script/kelee.one/Resource/JavaScript/WexinMiniPrograms/chayanyuese/chayanyuese_remove_ads.js") with tag="[微信]移除茶颜悦色广告", requires_body=true
 
 # COCO点单 //coco-com.e.verystar.net
-response if ${url} ~= /^https:\/\/coco-com\.e\.verystar\.net\/v1\/home\/info/i then script("https://raw.githubusercontent.com/mihoyo-typ/KeleeOne/master/Script/coco.js") with tag="[微信]移除COCO点单广告", requires_body=true
+response if ${url} ~= /^https:\/\/coco-com\.e\.verystar\.net\/v1\/home\/info/i then script("https://raw.githubusercontent.com/pangmf/Rules/master/Loon/Script/kelee.one/Resource/JavaScript/WexinMiniPrograms/coco/coco.js") with tag="[微信]移除COCO点单广告", requires_body=true
 
 # 滴滴青桔 //htwkop.xiaojukeji.com
-response if ${url} ~= /^https:\/\/htwkop\.xiaojukeji\.com\/gateway\?api=hm\.fa\.homeConfig/i then script("https://raw.githubusercontent.com/mihoyo-typ/KeleeOne/master/Script/qingju.js") with tag="[微信]移除滴滴青桔广告", requires_body=true
+response if ${url} ~= /^https:\/\/htwkop\.xiaojukeji\.com\/gateway\?api=hm\.fa\.homeConfig/i then script("https://raw.githubusercontent.com/pangmf/Rules/master/Loon/Script/kelee.one/Resource/JavaScript/WexinMiniPrograms/qingju/qingju.js") with tag="[微信]移除滴滴青桔广告", requires_body=true
 
 # 一点点+ //cappapi.alittle-tea.com
-response if ${url} ~= /^https:\/\/cappapi\.alittle-tea\.com\/open\?method=catering\.set\.ad/i then script("https://raw.githubusercontent.com/mihoyo-typ/KeleeOne/master/Script/alittle-tea.js") with tag="[微信]移除一点点+广告", requires_body=true
+response if ${url} ~= /^https:\/\/cappapi\.alittle-tea\.com\/open\?method=catering\.set\.ad/i then script("https://raw.githubusercontent.com/pangmf/Rules/master/Loon/Script/kelee.one/Resource/JavaScript/WexinMiniPrograms/alittle-tea/alittle-tea.js") with tag="[微信]移除一点点+广告", requires_body=true
 
 # M Stand //api.prod.dj.mstand.cn
-response if ${url} ~= /^https:\/\/api\.prod\.dj\.mstand\.cn\/scrm\/mini\/app\/index\/info/i then script("https://raw.githubusercontent.com/mihoyo-typ/KeleeOne/master/Script/M_Stand.js") with tag="[微信]移除M Stand广告", requires_body=true
+response if ${url} ~= /^https:\/\/api\.prod\.dj\.mstand\.cn\/scrm\/mini\/app\/index\/info/i then script("https://raw.githubusercontent.com/pangmf/Rules/master/Loon/Script/kelee.one/Resource/JavaScript/WexinMiniPrograms/M_Stand/M_Stand.js") with tag="[微信]移除M Stand广告", requires_body=true
 
 # T3出行 //passenger.t3go.cn
-response if ${url} ~= /^https:\/\/passenger\.t3go\.cn\/(solution\-|common\-)?(passenger\-)?(activity\-|app\-)?api\/notoken\/(trip\/)?api\/(home\/|common\/)?(v[1-3]\/)?(ad\/getNegativescreen|solution\/passenger\/open\/getHomeMenu|leftmenu|getHomeInfoGlobal)/i then script("https://raw.githubusercontent.com/mihoyo-typ/KeleeOne/master/Script/T3.js") with tag="[微信]移除T3出行广告", requires_body=true
+response if ${url} ~= /^https:\/\/passenger\.t3go\.cn\/(solution\-|common\-)?(passenger\-)?(activity\-|app\-)?api\/notoken\/(trip\/)?api\/(home\/|common\/)?(v[1-3]\/)?(ad\/getNegativescreen|solution\/passenger\/open\/getHomeMenu|leftmenu|getHomeInfoGlobal)/i then script("https://raw.githubusercontent.com/pangmf/Rules/master/Loon/Script/kelee.one/Resource/JavaScript/WexinMiniPrograms/T3/T3.js") with tag="[微信]移除T3出行广告", requires_body=true
 
 # 古茗 //newton.gumingnc.com
-response if ${url} ~= /^https:\/\/newton\.gumingnc\.com\/newton-buyer\/newton\/buyer\/(ump|touch|external\/front)/i then script("https://raw.githubusercontent.com/mihoyo-typ/KeleeOne/master/Script/ming.js") with tag="[微信]移除古茗广告", requires_body=true
+response if ${url} ~= /^https:\/\/newton\.gumingnc\.com\/newton-buyer\/newton\/buyer\/(ump|touch|external\/front)/i then script("https://raw.githubusercontent.com/pangmf/Rules/master/Loon/Script/kelee.one/Resource/JavaScript/WexinMiniPrograms/ming/ming.js") with tag="[微信]移除古茗广告", requires_body=true
 
 # 美团 //web.meituan.com, npay.meituan.com
-response if ${url} ~= /^https:\/\/web\.meituan\.com\/api\/miniprogram\/index\/aggregate/i then script("https://raw.githubusercontent.com/ZenmoFeiShi/Qx/main/MeiTuanNoAd.js") with tag="[微信]移除美团广告", requires_body=true
-response if ${url} ~= /^https:\/\/web\.meituan\.com\/api\/miniprogram\/tabbar\/all\/query/i then script("https://raw.githubusercontent.com/ZenmoFeiShi/Qx/main/MeiTuanNoAd.js") with tag="[微信]移除美团广告", requires_body=true
-response if ${url} ~= /^https:\/\/web\.meituan\.com\/api\/miniprogram\/my\/novelZone/i then script("https://raw.githubusercontent.com/ZenmoFeiShi/Qx/main/MeiTuanNoAd.js") with tag="[微信]移除美团广告", requires_body=true
-response if ${url} ~= /^https:\/\/web\.meituan\.com\/api\/miniprogram\/my\/resources/i then script("https://raw.githubusercontent.com/ZenmoFeiShi/Qx/main/MeiTuanNoAd.js") with tag="[微信]移除美团广告", requires_body=true
-response if ${url} ~= /^https:\/\/npay\.meituan\.com\/conch\/flow\/mypage-wallet-info/i then script("https://raw.githubusercontent.com/ZenmoFeiShi/Qx/main/MeiTuanNoAd.js") with tag="[微信]移除美团广告", requires_body=true
-response if ${url} ~= /^https:\/\/npay\.meituan\.com\/conch\/verify\/queryInfo/i then script("https://raw.githubusercontent.com/ZenmoFeiShi/Qx/main/MeiTuanNoAd.js") with tag="[微信]移除美团广告", requires_body=true
+response if ${url} ~= /^https:\/\/web\.meituan\.com\/api\/miniprogram\/index\/aggregate/i then script("https://raw.githubusercontent.com/pangmf/Rules/master/Loon/Script/raw.githubusercontent.com/ZenmoFeiShi__Qx/main/MeiTuanNoAd.js") with tag="[微信]移除美团广告", requires_body=true
+response if ${url} ~= /^https:\/\/web\.meituan\.com\/api\/miniprogram\/tabbar\/all\/query/i then script("https://raw.githubusercontent.com/pangmf/Rules/master/Loon/Script/raw.githubusercontent.com/ZenmoFeiShi__Qx/main/MeiTuanNoAd.js") with tag="[微信]移除美团广告", requires_body=true
+response if ${url} ~= /^https:\/\/web\.meituan\.com\/api\/miniprogram\/my\/novelZone/i then script("https://raw.githubusercontent.com/pangmf/Rules/master/Loon/Script/raw.githubusercontent.com/ZenmoFeiShi__Qx/main/MeiTuanNoAd.js") with tag="[微信]移除美团广告", requires_body=true
+response if ${url} ~= /^https:\/\/web\.meituan\.com\/api\/miniprogram\/my\/resources/i then script("https://raw.githubusercontent.com/pangmf/Rules/master/Loon/Script/raw.githubusercontent.com/ZenmoFeiShi__Qx/main/MeiTuanNoAd.js") with tag="[微信]移除美团广告", requires_body=true
+response if ${url} ~= /^https:\/\/npay\.meituan\.com\/conch\/flow\/mypage-wallet-info/i then script("https://raw.githubusercontent.com/pangmf/Rules/master/Loon/Script/raw.githubusercontent.com/ZenmoFeiShi__Qx/main/MeiTuanNoAd.js") with tag="[微信]移除美团广告", requires_body=true
+response if ${url} ~= /^https:\/\/npay\.meituan\.com\/conch\/verify\/queryInfo/i then script("https://raw.githubusercontent.com/pangmf/Rules/master/Loon/Script/raw.githubusercontent.com/ZenmoFeiShi__Qx/main/MeiTuanNoAd.js") with tag="[微信]移除美团广告", requires_body=true
 
 # 复游会 //apis.folidaymall.com
-response if ${url} ~= /^https?:\/\/apis\.folidaymall\.com\/online\/capi\/component\/getPageComponents/i then script("https://raw.githubusercontent.com/zirawell/R-Store/main/Res/Scripts/AntiAd/foliday.js") with tag="[微信]移除复游会广告", requires_body=true
+response if ${url} ~= /^https?:\/\/apis\.folidaymall\.com\/online\/capi\/component\/getPageComponents/i then script("https://raw.githubusercontent.com/pangmf/Rules/master/Loon/Script/raw.githubusercontent.com/zirawell__R-Store/main/Res/Scripts/AntiAd/foliday.js") with tag="[微信]移除复游会广告", requires_body=true
 
 # 库迪咖啡 //gateway.cotticoffee.com
-response if ${url} ~= /^https?:\/\/gateway\.cotticoffee\.com\/cotti-capi\/customer\/position\/list$/i then script("https://raw.githubusercontent.com/zirawell/R-Store/main/Res/Scripts/AntiAd/cotti.js") with tag="[微信]移除库迪咖啡广告", requires_body=true
+response if ${url} ~= /^https?:\/\/gateway\.cotticoffee\.com\/cotti-capi\/customer\/position\/list$/i then script("https://raw.githubusercontent.com/pangmf/Rules/master/Loon/Script/raw.githubusercontent.com/zirawell__R-Store/main/Res/Scripts/AntiAd/cotti.js") with tag="[微信]移除库迪咖啡广告", requires_body=true
 
 # 掌上公交 - wx.mygolbs.com
-response if ${url} ~= /^https?:\/\/wx\.mygolbs\.com\/WxBusServer\/ApiData\.do/i then script("https://raw.githubusercontent.com/fmz200/wool_scripts/main/Scripts/zhangshanggongjiao.js") with tag="[微信]移除掌上公交广告", requires_body=true
+response if ${url} ~= /^https?:\/\/wx\.mygolbs\.com\/WxBusServer\/ApiData\.do/i then script("https://raw.githubusercontent.com/pangmf/Rules/master/Loon/Script/raw.githubusercontent.com/fmz200__wool_scripts/main/Scripts/zhangshanggongjiao.js") with tag="[微信]移除掌上公交广告", requires_body=true
 
 [MitM]
 hostname = mp.weixin.qq.com, weixin110.qq.com, security.wechat.com, webapi.qmai.cn, images.qmai.cn, creditcardapp.bankcomm.com, mbmodule-openapi.paas.cmbchina.com, webchatapp.fcbox.com, dsp.fcbox.com, app.95504.net, minipro.95504.net, flow.dmall.com, api.yonghuivip.com, activity.yonghuivip.com, sauron-report.yonghuivip.com, res.pizzahut.com.cn, api.mcd.cn, 3pp.starbucks.com.cn, wechat-api.i-xiaoma.com.cn, apiproxy.zuche.com, miniprogram.ishansong.com, ads.ishansong.com, ec.ems.com.cn, ump.ems.com.cn, minicap.caocaokeji.cn, r2.gzyct.com, applets.jtexpress.com.cn, api.hellobike.com, api.kuaidihelp.com, wxproj.seeyouyima.com, suyun-guest.daojia.com, ne.gdsz.sinopec.com, qapi.huolala.cn, appuser-static.huolala.cn, apis.alenable.com, dock.tenchii.com, customer-app.sto.cn, sto-customer-app.oss-cn-shanghai.aliyuncs.com, supplier-api.imdada.cn, hdgateway.zto.com, fscdn.zto.com, mobile-api.imlaidian.com, wxs-weixin.sd.zhumanggroup.com, s.jiediankeji.com, smarket.dian.so, file.dian.so, aag.enmonster.com, ad.xiaotucc.com, mapi.xiaotucc.com, api-marketing.zhinengxiyifang.cn, api.songguo7.com, ccmsupport-sz.tenpay.com, tm-api.pin-dao.cn, api-fouth-mem.huazhu.com, wxapp.bestwehotel.com, wx.bthhotels.com, app.homeinns.com, mxsa.mxbc.net, htwkop.xiaojukeji.com, lawsonapi.yorentown.com, plt.yorentown.com, member.lxjchina.com.cn, cbd-gateway-service-applets.hualala.com, cappapi.alittle-tea.com, alittle-tea.oss-cn-shanghai.aliyuncs.com, api.prod.dj.mstand.cn, gw-passenger-wap.01zhuanche.com, www.deppon.com, passengerapi.saicmobility.com, passenger.t3go.cn, m.ctrip.com, ad.maoyan.com, wx.maoyan.com, vod-movie.maoyan.com, api.maoyan.com, mkt-gateway.tuhu.cn, api.hengdianfilm.com, tbgapplet.carlsberg.asia, api.pinduoduo.com, api.szbgcx.cn, mobile.12306.cn, ucmp.sf-express.com, mcs-mimp-web.sf-express.com, ucmp-static.sf-express.com, daijia.kuaidadi.com, as.xiaojukeji.com, mcsp.cloudpnr.com, saas-ad.cloudpnr.com, wx.17u.cn, a1d5b283e-wx621112590b635086.sh.wxgateway.com, mapi.dianping.com, rms.meituan.com, web.meituan.com, npay.meituan.com, apimobile.meituan.com, chong.qq.com, wx.online-cmcc.cn, wx.10086.cn, misc-api-prd-mx.wandafilm.com, ocrifs.ejoy.sinopec.com, gw3.ykccn.com, clubmed.bd.clubmedmnp.com, gugongmini.dpm.org.cn, service.haiersmarthomes.com, cdb.meituan.com, energy.xiaojukeji.com, gateway.cotticoffee.com, e.weather.com.cn, capis*.didapinche.com, adx-cn.anythinktech.com, www.didapinche.com, minifm.maxxipoint.com, miniapp.sexytea2013.com, coco-com.e.verystar.net, newton.gumingnc.com, apis.folidaymall.com, wx.mygolbs.com

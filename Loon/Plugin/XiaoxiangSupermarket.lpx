@@ -1,0 +1,31 @@
+#!name = 小象超市
+#!desc = 过滤小象超市广告
+#!openUrl = https://apps.apple.com/app/id1444411068
+#!author = 可莉🅥[https://github.com/luestr/ProxyResource/blob/main/README.md]
+#!tag = 去广告
+#!system = 
+#!system_version = 
+#!loon_version = 3.5.2(1005)
+#!homepage = https://github.com/harmonizr/loon-plugins
+#!icon = https://raw.githubusercontent.com/sooyaaabo/IconLibrary/main/App/XiaoxiangSupermarket.png
+#!date = 2026-10-02 12:00
+
+# 2026-10-02 13:57:49
+# https://kelee.one/Tool/Loon/Lpx/iMaiCai_remove_ads.lpx
+
+# 移除开屏广告、应用内弹窗、猜你想买、横幅推广、悬浮窗
+
+[Rewrite]
+request if ${url} ~= /^https:\/\/mall\.meituan\.com\/api\/c\/homepage\/splash/i then reject_dict(200)
+request if ${url} ~= /^https:\/\/mall\.meituan\.com\/api\/c\/homepage\/bubble\/operate\/info/i then reject_dict(200)
+request if ${url} ~= /^https:\/\/mall\.meituan\.com\/api\/c\/jigsaw\/code\/category-banner-\d+\//i then reject_dict(200)
+request if ${url} ~= /^https:\/\/mall\.meituan\.com\/api\/c\/poi\/\d+\/order\/recommend\/v\d/i then reject_dict(200)
+request if ${url} ~= /^https:\/\/mall\.meituan\.com\/api\/c\/banner\//i then reject_dict(200)
+request if ${url} ~= /^https:\/\/mall\.meituan\.com\/api\/c\/poi\/\d+\/personal\/recommend/i then reject_dict(200)
+request if ${url} ~= /^https:\/\/businessapi\.ksedt\.com\/signupindex\/jxlist/i then reject_dict(200)
+
+[Script]
+response if ${url} ~= /^https:\/\/portal-portm\.meituan\.com\/horn_ios\/mergeRequest/i then script("https://raw.githubusercontent.com/pangmf/Rules/master/Loon/Script/kelee.one/Resource/JavaScript/iMaiCai/iMaiCai_remove_ads.js") with tag="[小象超市]移除下发广告", requires_body=true
+
+[MitM]
+hostname = portal-portm.meituan.com, mall.meituan.com, businessapi.ksedt.com

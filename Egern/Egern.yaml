@@ -128,7 +128,7 @@ dns:
   # --- Apple 主集：走代理侧解析 ---
   - proxy_rule_set:
       match: https://raw.githubusercontent.com/Valiumlove/MultiClientProxyCore/refs/heads/main/rules/Egern/Apple.yaml
-      value: PROXY-DNS
+      value: DIRECT-DNS
       update_interval: 2592000
       disabled: false
   # --- 境外专项：境外 DNS ---

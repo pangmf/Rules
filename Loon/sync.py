@@ -6,6 +6,10 @@
 Loon/Plugin + Loon/Script。相对上游的修正：每轮都下载上游插件并比对
 sha256，只在上游确有变化时才写入（上游版只下载本地不存在的文件，
 上游更新拉不下来）；本地已改写脚本引用的文件在上游未变时不会被覆盖。
+首次运行基线：旧 manifest 里的 sha256 是 harmonizr 改写后版本的校验值，
+不是上游原始插件的，不能拿来比对。没有 upstream_sha256 记录时，
+只登记基线、不覆盖本地文件，除非索引里的插件日期比清单记录更新
+（说明上游确实发布了新版）或使用 --force。
 
 用法（仓库根目录或任意目录均可）:
     python3 Loon/sync.py            # 同步（默认）
@@ -80,20 +84,25 @@ def main():
     all_meta = json.loads(indexes["plugins.all.json"])
     plugins = all_meta.get("plugins", [])
 
-    # 2. 本地清单里记录的上游 sha256（旧字段名 sha256 兼容读取）
+    # 2. 本地清单里记录的上游 sha256 与插件日期。
+    # 注意：旧 manifest 的 sha256 字段是 harmonizr 改写后版本的校验值，
+    # 不是上游原始插件的，绝不能用作比对基线，故只认 upstream_sha256。
     manifest_path = os.path.join(HERE, "manifest.json")
     old = {}
     if os.path.exists(manifest_path):
         try:
             for p in json.load(open(manifest_path))["plugins"]:
-                old[p.get("filename")] = p.get("upstream_sha256") or p.get("sha256")
+                old[p.get("filename")] = {
+                    "upstream_sha256": p.get("upstream_sha256"),
+                    "date": p.get("date"),
+                }
         except Exception:  # noqa: BLE001
             pass
 
     os.makedirs(PLUGIN_DIR, exist_ok=True)
     print("上游索引更新于 %s，共 %d 个插件" % (all_meta.get("last_updated"), len(plugins)))
 
-    added, updated, same, failed, manifest = [], [], [], [], []
+    added, updated, same, baseline, failed, manifest = [], [], [], [], [], []
     for i, p in enumerate(plugins, 1):
         fn = p.get("filename") or os.path.basename(p["url"])
         dest = os.path.join(PLUGIN_DIR, fn)
@@ -102,16 +111,24 @@ def main():
         try:
             body = http_get(p.get("url") or PLUGIN_URL.format(fn))
             digest = sha256(body)
-            prev = old.get(fn)
+            prev = old.get(fn) or {}
+            prev_sha = prev.get("upstream_sha256")
             if not os.path.exists(dest):
                 state = "added"
-            elif force or prev != digest:
+            elif force:
+                state = "updated"
+            elif prev_sha:
+                state = "same" if prev_sha == digest else "updated"
+            elif (p.get("date") or "") > (prev.get("date") or ""):
+                # 无上游校验基线，但索引日期比清单记录新：上游确有新版
                 state = "updated"
             else:
-                state = "same"
-            if state != "same" and not check_only:
+                # 首次运行登记基线：不覆盖本地已改写引用的文件
+                state = "baseline"
+            if state in ("added", "updated") and not check_only:
                 open(dest, "wb").write(body)
-            {"added": added, "updated": updated, "same": same}[state].append(fn)
+            {"added": added, "updated": updated, "same": same,
+             "baseline": baseline}[state].append(fn)
             if not body.startswith(b"#!name"):
                 print("  ! %s 不是 Loon 插件格式（可能被反爬页替换）" % fn)
             entry["bytes"] = len(body)
@@ -119,17 +136,19 @@ def main():
         except Exception as e:  # noqa: BLE001
             print("  FAIL %s: %s" % (fn, e))
             entry["error"] = str(e)
-            if old.get(fn):
-                entry["upstream_sha256"] = old[fn]
+            if (old.get(fn) or {}).get("upstream_sha256"):
+                entry["upstream_sha256"] = old[fn]["upstream_sha256"]
             failed.append(fn)
         manifest.append(entry)
         if i % 20 == 0 or i == len(plugins):
-            print("  [%d/%d] 新增 %d / 更新 %d / 未变 %d / 失败 %d"
-                  % (i, len(plugins), len(added), len(updated), len(same), len(failed)), flush=True)
+            print("  [%d/%d] 新增 %d / 更新 %d / 未变 %d / 登记基线 %d / 失败 %d"
+                  % (i, len(plugins), len(added), len(updated), len(same),
+                     len(baseline), len(failed)), flush=True)
         time.sleep(0.25)
 
     if check_only:
-        print("check 模式：上游有变化 -> %s" % (bool(added or updated or failed)))
+        print("check 模式：上游有变化 -> %s（待登记基线 %d 个）"
+              % (bool(added or updated or failed), len(baseline)))
         return
 
     manifest.sort(key=lambda x: x.get("filename", "").lower())
@@ -145,8 +164,8 @@ def main():
         ensure_ascii=False,
         indent=2,
     )
-    print("完成：新增 %s，更新 %s，未变 %d，失败 %d"
-          % (added or "无", updated or "无", len(same), len(failed)))
+    print("完成：新增 %s，更新 %s，未变 %d，登记基线 %d，失败 %d"
+          % (added or "无", updated or "无", len(same), len(baseline), len(failed)))
     if added or updated:
         print("插件有变化，接着运行: python3 Loon/localize.py && python3 Loon/rewrite.py")
     if failed:

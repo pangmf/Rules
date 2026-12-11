@@ -1,6 +1,6 @@
 {
  "description": "Quantumult X 重写插件清单（与 Egern modules 对齐 + QX 独有保留组）。手动同步：python3 QuantumultX/sync_qx.py（--check 只检查）；不启用自动同步。",
- "updated_at": "2026-12-11T05:13:13.928766+00:00",
+ "updated_at": "2026-12-11T06:03:47.479060+00:00",
  "plugins": [
   {
    "id": "almanac",
@@ -1267,45 +1267,29 @@
    "source_url": "https://ddgksf2013.top/rewrite/WeiboEnhanced.conf",
    "source_format": "conf",
    "resolved_url": "https://ddgksf2013.top/rewrite/WeiboEnhanced.conf",
-   "local_path": "QuantumultX/Rewrite/WeiboAds.conf",
+   "local_path": "QuantumultX/Rewrite/WeiboEnhanced.conf",
    "egern_module": true,
    "enabled_in_conf": true,
    "conf_section": "rewrite_remote",
    "conf_tag": "微博去广告@ddgksf2013",
    "update_interval": 2592000,
-   "fetch_ua": null,
+   "fetch_ua": "qx",
    "script_subdir": null,
-   "upstream_sha256": "9cc47e68231ae05324f50eea108e0f1e5175fa2cfeeb6c8bae241db1556b038a",
-   "local_sha256": "7566e53a2b559312912540c5fd24e821aef6f44748cad60e6489f3e296a2a8af",
-   "bytes": 20428,
-   "fetched_at": "2026-12-11T05:13:33.912229+00:00",
+   "upstream_sha256": "04292535a10e6589371709a77480831fc42bc3ef6d4b212e4942050440953ac6",
+   "local_sha256": "1fc2dc6ffcc992d69d267e8f53418a9613a37aaaaf90b280146a08aafb4ec952",
+   "bytes": 2806,
+   "fetched_at": "2026-12-11T06:03:34.428829+00:00",
    "scripts": [
-    "https://raw.githubusercontent.com/ddgksf2013/Scripts/refs/heads/master/weibo_json.js",
-    "https://raw.githubusercontent.com/ddgksf2013/Scripts/refs/heads/master/weibo_search_info.json",
-    "https://raw.githubusercontent.com/ddgksf2013/Scripts/refs/heads/master/weibo_search_topic.json"
+    "https://ddgksf2013.top/scripts/weibo_json.js"
    ],
    "notes": null,
    "script_records": [
     {
-     "source_url": "https://raw.githubusercontent.com/ddgksf2013/Scripts/refs/heads/master/weibo_json.js",
-     "local_path": "QuantumultX/Rewrite/Scripts/ddgksf2013/weibo_json.js",
+     "source_url": "https://ddgksf2013.top/scripts/weibo_json.js",
+     "local_path": "QuantumultX/Rewrite/Scripts/ddgksf2013/scripts/weibo_json.js",
      "author": "ddgksf2013",
-     "sha256": "1714a128eb1e2cc5c333e93bd66c860cbaa6a76bae0a3c9d15d5138fcd30b151",
-     "bytes": 15462
-    },
-    {
-     "source_url": "https://raw.githubusercontent.com/ddgksf2013/Scripts/refs/heads/master/weibo_search_info.json",
-     "local_path": "QuantumultX/Rewrite/Scripts/ddgksf2013/weibo_search_info.json",
-     "author": "ddgksf2013",
-     "sha256": "5404166f304ace3d4749e18500d595acadaf5c913d13c5b196657a05149872ac",
-     "bytes": 130
-    },
-    {
-     "source_url": "https://raw.githubusercontent.com/ddgksf2013/Scripts/refs/heads/master/weibo_search_topic.json",
-     "local_path": "QuantumultX/Rewrite/Scripts/ddgksf2013/weibo_search_topic.json",
-     "author": "ddgksf2013",
-     "sha256": "57881f577f253467924a5ce8698997bdc1dfaa102ca93c2538065d44a564215d",
-     "bytes": 378
+     "sha256": "08d0bbc6a2e1dfbab50a5e45a86c65598c32a7658a6f756a6b20ab8b3cb274f5",
+     "bytes": 223069
     }
    ]
   },

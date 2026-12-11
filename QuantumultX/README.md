@@ -37,17 +37,19 @@ ASN 方面不使用 ASN 数据库文件，而是通过远程规则集 `ChinaASN`
 ```
 QuantumultX/
 ├── QuantumultX.conf # Quantumult X 参考配置文件
-├── Rewrite/ # 本仓库维护的重写配置（由 Loon 插件转换，见该目录内 README）
+├── Rewrite/ # 与 Egern 对齐的重写插件镜像（源 QX 版复制/手工转写，脚本按作者分类，见该目录内 README）
+├── qx-plugins.json # QX 插件同步清单
+├── sync_qx.py # 手动同步脚本（不启用自动同步）
 └── rules/ # 本仓库维护的规则文件
 ```
 
 ## 引用说明
 
-分流规则以 `[filter_remote]` 远程规则集形式引用外部规则（主要来自 Valiumlove/MultiClientProxyCore 等第三方仓库），重写与图标等也引用外部资源；本仓库资源仅 `rules/` 下的规则文件等少数引用。因此本配置并非完全自给自足：外部规则集更新或失效会影响对应分流，Quantumult X 会按配置中的 `update-interval` 周期自动更新远程资源，也可长按主页右下角功能键手动更新全部远程资源（需在设置内打开「长按主页功能键切换模式」开关）。
+重写插件已与 Egern modules 对齐并镜像到本仓库 `Rewrite/`（顺序与启用状态一致，Almanac/Oil_Widget 小组件 QX 不支持未迁移），引用脚本按作者分类镜像，配置引用本仓库地址。分流规则仍以 `[filter_remote]` 远程规则集形式引用外部规则，图标等也引用外部资源；因此分流部分并非完全自给自足，外部规则集更新或失效会影响对应分流。
 
 ## 同步维护
 
-本目录无同步脚本，为手动维护：直接编辑 `QuantumultX.conf` 后提交推送即可；`Rewrite/` 下的重写配置由 Loon 插件转换而来，转换说明见 `Rewrite/README.md`。
+手动同步，不启用自动同步：`python3 QuantumultX/sync_qx.py` 同步重写插件与引用脚本（`--check` 只检查），清单见 `qx-plugins.json`，说明见 `Rewrite/README.md`。同步不自动修改 `QuantumultX.conf`。
 
 ## 说明
 

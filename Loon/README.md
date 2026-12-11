@@ -1,58 +1,42 @@
-![](https://raw.githubusercontent.com/GeQ1an/Rules/master/Images/StickLogoMedium.png)
-# 使用手册
+# Loon 使用手册
 
-### 介绍
+本目录是 pangmf/Rules 的 Loon 配置与插件仓库：配置文件 `Loon.conf`、151 个插件（138 个 LoonLab 镜像 + 13 个本仓库原有）和 273 个镜像脚本。插件与配置中的引用已全部改指向本仓库，上游源站删库或关站不影响使用。
 
-有关 Stick Rules 的更多信息请转至项目主目录的 [README.md](https://github.com/GeQ1an/Rules/blob/master/README.md)<br>
-<br>
-本文件为 Loon 专用配置文件使用手册，Loon 规则直接使用 [blackmatrix7分流规则](https://github.com/blackmatrix7/ios_rule_script) ，配置文件内默认配置了一些规则列表及策略，更多规则列表请自己添加。
+## 快速导入
 
----
+**参考配置文件**：[一键导入](https://www.nsloon.com/openloon/import?sub=https://raw.githubusercontent.com/pangmf/Rules/refs/heads/master/Loon/Loon.conf)，按文件内注释说明调整后使用。分流规则使用 [blackmatrix7 分流规则](https://github.com/blackmatrix7/ios_rule_script)，更多规则列表可自行添加。
 
-### 频道
+**单个插件**：在 Loon 中添加插件地址，格式为
 
-欢迎 [点击此处](https://t.me/usestick) 订阅 Stick Rules 的 Telegram 频道，及时获取规则更新详情，以及 Apple、iPhone、Mac 等相关信息。
+```
+https://raw.githubusercontent.com/pangmf/Rules/master/Loon/Plugin/<文件名>
+```
 
----
+例如 `.../Plugin/BlockAds.lpx`。全部插件见下方列表，按来源分组、按 App 名称首字母排列。
 
-### 使用
-#### 参考配置文件
-点击 [一键导入](https://www.nsloon.com/openloon/import?sub=https://raw.githubusercontent.com/pangmf/Rules/refs/heads/master/Loon/Loon.conf) ， 可参考配置文件内的注释说明，配置好使用。
-#### 图标库
-恩秀图标库： [一键导入](https://www.nsloon.com/openloon/import?iconset=https://raw.githubusercontent.com/sooyaaabo/IconLibrary/main/App-Icon.json) 
-#### 替换 GeoIP 数据源 `推荐!`
-点击右下角【更多】，找到【GEOIP】并点击，进入后选择【使用自定义数据库】，粘贴下方两个链接之一，点击自动更新策略，选择【每隔7天更新】。<br>
-<br>
-链接 1：[GitHub 直连链接](https://github.com/Hackl0us/GeoIP2-CN/raw/release/Country.mmdb) | 链接 2：[大陆 CDN 加速链接](https://cdn.jsdelivr.net/gh/Hackl0us/GeoIP2-CN@release/Country.mmdb)
-![](https://raw.githubusercontent.com/GeQ1an/Rules/master/Images/Loon01.png)
+**图标库**：恩秀图标库 [一键导入](https://www.nsloon.com/openloon/import?iconset=https://raw.githubusercontent.com/sooyaaabo/IconLibrary/main/App-Icon.json)
+
+## 替换 GeoIP 数据源（推荐）
+
+点击右下角【更多】→【GEOIP】→【使用自定义数据库】，粘贴下方链接之一，自动更新策略选择【每隔 7 天更新】。
+
+- 链接 1：[GitHub 直连](https://github.com/Hackl0us/GeoIP2-CN/raw/release/Country.mmdb)
+- 链接 2：[大陆 CDN 加速](https://cdn.jsdelivr.net/gh/Hackl0us/GeoIP2-CN@release/Country.mmdb)
 
 感谢 Hackl0us 的 [GeoIP2-CN](https://github.com/Hackl0us/GeoIP2-CN) 项目。
-<br>
-### 更多详情待更新。
-
----
-
-# Loon 插件镜像（LoonLab）
-
-从 [loonlab.103516.xyz](https://loonlab.103516.xyz/Plugin/) 同步的插件模块，经 [harmonizr/loon-plugins](https://github.com/harmonizr/loon-plugins) 备份（提交 `31ab593`）复制到本仓库，纯备份 + 便于自维护。
-
-- 源站索引更新时间：**2026-12-02 21:07**
-- 上游同步时间：**2026-12-02 15:52:49**
-- 插件目录：`Plugin/`（共 151 个 `.lpx` 文件：138 个 LoonLab 镜像 + 13 个本仓库原有；上游索引收录 137 个，`LOL_Bible.lpx` 等未入索引，下表已完整列出全部 151 个）
-- 脚本目录：`Script/`（273 个镜像下来的第三方脚本，按 域名/仓库/路径 存放）
-- 结构化元数据：`manifest.json`（含 sha256、原地址、作者、标签）
-- 源站原始索引：`plugins.json`（前台展示）、`plugins.all.json`（全部）
 
 ## 目录结构
 
 ```
 Loon/
-├── Plugin/                # 151 个 .lpx 插件（138 镜像 + 13 原有，脚本链接已指向本仓库）
-├── Script/                # 273 个镜像的第三方脚本
-├── manifest.json          # 带 sha256 的完整清单
+├── Loon.conf              # Loon 参考配置文件（插件引用已指向本仓库）
+├── Plugin/                # 151 个 .lpx 插件（138 镜像 + 13 原有）
+├── Script/                # 273 个镜像的第三方脚本，按 域名/仓库/路径 存放
+├── rules/                 # 规则文件
+├── manifest.json          # 插件清单（sha256、原地址、作者、标签）
 ├── scripts-mapping.json   # 上游原始 URL -> 本仓库路径 的映射表
 ├── plugins.all.json       # 源站全量索引
-├── plugins.json           # 源站默认(展示)索引
+├── plugins.json           # 源站默认（展示）索引
 ├── index.md               # 纯表格索引
 ├── sync.py                # 从上游站同步插件本体
 ├── localize.py            # 扫描插件引用并下载第三方脚本
@@ -61,35 +45,22 @@ Loon/
 
 ## 自给自足说明
 
-`.lpx` 里的脚本调用（**534 处**）已改写为本仓库地址：
+插件内生效的脚本调用（534 处）已全部改写为本仓库 `Script/` 下的镜像脚本，`Loon.conf` 与 Egern 配置中的插件引用也已改指向本仓库。没有镜像的东西：被拦截 App 自身的 API 地址、广告拦截用的远程图片/像素、不参与运行的普通网址（如官网、应用商店链接、注释里的原始出处与禁用规则）。
 
-```
-原: https://raw.githubusercontent.com/harmonizr/loon-plugins/main/scripts/rucu6.pages.dev/Scripts/zhihu.js
-新: https://raw.githubusercontent.com/pangmf/Rules/master/Loon/Script/rucu6.pages.dev/Scripts/zhihu.js
-```
+## 同步维护
 
-这样即使上游作者删库 / 改路径 / 关站，插件照样能跑。没有镜像的东西（改了会让插件失效）：被拦截 App 自身的 API 地址、广告拦截用的远程图片/像素、不参与运行的普通网址（如软件官网、应用商店链接、注释里的原始出处），以及少数未镜像的外部脚本引用。
-
-## 怎么用
-
-**在 Loon 里安装本仓库的插件**：
-
-```
-https://raw.githubusercontent.com/pangmf/Rules/master/Loon/Plugin/BlockAds.lpx
-```
-
-**修改插件**：直接编辑 `Plugin/xxx.lpx`，开头 `#!name / #!desc / #!icon / #!tag / #!homepage` 是元信息，其余是 `[Script]`、`[Rewrite]`、`[MITM]`、`[Plugin]` 等段落。
-
-**本地重新同步**（需要 Python 3，在仓库根目录执行）：
+插件镜像自 loonlab.103516.xyz，经 harmonizr/loon-plugins 备份（提交 `31ab593`）复制，上游索引更新于 2026-12-02。本地重新同步需要 Python 3，在仓库根目录依次执行：
 
 ```bash
-python3 Loon/sync.py       # 拉取上游插件并比对 sha256，只写入有变化的（--force 全量写入 / --check 只检查）
+python3 Loon/sync.py       # 拉取上游插件并比对 sha256，只写入有变化的（--force 全量 / --check 只检查）
 python3 Loon/localize.py   # 扫描 Plugin/*.lpx 的引用，下载新出现的第三方脚本到 Script/
 python3 Loon/rewrite.py    # 把插件链接改指本仓库（--dry 只看不改）
 ```
 
-> 同步要点：源站 `loon.103516.xyz` 对普通浏览器/curl 会把请求 302 跳去 Telegram，只认 **Loon 客户端 UA**（`Loon/3.x CFNetwork/...`）。`sync.py` 与 `localize.py` 已内置。
-> 自动同步 workflow 未启用；需要时再把上述三步放进 `.github/workflows/` 并指定 `master` 分支。
+- 源站只认 Loon 客户端 UA，`sync.py` 与 `localize.py` 已内置
+- 首次运行 `sync.py` 只登记上游校验基线、不覆盖本地文件，除非索引日期更新
+- 自动同步 workflow 未启用，同步为手动执行，完成后自行提交推送
+- 修改插件直接编辑 `Plugin/xxx.lpx`，开头 `#!name / #!desc / #!icon / #!tag / #!homepage` 是元信息
 
 ## 全部插件（151 个）
 

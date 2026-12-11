@@ -1,14 +1,10 @@
-####################################################################
-#  Clash 通用配置（iOS / Android / Windows 客户端通用，Mihomo 内核）
-#
-#  订阅链接：https://raw.githubusercontent.com/pangmf/Rules/refs/heads/master/Clash/Clash.yaml
-#
-#  适用客户端：
-#    iOS      Clash / ClashX Pro / Stash（Mihomo 模式）/ Shadowrocket（需转）
-#    Android  Clash Meta for Android / FlClash
-#    Windows  Clash Verge / Clash Verge Rev / Mihomo Party / FlClash
-#
-####################################################################
+# @ConfigName      pangmf 的 Clash 配置文件
+# @Author          pangmf
+# @UpdateTime      2026/12/11 14:11UTC/GMT +8
+# @ConfigURL       https://raw.githubusercontent.com/pangmf/Rules/refs/heads/master/Clash/Clash.yaml
+# @Function        通用配置（iOS / Android / Windows 客户端通用，Mihomo 内核），智能分流、自动优选
+# @Tips            请参考对应的注释或Tag，注释行默认不生效，去掉开头注释符后生效
+# @Clients         iOS Clash / ClashX Pro / Stash（Mihomo 模式）/ Shadowrocket（需转）；Android Clash Meta for Android / FlClash；Windows Clash Verge / Clash Verge Rev / Mihomo Party / FlClash
 
 # ==================== 基础设置 ====================
 mixed-port: 7890             

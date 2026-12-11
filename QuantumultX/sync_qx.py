@@ -152,6 +152,9 @@ def process_conf(text, entry, records):
     out, refs = [], []
     for line in text.splitlines():
         s = line.strip()
+        # 上游整段配置片段的分区头在远程重写资源中无效，去除
+        if s in ("[rewrite_local]", "[filter_local]", "[mitm]", "[rewrite_remote]"):
+            continue
         if s.startswith("#") or s.startswith("//") or not s:
             out.append(line)
             continue

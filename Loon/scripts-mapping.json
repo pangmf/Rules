@@ -320,5 +320,30 @@
    "Loon/Script/github.comNSRingo/WeatherKit/releases/download/v3.3.2/request.bundle.js",
    "Loon/Script/github.comNSRingo/WeatherKit/releases/download/v3.3.2/response.bundle.js"
   ]
+ },
+ "https://ddgksf2013.top/scripts/weibo_json.js": {
+  "path": "Loon/Script/ddgksf2013.top/scripts/weibo_json.js",
+  "bytes": 223069,
+  "sha256": "08d0bbc6a2e1dfbab50a5e45a86c65598c32a7658a6f756a6b20ab8b3cb274f5"
+ },
+ "https://raw.githubusercontent.com/NobyDa/Script/master/Surge/JS/CamScanner.js": {
+  "path": "Loon/Script/raw.githubusercontent.com/NobyDa__Script/master/Surge/JS/CamScanner.js",
+  "bytes": 1054,
+  "sha256": "95ecdbed477540cfd4eacd1f7f2f79eb8c4736912c64967c1dde40148bd1024a"
+ },
+ "https://raw.githubusercontent.com/ZenmoFeiShi/Qx/main/xhey-ad-clean.js": {
+  "path": "Loon/Script/raw.githubusercontent.com/ZenmoFeiShi__Qx/main/xhey-ad-clean.js",
+  "bytes": 3061,
+  "sha256": "2d49b52df9ba6234d60235d0c2f6e56b1ad251566976fc718221b5e32f8a71d6"
+ },
+ "https://raw.githubusercontent.com/ZenmoFeiShi/Qx/refs/heads/main/mgtv_vip.js": {
+  "path": "Loon/Script/raw.githubusercontent.com/ZenmoFeiShi__Qx/main/mgtv_vip.js",
+  "bytes": 272,
+  "sha256": "7393e4f79938096a5ae000533dd228f88b7d03215031f6b22bbf3edf56bd1bec"
+ },
+ "https://raw.githubusercontent.com/m20104600/zeekr-checkin/main/dist/zeekr.js": {
+  "path": "Loon/Script/raw.githubusercontent.com/m20104600__zeekr-checkin/main/dist/zeekr.js",
+  "bytes": 76130,
+  "sha256": "7f001f19af4dd2ef3cb0df1fc3511d2cc5197516a262f8977b6adff5743f16de"
  }
 }

@@ -221,16 +221,16 @@ python3 Loon/rewrite.py         # 把插件链接改指本仓库（--dry 只看�
 |---|---|---|---|---|---|---|
 | [CAD快速看图](Plugin/CADReader.lpx) | `CADReader.lpx` | - | @ios151 | `494` | - | CAD快速看图解锁会员 |
 | [Google区域搜索重定向](Plugin/Google-Redirect.lpx) | `Google-Redirect.lpx` | - | pangmf | `564` | - | 将Google各地区域名自动重定向至Google主站，并保留完整搜索参数 |
-| [极氪汽车签到](Plugin/zeekr.lpx) | `zeekr.lpx` | 签到, Cookie | pangmf | `1114` | - | 打开极氪app自动获取Token，收到通知即成功。 |
-| [今日水印相机](Plugin/XCameraAD.lpx) | `XCameraAD.lpx` | - | @ZenMoFiShi | `2351` | - | 今日水印专业版全局关广告开关。转自 TG@ZenMoFiShi |
-| [芒果TV会员](Plugin/mgtv.lpx) | `mgtv.lpx` | 会员 | pangmf | `551` | - | 解锁芒果TV会员 |
+| [极氪汽车签到](Plugin/zeekr.lpx) | `zeekr.lpx` | 签到, Cookie | pangmf | `1173` | - | 打开极氪app自动获取Token，收到通知即成功。 |
+| [今日水印相机](Plugin/XCameraAD.lpx) | `XCameraAD.lpx` | - | @ZenMoFiShi | `2469` | - | 今日水印专业版全局关广告开关。转自 TG@ZenMoFiShi |
+| [芒果TV会员](Plugin/mgtv.lpx) | `mgtv.lpx` | 会员 | pangmf | `599` | - | 解锁芒果TV会员 |
 | [芒果TV去广告](Plugin/MgtvAd.lpx) | `MgtvAd.lpx` | 去广告 | Yu9191 | `6557` | - | 详情看芒果TV「我的」页面最下面「去广告设置」 |
 | [PingMe&WeTalk抓取账号参数](Plugin/PingMe%26WeTalk.lpx) | `PingMe&WeTalk.lpx` | 签到, Cookie | pangmf | `1754` | - | 打开PingMe/WeTalk停留1秒后自动获取Token，收到通知即成功。 |
-| [扫描全能王](Plugin/CamScanner.lpx) | `CamScanner.lpx` | 会员 | pangmf | `582` | - | 解锁黄金会员 |
+| [扫描全能王](Plugin/CamScanner.lpx) | `CamScanner.lpx` | 会员 | pangmf | `641` | - | 解锁黄金会员 |
 | [腾讯视频净化](Plugin/TxVideoAD.lpx) | `TxVideoAD.lpx` | 广告拦截,腾讯视频 | @ZenMoFiShi | `2577` | - | 去除开屏广告、播放前贴/中插广告、底部多余 Tab、我的页顶部广告。转自 TG@ZenMoFiShi |
-| [微博助手功能增强](Plugin/WeiboEnhanced.lpx) | `WeiboEnhanced.lpx` | 广告拦截,微博 | ddgksf2013 | `2297` | - | 微博 / 微博国际版全面净化：信息流与热搜推广、开屏广告、评论区推荐、绿洲入口、关注推荐、菜单精简等。 |
+| [微博助手功能增强](Plugin/WeiboEnhanced.lpx) | `WeiboEnhanced.lpx` | 广告拦截,微博 | ddgksf2013 | `2645` | - | 微博 / 微博国际版全面净化：信息流与热搜推广、开屏广告、评论区推荐、绿洲入口、关注推荐、菜单精简等。 |
 | [WPS每日签到](Plugin/wps.lpx) | `wps.lpx` | 签到, Cookie | pangmf | `1326` | - | WPS每日签到+福利中心(打卡/抽奖/会员试用申请/限量爆款领取)+小程序每日打卡(送积分与会员时长) |
-| [自用 · Cookie 获取合集](Plugin/Cookie.lpx) | `Cookie.lpx` | 签到, Cookie | pangmf | `4828` | - | 部分app签到脚本获取Cookie |
+| [自用 · Cookie 获取合集](Plugin/Cookie.lpx) | `Cookie.lpx` | 签到, Cookie | pangmf | `4887` | - | 部分app签到脚本获取Cookie |
 | [自用 · 签到合集](Plugin/Checkin.lpx) | `Checkin.lpx` | 签到 | 整合版（脚本原作者：m20104600、怎么肥事、ZenMoFeiShi & yaowuliu） | `4097` | - | 三个签到脚本合成一个插件：极氪、PingMe、WeTalk 各一个开关。打开「统一通知」后各脚本不再单独弹通知，每天只发汇总（成功数 / 需重抓 / 失败 + 各自余额与奖励）。 |
 
 ### 外部插件（10 个）

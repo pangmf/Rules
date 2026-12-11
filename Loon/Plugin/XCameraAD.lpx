@@ -25,8 +25,8 @@ URL-REGEX,^https?:\/\/als\.baidu\.com\/clog\/glog(?:\?.*)?$,REJECT
 
 [Rewrite]
 # ===== 响应改写脚本（QX script-response-body 等价）=====
-http-response ^https?:\/\/abtest-tx-beijing-01\.saas\.sensorsdata\.cn\/api\/v2\/abtest\/online\/results\?project-key=(?:0E6053C30A799D63EFA48959776B2EE2EDC81359|EE39C73914ED208E6EBE24A7333CAF5C3FE2E89D) requires-body=true, script-path=https://raw.githubusercontent.com/ZenmoFeiShi/Qx/main/xhey-ad-clean.js, timeout=30, tag=XCamera 全局关广告开关
-http-response ^https?:\/\/jt-sdk-ios\.oss-cn-beijing\.aliyuncs\.com\/iOSConfig\.txt(?:\?.*)?$ requires-body=true, script-path=https://raw.githubusercontent.com/ZenmoFeiShi/Qx/main/xhey-ad-clean.js, timeout=30, tag=XCamera 剪同款配置净化
+http-response ^https?:\/\/abtest-tx-beijing-01\.saas\.sensorsdata\.cn\/api\/v2\/abtest\/online\/results\?project-key=(?:0E6053C30A799D63EFA48959776B2EE2EDC81359|EE39C73914ED208E6EBE24A7333CAF5C3FE2E89D) requires-body=true, script-path=https://raw.githubusercontent.com/pangmf/Rules/master/Loon/Script/raw.githubusercontent.com/ZenmoFeiShi__Qx/main/xhey-ad-clean.js, timeout=30, tag=XCamera 全局关广告开关
+http-response ^https?:\/\/jt-sdk-ios\.oss-cn-beijing\.aliyuncs\.com\/iOSConfig\.txt(?:\?.*)?$ requires-body=true, script-path=https://raw.githubusercontent.com/pangmf/Rules/master/Loon/Script/raw.githubusercontent.com/ZenmoFeiShi__Qx/main/xhey-ad-clean.js, timeout=30, tag=XCamera 剪同款配置净化
 
 [MITM]
 hostname = %APPEND% abtest-tx-beijing-01.saas.sensorsdata.cn, jt-sdk-ios.oss-cn-beijing.aliyuncs.com

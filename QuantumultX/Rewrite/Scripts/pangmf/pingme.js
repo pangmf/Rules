@@ -39,6 +39,33 @@ $done({}) / $done()、$request           →  与原版一致，未改动
          视频（最多 2 次），而不是直接放弃剩余视频。
 */
 
+/* ══════════ Quantumult X 兼容垫片（QX 镜像版新增，Loon 版无此段）══════════
+ * 本脚本主体按 Loon API 编写（$persistentStore / $httpClient / $notification），
+ * 在 QX 里这三个全局量不存在，签到任务会直接报错。下面在 QX 环境下把它们
+ * 映射到 $prefs / $task.fetch / $notify，业务逻辑与统一通知登记不变；
+ * Loon 环境下三个全局量都存在，本段不执行。
+ * 注意：sync_qx.py 下次同步上游脚本时会覆盖本文件，覆盖后需重新加回本段。
+ * ══════════════════════════════════════════════════════════════════════ */
+if (typeof $task !== 'undefined' && typeof $persistentStore === 'undefined') {
+  globalThis.$persistentStore = {
+    read: (k) => $prefs.valueForKey(k),
+    write: (v, k) => $prefs.setValueForKey(v, k),
+  };
+  globalThis.$notification = { post: (t, s, b) => $notify(t, s, b) };
+  globalThis.$httpClient = {
+    get: (opts, cb) => {
+      $task.fetch({ url: opts.url, method: 'GET', headers: opts.headers, opts: { hints: false } })
+        .then((r) => cb(null, { status: r.statusCode, headers: r.headers }, r.body),
+              (e) => cb(String((e && e.error) || e || '请求失败')));
+    },
+    post: (opts, cb) => {
+      $task.fetch({ url: opts.url, method: 'POST', headers: opts.headers, body: opts.body, opts: { hints: false } })
+        .then((r) => cb(null, { status: r.statusCode, headers: r.headers }, r.body),
+              (e) => cb(String((e && e.error) || e || '请求失败')));
+    },
+  };
+}
+
 const scriptName = 'PingMe';
 const storeKey = 'pingme_accounts_v1';
 

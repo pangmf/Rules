@@ -1,17 +1,18 @@
 # Quantumult X 重写插件列表
 
-下表按来源分组完整列出本目录中的全部 46 个重写文件（与 Egern 对齐组 39 个 + QX 独有保留组 7 个），点击插件名打开文件；`QuantumultX.conf` 中有上游源地址且可达的插件直接引用源地址，手工转写/抽取的引用本仓库镜像地址 `https://raw.githubusercontent.com/pangmf/Rules/master/QuantumultX/Rewrite/<文件名>`。引用脚本按 `Scripts/<作者>/` 分类镜像，插件内生效引用已改写为本仓库地址。
+下表按来源分组完整列出本目录中的全部 47 个重写文件（与 Egern 对齐组 40 个 + QX 独有保留组 7 个），点击插件名打开文件；`QuantumultX.conf` 中有上游源地址且可达的插件直接引用源地址，手工转写/抽取的引用本仓库镜像地址 `https://raw.githubusercontent.com/pangmf/Rules/master/QuantumultX/Rewrite/<文件名>`。引用脚本按 `Scripts/<作者>/` 分类镜像，插件内生效引用已改写为本仓库地址。
 
 “源插件地址”列为插件的原始来源地址；无 QX 原版的为手工转写 Loon 版（ScriptHub 不支持转 QX），同功能版接受功能缩水，类型标注在说明列。“上游更新时间”列为镜像抓取日期。同步维护见 [Quantumult X 使用手册](../README.md)。
 
 返回 [Quantumult X 使用手册](../README.md)。
 
-### 与 Egern 对齐组（39 个）
+### 与 Egern 对齐组（40 个）
 
 | 插件 | 文件 | 标签 | 作者 | 字节 | 上游更新时间 | 源插件地址 | 说明 |
 |---|---|---|---|---|---|---|---|
 | [Cookie 合集](Cookie.conf) | `Cookie.conf` | 签到, Cookie | pangmf | `3976` | 2026-12-11 | [raw.githubusercontent.com/pangmf/Rules/master/Loon/Plugin...](https://raw.githubusercontent.com/pangmf/Rules/master/Loon/Plugin/Cookie.lpx) | 部分app签到脚本获取Cookie（Quantumult X 手工转写版） |
 | [paperclip-cookie](paperclip-cookie.conf) | `paperclip-cookie.conf` | 签到, Cookie | MaYIHEI | `10309` | 2026-12-11 | [raw.githubusercontent.com/MaYIHEI/paperclip/main/loon/pap...](https://raw.githubusercontent.com/MaYIHEI/paperclip/main/loon/paperclip-cookie/paperclip-cookie.lpx) | 抓取 paperclip 全部在用签到脚本的 Cookie（Quantumult X 手工转写版）。进要用的 App 或小程序页面，收到获取成功通知后停用本重写，避免一直解密这些域名。 |
+| [自用 · 签到合集](Checkin.json) | `Checkin.json` | 任务仓库, 签到 | pangmf | `2415` | 2026-12-11 | [raw.githubusercontent.com/pangmf/Rules/master/Loon/Plugin...](https://raw.githubusercontent.com/pangmf/Rules/master/Loon/Plugin/Checkin.lpx) | 极氪 / PingMe / WeTalk 签到 + 统一通知汇总的 QX 任务仓库（手工转写自 Loon 版 Checkin.lpx）：3 条签到 + 11:30 汇总默认启用，21:00 晚间汇总默认禁用，另含手动汇总；Cookie 先用 Cookie 合集抓取，与配置 [task_local] 同名任务二选一 |
 | [paperclip-checkin](paperclip-checkin.json) | `paperclip-checkin.json` | 任务仓库 | MaYIHEI | `10704` | 2026-12-11 | [raw.githubusercontent.com/MaYIHEI/paperclip/main/qx/paper...](https://raw.githubusercontent.com/MaYIHEI/paperclip/main/qx/paperclip-checkin/paperclip-checkin.json) | 任务仓库 |
 | [Google-Redirect](Google-Redirect.conf) | `Google-Redirect.conf` | 手工转写 | pangmf | `1232` | 2026-12-11 | [raw.githubusercontent.com/pangmf/Rules/master/Loon/Plugin...](https://raw.githubusercontent.com/pangmf/Rules/master/Loon/Plugin/Google-Redirect.lpx) | 将Google各地区域名自动重定向至Google主站，并保留完整搜索参数（Quantumult X 手工转写版） |
 | [iRingo WeatherKit](iRingo.WeatherKit.conf) | `iRingo.WeatherKit.conf` |  iRingo | NSRingo | `2178` | 2026-12-11 | [github.com/NSRingo/WeatherKit/releases/latest/download/iR...](https://github.com/NSRingo/WeatherKit/releases/latest/download/iRingo.WeatherKit.snippet) | iOS 18 & macOS 15 & watchOS 11\n1.解锁全部天气功能\n2.修改空气质量数据\n3.修改下一小时降水数据\n4.修改天气数据\n5.修改天气预警数据（QX 原版） |
@@ -64,8 +65,9 @@
 
 ## 说明
 
+- `Checkin.json` 是自用签到合集的 QX task gallery（手工转写自 `Loon/Plugin/Checkin.lpx`），配置无法声明订阅，需手动添加：在 Quantumult X 任务列表中添加订阅，地址 `https://raw.githubusercontent.com/pangmf/Rules/master/QuantumultX/Rewrite/Checkin.json`；共 6 条任务，启用状态与 Loon 版开关默认一致（极氪 / PingMe / WeTalk 签到与 11:30 汇总启用，21:00 晚间汇总禁用，手动汇总为 event-interaction）。Cookie 先启用 Cookie 合集重写抓取（极氪 / PingMe / WeTalk 各打开点一下），抓完停用；与 `QuantumultX.conf` `[task_local]` 内的同名签到任务二选一，不要同时启用。QX 版脚本适配：`Scripts/pangmf/pingme.js` 主体为 Loon API，QX 镜像版加了兼容垫片（映射到 `$prefs` / `$task.fetch` / `$notify`），`zeekr.js` 的汇总状态登记补了 `$prefs` 回退；sync_qx.py 同步上游脚本会覆盖这两处适配，同步后需重新加回。
 - `paperclip-checkin.json` 是 QX task gallery，配置无法声明订阅，需手动添加：在 Quantumult X 任务列表中添加订阅，地址 `https://raw.githubusercontent.com/pangmf/Rules/master/QuantumultX/Rewrite/paperclip-checkin.json`；镜像内 43 条任务默认禁用，Cookie 需先用对应抓包脚本获取。
-- Almanac 岁时黄历、Oil_Widget 油价两个 Egern 小组件 QX 无对应形态，未迁移；Checkin 合集以 `[task_local]` 定时任务形式对齐，无单独文件。另有 rewrite_local 脚本（淘票票、豆瓣）与流媒体解锁查询脚本镜像于 `Scripts/` 对应作者目录。
+- Almanac 岁时黄历、Oil_Widget 油价两个 Egern 小组件 QX 无对应形态，未迁移。另有 rewrite_local 脚本（淘票票、豆瓣）与流媒体解锁查询脚本镜像于 `Scripts/` 对应作者目录。
 - 图标、主页、业务 API 与 B 站官方 SDK 保留外链；ScriptHub parser 模板字符串保留上游地址。
 - 同功能版（Spotify、彩云、WeChat、百度网盘、知乎、京东、爱奇艺、优酷等）功能窄于 Egern/Loon 版，见清单 notes。
 - Cookie/paperclip-cookie 抓包合集无逐条开关，整条禁用，抓取时临时启用、抓完停用。

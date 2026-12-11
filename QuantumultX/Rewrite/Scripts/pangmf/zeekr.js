@@ -1552,7 +1552,11 @@ async function zeekrMain(RT) {
     if (s === "fail" && /过期|重新登录|未登录|请登录|登录失效|token\s*(失效|过期|无效)|缺少\s*Token/i.test(msg))
       s = "cookie";
     try {
-      $persistentStore.write(JSON.stringify({ s: s, msg: msg, t: Date.now() }), ZEEKR_STATUS_KEY);
+      var rec = JSON.stringify({ s: s, msg: msg, t: Date.now() });
+      if (typeof $persistentStore !== "undefined" && $persistentStore && $persistentStore.write)
+        $persistentStore.write(rec, ZEEKR_STATUS_KEY);
+      else if (typeof $prefs !== "undefined" && $prefs && $prefs.setValueForKey)
+        $prefs.setValueForKey(rec, ZEEKR_STATUS_KEY); // Quantumult X 无 $persistentStore
     } catch (e) {}
   }
 

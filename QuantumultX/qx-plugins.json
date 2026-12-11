@@ -156,7 +156,7 @@
    "source_url": "https://raw.githubusercontent.com/pangmf/Rules/master/Loon/Plugin/Checkin.lpx",
    "source_format": "txt",
    "resolved_url": "https://raw.githubusercontent.com/pangmf/Rules/master/Loon/Plugin/Checkin.lpx",
-   "local_path": null,
+   "local_path": "QuantumultX/Rewrite/Checkin.json",
    "egern_module": true,
    "enabled_in_conf": false,
    "conf_section": "task_local",
@@ -165,8 +165,8 @@
    "fetch_ua": null,
    "script_subdir": null,
    "upstream_sha256": "b91e85e151538c65b3448d86da14b897d6d9aec450f45efb1216e8616f244676",
-   "local_sha256": null,
-   "bytes": null,
+   "local_sha256": "7a80cf7a3ac98dbe8ef5f54cf74d12149280eeac951e464c1fd60d6296123248",
+   "bytes": 2415,
    "fetched_at": "2026-12-11T05:12:53.921371+00:00",
    "scripts": [
     "https://raw.githubusercontent.com/pangmf/Rules/master/Loon/Script/pingme.js",
@@ -174,7 +174,7 @@
     "https://raw.githubusercontent.com/pangmf/Rules/master/Loon/Script/zeekr.js",
     "https://raw.githubusercontent.com/pangmf/Rules/refs/heads/master/Loon/Script/summary.js"
    ],
-   "notes": "拆 task_local",
+   "notes": "手工转写为 QX task gallery（Checkin.json，6 条任务含手动汇总），同时保留 conf [task_local] 同名任务（禁用，二选一）；type 保持 task 做漂移检测，勿改 gallery（源为 Loon .lpx，sync 会误当 JSON 覆盖）。QX 脚本适配：Scripts/pangmf/pingme.js 加 QX 兼容垫片、zeekr.js 状态登记补 $prefs 回退，sync 覆盖脚本后需重新加回",
    "task_lines": [
     "[task_local]",
     "30 11 * * * https://raw.githubusercontent.com/pangmf/Rules/master/QuantumultX/Rewrite/Scripts/pangmf/summary.js#zeekr=true&pingme=true&wetalk=true, tag=签到汇总, img-url=https://raw.githubusercontent.com/sooyaaabo/IconLibrary/main/App/Notifyman.png, enabled=false",
@@ -188,8 +188,8 @@
      "source_url": "https://raw.githubusercontent.com/pangmf/Rules/master/Loon/Script/pingme.js",
      "local_path": "QuantumultX/Rewrite/Scripts/pangmf/pingme.js",
      "author": "pangmf",
-     "sha256": "05fff0be1a506ea2b5ff0801442e5453bc44f4907ed2917ee7fed5c9ab5ce7aa",
-     "bytes": 26229
+     "sha256": "7d8f332947e62055cd5872651d2d35cbe4d2554cc730a56a9b9ff7c032fd187a",
+     "bytes": 27947
     },
     {
      "source_url": "https://raw.githubusercontent.com/pangmf/Rules/master/Loon/Script/wetalk.js",
@@ -202,8 +202,8 @@
      "source_url": "https://raw.githubusercontent.com/pangmf/Rules/master/Loon/Script/zeekr.js",
      "local_path": "QuantumultX/Rewrite/Scripts/pangmf/zeekr.js",
      "author": "pangmf",
-     "sha256": "03ef04ce905120465105bd62fe07d61a0d004e5d88a6c3b92b2df1b4efb7662f",
-     "bytes": 61215
+     "sha256": "9c16ed644850d2c78782d3f132e2082bdc800ad435b4624ab37ed544ef271567",
+     "bytes": 61507
     },
     {
      "source_url": "https://raw.githubusercontent.com/pangmf/Rules/refs/heads/master/Loon/Script/summary.js",

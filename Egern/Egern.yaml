@@ -879,6 +879,9 @@ modules:
   - url: https://raw.githubusercontent.com/Yu9191/NeteasemusicAd/main/wyy.lpx
     update_interval: 0
     enabled: true
+  - url: https://raw.githubusercontent.com/pangmf/Rules/master/Loon/Plugin/QQMusic_remove_ads.lpx
+    update_interval: 0
+    enabled: true
   - url: https://raw.githubusercontent.com/pangmf/Rules/master/Loon/Plugin/PinDuoDuo.lpx
     update_interval: 0
     enabled: true
@@ -907,9 +910,6 @@ modules:
     update_interval: 604800
     enabled: true
     icon: https://raw.githubusercontent.com/sooyaaabo/IconLibrary/main/App/AppStore-02.png
-  - url: https://kelee.one/Tool/Loon/Lpx/QQMusic_remove_ads.lpx
-    update_interval: 0
-    enabled: true
   - url: https://ddgksf2013.top/module/ScriptHub.Egern.sgmodule
     update_interval: 0
     enabled: true

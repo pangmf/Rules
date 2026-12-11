@@ -163,7 +163,7 @@
 | [PingMe&WeTalk抓取账号参数](PingMe%26WeTalk.lpx) | `PingMe&WeTalk.lpx` | 签到, Cookie | pangmf | `1754` | - | 本仓库原有，无外部源地址 | 打开PingMe/WeTalk停留1秒后自动获取Token，收到通知即成功。 |
 | [扫描全能王](CamScanner.lpx) | `CamScanner.lpx` | 会员 | pangmf | `641` | - | 本仓库原有，无外部源地址 | 解锁黄金会员 |
 | [腾讯视频净化](TxVideoAD.lpx) | `TxVideoAD.lpx` | 广告拦截,腾讯视频 | @ZenMoFiShi | `2577` | - | [ZenmoFeiShi/Qx/TxvideoAD.snippet](https://raw.githubusercontent.com/ZenmoFeiShi/Qx/main/TxvideoAD.snippet)（源 QX snippet） | 去除开屏广告、播放前贴/中插广告、底部多余 Tab、我的页顶部广告。转自 TG@ZenMoFiShi |
-| [微博助手功能增强](WeiboEnhanced.lpx) | `WeiboEnhanced.lpx` | 广告拦截,微博 | ddgksf2013 | `2645` | - | [github.com/ddgksf2013/Scripts](https://github.com/ddgksf2013/Scripts)（作者仓库，非插件直链；未记录源插件直链） | 微博 / 微博国际版全面净化：信息流与热搜推广、开屏广告、评论区推荐、绿洲入口、关注推荐、菜单精简等。 |
+| [微博助手功能增强](WeiboEnhanced.lpx) | `WeiboEnhanced.lpx` | 广告拦截,微博 | ddgksf2013 | `2645` | - | [ddgksf2013.top/rewrite/WeiboEnhanced.conf](https://ddgksf2013.top/rewrite/WeiboEnhanced.conf)（普通浏览器不可达，Loon UA 可访问，2026-12-11 核查） | 微博 / 微博国际版全面净化：信息流与热搜推广、开屏广告、评论区推荐、绿洲入口、关注推荐、菜单精简等。 |
 | [WPS每日签到](wps.lpx) | `wps.lpx` | 签到, Cookie | pangmf | `1326` | - | 本仓库原有，无外部源地址 | WPS每日签到+福利中心(打卡/抽奖/会员试用申请/限量爆款领取)+小程序每日打卡(送积分与会员时长) |
 | [自用 · Cookie 获取合集](Cookie.lpx) | `Cookie.lpx` | 签到, Cookie | pangmf | `4887` | - | 本仓库原有，无外部源地址 | 部分app签到脚本获取Cookie |
 | [自用 · 签到合集](Checkin.lpx) | `Checkin.lpx` | 签到 | 整合版（脚本原作者：m20104600、怎么肥事、ZenMoFeiShi & yaowuliu） | `4097` | - | 本仓库整合，无外部源插件地址 | 三个签到脚本合成一个插件：极氪、PingMe、WeTalk 各一个开关。打开「统一通知」后各脚本不再单独弹通知，每天只发汇总（成功数 / 需重抓 / 失败 + 各自余额与奖励）。 |

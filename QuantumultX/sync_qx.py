@@ -9,6 +9,9 @@
   为本仓库 raw 地址（注释行出处保留原文）。
 - extracted：拉取合集/脚本头源文件，按清单 extract 标记提取段落生成 .conf。
 - gallery：拉取 task gallery JSON，改写 task 脚本地址并置 enabled=false。
+  清单条目带 merge_summary=true 时（paperclip-checkin），额外给每条任务加
+  #merge=true 统一通知参数，并补签到汇总 cron 与手动汇总任务（QX 原版无汇总，
+  与 Loon 原版对齐），同步时自动保留，不会被上游覆盖。
 - manual / task：手工转写产物，不自动生成；只比对源 Loon 插件 sha256，
   变化时报告漂移，提示人工重转。
 - removed：QX 不支持的 Egern 模块，仅记录。
@@ -180,17 +183,40 @@ def process_conf(text, entry, records):
     return text, refs
 
 
+MERGE_SUMMARY_TASKS = [
+    "30 11 * * * https://raw.githubusercontent.com/MaYIHEI/paperclip/refs/heads/main/app/summary/summary.js, tag=签到汇总, img-url=https://raw.githubusercontent.com/MaYIHEI/pin/refs/heads/main/app/paperclip-checkin.png, enabled=false",
+    "event-interaction https://raw.githubusercontent.com/MaYIHEI/paperclip/refs/heads/main/app/summary/summary.js, tag=签到汇总·手动运行, img-url=https://raw.githubusercontent.com/MaYIHEI/pin/refs/heads/main/app/paperclip-checkin.png, enabled=false",
+]
+MERGE_SUMMARY_DESC = (
+    "paperclip 全部在用签到脚本的定时签到，带统一通知汇总（与 Loon 原版一致，QX 原版任务仓库无汇总，本镜像补齐）："
+    "43 条签到任务均带 #merge=true，启用后各脚本不再单独弹通知、只登记结果，每天 11:30 由「签到汇总」发一条汇总，另含手动汇总。"
+    "注意：启用任意签到任务时请同时启用「签到汇总」，否则通知被抑制又没有汇总。全部任务默认禁用，按需启用；Cookie 先用对应脚本的方法抓取。"
+)
+
+
 def process_gallery(text, entry, records):
     data = json.loads(text)
     refs, tasks = [], []
-    for t in data.get("task", []):
+    src_tasks = list(data.get("task", []))
+    if entry.get("merge_summary"):
+        # QX 原版无通知汇总：给每条签到任务加 #merge=true，并补汇总任务
+        merged = []
+        for t in src_tasks:
+            m = re.search(r"https?://[^\s,]+", t)
+            if m and "#merge=" not in m.group(0):
+                t = t.replace(m.group(0), m.group(0) + "#merge=true", 1)
+            merged.append(t)
+        src_tasks = merged + MERGE_SUMMARY_TASKS
+        data["description"] = MERGE_SUMMARY_DESC
+    for t in src_tasks:
         m = re.search(r"https?://[^\s,]+", t)
         if m:
             url = m.group(0)
-            raw = mirror_script(url, entry, records)
+            base, _, frag = url.partition("#")
+            raw = mirror_script(base, entry, records)
             if raw:
-                t = t.replace(url, raw)
-                refs.append(url)
+                t = t.replace(url, raw + ("#" + frag if frag else ""))
+                refs.append(base)
         t = re.sub(r"enabled\s*=\s*true", "enabled=false", t)
         if "enabled" not in t:
             t += ", enabled=false"

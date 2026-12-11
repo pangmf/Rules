@@ -183,3 +183,7 @@
 | [QQ音乐去广告](QQMusic_remove_ads.lpx) | `QQMusic_remove_ads.lpx` | 去广告 | 可莉🅥 | `823` | - | [kelee.one/Tool/Loon/Lpx/QQMusic_remove_ads.lpx](https://kelee.one/Tool/Loon/Lpx/QQMusic_remove_ads.lpx)（普通浏览器 403，Loon UA 可访问，2026-12-11 核查） | 过滤QQ音乐广告 |
 | [网易云音乐去广告](wyy.lpx) | `wyy.lpx` | 去广告 | Yu9191 | `7834` | - | [Yu9191/NeteasemusicAd/.../wyy.lpx](https://raw.githubusercontent.com/Yu9191/NeteasemusicAd/main/wyy.lpx) | 过滤网易云音乐广告，自定义底部/顶部 Tab |
 
+
+## 说明
+
+- 本仓库仅个人自用，禁止一切网络分发；所有插件版权归各自原作者。

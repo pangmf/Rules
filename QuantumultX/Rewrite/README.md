@@ -72,4 +72,4 @@
 - 同功能版（Spotify、彩云、WeChat、百度网盘、知乎、京东、爱奇艺、优酷等）功能窄于 Egern/Loon 版，见清单 notes。
 - Cookie/paperclip-cookie 抓包合集无逐条开关，整条禁用，抓取时临时启用、抓完停用。
 - 手工同步，不启用自动同步：`python3 QuantumultX/sync_qx.py`（`--check` 只检查）；清单 `../qx-plugins.json` 记录每条的来源、类型、校验值与脚本映射，手工转写条目上游变化时报告漂移、需人工重转，同步不自动修改 `QuantumultX.conf`。
-- 本仓库仅为个人备份与学习维护之用，所有插件版权归各自原作者。
+- 本仓库仅个人自用，禁止一切网络分发；所有插件版权归各自原作者。

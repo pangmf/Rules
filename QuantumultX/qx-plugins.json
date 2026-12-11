@@ -165,8 +165,8 @@
    "fetch_ua": null,
    "script_subdir": null,
    "upstream_sha256": "b91e85e151538c65b3448d86da14b897d6d9aec450f45efb1216e8616f244676",
-   "local_sha256": "7a80cf7a3ac98dbe8ef5f54cf74d12149280eeac951e464c1fd60d6296123248",
-   "bytes": 2415,
+   "local_sha256": "4a852b48c79e1140509668ceb60cd5f0fcfe88ee96505966614d8d890ff8c681",
+   "bytes": 2288,
    "fetched_at": "2026-12-11T05:12:53.921371+00:00",
    "scripts": [
     "https://raw.githubusercontent.com/pangmf/Rules/master/Loon/Script/pingme.js",
@@ -174,15 +174,8 @@
     "https://raw.githubusercontent.com/pangmf/Rules/master/Loon/Script/zeekr.js",
     "https://raw.githubusercontent.com/pangmf/Rules/refs/heads/master/Loon/Script/summary.js"
    ],
-   "notes": "手工转写为 QX task gallery（Checkin.json，6 条任务含手动汇总），同时保留 conf [task_local] 同名任务（禁用，二选一）；type 保持 task 做漂移检测，勿改 gallery（源为 Loon .lpx，sync 会误当 JSON 覆盖）。QX 脚本适配：Scripts/pangmf/pingme.js 加 QX 兼容垫片、zeekr.js 状态登记补 $prefs 回退，sync 覆盖脚本后需重新加回",
-   "task_lines": [
-    "[task_local]",
-    "30 11 * * * https://raw.githubusercontent.com/pangmf/Rules/master/QuantumultX/Rewrite/Scripts/pangmf/summary.js#zeekr=true&pingme=true&wetalk=true, tag=签到汇总, img-url=https://raw.githubusercontent.com/sooyaaabo/IconLibrary/main/App/Notifyman.png, enabled=false",
-    "0 21 * * * https://raw.githubusercontent.com/pangmf/Rules/master/QuantumultX/Rewrite/Scripts/pangmf/summary.js#zeekr=true&pingme=true&wetalk=true, tag=签到汇总·晚间, img-url=https://raw.githubusercontent.com/sooyaaabo/IconLibrary/main/App/Notifyman.png, enabled=false",
-    "40 10,20 * * * https://raw.githubusercontent.com/pangmf/Rules/master/QuantumultX/Rewrite/Scripts/pangmf/zeekr.js#merge=true, tag=极氪签到, img-url=https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/43/a2/ab/43a2ab42-0f91-3ecc-dee7-90d54bf26b1f/ZeekrAppIcon-0-0-1x_U007emarketing-0-11-0-85-220.png/512x512bb.png, enabled=false",
-    "30 8,20 * * * https://raw.githubusercontent.com/pangmf/Rules/master/QuantumultX/Rewrite/Scripts/pangmf/pingme.js#merge=true, tag=PingMe签到, img-url=https://raw.githubusercontent.com/fmz200/wool_scripts/main/icons/apps/PingMe.png, enabled=false",
-    "20 8,20 * * * https://raw.githubusercontent.com/pangmf/Rules/master/QuantumultX/Rewrite/Scripts/pangmf/wetalk.js#merge=true, tag=WeTalk签到, img-url=https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/45/e6/49/45e64994-7147-60c8-6e7a-9c35f15afd20/AppIcon-WeTalk-1x_U007emarketing-0-5-0-sRGB-85-220-0.png/512x512bb.png, enabled=false"
-   ],
+   "notes": "手工转写为 QX task gallery（Checkin.json，6 条任务含手动汇总），conf [task_local] 同名任务已于 2026-12-11 删除，只保留本订阅；type 保持 task 做漂移检测，勿改 gallery（源为 Loon .lpx，sync 会误当 JSON 覆盖）。QX 脚本适配：Scripts/pangmf/pingme.js 加 QX 兼容垫片、zeekr.js 状态登记补 $prefs 回退，sync 覆盖脚本后需重新加回",
+   "task_lines": [],
    "script_records": [
     {
      "source_url": "https://raw.githubusercontent.com/pangmf/Rules/master/Loon/Script/pingme.js",

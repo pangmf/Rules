@@ -345,5 +345,45 @@
   "path": "Loon/Script/raw.githubusercontent.com/m20104600__zeekr-checkin/main/dist/zeekr.js",
   "bytes": 76130,
   "sha256": "7f001f19af4dd2ef3cb0df1fc3511d2cc5197516a262f8977b6adff5743f16de"
+ },
+ "https://raw.githubusercontent.com/MaYIHEI/paperclip/refs/heads/main/app/amap/amap.js": {
+  "path": "Loon/Script/raw.githubusercontent.com/MaYIHEI__paperclip/main/app/amap/amap.js",
+  "bytes": 28568,
+  "sha256": "1f0c1bcd76d14c12ac66f00eee1f39c5ad7f4c9b2fa84d5260cc28cddeb993cc"
+ },
+ "https://raw.githubusercontent.com/MaYIHEI/paperclip/refs/heads/main/app/hellobike/hellobike.js": {
+  "path": "Loon/Script/raw.githubusercontent.com/MaYIHEI__paperclip/main/app/hellobike/hellobike.js",
+  "bytes": 19053,
+  "sha256": "b38e1e4f018c77ce1225916681d7c6fb021ad3cbaaf4c6d6b9f6a391ee7608fc"
+ },
+ "https://raw.githubusercontent.com/MaYIHEI/paperclip/refs/heads/main/app/ikang/ikang.js": {
+  "path": "Loon/Script/raw.githubusercontent.com/MaYIHEI__paperclip/main/app/ikang/ikang.js",
+  "bytes": 15743,
+  "sha256": "8244cdb54bdf145e1e3dd5fc5e8e373245adc64219704646356fe1259cb49a57"
+ },
+ "https://raw.githubusercontent.com/MaYIHEI/paperclip/refs/heads/main/app/netease/netease.js": {
+  "path": "Loon/Script/raw.githubusercontent.com/MaYIHEI__paperclip/main/app/netease/netease.js",
+  "bytes": 33529,
+  "sha256": "dcf21e9e8bfb6b68ff2682c59c1a859d3217a61da195a56ff270c1e280e4cd48"
+ },
+ "https://raw.githubusercontent.com/MaYIHEI/paperclip/refs/heads/main/app/sfexpress/sfexpress.js": {
+  "path": "Loon/Script/raw.githubusercontent.com/MaYIHEI__paperclip/main/app/sfexpress/sfexpress.js",
+  "bytes": 28935,
+  "sha256": "ca0a38e332c8415717bfc32a89d40fa3672df3c965c6826fbb868db0620d0576"
+ },
+ "https://raw.githubusercontent.com/MaYIHEI/paperclip/refs/heads/main/app/smzdm/smzdm.js": {
+  "path": "Loon/Script/raw.githubusercontent.com/MaYIHEI__paperclip/main/app/smzdm/smzdm.js",
+  "bytes": 22555,
+  "sha256": "0cd4863e677afa165f51ce337578e0aa5e0d368db355345035bb985ad09a57b0"
+ },
+ "https://raw.githubusercontent.com/MaYIHEI/paperclip/refs/heads/main/app/unicom/unicom.js": {
+  "path": "Loon/Script/raw.githubusercontent.com/MaYIHEI__paperclip/main/app/unicom/unicom.js",
+  "bytes": 30014,
+  "sha256": "d9805cb88362dfe78ae492b626c91bfdc228e3f22c80be91dbe27144a40602d9"
+ },
+ "https://raw.githubusercontent.com/MaYIHEI/paperclip/refs/heads/main/miniprogram/youzan/youzan.js": {
+  "path": "Loon/Script/raw.githubusercontent.com/MaYIHEI__paperclip/main/miniprogram/youzan/youzan.js",
+  "bytes": 16357,
+  "sha256": "00ce23705d719135dc084b1f65e2f42ff9632882d97c0206bfa634e73e5834a8"
  }
 }

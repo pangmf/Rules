@@ -1,6 +1,6 @@
 # Loon 使用手册
 
-本目录是 pangmf/Rules 的 Loon 配置与插件仓库：配置文件 `Loon.conf`、161 个插件（138 个 LoonLab 镜像 + 13 个本仓库原有 + 10 个外部插件）和 344 个镜像脚本/功能依赖。插件内生效的脚本引用已全部改指向本仓库；`Loon.conf` 中除 QQMusic 外的外部插件仍引用原始源地址（本仓库保留镜像副本），上游源站删库或关站不影响插件本体使用。
+本目录是 pangmf/Rules 的 Loon 配置与插件仓库：配置文件 `Loon.conf`、161 个插件（138 个 LoonLab 镜像 + 13 个本仓库原有 + 10 个外部插件）和 352 个镜像脚本/功能依赖。插件内生效的脚本引用已全部改指向本仓库；`Loon.conf` 中除 QQMusic 外的外部插件仍引用原始源地址（本仓库保留镜像副本），上游源站删库或关站不影响插件本体使用。
 
 ## 快速导入
 
@@ -33,7 +33,7 @@ https://raw.githubusercontent.com/pangmf/Rules/master/Loon/Plugin/<文件名>
 Loon/
 ├── Loon.conf              # Loon 参考配置文件（QQMusic 引用本仓库，其余外部插件引用原始源地址）
 ├── Plugin/                # 161 个 .lpx 插件（138 镜像 + 13 原有 + 10 外部）
-├── Script/                # 344 个镜像的第三方脚本/功能依赖，按 域名/仓库/路径 存放
+├── Script/                # 352 个镜像的第三方脚本/功能依赖，按 域名/仓库/路径 存放
 ├── rules/                 # 规则文件
 ├── manifest.json          # loonlab 插件清单（sha256、原地址、作者、标签）
 ├── external-plugins.json  # 外部插件清单（源地址、版本、sha256、引用依赖）

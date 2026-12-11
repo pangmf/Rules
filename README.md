@@ -33,7 +33,7 @@ Quantumult X 签到任务仓库（在任务列表中手动添加订阅）：
 
 ## 仓库现状
 
-- **Loon 插件自给自足**：`Loon/Plugin/` 共 161 个插件（138 个 LoonLab 镜像 + 13 个本仓库原有 + 10 个外部插件），插件内生效的脚本与功能依赖已全部镜像到 `Loon/Script/`（344 个文件）并改写为本仓库地址，上游删库或关站不影响插件运行。每个插件的原始来源见 [Loon 插件列表](Loon/Plugin/README.md) 的「源插件地址」列。
+- **Loon 插件自给自足**：`Loon/Plugin/` 共 161 个插件（138 个 LoonLab 镜像 + 13 个本仓库原有 + 10 个外部插件），插件内生效的脚本与功能依赖已全部镜像到 `Loon/Script/`（352 个文件）并改写为本仓库地址，上游删库或关站不影响插件运行。每个插件的原始来源见 [Loon 插件列表](Loon/Plugin/README.md) 的「源插件地址」列。
 - **Quantumult X 重写自给自足**：`QuantumultX/Rewrite/` 共 47 个文件（与 Egern 对齐组 40 个 + QX 独有保留组 7 个；无 QX 原版的为手工转写），引用脚本按作者分类镜像到 `QuantumultX/Rewrite/Scripts/`（139 个文件）并改写为本仓库地址；`QuantumultX.conf` 的 `[rewrite_remote]` 45 条中，有上游源地址且可达的 32 条直接引用源地址，手工转写/抽取及上游格式非远程重写片段的 13 条引用本仓库镜像；`[task_local]` 只保留流媒体解锁查询 1 条，签到任务改走两个任务仓库订阅（见快速入口）。分流规则仍引用外部规则集，见 QX 手册「引用说明」。
 - **Quantumult X 签到任务仓库**：自用签到合集 `Checkin.json`（6 条任务：极氪 / PingMe / WeTalk 签到 + 自用签到汇总/晚间/手动运行，手工转写自 Loon 版 `Checkin.lpx`）与 Paperclip 签到合集 `paperclip-checkin.json`（46 条任务：43 条签到带统一通知参数 + Paperclip签到汇总/晚间/手动运行，全部默认禁用；QX 原版无通知汇总，本镜像按 Loon 原版补齐）。两个仓库全部任务均带图标；启用 Paperclip 签到任务时须同时启用 Paperclip签到汇总。细节见 [Quantumult X 重写插件列表](QuantumultX/Rewrite/README.md) 说明。
 - **loonlab 源站无法访问**：2026-12-11 核查，loonlab 源站（loon.103516.xyz / loonlab.103516.xyz）普通请求与 Loon 客户端 UA 均为空响应，无法区分删库与源站故障；本仓库镜像不受影响。

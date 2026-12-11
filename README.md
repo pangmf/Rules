@@ -1,6 +1,6 @@
 # Rules
 
-多客户端代理配置与插件镜像仓库：收录 Loon、Egern、Clash、Quantumult X、Shadowrocket、Surge 的参考配置与使用手册，其中 Loon 插件及引用脚本已完整镜像到本仓库，可独立于上游源站使用。
+多客户端代理配置与插件镜像仓库：收录 Loon、Egern、Clash、Quantumult X、Shadowrocket 的参考配置与使用手册，其中 Loon 插件及引用脚本已完整镜像到本仓库，可独立于上游源站使用。
 
 > 本手册对应 `master` 分支。仓库默认分支为 `rm`（仅含一个 README），导入配置与浏览文件请以 `master` 分支的地址为准。
 
@@ -13,7 +13,6 @@
 | Clash | [`Clash/Clash.yaml`](Clash/Clash.yaml) | [Clash 使用手册](Clash/README.md) | Mihomo 通用参考配置 |
 | Quantumult X | [`QuantumultX/QuantumultX.conf`](QuantumultX/QuantumultX.conf) | [Quantumult X 使用手册](QuantumultX/README.md) | 参考配置，含 Rewrite 与规则文件 |
 | Shadowrocket | [`Shadowrocket/Shadowrocket.conf`](Shadowrocket/Shadowrocket.conf) | [Shadowrocket 使用手册](Shadowrocket/README.md) | 参考配置，含模块与任务文件 |
-| Surge | 无完整主配置 | [Surge 使用手册](Surge/README.md) | 配置模板、片段与旧版存档，需按手册拼装 |
 
 ## 快速入口
 
@@ -24,7 +23,6 @@
 - Clash：https://raw.githubusercontent.com/pangmf/Rules/master/Clash/Clash.yaml
 - Quantumult X：https://raw.githubusercontent.com/pangmf/Rules/master/QuantumultX/QuantumultX.conf
 - Shadowrocket：https://raw.githubusercontent.com/pangmf/Rules/master/Shadowrocket/Shadowrocket.conf
-- Surge：无完整主配置，模板与片段地址见 [Surge 使用手册](Surge/README.md)
 
 单个 Loon 插件的导入地址格式为 `https://raw.githubusercontent.com/pangmf/Rules/master/Loon/Plugin/<文件名>`，全部插件见 [Loon 使用手册](Loon/README.md) 的插件列表。
 

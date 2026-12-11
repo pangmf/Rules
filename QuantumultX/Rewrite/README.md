@@ -59,7 +59,7 @@
 
 ## 风险提示
 
-- **脚本兼容性**：Loon 与 QX 都遵循 Surge 脚本 API（`$request` / `$response` / `$done` / `$notify`），绝大多数脚本可跨客户端运行。但若某个脚本调用了 Loon 独有接口（如 `$httpClient` 的特定参数、`$environment` 等），在 QX 里会失效，需要另找 QX 版脚本。
+- **脚本兼容性**：Loon 与 QX 的脚本 API 相近（`$request` / `$response` / `$done` / `$notify`），绝大多数脚本可跨客户端运行。但若某个脚本调用了 Loon 独有接口（如 `$httpClient` 的特定参数、`$environment` 等），在 QX 里会失效，需要另找 QX 版脚本。
 - **MITM 隐私**：启用后相关域名的 HTTPS 流量会在本机解密。请只启用你确实需要的插件。
 - 所有脚本仍指向原作者的远程地址，脚本内容更新不受本目录控制。
 

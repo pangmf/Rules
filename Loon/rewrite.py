@@ -22,7 +22,7 @@ mapping_path = os.path.join(HERE, "scripts-mapping.json")
 mapping = json.load(open(mapping_path)) if os.path.exists(mapping_path) else {}
 
 # 只匹配「看起来是脚本文件」的 URL，避免 https://域名/ 这类首页地址被误替换
-SCRIPT_RE = re.compile(r"\.(js|jq|json|bundle|sgmodule|conf|txt|html)(?=$|[?#\s\"'`,)])", re.I)
+SCRIPT_RE = re.compile(r"\.(js|mjs|jq|json|css|bundle|sgmodule|conf|txt|html)(?=$|[?#\s\"'`,)])", re.I)
 url_map = {}
 for u, v in mapping.items():
     if not SCRIPT_RE.search(u):
@@ -36,15 +36,20 @@ DRY = "--dry" in sys.argv
 
 
 def rewrite_text(text, stats):
+    # 逐行改写，注释行（出处/禁用规则）保留原文；
     # 先把已有的自家链接还原成源地址，保证幂等（防止二次改写自我嵌套）
-    for u, new in url_map.items():
-        if new in text:
-            text = text.replace(new, u)
-    for u in keys:
-        if u in text:
-            text = text.replace(u, url_map[u])
-            stats[u] = stats.get(u, 0) + 1
-    return text
+    out = []
+    for line in text.splitlines(keepends=True):
+        if not line.lstrip().startswith("#"):
+            for u, new in url_map.items():
+                if new in line:
+                    line = line.replace(new, u)
+            for u in keys:
+                if u in line:
+                    line = line.replace(u, url_map[u])
+                    stats[u] = stats.get(u, 0) + 1
+        out.append(line)
+    return "".join(out)
 
 
 def main():
@@ -61,7 +66,20 @@ def main():
             changed += 1
             if not DRY:
                 open(path, "w", encoding="utf-8", errors="surrogateescape").write(new)
-    print(f"共 {total} 个插件，改动 {changed} 个，引用 {len(url_map)} 个上游 URL")
+    # 脚本内部的嵌套依赖地址（如 ppmt 的 CryptoJS、WeatherKit 城市网格）
+    nested_changed = 0
+    for u, v in mapping.items():
+        for rel in v.get("rewrite_in", []):
+            path = os.path.join(os.path.dirname(HERE), rel)
+            if not os.path.exists(path):
+                continue
+            original = open(path, encoding="utf-8", errors="surrogateescape").read()
+            new = original.replace(RAW + v["path"], u).replace(u, RAW + v["path"])
+            if new != original:
+                nested_changed += 1
+                if not DRY:
+                    open(path, "w", encoding="utf-8", errors="surrogateescape").write(new)
+    print(f"共 {total} 个插件，改动 {changed} 个，引用 {len(url_map)} 个上游 URL，嵌套改写 {nested_changed} 个脚本")
 
 
 if __name__ == "__main__":

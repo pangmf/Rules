@@ -1,6 +1,6 @@
 # Loon 使用手册
 
-本目录是 pangmf/Rules 的 Loon 配置与插件仓库：配置文件 `Loon.conf`、151 个插件（138 个 LoonLab 镜像 + 13 个本仓库原有）和 273 个镜像脚本。插件与配置中的引用已全部改指向本仓库，上游源站删库或关站不影响使用。
+本目录是 pangmf/Rules 的 Loon 配置与插件仓库：配置文件 `Loon.conf`、161 个插件（138 个 LoonLab 镜像 + 13 个本仓库原有 + 10 个外部插件）和 341 个镜像脚本。插件与配置中的引用已全部改指向本仓库，上游源站删库或关站不影响使用。
 
 ## 快速导入
 
@@ -32,41 +32,45 @@ https://raw.githubusercontent.com/pangmf/Rules/master/Loon/Plugin/<文件名>
 ```
 Loon/
 ├── Loon.conf              # Loon 参考配置文件（插件引用已指向本仓库）
-├── Plugin/                # 151 个 .lpx 插件（138 镜像 + 13 原有）
-├── Script/                # 273 个镜像的第三方脚本，按 域名/仓库/路径 存放
+├── Plugin/                # 161 个 .lpx 插件（138 镜像 + 13 原有 + 10 外部）
+├── Script/                # 341 个镜像的第三方脚本，按 域名/仓库/路径 存放
 ├── rules/                 # 规则文件
-├── manifest.json          # 插件清单（sha256、原地址、作者、标签）
+├── manifest.json          # loonlab 插件清单（sha256、原地址、作者、标签）
+├── external-plugins.json  # 外部插件清单（源地址、版本、sha256、引用依赖）
 ├── scripts-mapping.json   # 上游原始 URL -> 本仓库路径 的映射表
 ├── plugins.all.json       # 源站全量索引
 ├── plugins.json           # 源站默认（展示）索引
 ├── index.md               # 纯表格索引
-├── sync.py                # 从上游站同步插件本体
+├── sync.py                # 从 loonlab 上游站同步插件本体
+├── sync_external.py       # 同步 Loon.conf 引用的外部插件本体
 ├── localize.py            # 扫描插件引用并下载第三方脚本
 └── rewrite.py             # 把插件里的第三方地址改写为本仓库 raw
 ```
 
 ## 自给自足说明
 
-插件内生效的脚本调用（534 处）已全部改写为本仓库 `Script/` 下的镜像脚本，`Loon.conf` 与 Egern 配置中的插件引用也已改指向本仓库。没有镜像的东西：被拦截 App 自身的 API 地址、广告拦截用的远程图片/像素、不参与运行的普通网址（如官网、应用商店链接、注释里的原始出处与禁用规则）。
+`Loon.conf` 引用的插件已全部复制到本仓库 `Plugin/`（含原外部插件 10 个），这些插件内生效的脚本与功能依赖调用已全部改写为本仓库 `Script/` 下的镜像文件，Egern 配置中的插件引用也已改指向本仓库。没有镜像的东西：被拦截 App 自身的 API 地址、插件图标、广告拦截用的远程图片/像素、不参与运行的普通网址（如官网、应用商店链接、注释里的原始出处与禁用规则）。
 
 ## 同步维护
 
 插件镜像自 loonlab.103516.xyz，经 harmonizr/loon-plugins 备份（提交 `31ab593`）复制，上游索引更新于 2026-12-02。本地重新同步需要 Python 3，在仓库根目录依次执行：
 
 ```bash
-python3 Loon/sync.py       # 拉取上游插件并比对 sha256，只写入有变化的（--force 全量 / --check 只检查）
-python3 Loon/localize.py   # 扫描 Plugin/*.lpx 的引用，下载新出现的第三方脚本到 Script/
-python3 Loon/rewrite.py    # 把插件链接改指本仓库（--dry 只看不改）
+python3 Loon/sync.py            # 拉取 loonlab 上游插件并比对 sha256，只写入有变化的（--force 全量 / --check 只检查）
+python3 Loon/sync_external.py   # 同步 Loon.conf 引用的外部插件本体（--check 只检查）
+python3 Loon/localize.py --update  # 扫描 Plugin/*.lpx 的引用，镜像/更新第三方脚本与功能依赖到 Script/
+python3 Loon/rewrite.py         # 把插件链接改指本仓库（--dry 只看不改）
 ```
 
 - 源站只认 Loon 客户端 UA，`sync.py` 与 `localize.py` 已内置
 - 首次运行 `sync.py` 只登记上游校验基线、不覆盖本地文件，除非索引日期更新
+- 外部插件清单在 `external-plugins.json`，与 loonlab 的 `manifest.json` 分开维护；上游删除或下载失败时保留本地旧文件，只报告不自动删除
 - 自动同步 workflow 未启用，同步为手动执行，完成后自行提交推送
 - 修改插件直接编辑 `Plugin/xxx.lpx`，开头 `#!name / #!desc / #!icon / #!tag / #!homepage` 是元信息
 
-## 全部插件（151 个）
+## 全部插件（161 个）
 
-下表按来源分组完整列出 `Plugin/` 目录中的全部 151 个插件（138 个 LoonLab 镜像 + 13 个本仓库原有），已按 App 名称首字母顺序排列（中文按拼音），点击插件名打开文件；导入 Loon 时把地址换成 `https://raw.githubusercontent.com/pangmf/Rules/master/Loon/Plugin/<文件名>`。
+下表按来源分组完整列出 `Plugin/` 目录中的全部 161 个插件（138 个 LoonLab 镜像 + 13 个本仓库原有 + 10 个外部插件），已按 App 名称首字母顺序排列（中文按拼音），点击插件名打开文件；导入 Loon 时把地址换成 `https://raw.githubusercontent.com/pangmf/Rules/master/Loon/Plugin/<文件名>`。
 
 ### LoonLab 镜像（138 个）
 
@@ -225,11 +229,26 @@ python3 Loon/rewrite.py    # 把插件链接改指本仓库（--dry 只看不改
 | [扫描全能王](Plugin/CamScanner.lpx) | `CamScanner.lpx` | 会员 | pangmf | `582` | - | 解锁黄金会员 |
 | [腾讯视频净化](Plugin/TxVideoAD.lpx) | `TxVideoAD.lpx` | 广告拦截,腾讯视频 | @ZenMoFiShi | `2577` | - | 去除开屏广告、播放前贴/中插广告、底部多余 Tab、我的页顶部广告。转自 TG@ZenMoFiShi |
 | [微博助手功能增强](Plugin/WeiboEnhanced.lpx) | `WeiboEnhanced.lpx` | 广告拦截,微博 | ddgksf2013 | `2297` | - | 微博 / 微博国际版全面净化：信息流与热搜推广、开屏广告、评论区推荐、绿洲入口、关注推荐、菜单精简等。 |
-| [WPS每日签到](Plugin/wps.lpx) | `wps.lpx` | 签到, Cookie | pangmf | `1278` | - | WPS每日签到+福利中心(打卡/抽奖/会员试用申请/限量爆款领取)+小程序每日打卡(送积分与会员时长) |
-| [自用 · Cookie 获取合集](Plugin/Cookie.lpx) | `Cookie.lpx` | 签到, Cookie | pangmf | `4540` | - | 部分app签到脚本获取Cookie |
+| [WPS每日签到](Plugin/wps.lpx) | `wps.lpx` | 签到, Cookie | pangmf | `1326` | - | WPS每日签到+福利中心(打卡/抽奖/会员试用申请/限量爆款领取)+小程序每日打卡(送积分与会员时长) |
+| [自用 · Cookie 获取合集](Plugin/Cookie.lpx) | `Cookie.lpx` | 签到, Cookie | pangmf | `4828` | - | 部分app签到脚本获取Cookie |
 | [自用 · 签到合集](Plugin/Checkin.lpx) | `Checkin.lpx` | 签到 | 整合版（脚本原作者：m20104600、怎么肥事、ZenMoFeiShi & yaowuliu） | `4097` | - | 三个签到脚本合成一个插件：极氪、PingMe、WeTalk 各一个开关。打开「统一通知」后各脚本不再单独弹通知，每天只发汇总（成功数 / 需重抓 / 失败 + 各自余额与奖励）。 |
+
+### 外部插件（10 个）
+
+| 插件 | 文件 | 标签 | 作者 | 字节 | 上游更新时间 | 说明 |
+|---|---|---|---|---|---|---|
+| [本机开发服务回环](Plugin/dev-loopback.lpx) | `dev-loopback.lpx` | - | bb | `519` | - | 配置[General]中添加参数 include-tun，与 bypass-tun 作用相反：让指定 IPv4 网段进入 Loon 的 TUN，具体实现参考文档：https://nsloon.app/docs/General/#includ… |
+| [BiliBili: 🛡️ ADBlock](Plugin/BiliBili.ADBlock.lpx) | `BiliBili.ADBlock.lpx` | 🪐 Biliverse | ClydeTime,VirgilClyne,app2smile,RuCu6,Maasea | `21285` | - | 哔哩哔哩：去广告\n自定义去除APP内界面元素 |
+| [Biliverse: ⚙️ Enhanced](Plugin/Biliverse.Enhanced.lpx) | `Biliverse.Enhanced.lpx` | 🪐 Biliverse | VirgilClyne | `7655` | - | 哔哩哔哩：增强模式\n中国站功能增强及UI自定义 |
+| [iRingo: 🌤 WeatherKit](Plugin/iRingo.WeatherKit.lpx) | `iRingo.WeatherKit.lpx` |  iRingo | VirgilClyne,WordlessEcho,001,hhh2210 | `6025` | - | iOS 18 & macOS 15 & watchOS 11\n1.解锁全部天气功能\n2.修改空气质量数据\n3.修改下一小时降水数据\n4.修改天气数据\n5.修改天气预警数据 |
+| [美团App 12.67.403](Plugin/MT.lpx) | `MT.lpx` | 去广告 | ZenmoFeiShi | `4930` | - | 美团去广告（转自 ZenmoFeiShi/Qx MT.snippet 2026.10.25） |
+| [墨鱼手记页一键添加插件](Plugin/ScriptHub_ddgksf.lpx) | `ScriptHub_ddgksf.lpx` | 工具 | @ddgksf2013 @小白脸 @xream @keywos @ckyb | `1074` | - | Tab栏显示Loon，代表网页变身成功，即可一键添加插件 |
+| [Paperclip · Cookie 抓取合集](Plugin/paperclip-cookie.lpx) | `paperclip-cookie.lpx` | 签到, Cookie | MaYIHEI | `13882` | - | 抓取 paperclip 全部在用签到脚本的 Cookie。打开本插件，进要用的 App 或小程序页面，收到「✅ <名称> Cookie 获取成功」后关掉本插件，避免一直解密这些域名。签到用「Paperclip · 签到合集」。 |
+| [Paperclip · 签到合集](Plugin/paperclip-checkin.lpx) | `paperclip-checkin.lpx` | 签到 | MaYIHEI | `26774` | - | paperclip 全部在用签到脚本的定时签到，每个脚本一个签到开关（默认全开，没抓 Cookie 的脚本会自动跳过）；打开统一通知后每天只弹一条汇总（默认 11:30，可改）；桌面小组件可以读签到结果、点按钮立即签到（只在小组件请求时运行… |
+| [QQ音乐去广告](Plugin/QQMusic_remove_ads.lpx) | `QQMusic_remove_ads.lpx` | 去广告 | 可莉🅥 | `823` | - | 过滤QQ音乐广告 |
+| [网易云音乐去广告](Plugin/wyy.lpx) | `wyy.lpx` | 去广告 | Yu9191 | `7834` | - | 过滤网易云音乐广告，自定义底部/顶部 Tab |
 
 ## 说明
 
 - 本仓库仅为个人备份与学习维护之用，所有插件版权归各自原作者；上游站声明「禁止在境内平台公开传播、禁止用于商业或非法用途」，请自行遵守。
-- 插件内生效的脚本引用（534 处）已全部改写为本仓库 `Script/` 下的镜像脚本，上游删库不影响运行；注释里的禁用规则与出处链接仍保留原始地址。
+- 外部插件内生效的脚本与功能依赖引用已全部改写为本仓库 `Script/` 下的镜像文件，上游删库不影响运行；注释里的禁用规则与出处链接、插件图标仍保留原始地址。

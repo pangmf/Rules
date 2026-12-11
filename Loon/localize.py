@@ -7,7 +7,8 @@
 导致 rewrite.py 失效）。
 
 用法:
-    python3 Loon/localize.py              # 扫描插件引用并镜像
+    python3 Loon/localize.py              # 扫描插件引用并镜像缺失的脚本
+    python3 Loon/localize.py --update     # 强制重下载比对 sha256，更新已变化的脚本
     python3 Loon/localize.py refs.json    # 从指定的 refs.json 读取引用
 """
 import glob
@@ -32,13 +33,16 @@ LOON_UA = "Loon/3.5.2(1005) CFNetwork/3826 Darwin/24.0.0"
 MIRROR_HOSTS = {
     "raw.githubusercontent.com", "loon.103516.xyz", "rucu6.pages.dev",
     "kelee.one", "ddgksf2013.top", "reven.jsforbaby.workers.dev",
-    "github.com", "devchristian1337.github.io",
+    "github.com", "devchristian1337.github.io", "biliverse.github.io",
+    "cdn.jsdelivr.net",
 }
 OWN_REPO = "pangmf/Rules"
 
+# 默认启用 TLS 证书校验；个别源站证书异常时才降级并打印警告
 ctx = ssl.create_default_context()
-ctx.check_hostname = False
-ctx.verify_mode = ssl.CERT_NONE
+ctx_insecure = ssl.create_default_context()
+ctx_insecure.check_hostname = False
+ctx_insecure.verify_mode = ssl.CERT_NONE
 
 
 def is_mirrorable(u):
@@ -98,25 +102,51 @@ def scan_refs():
 
 
 def fetch(u, retries=4):
+    # raw.githubusercontent.com 直连不通时退到 github.com 等效 raw 地址
+    candidates = [u]
+    p = urlparse(u)
+    if p.netloc == "raw.githubusercontent.com":
+        parts = p.path.strip("/").split("/")
+        if len(parts) >= 6 and parts[2] == "refs":
+            candidates.insert(0,
+                f"https://github.com/{parts[0]}/{parts[1]}/raw/{parts[4]}/"
+                + "/".join(parts[5:]))
+        elif len(parts) >= 4:
+            candidates.insert(0,
+                f"https://github.com/{parts[0]}/{parts[1]}/raw/{parts[2]}/"
+                + "/".join(parts[3:]))
     last = None
-    for i in range(retries):
-        req = urllib.request.Request(u, headers={"User-Agent": LOON_UA, "Accept": "*/*",
-                                                 "Accept-Encoding": "identity"})
-        try:
-            with urllib.request.urlopen(req, timeout=45, context=ctx) as r:
-                data = r.read()
-                if r.status == 200 and data:
-                    return data
-                last = f"HTTP {r.status}"
-        except Exception as e:  # noqa: BLE001
-            last = repr(e)
-        time.sleep(1.2 * (i + 1))
+    for cand in candidates:
+        for i in range(retries):
+            req = urllib.request.Request(cand, headers={"User-Agent": LOON_UA, "Accept": "*/*",
+                                                         "Accept-Encoding": "identity"})
+            try:
+                with urllib.request.urlopen(req, timeout=45, context=ctx) as r:
+                    data = r.read()
+                    if r.status == 200 and data:
+                        return data
+                    last = f"HTTP {r.status}"
+            except ssl.SSLCertVerificationError:
+                print(f"  警告：{cand} 证书校验失败，降级为不校验重试")
+                try:
+                    with urllib.request.urlopen(req, timeout=45, context=ctx_insecure) as r:
+                        data = r.read()
+                        if r.status == 200 and data:
+                            return data
+                        last = f"HTTP {r.status}"
+                except Exception as e:  # noqa: BLE001
+                    last = repr(e)
+            except Exception as e:  # noqa: BLE001
+                last = repr(e)
+            time.sleep(1.2 * (i + 1))
     raise RuntimeError(f"{u}: {last}")
 
 
 def main():
-    if len(sys.argv) > 1:
-        refs = json.load(open(sys.argv[1]))
+    update = "--update" in sys.argv
+    args = [a for a in sys.argv[1:] if a != "--update"]
+    if args:
+        refs = json.load(open(args[0]))
     else:
         refs = scan_refs()
     targets = sorted(u for u in refs if is_mirrorable(u))
@@ -139,14 +169,20 @@ def main():
             rel += ".index.js"
             dest = os.path.join(ROOT, rel)
         try:
-            if os.path.exists(dest) and os.path.getsize(dest) > 0:
+            if os.path.exists(dest) and os.path.getsize(dest) > 0 and not update:
                 data = open(dest, "rb").read()
             else:
                 data = fetch(u)
-                os.makedirs(os.path.dirname(dest), exist_ok=True)
-                open(dest, "wb").write(data)
-            mapping[u] = {"path": rel, "bytes": len(data),
-                          "sha256": hashlib.sha256(data).hexdigest()}
+                old = open(dest, "rb").read() if os.path.exists(dest) else None
+                if old is None or hashlib.sha256(old).hexdigest() != hashlib.sha256(data).hexdigest():
+                    os.makedirs(os.path.dirname(dest), exist_ok=True)
+                    open(dest, "wb").write(data)
+                    print(f"  {'更新' if old is not None else '新增'} {rel}")
+            entry = {"path": rel, "bytes": len(data),
+                     "sha256": hashlib.sha256(data).hexdigest()}
+            if mapping.get(u, {}).get("rewrite_in"):
+                entry["rewrite_in"] = mapping[u]["rewrite_in"]
+            mapping[u] = entry
         except Exception as e:  # noqa: BLE001
             print("  FAIL", u[:90], e)
             failed.append(u)

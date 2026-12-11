@@ -172,7 +172,9 @@ def process_conf(text, entry, records):
             return m.group(0)
 
         out.append(SCRIPT_RE.sub(repl, line))
-    return "\n".join(out) + "\n", refs
+    text = "\n".join(out) + "\n"
+    assert "QuantumultX/Rewrite/QuantumultX/Rewrite/" not in text, "生成产物含重复路径"
+    return text, refs
 
 
 def process_gallery(text, entry, records):
@@ -261,6 +263,20 @@ def main():
                     entry["fetched_at"] = datetime.now(timezone.utc).isoformat()
             continue
         if sha == entry.get("upstream_sha256"):
+            # 上游未变时也要检查本地产物：修复历史生成的重复路径 URL
+            dest = os.path.join(ROOT, entry["local_path"]) if entry.get("local_path") else None
+            if dest and os.path.exists(dest):
+                local = open(dest, encoding="utf-8").read()
+                fixed = local.replace("QuantumultX/Rewrite/QuantumultX/Rewrite/",
+                                      "QuantumultX/Rewrite/")
+                if fixed != local:
+                    changed.append(entry["id"])
+                    print(f"[修复本地产物] {entry['id']}: {entry['local_path']}")
+                    if not CHECK:
+                        open(dest, "w", encoding="utf-8").write(fixed)
+                        entry["local_sha256"] = hashlib.sha256(fixed.encode()).hexdigest()
+                        entry["bytes"] = len(fixed.encode())
+                    continue
             unchanged.append(entry["id"])
             # 仍需确保脚本镜像存在
             text = data.decode("utf-8", "replace")

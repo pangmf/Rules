@@ -1,6 +1,6 @@
 # Quantumult X 重写插件列表
 
-下表按来源分组完整列出本目录中的全部 46 个重写文件（与 Egern 对齐组 39 个 + QX 独有保留组 7 个），点击插件名打开文件；导入 Quantumult X 时把地址换成 `https://raw.githubusercontent.com/pangmf/Rules/master/QuantumultX/Rewrite/<文件名>`。引用脚本按 `Scripts/<作者>/` 分类镜像，插件内生效引用已改写为本仓库地址。
+下表按来源分组完整列出本目录中的全部 46 个重写文件（与 Egern 对齐组 39 个 + QX 独有保留组 7 个），点击插件名打开文件；`QuantumultX.conf` 中有上游源地址且可达的插件直接引用源地址，手工转写/抽取的引用本仓库镜像地址 `https://raw.githubusercontent.com/pangmf/Rules/master/QuantumultX/Rewrite/<文件名>`。引用脚本按 `Scripts/<作者>/` 分类镜像，插件内生效引用已改写为本仓库地址。
 
 “源插件地址”列为插件的原始来源地址；无 QX 原版的为手工转写 Loon 版（ScriptHub 不支持转 QX），同功能版接受功能缩水，类型标注在说明列。“上游更新时间”列为镜像抓取日期。同步维护见 [Quantumult X 使用手册](../README.md)。
 

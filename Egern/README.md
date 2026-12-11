@@ -1,30 +1,48 @@
-![](https://raw.githubusercontent.com/GeQ1an/Rules/master/Images/StickLogoMedium.png)
-# 使用手册
+# Egern 使用手册
 
-### 介绍
+本目录是 pangmf/Rules 的 Egern 配置：主配置文件 `Egern.yaml` 包含分流规则、策略组与模块引用，适用于 Egern 客户端（iOS）。
 
-有关 Stick Rules 的更多信息请转至项目主目录的 [README.md](https://github.com/GeQ1an/Rules/blob/master/README.md)<br>
-<br>
-本文件为 Egern 专用配置文件使用手册，Egern 规则直接使用 [blackmatrix7分流规则](https://github.com/blackmatrix7/ios_rule_script) ，配置文件内默认配置了一些规则列表及策略，更多规则列表请自己添加。
+## 快速导入
 
----
+**参考配置文件**：[一键导入](https://egernapp.com/profiles/new?name=Egern&url=https://raw.githubusercontent.com/pangmf/Rules/refs/heads/master/Egern/Egern.yaml)，按文件内注释说明调整后使用。也可以在 Egern 中手动添加远程配置，地址为：
 
-### 频道
+```
+https://raw.githubusercontent.com/pangmf/Rules/master/Egern/Egern.yaml
+```
 
-欢迎 [点击此处](https://t.me/usestick) 订阅 Stick Rules 的 Telegram 频道，及时获取规则更新详情，以及 Apple、iPhone、Mac 等相关信息。
+导入后需要按自己的情况修改节点订阅与策略组；配置文件内默认配置了一些规则列表及策略，更多规则列表可自行添加。含个人订阅地址的配置不要公开分享。
 
----
+配置文件已设置 `auto_update` 指向本仓库地址，导入后可按配置的更新策略自动获取新版。
 
-### 使用
-#### 参考配置文件
-点击 [一键导入](https://egernapp.com/profiles/new?name=Egern&url=https://raw.githubusercontent.com/pangmf/Rules/refs/heads/master/Egern/Egern.yaml)， 可参考配置文件内的注释说明，配置好使用。
+## GeoIP 与 ASN 数据源
 
-#### 替换 GeoIP 数据源 `推荐!`
-点击右下角【更多】，找到【GEOIP】并点击，进入后选择【使用自定义数据库】，粘贴下方两个链接之一，点击自动更新策略，选择【每隔7天更新】。<br>
-<br>
-链接 1：[GitHub 直连链接](https://github.com/Hackl0us/GeoIP2-CN/raw/release/Country.mmdb) | 链接 2：[大陆 CDN 加速链接](https://cdn.jsdelivr.net/gh/Hackl0us/GeoIP2-CN@release/Country.mmdb)
-![](https://raw.githubusercontent.com/GeQ1an/Rules/master/Images/Loon01.png)
+配置文件 `Egern.yaml` 已内置以下数据源（`geoip_db_url` / `asn_db_url`），导入配置后自动生效，Egern 每周自动更新：
 
-感谢 Hackl0us 的 [GeoIP2-CN](https://github.com/Hackl0us/GeoIP2-CN) 项目。
-<br>
-### 更多详情待更新。
+- GeoIP：https://raw.githubusercontent.com/Loyalsoldier/geoip/release/Country.mmdb
+- ASN：https://raw.githubusercontent.com/Loyalsoldier/geoip/release/GeoLite2-ASN.mmdb
+
+感谢 Loyalsoldier 的 [geoip](https://github.com/Loyalsoldier/geoip) 项目。
+
+此外分流规则中还有中国 ASN 远程规则集做国内 IP/ASN 兜底，见配置文件注释。
+
+## 目录结构
+
+```
+Egern/
+├── Egern.yaml   # Egern 参考配置文件（分流规则、策略组与模块引用）
+├── Module/      # 本仓库维护的 Egern 模块
+└── Widget/      # 模块配套的小组件脚本
+```
+
+## 引用说明
+
+配置文件引用的模块以本仓库资源为主：`Egern/Module/` 下的自有模块，以及本仓库 `Loon/Plugin/` 下的插件（地址已改指向本仓库，上游源站删库或关站不影响这部分使用）。分流规则集则引用外部远程规则（主要来自 Valiumlove/MultiClientProxyCore 等第三方仓库），策略组图标引用外部图标库；这部分依赖外部来源更新，并非完全自给自足。
+
+## 同步维护
+
+本目录无同步脚本，为手动维护：直接编辑 `Egern.yaml` 或 `Module/` 下的模块后提交推送即可；其中引用的 Loon 插件由 `Loon/` 目录的同步机制维护（见 [Loon 使用手册](../Loon/README.md)）。
+
+## 说明
+
+- 正式使用涉及 HTTPS 解密的模块前，请在 Egern 中开启 MITM 并安装、信任证书（按 App 内提示操作）。
+- 本手册只说明配置的导入与维护方式，不展开模块与规则的逐项内容，细节见配置文件内注释。

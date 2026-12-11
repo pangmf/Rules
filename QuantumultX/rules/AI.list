@@ -3,139 +3,139 @@
 # 转换: QX 格式（DOMAIN→HOST, DOMAIN-SUFFIX→HOST-SUFFIX）
 
 # > Ai general rules
-HOST,api.statsig.com
-HOST,browser-intake-datadoghq.com
-HOST,static.cloudflareinsights.com
-HOST-SUFFIX,algolia.net
-HOST-SUFFIX,auth0.com
-HOST-SUFFIX,cloudflare.com
-HOST-SUFFIX,arkoselabs.com
-HOST-SUFFIX,statsigapi.net
-HOST-SUFFIX,featuregates.org
-HOST-SUFFIX,identrust.com
-HOST-SUFFIX,intercom.io
-HOST-SUFFIX,intercomcdn.com
-HOST-SUFFIX,launchdarkly.com
-HOST-SUFFIX,segment.io
-HOST-SUFFIX,amazonaws.com
-HOST-SUFFIX,wp.com
-HOST-SUFFIX,sentry.io
-HOST-SUFFIX,stripe.com
+HOST,api.statsig.com,AI
+HOST,browser-intake-datadoghq.com,AI
+HOST,static.cloudflareinsights.com,AI
+HOST-SUFFIX,algolia.net,AI
+HOST-SUFFIX,auth0.com,AI
+HOST-SUFFIX,cloudflare.com,AI
+HOST-SUFFIX,arkoselabs.com,AI
+HOST-SUFFIX,statsigapi.net,AI
+HOST-SUFFIX,featuregates.org,AI
+HOST-SUFFIX,identrust.com,AI
+HOST-SUFFIX,intercom.io,AI
+HOST-SUFFIX,intercomcdn.com,AI
+HOST-SUFFIX,launchdarkly.com,AI
+HOST-SUFFIX,segment.io,AI
+HOST-SUFFIX,amazonaws.com,AI
+HOST-SUFFIX,wp.com,AI
+HOST-SUFFIX,sentry.io,AI
+HOST-SUFFIX,stripe.com,AI
 
 # > Anthropic/Claude
-HOST,cdn.usefathom.com
-HOST-SUFFIX,anthropic.com
-HOST-SUFFIX,claude.ai
-HOST-SUFFIX,claude.com
-HOST-SUFFIX,claudeusercontent.com
+HOST,cdn.usefathom.com,AI
+HOST-SUFFIX,anthropic.com,AI
+HOST-SUFFIX,claude.ai,AI
+HOST-SUFFIX,claude.com,AI
+HOST-SUFFIX,claudeusercontent.com,AI
 
 # > Cursor
-HOST-SUFFIX,cursor.sh
-HOST-SUFFIX,cursor.com
-HOST-SUFFIX,cursor-cdn.com
-HOST-SUFFIX,cursorapi.com
-HOST-SUFFIX,cursorvm.com
+HOST-SUFFIX,cursor.sh,AI
+HOST-SUFFIX,cursor.com,AI
+HOST-SUFFIX,cursor-cdn.com,AI
+HOST-SUFFIX,cursorapi.com,AI
+HOST-SUFFIX,cursorvm.com,AI
 
 # > Dify AI
-HOST-SUFFIX,dify.ai
+HOST-SUFFIX,dify.ai,AI
 
 # > Google AI (Gemini/Bard)
-HOST,ai.google.dev
-HOST,makersuite.google.com
-HOST-SUFFIX,gemini.google.com
-HOST-SUFFIX,apis.google.com
-HOST-SUFFIX,clients6.google.com
-HOST-SUFFIX,clients4.google.com
-HOST-SUFFIX,deepmind.com
-HOST-SUFFIX,deepmind.google
-HOST-SUFFIX,generativeai.google
-HOST-SUFFIX,colab.google.com
-HOST-SUFFIX,colab.research.google.com
-HOST-SUFFIX,developerprofiles.google.com
-HOST-SUFFIX,googleusercontent.com
-HOST-SUFFIX,googleapis.com
-HOST-SUFFIX,proactivebackend-pa.googleapis.com
+HOST,ai.google.dev,AI
+HOST,makersuite.google.com,AI
+HOST-SUFFIX,gemini.google.com,AI
+HOST-SUFFIX,apis.google.com,AI
+HOST-SUFFIX,clients6.google.com,AI
+HOST-SUFFIX,clients4.google.com,AI
+HOST-SUFFIX,deepmind.com,AI
+HOST-SUFFIX,deepmind.google,AI
+HOST-SUFFIX,generativeai.google,AI
+HOST-SUFFIX,colab.google.com,AI
+HOST-SUFFIX,colab.research.google.com,AI
+HOST-SUFFIX,developerprofiles.google.com,AI
+HOST-SUFFIX,googleusercontent.com,AI
+HOST-SUFFIX,googleapis.com,AI
+HOST-SUFFIX,proactivebackend-pa.googleapis.com,AI
 
 # > JetBrains AI
-HOST-SUFFIX,grazie.ai
+HOST-SUFFIX,grazie.ai,AI
 
 # > Meta
-HOST-SUFFIX,meta.ai
-HOST-SUFFIX,meta.com
-HOST-SUFFIX,atmeta.com
-HOST-SUFFIX,llamameta.net
-HOST-SUFFIX,llama.com
+HOST-SUFFIX,meta.ai,AI
+HOST-SUFFIX,meta.com,AI
+HOST-SUFFIX,atmeta.com,AI
+HOST-SUFFIX,llamameta.net,AI
+HOST-SUFFIX,llama.com,AI
 
 # > Muse AI
-HOST-SUFFIX,muse.ai
-HOST,production.museai.com
-HOST,connect.facebook.net
-HOST,meta-ohttp-config-prod.fastly-edge.com
-HOST,meta-ohttp-relay-prod.fastly-edge.com
-HOST-SUFFIX,facebook.com
-HOST-SUFFIX,fbcdn.net
+HOST-SUFFIX,muse.ai,AI
+HOST,production.museai.com,AI
+HOST,connect.facebook.net,AI
+HOST,meta-ohttp-config-prod.fastly-edge.com,AI
+HOST,meta-ohttp-relay-prod.fastly-edge.com,AI
+HOST-SUFFIX,facebook.com,AI
+HOST-SUFFIX,fbcdn.net,AI
 
 # > Notebooklm
-HOST-SUFFIX,notebooklm.google.com
-HOST-SUFFIX,notebooklm.google
+HOST-SUFFIX,notebooklm.google.com,AI
+HOST-SUFFIX,notebooklm.google,AI
 
 
 # > Microsoft Copilot
-HOST,api.msn.com
-HOST,assets.msn.com
-HOST,copilot.microsoft.com
-HOST,gateway.bingviz.microsoft.net
-HOST,gateway.bingviz.microsoftapp.net
-HOST,in.appcenter.ms
-HOST,location.microsoft.com
-HOST,odc.officeapps.live.com
-HOST,r.bing.com
-HOST,self.events.data.microsoft.com
-HOST,services.bingapis.com
-HOST,sydney.bing.com
-HOST,www.bing.com
-HOST-SUFFIX,api.microsoftapp.net
-HOST-SUFFIX,bing-shopping.microsoft-falcon.io
-HOST-SUFFIX,edgeservices.bing.com
+HOST,api.msn.com,AI
+HOST,assets.msn.com,AI
+HOST,copilot.microsoft.com,AI
+HOST,gateway.bingviz.microsoft.net,AI
+HOST,gateway.bingviz.microsoftapp.net,AI
+HOST,in.appcenter.ms,AI
+HOST,location.microsoft.com,AI
+HOST,odc.officeapps.live.com,AI
+HOST,r.bing.com,AI
+HOST,self.events.data.microsoft.com,AI
+HOST,services.bingapis.com,AI
+HOST,sydney.bing.com,AI
+HOST,www.bing.com,AI
+HOST-SUFFIX,api.microsoftapp.net,AI
+HOST-SUFFIX,bing-shopping.microsoft-falcon.io,AI
+HOST-SUFFIX,edgeservices.bing.com,AI
 
 # > Midjourney
-HOST-SUFFIX,midjourney.com
+HOST-SUFFIX,midjourney.com,AI
 
 # > OpenAI/ChatGPT
-HOST,openaicom-api-bdcpf8c6d2e9atf6.z01.azurefd.net
-HOST,openaicomproductionae4b.blob.core.windows.net
-HOST,production-openaicom-storage.azureedge.net
-HOST-SUFFIX,ai.com
-HOST-SUFFIX,chatgpt.com
-HOST-SUFFIX,livekit.cloud
-HOST-SUFFIX,oaistatic.com
-HOST-SUFFIX,oaiusercontent.com
-HOST-SUFFIX,openai.com
-HOST-SUFFIX,azureedge.net
-HOST-SUFFIX,imgix.net
+HOST,openaicom-api-bdcpf8c6d2e9atf6.z01.azurefd.net,AI
+HOST,openaicomproductionae4b.blob.core.windows.net,AI
+HOST,production-openaicom-storage.azureedge.net,AI
+HOST-SUFFIX,ai.com,AI
+HOST-SUFFIX,chatgpt.com,AI
+HOST-SUFFIX,livekit.cloud,AI
+HOST-SUFFIX,oaistatic.com,AI
+HOST-SUFFIX,oaiusercontent.com,AI
+HOST-SUFFIX,openai.com,AI
+HOST-SUFFIX,azureedge.net,AI
+HOST-SUFFIX,imgix.net,AI
 
 # > Perplexity
-HOST,pplx-res.cloudinary.com
-HOST-SUFFIX,perplexity.ai
-HOST-SUFFIX,pplx.ai
-HOST-SUFFIX,perplexity.com
+HOST,pplx-res.cloudinary.com,AI
+HOST-SUFFIX,perplexity.ai,AI
+HOST-SUFFIX,pplx.ai,AI
+HOST-SUFFIX,perplexity.com,AI
 
 # > Poe
-HOST-SUFFIX,poe.com
-HOST-SUFFIX,poecdn.net
+HOST-SUFFIX,poe.com,AI
+HOST-SUFFIX,poecdn.net,AI
 
 # > xAI/Grok
-HOST-SUFFIX,x.ai
-HOST-SUFFIX,grok.com
+HOST-SUFFIX,x.ai,AI
+HOST-SUFFIX,grok.com,AI
 
 # > Mistral AI
-HOST-SUFFIX,mistral.ai
+HOST-SUFFIX,mistral.ai,AI
 
 # > Hugging Face
-HOST-SUFFIX,huggingface.co
-HOST-SUFFIX,hf.co
-HOST-SUFFIX,hf.space
+HOST-SUFFIX,huggingface.co,AI
+HOST-SUFFIX,hf.co,AI
+HOST-SUFFIX,hf.space,AI
 
 # > Manus
-HOST-SUFFIX,manus.im
-HOST-SUFFIX,manuscdn.com
+HOST-SUFFIX,manus.im,AI
+HOST-SUFFIX,manuscdn.com,AI

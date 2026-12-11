@@ -165,8 +165,8 @@
    "fetch_ua": null,
    "script_subdir": null,
    "upstream_sha256": "b91e85e151538c65b3448d86da14b897d6d9aec450f45efb1216e8616f244676",
-   "local_sha256": "4a852b48c79e1140509668ceb60cd5f0fcfe88ee96505966614d8d890ff8c681",
-   "bytes": 2288,
+   "local_sha256": "b50eb2b93db6863dbcf321c66ba8d7aed48f0fa0467b407361bd77038f33226e",
+   "bytes": 2306,
    "fetched_at": "2026-12-11T05:12:53.921371+00:00",
    "scripts": [
     "https://raw.githubusercontent.com/pangmf/Rules/master/Loon/Script/pingme.js",
@@ -498,8 +498,8 @@
    "fetch_ua": null,
    "script_subdir": null,
    "upstream_sha256": "814eab5dd1a7c90ae0bcd42cf2e6cc26b0b7702667a38a67f6a438d1656ae196",
-   "local_sha256": "b6ae6d22355445a0937afb3fe7cda800079caa72934d44ec63e2f877bd9a4517",
-   "bytes": 12440,
+   "local_sha256": "621ac29b156941ebc9757af93929e56e1b4f8bc5d5299532573ce12852cada60",
+   "bytes": 12494,
    "fetched_at": "2026-12-11T05:13:05.414307+00:00",
    "scripts": [
     "https://raw.githubusercontent.com/MaYIHEI/paperclip/refs/heads/main/app/agentrouter/agentrouter.js",
@@ -545,7 +545,7 @@
     "https://raw.githubusercontent.com/MaYIHEI/paperclip/refs/heads/main/miniprogram/wedome/wedome.js",
     "https://raw.githubusercontent.com/MaYIHEI/paperclip/refs/heads/main/miniprogram/youzan/youzan.js"
    ],
-   "notes": "QX 原版任务仓库无通知汇总，本镜像按 Loon 原版补齐且汇总逻辑与自用签到合集一致：43 条签到任务加 #merge=true（默认禁用），补 11:30 签到汇总、21:00 晚间汇总与手动汇总（全部默认禁用）（summary.js 镜像至 Scripts/MaYIHEI/）；sync_qx.py 靠 merge_summary 标记在同步时自动保留",
+   "notes": "QX 原版任务仓库无通知汇总，本镜像按 Loon 原版补齐且汇总逻辑与自用签到合集一致：43 条签到任务加 #merge=true（默认禁用），补 11:30 Paperclip签到汇总、21:00 Paperclip签到汇总·晚间与 Paperclip签到汇总·手动运行（全部默认禁用）（summary.js 镜像至 Scripts/MaYIHEI/）；sync_qx.py 靠 merge_summary 标记在同步时自动保留",
    "script_records": [
     {
      "source_url": "https://raw.githubusercontent.com/MaYIHEI/paperclip/refs/heads/main/app/agentrouter/agentrouter.js",

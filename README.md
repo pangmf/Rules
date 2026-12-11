@@ -1,6 +1,6 @@
 # Rules
 
-多客户端代理配置与插件镜像仓库：收录 Loon、Egern、Clash、Quantumult X、Shadowrocket 的参考配置与使用手册，其中 Loon 插件及引用脚本已完整镜像到本仓库，可独立于上游源站使用。
+多客户端代理配置与插件镜像仓库：收录 Loon、Egern、Clash、Quantumult X、Shadowrocket 的参考配置与使用手册，其中 Loon 插件、Quantumult X 重写插件及各自引用脚本已完整镜像到本仓库，可独立于上游源站使用。
 
 > 本手册对应 `master` 分支。仓库默认分支为 `rm`（仅含一个 README），导入配置与浏览文件请以 `master` 分支的地址为准。
 
@@ -11,7 +11,7 @@
 | Loon | [`Loon/Loon.conf`](Loon/Loon.conf) | [Loon 使用手册](Loon/README.md) | 参考配置 + 161 个镜像插件及引用脚本，手册含全部插件列表与源地址 |
 | Egern | [`Egern/Egern.yaml`](Egern/Egern.yaml) | [Egern 使用手册](Egern/README.md) | 参考配置，模块以本仓库 `Egern/Module/` 与 `Loon/Plugin/` 为主 |
 | Clash | [`Clash/Clash.yaml`](Clash/Clash.yaml) | [Clash 使用手册](Clash/README.md) | Mihomo 通用参考配置 |
-| Quantumult X | [`QuantumultX/QuantumultX.conf`](QuantumultX/QuantumultX.conf) | [Quantumult X 使用手册](QuantumultX/README.md) | 参考配置，含 Rewrite 与规则文件 |
+| Quantumult X | [`QuantumultX/QuantumultX.conf`](QuantumultX/QuantumultX.conf) | [Quantumult X 使用手册](QuantumultX/README.md) | 参考配置 + 46 个 Rewrite 镜像文件（与 Egern 对齐）及引用脚本，含规则文件 |
 | Shadowrocket | [`Shadowrocket/Shadowrocket.conf`](Shadowrocket/Shadowrocket.conf) | [Shadowrocket 使用手册](Shadowrocket/README.md) | 参考配置，含模块与任务文件 |
 
 ## 快速入口
@@ -29,14 +29,16 @@
 ## 仓库现状
 
 - **Loon 插件自给自足**：`Loon/Plugin/` 共 161 个插件（138 个 LoonLab 镜像 + 13 个本仓库原有 + 10 个外部插件），插件内生效的脚本与功能依赖已全部镜像到 `Loon/Script/`（344 个文件）并改写为本仓库地址，上游删库或关站不影响插件运行。每个插件的原始来源见 Loon 手册插件列表的「源插件地址」列。
+- **Quantumult X 重写自给自足**：`QuantumultX/Rewrite/` 共 46 个文件（与 Egern 对齐组 39 个 + QX 独有保留组 7 个；无 QX 原版的为手工转写），引用脚本按作者分类镜像到 `QuantumultX/Rewrite/Scripts/`（138 个文件）并改写为本仓库地址；`QuantumultX.conf` 的 `[rewrite_remote]` 45 条与 `[task_local]` 13 条全部引用本仓库。分流规则仍引用外部规则集，见 QX 手册「引用说明」。
 - **loonlab 源站无法访问**：2026-12-11 核查，loonlab 源站（loon.103516.xyz / loonlab.103516.xyz）普通请求与 Loon 客户端 UA 均为空响应，无法区分删库与源站故障；本仓库镜像不受影响。
-- **同步为手动执行**：Loon 目录备有同步工具（`sync.py`、`sync_external.py`、`localize.py`、`rewrite.py`），未启用自动同步 workflow；同步命令与维护细节见 [Loon 使用手册](Loon/README.md) 的「同步维护」章节。
+- **同步为手动执行**：Loon 目录备有同步工具（`sync.py`、`sync_external.py`、`localize.py`、`rewrite.py`），Quantumult X 目录备有 `sync_qx.py` 与清单 `qx-plugins.json`，均未启用自动同步 workflow；同步命令与维护细节见 [Loon 使用手册](Loon/README.md) 与 [Quantumult X 使用手册](QuantumultX/README.md) 的「同步维护」章节。
 - 其余软件的配置仍引用部分外部规则集与图标，依赖关系见各自手册的「引用说明」章节。
 
 ## 维护说明
 
 - 各软件目录独立维护，修改配置或手册后提交到 `master` 分支即可；目录结构与文件用途见各手册的「目录结构」章节。
 - Loon 插件更新走手动同步工具，同步后检查 diff 再提交；外部插件清单与 loonlab 清单分开维护，细节见 Loon 手册。
+- Quantumult X 重写更新运行 `python3 QuantumultX/sync_qx.py`（`--check` 只检查），同步不自动修改 `QuantumultX.conf`；手工转写条目上游变化时按漂移检测提示人工重转，细节见 QX 手册与 `QuantumultX/Rewrite/README.md`。
 - 新增软件目录时，参照现有手册结构补一份 README（快速导入、GeoIP 与 ASN 数据源、目录结构、引用说明、同步维护、说明），并在本页目录导航中加一行。
 
 ## 安全提示

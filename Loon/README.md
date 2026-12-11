@@ -16,14 +16,16 @@ https://raw.githubusercontent.com/pangmf/Rules/master/Loon/Plugin/<文件名>
 
 **图标库**：恩秀图标库 [一键导入](https://www.nsloon.com/openloon/import?iconset=https://raw.githubusercontent.com/sooyaaabo/IconLibrary/main/App-Icon.json)
 
-## 替换 GeoIP 数据源（推荐）
+## GeoIP 与 ASN 数据源
 
-点击右下角【更多】→【GEOIP】→【使用自定义数据库】，粘贴下方链接之一，自动更新策略选择【每隔 7 天更新】。
+配置文件 `Loon.conf` 已内置以下数据源，导入配置后自动生效：
 
-- 链接 1：[GitHub 直连](https://github.com/Hackl0us/GeoIP2-CN/raw/release/Country.mmdb)
-- 链接 2：[大陆 CDN 加速](https://cdn.jsdelivr.net/gh/Hackl0us/GeoIP2-CN@release/Country.mmdb)
+- GeoIP：https://raw.githubusercontent.com/Loyalsoldier/geoip/release/Country.mmdb
+- ASN：https://raw.githubusercontent.com/Loyalsoldier/geoip/release/GeoLite2-ASN.mmdb
 
-感谢 Hackl0us 的 [GeoIP2-CN](https://github.com/Hackl0us/GeoIP2-CN) 项目。
+如需手动设置：点击右下角【更多】→【GEOIP】→【使用自定义数据库】，粘贴上方 GeoIP 链接，自动更新策略选择【每隔 7 天更新】；ASN 数据库同理在对应设置中粘贴 ASN 链接。
+
+感谢 Loyalsoldier 的 [geoip](https://github.com/Loyalsoldier/geoip) 项目。
 
 ## 目录结构
 

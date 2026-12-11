@@ -93,7 +93,9 @@ python3 Loon/rewrite.py    # 把插件链接改指本仓库（--dry 只看不改
 
 ## 全部插件（151 个）
 
-下表完整列出 `Plugin/` 目录中的全部 151 个插件（138 个 LoonLab 镜像 + 13 个本仓库原有），已按 App 名称首字母顺序排列（中文按拼音），点击插件名打开文件；导入 Loon 时把地址换成 `https://raw.githubusercontent.com/pangmf/Rules/master/Loon/Plugin/<文件名>`。
+下表按来源分组完整列出 `Plugin/` 目录中的全部 151 个插件（138 个 LoonLab 镜像 + 13 个本仓库原有），已按 App 名称首字母顺序排列（中文按拼音），点击插件名打开文件；导入 Loon 时把地址换成 `https://raw.githubusercontent.com/pangmf/Rules/master/Loon/Plugin/<文件名>`。
+
+### LoonLab 镜像（138 个）
 
 | 插件 | 文件 | 标签 | 作者 | 字节 | 上游更新时间 | 说明 |
 |---|---|---|---|---|---|---|
@@ -116,7 +118,6 @@ python3 Loon/rewrite.py    # 把插件链接改指本仓库（--dry 只看不改
 | [哔哩哔哩VIP](Plugin/Bilibili_VIP.lpx) | `Bilibili_VIP.lpx` | 去广告 | ddgksf2013 | `1167` | 2026-11-02 21:00 | 哔哩哔哩大会员 |
 | [波点音乐](Plugin/BodianMusic.lpx) | `BodianMusic.lpx` | 去广告, 解锁会员 | 可莉🅥, ZenmoFeiShi, mist-whisper, GieGie777 | `6719` | 2026-11-02 21:00 | 过滤波点音乐广告，解锁会员功能。\n使用前请在BoxJS中添加订阅https://raw.githubusercontent.com/Yuheng0101/X/main/Tasks/boxjs.json并同意相关免责声明，或添加持久化数据「… |
 | [BoxJs](Plugin/BoxJs.lpx) | `BoxJs.lpx` | 功能增强 | chavyleung | `938` | 2026-11-02 21:00 | Data manager，使用前请在本插件的详情页面为[PROXY]项分配代理策略。 |
-| [CAD快速看图](Plugin/CADReader.lpx) | `CADReader.lpx` | - | @ios151 | `494` | - | CAD快速看图解锁会员 |
 | [菜鸟](Plugin/CaiNiao.lpx) | `CaiNiao.lpx` | 去广告 | githubdulong | `2277` | 2026-11-02 21:00 | 过滤菜鸟广告 |
 | [财新](Plugin/CaiXin.lpx) | `CaiXin.lpx` | 去广告 | ZenmoFeiShi | `1832` | 2026-11-02 21:00 | 过滤财新广告 |
 | [彩云天气Pro](Plugin/ColorfulCloudsWeatherPro.lpx) | `ColorfulCloudsWeatherPro.lpx` | 去广告, 解锁会员 | RuCu6, 可莉🅥 | `2373` | 2026-11-02 21:00 | 过滤彩云天气广告，解锁SVIP功能。\nApp版本低于7.20.2。 |
@@ -138,7 +139,6 @@ python3 Loon/rewrite.py    # 把插件链接改指本仓库（--dry 只看不改
 | [GitHub](Plugin/GitHub.lpx) | `GitHub.lpx` | 功能增强 | Yuheng0101, sooyaaabo | `1316` | 2026-11-02 21:00 | 解决GitHub 429请求频繁问题 |
 | [GLaDOS](Plugin/GLaDOS.lpx) | `GLaDOS.lpx` | 定时任务 | curtinp118 | `1771` | 2026-11-02 21:00 | GLaDOS每日签到。访问网页登录账号，进入账户页面后，手动刷新一次网页自动获取保存Cookie。Cookie存在有效期，失效后需重新获取。 |
 | [Google](Plugin/Google.lpx) | `Google.lpx` | 功能增强 | sooyaaabo | `944` | 2026-11-02 21:00 | 将Google搜索重定向至.com域名，如遇频繁跳转请禁用本插件。 |
-| [Google区域搜索重定向](Plugin/Google-Redirect.lpx) | `Google-Redirect.lpx` | - | pangmf | `564` | - | 将Google各地区域名自动重定向至Google主站，并保留完整搜索参数 |
 | [广告拦截合集](Plugin/BlockAds.lpx) | `BlockAds.lpx` | 去广告 | fmz200, zirawell | `174360` | 2026-11-16 23:00 | 针对部分APP和小程序广告进行拦截，某些APP要清除缓存或者重新安装拦截广告才会生效！ |
 | [航旅纵横](Plugin/Umetrip.lpx) | `Umetrip.lpx` | 去广告 | ddgksf2013 | `1708` | 2026-11-05 23:00 | 过滤航旅纵横广告 |
 | [和风天气](Plugin/QWeather.lpx) | `QWeather.lpx` | 去广告 | ddgksf2013 | `659` | 2026-11-02 21:00 | 过滤和风天气广告 |
@@ -151,10 +151,8 @@ python3 Loon/rewrite.py    # 把插件链接改指本仓库（--dry 只看不改
 | [iTunes](Plugin/iTunes_baby.lpx) | `iTunes_baby.lpx` | 解锁会员 | ios151 | `1463` | 2026-11-02 21:00 | 自动查询App内购产品，并解锁最高价套餐的订阅凭证；可在插件设置中关闭。 |
 | [IT之家](Plugin/IThome.lpx) | `IThome.lpx` | 去广告 | 可莉🅥 | `1350` | 2026-11-02 21:00 | 过滤IT之家广告，自定义移除置顶和轮播图，自定义移除项需在插件配置。 |
 | [节点检测工具 𝕂](Plugin/NodeTools.lpx) | `NodeTools.lpx` | 功能增强 | KOP-XIAO, xream, Keywos, dcpengx, 可莉🅥 | `1896` | 2026-11-02 21:00 | 节点网速测试、节点解锁状况、节点风险查询、节点入口落地查询 |
-| [极氪汽车签到](Plugin/zeekr.lpx) | `zeekr.lpx` | 签到, Cookie | pangmf | `1114` | - | 打开极氪app自动获取Token，收到通知即成功。 |
 | [京东](Plugin/JingDong.lpx) | `JingDong.lpx` | 去广告, 功能增强 | RuCu6, Maasea, MuTu, 苍井灰灰, mw418, 可莉🅥 | `5841` | 2026-11-22 21:00 | 1.过滤京东广告；2.历史比价信息，任选其一即可。（首次使用请先打开【慢慢买App-我的】，提示【获取ck成功🎉】即可正常比价。）\n此插件仅支持京东标准模式。 |
 | [京东外卖](Plugin/JingdongWaimai.lpx) | `JingdongWaimai.lpx` | 去广告 | 可莉🅥 | `2112` | 2026-11-02 21:00 | 过滤京东外卖广告 |
-| [今日水印相机](Plugin/XCameraAD.lpx) | `XCameraAD.lpx` | - | @ZenMoFiShi | `2351` | - | 今日水印专业版全局关广告开关。转自 TG@ZenMoFiShi |
 | [金山文档](Plugin/KDocs.lpx) | `KDocs.lpx` | 去广告 | 可莉🅥 | `1066` | 2026-11-02 21:00 | 过滤金山文档广告 |
 | [九号出行](Plugin/Ninebot.lpx) | `Ninebot.lpx` | 功能增强 | sooyaaabo | `1530` | 2026-11-20 00:00 | 九号出行每日签到。首次使用需进入「我的-签到中心」，手动签到一次以获取凭证。获取成功后，可关闭获取凭证脚本。 |
 | [看理想](Plugin/Vistopia.lpx) | `Vistopia.lpx` | 去广告, 解锁会员 | ios151, Aioneas | `3865` | 2026-11-02 21:00 | 过滤看理想部分广告，解锁会员广告及无限畅听，暂不支持数字图书馆。\n视频解析：进入视频课程详情页，点击右上角分享并复制链接，在浏览器中打开，进入播放面板后点击任意一集即可自动解析。 |
@@ -170,8 +168,6 @@ python3 Loon/rewrite.py    # 把插件链接改指本仓库（--dry 只看不改
 | [马蜂窝](Plugin/MaFengWo.lpx) | `MaFengWo.lpx` | 去广告 | 可莉🅥 | `1110` | 2026-11-02 21:00 | 过滤马蜂窝广告 |
 | [埋堆堆](Plugin/MaiDuiDui.lpx) | `MaiDuiDui.lpx` | 去广告 | ddgksf2013 | `1783` | 2026-11-02 21:00 | 过滤埋堆堆广告 |
 | [芒果TV](Plugin/MangoTV.lpx) | `MangoTV.lpx` | 去广告, 解锁会员 | RuCu6, WeiGiegie, 可莉🅥 | `5839` | 2026-12-02 21:00 | 天生青春 [天生广告] |
-| [芒果TV会员](Plugin/mgtv.lpx) | `mgtv.lpx` | 会员 | pangmf | `551` | - | 解锁芒果TV会员 |
-| [芒果TV去广告](Plugin/MgtvAd.lpx) | `MgtvAd.lpx` | 去广告 | Yu9191 | `6557` | - | 详情看芒果TV「我的」页面最下面「去广告设置」 |
 | [美团](Plugin/MeiTuan.lpx) | `MeiTuan.lpx` | 去广告 | ZenmoFeiShi | `5647` | 2026-11-02 21:00 | 过滤美团广告，需卸载重装。 |
 | [美柚](Plugin/MeetYou.lpx) | `MeetYou.lpx` | 去广告 | ddgksf2013, 可莉🅥 | `1679` | 2026-11-02 21:00 | 过滤美柚广告 |
 | [咪咕视频](Plugin/MiguVideo.lpx) | `MiguVideo.lpx` | 去广告, 解锁会员 | ddgksf2013 | `2413` | 2026-11-02 21:00 | 过滤咪咕视频广告 |
@@ -181,7 +177,6 @@ python3 Loon/rewrite.py    # 把插件链接改指本仓库（--dry 只看不改
 | [NodeSeek & DeepFlood](Plugin/NodeSeek.lpx) | `NodeSeek.lpx` | 定时任务 | sooyaaabo | `2760` | 2026-11-02 21:00 | NodeSeek、DeepFlood每日签到。\n登录账号进入个人页面以获取Cookie，成功后关闭Cookie脚本。\n支持设置签到鸡腿奖励模式，默认为固定5个鸡腿。 |
 | [PandaTV](Plugin/PandaTV.lpx) | `PandaTV.lpx` | 功能增强 | sooyaaabo | `806` | 2026-11-02 21:00 | 绕过PandaTV直播源防盗检测，恢复正常播放。 |
 | [拼多多](Plugin/PinDuoDuo.lpx) | `PinDuoDuo.lpx` | 去广告 | sooyaaabo, ZenmoFeiShi, RuCu6, ishowshu, 可莉🅥 | `8571` | 2026-11-02 21:00 | 过滤拼多多广告 |
-| [PingMe&WeTalk抓取账号参数](Plugin/PingMe%26WeTalk.lpx) | `PingMe&WeTalk.lpx` | 签到, Cookie | pangmf | `1754` | - | 打开PingMe/WeTalk停留1秒后自动获取Token，收到通知即成功。 |
 | [汽水音乐](Plugin/SodaMusic.lpx) | `SodaMusic.lpx` | 去广告 | 可莉🅥 | `4392` | 2026-11-02 21:00 | 过滤汽水音乐广告 |
 | [QQ](Plugin/QQ.lpx) | `QQ.lpx` | 功能增强 | 可莉🅥 | `2028` | 2026-11-02 21:00 | QQ链接解锁，解除QQ内访问非白名单之外的地址提示停止访问该页面的限制，并移除跟踪参数。使用前需要清除QQ的缓存数据。 |
 | [QQ音乐](Plugin/QQMusic.lpx) | `QQMusic.lpx` | 去广告 | 可莉🅥 | `925` | 2026-11-02 21:00 | 过滤QQ音乐广告 |
@@ -190,7 +185,6 @@ python3 Loon/rewrite.py    # 把插件链接改指本仓库（--dry 只看不改
 | [RevenueCat](Plugin/RevenueCat.lpx) | `RevenueCat.lpx` | 解锁会员 | chxm1023, ddgksf2013, Guding88 | `3562` | 2026-11-02 21:00 | RevenueCat系列解锁合集，在设置中选择需要使用的原作者脚本以使用此插件。 |
 | [RevenueCat](Plugin/RevenueCat_baby.lpx) | `RevenueCat_baby.lpx` | 解锁会员 | ios151 | `1721` | 2026-11-02 21:00 | 支持解锁RevenueCat、Superwall和Adapty（Adapty需卸载重装后生效）。\n遇到解锁后报错或闪退的 App，可在插件设置中填入名称跳过；默认「-」表示全部 App 解锁。 |
 | [瑞幸咖啡](Plugin/LuckinCoffee.lpx) | `LuckinCoffee.lpx` | 去广告 | Sliverkiss, 可莉🅥 | `1641` | 2026-11-02 21:00 | 过滤瑞幸咖啡广告 |
-| [扫描全能王](Plugin/CamScanner.lpx) | `CamScanner.lpx` | 会员 | pangmf | `582` | - | 解锁黄金会员 |
 | [Script Hub](Plugin/Script-Hub.lpx) | `Script-Hub.lpx` | 功能增强 | xream, Keywos, CKYB, 小白脸 | `2509` | 2026-11-02 21:00 | 重写 & 规则集转换，使用前请在本插件的详情页面为[PROXY]项分配代理策略。 |
 | [什么值得买](Plugin/smzdm.lpx) | `smzdm.lpx` | 去广告 | ZenmoFeiShi, 可莉🅥 | `8778` | 2026-11-02 21:00 | 过滤什么值得买广告 |
 | [顺丰速运](Plugin/SF-Express.lpx) | `SF-Express.lpx` | 去广告 | 可莉🅥 | `27582` | 2026-11-02 21:00 | 过滤顺丰速运广告 |
@@ -204,7 +198,6 @@ python3 Loon/rewrite.py    # 把插件链接改指本仓库（--dry 只看不改
 | [淘票票](Plugin/TaoPiaoPiao.lpx) | `TaoPiaoPiao.lpx` | 去广告 | 可莉🅥 | `2026` | 2026-11-02 21:00 | 过滤淘票票广告 |
 | [Telegram](Plugin/Telegram.lpx) | `Telegram.lpx` | 功能增强 | sooyaaabo | `2544` | 2026-11-02 21:00 | Telegram外部链接跳转，可选目标客户端为Telegram、Swiftgram、Nagram、Turrit、iMe、Nicegram、Lingogram，默认选择Telegram跳转至官方客户端。 |
 | [腾讯视频](Plugin/TencentVideo.lpx) | `TencentVideo.lpx` | 去广告 | ZenmoFeiShi | `3435` | 2026-12-02 18:00 | 不负好时光 [不负好广告] |
-| [腾讯视频净化](Plugin/TxVideoAD.lpx) | `TxVideoAD.lpx` | 广告拦截,腾讯视频 | @ZenMoFiShi | `2577` | - | 去除开屏广告、播放前贴/中插广告、底部多余 Tab、我的页顶部广告。转自 TG@ZenMoFiShi |
 | [腾讯文档](Plugin/TencentDocs.lpx) | `TencentDocs.lpx` | 去广告 | 可莉🅥 | `837` | 2026-11-02 21:00 | 过滤腾讯文档广告 |
 | [TestFlight](Plugin/TestFlight.lpx) | `TestFlight.lpx` | 功能增强 | NobyDa, 可莉🅥 | `1330` | 2026-11-02 21:00 | 解除TestFlight区域限制，以解决安装或更新TestFlight内App时, 提示“APP不可用”问题。\niOS/iPadOS/tvOS 26已禁止TestFlight MitM，请禁用此插件。 |
 | [TestFlight Monitor](Plugin/TestFlightMonitor.lpx) | `TestFlightMonitor.lpx` | 功能增强, 定时任务 | fmz200, DecoAri, xream | `2161` | 2026-11-02 21:00 | 1.自动监控TestFlight，手动填写应用APP_ID，一旦有空余名额会自动通知，点击通知即可跳转加入；\n2.自动加入TestFlight，需先获取账号令牌[添加主机名testflight.apple.com]，一旦有空余名额会自动加… |
@@ -219,10 +212,8 @@ python3 Loon/rewrite.py    # 把插件链接改指本仓库（--dry 只看不改
 | [微博](Plugin/WeiBo.lpx) | `WeiBo.lpx` | 去广告 | RuCu6, fmz200, zmqcherish, 可莉🅥 | `11876` | 2026-11-02 21:00 | 微博全面净化 |
 | [微博](Plugin/WeiBo_ddgksf2013.lpx) | `WeiBo_ddgksf2013.lpx` | 去广告 | ddgksf2013 | `2641` | 2026-11-02 21:00 | 微博增强 |
 | [微博轻享版](Plugin/WeiBo_Intl.lpx) | `WeiBo_Intl.lpx` | 去广告 | Keywos, kokoryh, 可莉🅥 | `3752` | 2026-11-02 21:00 | 过滤微博轻享版广告 |
-| [微博助手功能增强](Plugin/WeiboEnhanced.lpx) | `WeiboEnhanced.lpx` | 广告拦截,微博 | ddgksf2013 | `2297` | - | 微博 / 微博国际版全面净化：信息流与热搜推广、开屏广告、评论区推荐、绿洲入口、关注推荐、菜单精简等。 |
 | [微店](Plugin/WeiDian.lpx) | `WeiDian.lpx` | 去广告 | 可莉🅥 | `2578` | 2026-11-02 21:00 | 过滤微店广告 |
 | [微信](Plugin/WeChat.lpx) | `WeChat.lpx` | 去广告 | RuCu6, zZPiglet, blackmatrix7, zirawell, 可莉🅥 | `39004` | 2026-11-02 21:00 | 微信公众号、小程序去广告以及微信外部链接解锁 |
-| [WPS每日签到](Plugin/wps.lpx) | `wps.lpx` | 签到, Cookie | pangmf | `1278` | - | WPS每日签到+福利中心(打卡/抽奖/会员试用申请/限量爆款领取)+小程序每日打卡(送积分与会员时长) |
 | [香港抖音](Plugin/Douyin_HK.lpx) | `Douyin_HK.lpx` | 去广告 | 可莉🅥 | `3266` | 2026-11-02 21:00 | 过滤香港抖音广告 |
 | [闲鱼](Plugin/Goofish.lpx) | `Goofish.lpx` | 去广告 | RuCu6, ZenmoFeiShi, ishowshu, 可莉🅥 | `10874` | 2026-11-02 21:00 | 过滤闲鱼广告 |
 | [小蚕惠生活](Plugin/XiaoCan.lpx) | `XiaoCan.lpx` | 去广告 | Sliverkiss, 可莉🅥 | `1528` | 2026-11-02 21:00 | 过滤小蚕惠生活广告 |
@@ -246,6 +237,22 @@ python3 Loon/rewrite.py    # 把插件链接改指本仓库（--dry 只看不改
 | [中国联通](Plugin/ChinaUnicom.lpx) | `ChinaUnicom.lpx` | 去广告 | mist-whisper | `2405` | 2026-11-02 21:00 | 过滤中国联通广告 |
 | [中国移动](Plugin/ChinaMobile.lpx) | `ChinaMobile.lpx` | 去广告, 功能增强 | ccyykk666, sooyaaabo, MaYIHEI | `8984` | 2026-11-14 23:00 | 过滤中国移动广告，可自定义。\n支持Scripting中国移动小组件（https://www.imarkr.com/api/github/download/MaYIHEI/patch/scripting/cmcc.zip），使用前需获取Co… |
 | [转转](Plugin/ZhuanZhuan.lpx) | `ZhuanZhuan.lpx` | 去广告 | ddgksf2013 | `4756` | 2026-11-02 21:00 | 过滤转转广告 |
+
+### 本仓库原有（13 个）
+
+| 插件 | 文件 | 标签 | 作者 | 字节 | 上游更新时间 | 说明 |
+|---|---|---|---|---|---|---|
+| [CAD快速看图](Plugin/CADReader.lpx) | `CADReader.lpx` | - | @ios151 | `494` | - | CAD快速看图解锁会员 |
+| [Google区域搜索重定向](Plugin/Google-Redirect.lpx) | `Google-Redirect.lpx` | - | pangmf | `564` | - | 将Google各地区域名自动重定向至Google主站，并保留完整搜索参数 |
+| [极氪汽车签到](Plugin/zeekr.lpx) | `zeekr.lpx` | 签到, Cookie | pangmf | `1114` | - | 打开极氪app自动获取Token，收到通知即成功。 |
+| [今日水印相机](Plugin/XCameraAD.lpx) | `XCameraAD.lpx` | - | @ZenMoFiShi | `2351` | - | 今日水印专业版全局关广告开关。转自 TG@ZenMoFiShi |
+| [芒果TV会员](Plugin/mgtv.lpx) | `mgtv.lpx` | 会员 | pangmf | `551` | - | 解锁芒果TV会员 |
+| [芒果TV去广告](Plugin/MgtvAd.lpx) | `MgtvAd.lpx` | 去广告 | Yu9191 | `6557` | - | 详情看芒果TV「我的」页面最下面「去广告设置」 |
+| [PingMe&WeTalk抓取账号参数](Plugin/PingMe%26WeTalk.lpx) | `PingMe&WeTalk.lpx` | 签到, Cookie | pangmf | `1754` | - | 打开PingMe/WeTalk停留1秒后自动获取Token，收到通知即成功。 |
+| [扫描全能王](Plugin/CamScanner.lpx) | `CamScanner.lpx` | 会员 | pangmf | `582` | - | 解锁黄金会员 |
+| [腾讯视频净化](Plugin/TxVideoAD.lpx) | `TxVideoAD.lpx` | 广告拦截,腾讯视频 | @ZenMoFiShi | `2577` | - | 去除开屏广告、播放前贴/中插广告、底部多余 Tab、我的页顶部广告。转自 TG@ZenMoFiShi |
+| [微博助手功能增强](Plugin/WeiboEnhanced.lpx) | `WeiboEnhanced.lpx` | 广告拦截,微博 | ddgksf2013 | `2297` | - | 微博 / 微博国际版全面净化：信息流与热搜推广、开屏广告、评论区推荐、绿洲入口、关注推荐、菜单精简等。 |
+| [WPS每日签到](Plugin/wps.lpx) | `wps.lpx` | 签到, Cookie | pangmf | `1278` | - | WPS每日签到+福利中心(打卡/抽奖/会员试用申请/限量爆款领取)+小程序每日打卡(送积分与会员时长) |
 | [自用 · Cookie 获取合集](Plugin/Cookie.lpx) | `Cookie.lpx` | 签到, Cookie | pangmf | `4540` | - | 部分app签到脚本获取Cookie |
 | [自用 · 签到合集](Plugin/Checkin.lpx) | `Checkin.lpx` | 签到 | 整合版（脚本原作者：m20104600、怎么肥事、ZenMoFeiShi & yaowuliu） | `4097` | - | 三个签到脚本合成一个插件：极氪、PingMe、WeTalk 各一个开关。打开「统一通知」后各脚本不再单独弹通知，每天只发汇总（成功数 / 需重抓 / 失败 + 各自余额与奖励）。 |
 

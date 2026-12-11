@@ -224,27 +224,34 @@
    "fetch_ua": null,
    "script_subdir": null,
    "upstream_sha256": "c836689ef05834a7580c90bc831b8896c92ad7c04e376704ffd59047ae3b6aa3",
-   "local_sha256": "c6f37388a006c661acac182b8f33a1617198e717d4ee0bec20d6a18101fe02f4",
-   "bytes": 10469,
+   "local_sha256": "e9c186ac0b101cd1d666d42b268894240e64e61dd0644d01e185c32777a609b3",
+   "bytes": 13060,
    "fetched_at": "2026-12-11T05:12:53.945639+00:00",
    "scripts": [
+    "https://raw.githubusercontent.com/MaYIHEI/paperclip/refs/heads/main/app/amap/amap.js",
     "https://raw.githubusercontent.com/MaYIHEI/paperclip/refs/heads/main/app/baidunetdisk/baidunetdisk.js",
     "https://raw.githubusercontent.com/MaYIHEI/paperclip/refs/heads/main/app/camscanner/camscanner.cookie.js",
     "https://raw.githubusercontent.com/MaYIHEI/paperclip/refs/heads/main/app/cmcc/cmcc.js",
     "https://raw.githubusercontent.com/MaYIHEI/paperclip/refs/heads/main/app/dreame/dreame.js",
+    "https://raw.githubusercontent.com/MaYIHEI/paperclip/refs/heads/main/app/hellobike/hellobike.js",
     "https://raw.githubusercontent.com/MaYIHEI/paperclip/refs/heads/main/app/heybox/heybox.js",
+    "https://raw.githubusercontent.com/MaYIHEI/paperclip/refs/heads/main/app/ikang/ikang.js",
     "https://raw.githubusercontent.com/MaYIHEI/paperclip/refs/heads/main/app/laifen/laifen.js",
     "https://raw.githubusercontent.com/MaYIHEI/paperclip/refs/heads/main/app/lhtj/lhtj.js",
     "https://raw.githubusercontent.com/MaYIHEI/paperclip/refs/heads/main/app/linghu/linghu.js",
     "https://raw.githubusercontent.com/MaYIHEI/paperclip/refs/heads/main/app/mihoyo/mihoyo.cookie.js",
     "https://raw.githubusercontent.com/MaYIHEI/paperclip/refs/heads/main/app/milottery/milottery.js",
     "https://raw.githubusercontent.com/MaYIHEI/paperclip/refs/heads/main/app/mishop/mishop.cookie.js",
+    "https://raw.githubusercontent.com/MaYIHEI/paperclip/refs/heads/main/app/netease/netease.js",
     "https://raw.githubusercontent.com/MaYIHEI/paperclip/refs/heads/main/app/newmixc/newmixc.cookie.js",
     "https://raw.githubusercontent.com/MaYIHEI/paperclip/refs/heads/main/app/nodeseek/nodeseek.cookie.js",
     "https://raw.githubusercontent.com/MaYIHEI/paperclip/refs/heads/main/app/pan1/pan1.js",
     "https://raw.githubusercontent.com/MaYIHEI/paperclip/refs/heads/main/app/qqmusic/qqmusic.js",
+    "https://raw.githubusercontent.com/MaYIHEI/paperclip/refs/heads/main/app/sfexpress/sfexpress.js",
+    "https://raw.githubusercontent.com/MaYIHEI/paperclip/refs/heads/main/app/smzdm/smzdm.js",
     "https://raw.githubusercontent.com/MaYIHEI/paperclip/refs/heads/main/app/tenvideo/tenvideo.js",
     "https://raw.githubusercontent.com/MaYIHEI/paperclip/refs/heads/main/app/tingtingfm/tingtingfm.js",
+    "https://raw.githubusercontent.com/MaYIHEI/paperclip/refs/heads/main/app/unicom/unicom.js",
     "https://raw.githubusercontent.com/MaYIHEI/paperclip/refs/heads/main/app/wanda/wanda.cookie.js",
     "https://raw.githubusercontent.com/MaYIHEI/paperclip/refs/heads/main/app/weibotalk/weibotalk.cookie.js",
     "https://raw.githubusercontent.com/MaYIHEI/paperclip/refs/heads/main/app/wps/wps.cookie.js",
@@ -258,10 +265,18 @@
     "https://raw.githubusercontent.com/MaYIHEI/paperclip/refs/heads/main/miniprogram/miniso/miniso.js",
     "https://raw.githubusercontent.com/MaYIHEI/paperclip/refs/heads/main/miniprogram/ppmt/ppmt.js",
     "https://raw.githubusercontent.com/MaYIHEI/paperclip/refs/heads/main/miniprogram/tuhu/tuhu.js",
-    "https://raw.githubusercontent.com/MaYIHEI/paperclip/refs/heads/main/miniprogram/wedome/wedome.js"
+    "https://raw.githubusercontent.com/MaYIHEI/paperclip/refs/heads/main/miniprogram/wedome/wedome.js",
+    "https://raw.githubusercontent.com/MaYIHEI/paperclip/refs/heads/main/miniprogram/youzan/youzan.js"
    ],
    "notes": null,
    "script_records": [
+    {
+     "source_url": "https://raw.githubusercontent.com/MaYIHEI/paperclip/refs/heads/main/app/amap/amap.js",
+     "local_path": "QuantumultX/Rewrite/Scripts/MaYIHEI/amap.js",
+     "author": "MaYIHEI",
+     "sha256": "1f0c1bcd76d14c12ac66f00eee1f39c5ad7f4c9b2fa84d5260cc28cddeb993cc",
+     "bytes": 28568
+    },
     {
      "source_url": "https://raw.githubusercontent.com/MaYIHEI/paperclip/refs/heads/main/app/baidunetdisk/baidunetdisk.js",
      "local_path": "QuantumultX/Rewrite/Scripts/MaYIHEI/baidunetdisk.js",
@@ -291,11 +306,25 @@
      "bytes": 28219
     },
     {
+     "source_url": "https://raw.githubusercontent.com/MaYIHEI/paperclip/refs/heads/main/app/hellobike/hellobike.js",
+     "local_path": "QuantumultX/Rewrite/Scripts/MaYIHEI/hellobike.js",
+     "author": "MaYIHEI",
+     "sha256": "b38e1e4f018c77ce1225916681d7c6fb021ad3cbaaf4c6d6b9f6a391ee7608fc",
+     "bytes": 19053
+    },
+    {
      "source_url": "https://raw.githubusercontent.com/MaYIHEI/paperclip/refs/heads/main/app/heybox/heybox.js",
      "local_path": "QuantumultX/Rewrite/Scripts/MaYIHEI/heybox.js",
      "author": "MaYIHEI",
      "sha256": "a5b46033960336c188d52180b305ed54dd2f1a739d51bb2ebbb1a53b345bc4db",
      "bytes": 392581
+    },
+    {
+     "source_url": "https://raw.githubusercontent.com/MaYIHEI/paperclip/refs/heads/main/app/ikang/ikang.js",
+     "local_path": "QuantumultX/Rewrite/Scripts/MaYIHEI/ikang.js",
+     "author": "MaYIHEI",
+     "sha256": "8244cdb54bdf145e1e3dd5fc5e8e373245adc64219704646356fe1259cb49a57",
+     "bytes": 15743
     },
     {
      "source_url": "https://raw.githubusercontent.com/MaYIHEI/paperclip/refs/heads/main/app/laifen/laifen.js",
@@ -340,6 +369,13 @@
      "bytes": 5301
     },
     {
+     "source_url": "https://raw.githubusercontent.com/MaYIHEI/paperclip/refs/heads/main/app/netease/netease.js",
+     "local_path": "QuantumultX/Rewrite/Scripts/MaYIHEI/netease.js",
+     "author": "MaYIHEI",
+     "sha256": "dcf21e9e8bfb6b68ff2682c59c1a859d3217a61da195a56ff270c1e280e4cd48",
+     "bytes": 33529
+    },
+    {
      "source_url": "https://raw.githubusercontent.com/MaYIHEI/paperclip/refs/heads/main/app/newmixc/newmixc.cookie.js",
      "local_path": "QuantumultX/Rewrite/Scripts/MaYIHEI/newmixc.cookie.js",
      "author": "MaYIHEI",
@@ -368,6 +404,20 @@
      "bytes": 80161
     },
     {
+     "source_url": "https://raw.githubusercontent.com/MaYIHEI/paperclip/refs/heads/main/app/sfexpress/sfexpress.js",
+     "local_path": "QuantumultX/Rewrite/Scripts/MaYIHEI/sfexpress.js",
+     "author": "MaYIHEI",
+     "sha256": "ca0a38e332c8415717bfc32a89d40fa3672df3c965c6826fbb868db0620d0576",
+     "bytes": 28935
+    },
+    {
+     "source_url": "https://raw.githubusercontent.com/MaYIHEI/paperclip/refs/heads/main/app/smzdm/smzdm.js",
+     "local_path": "QuantumultX/Rewrite/Scripts/MaYIHEI/smzdm.js",
+     "author": "MaYIHEI",
+     "sha256": "0cd4863e677afa165f51ce337578e0aa5e0d368db355345035bb985ad09a57b0",
+     "bytes": 22555
+    },
+    {
      "source_url": "https://raw.githubusercontent.com/MaYIHEI/paperclip/refs/heads/main/app/tenvideo/tenvideo.js",
      "local_path": "QuantumultX/Rewrite/Scripts/MaYIHEI/tenvideo.js",
      "author": "MaYIHEI",
@@ -380,6 +430,13 @@
      "author": "MaYIHEI",
      "sha256": "7d9ec79bc1be291b2d99a50e426410b44ab5e1dbd9db133dcb25321862de64db",
      "bytes": 16540
+    },
+    {
+     "source_url": "https://raw.githubusercontent.com/MaYIHEI/paperclip/refs/heads/main/app/unicom/unicom.js",
+     "local_path": "QuantumultX/Rewrite/Scripts/MaYIHEI/unicom.js",
+     "author": "MaYIHEI",
+     "sha256": "d9805cb88362dfe78ae492b626c91bfdc228e3f22c80be91dbe27144a40602d9",
+     "bytes": 30014
     },
     {
      "source_url": "https://raw.githubusercontent.com/MaYIHEI/paperclip/refs/heads/main/app/wanda/wanda.cookie.js",
@@ -478,6 +535,13 @@
      "author": "MaYIHEI",
      "sha256": "9f22eb7dd2d2895f7eeb12f14e8d9580d9007314079be27d4caab4bd1e7ff44b",
      "bytes": 26152
+    },
+    {
+     "source_url": "https://raw.githubusercontent.com/MaYIHEI/paperclip/refs/heads/main/miniprogram/youzan/youzan.js",
+     "local_path": "QuantumultX/Rewrite/Scripts/MaYIHEI/youzan.js",
+     "author": "MaYIHEI",
+     "sha256": "00ce23705d719135dc084b1f65e2f42ff9632882d97c0206bfa634e73e5834a8",
+     "bytes": 16357
     }
    ]
   },

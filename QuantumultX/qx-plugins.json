@@ -1,0 +1,2679 @@
+{
+ "description": "Quantumult X 重写插件清单（与 Egern modules 对齐 + QX 独有保留组）。手动同步：python3 QuantumultX/sync_qx.py（--check 只检查）；不启用自动同步。",
+ "updated_at": "2026-12-11T05:13:13.928766+00:00",
+ "plugins": [
+  {
+   "id": "almanac",
+   "name": "Almanac 岁时黄历",
+   "author": "pangmf",
+   "type": "removed",
+   "source_url": null,
+   "source_format": null,
+   "resolved_url": null,
+   "local_path": null,
+   "egern_module": true,
+   "enabled_in_conf": true,
+   "conf_section": null,
+   "conf_tag": null,
+   "update_interval": 2592000,
+   "fetch_ua": null,
+   "script_subdir": null,
+   "upstream_sha256": null,
+   "local_sha256": null,
+   "bytes": null,
+   "fetched_at": null,
+   "scripts": [],
+   "notes": "Egern 小组件，QX 不支持去除",
+   "script_records": []
+  },
+  {
+   "id": "oil-widget",
+   "name": "Oil_Widget 油价",
+   "author": "pangmf",
+   "type": "removed",
+   "source_url": null,
+   "source_format": null,
+   "resolved_url": null,
+   "local_path": null,
+   "egern_module": true,
+   "enabled_in_conf": true,
+   "conf_section": null,
+   "conf_tag": null,
+   "update_interval": 2592000,
+   "fetch_ua": null,
+   "script_subdir": null,
+   "upstream_sha256": null,
+   "local_sha256": null,
+   "bytes": null,
+   "fetched_at": null,
+   "scripts": [],
+   "notes": "Egern 小组件，QX 不支持去除",
+   "script_records": []
+  },
+  {
+   "id": "cookie",
+   "name": "Cookie 合集",
+   "author": "pangmf",
+   "type": "manual",
+   "source_url": "https://raw.githubusercontent.com/pangmf/Rules/master/Loon/Plugin/Cookie.lpx",
+   "source_format": "conf",
+   "resolved_url": "https://raw.githubusercontent.com/pangmf/Rules/master/Loon/Plugin/Cookie.lpx",
+   "local_path": "QuantumultX/Rewrite/Cookie.conf",
+   "egern_module": true,
+   "enabled_in_conf": false,
+   "conf_section": "rewrite_remote",
+   "conf_tag": "Cookie合集@pangmf",
+   "update_interval": 2592000,
+   "fetch_ua": null,
+   "script_subdir": null,
+   "upstream_sha256": "0471f43d7247ded40361e4f8e3d9354b68cce7f22ac8f226d80502102637a141",
+   "local_sha256": "815ee023bff738b982dc9e7f613e526c940eb6949a979fdf0ecdba88f20b4aee",
+   "bytes": 3976,
+   "fetched_at": "2026-12-11T05:12:49.667736+00:00",
+   "scripts": [
+    "https://raw.githubusercontent.com/MaYIHEI/paperclip/refs/heads/main/app/camscanner/camscanner.cookie.js",
+    "https://raw.githubusercontent.com/MaYIHEI/paperclip/refs/heads/main/app/dreame/dreame.js",
+    "https://raw.githubusercontent.com/MaYIHEI/paperclip/refs/heads/main/app/milottery/milottery.js",
+    "https://raw.githubusercontent.com/MaYIHEI/paperclip/refs/heads/main/app/mishop/mishop.cookie.js",
+    "https://raw.githubusercontent.com/MaYIHEI/paperclip/refs/heads/main/app/qqmusic/qqmusic.js",
+    "https://raw.githubusercontent.com/MaYIHEI/paperclip/refs/heads/main/app/wps/wps.cookie.js",
+    "https://raw.githubusercontent.com/ZenmoFeiShi/Qx/refs/heads/main/PingMe.js",
+    "https://raw.githubusercontent.com/ZenmoFeiShi/Qx/refs/heads/main/WeTalk.js",
+    "https://raw.githubusercontent.com/m20104600/zeekr-checkin/main/dist/zeekr.js"
+   ],
+   "notes": null,
+   "script_records": [
+    {
+     "source_url": "https://raw.githubusercontent.com/MaYIHEI/paperclip/refs/heads/main/app/camscanner/camscanner.cookie.js",
+     "local_path": "QuantumultX/Rewrite/Scripts/MaYIHEI/camscanner.cookie.js",
+     "author": "MaYIHEI",
+     "sha256": "76db980fdf5315b5a4af9def23c1347e6c2116831bbcd19d0730f2d3671e18bc",
+     "bytes": 3778
+    },
+    {
+     "source_url": "https://raw.githubusercontent.com/MaYIHEI/paperclip/refs/heads/main/app/dreame/dreame.js",
+     "local_path": "QuantumultX/Rewrite/Scripts/MaYIHEI/dreame.js",
+     "author": "MaYIHEI",
+     "sha256": "9fc216f3077e71d6ff5567293b4714751c0360dd3e494e3e19a1fe1097260d43",
+     "bytes": 28219
+    },
+    {
+     "source_url": "https://raw.githubusercontent.com/MaYIHEI/paperclip/refs/heads/main/app/milottery/milottery.js",
+     "local_path": "QuantumultX/Rewrite/Scripts/MaYIHEI/milottery.js",
+     "author": "MaYIHEI",
+     "sha256": "dfe53b19e3091df17b9e213f74eaf36e3d456b2a4187f58cbdce7c5f2c4e7ea1",
+     "bytes": 25635
+    },
+    {
+     "source_url": "https://raw.githubusercontent.com/MaYIHEI/paperclip/refs/heads/main/app/mishop/mishop.cookie.js",
+     "local_path": "QuantumultX/Rewrite/Scripts/MaYIHEI/mishop.cookie.js",
+     "author": "MaYIHEI",
+     "sha256": "f58fbdbac4afba87e8ae443bf60403be1216455a29742680721b4c22319ac1fa",
+     "bytes": 5301
+    },
+    {
+     "source_url": "https://raw.githubusercontent.com/MaYIHEI/paperclip/refs/heads/main/app/qqmusic/qqmusic.js",
+     "local_path": "QuantumultX/Rewrite/Scripts/MaYIHEI/qqmusic.js",
+     "author": "MaYIHEI",
+     "sha256": "d2d0c248fb1987a108c7358a7de3a09b7e41b3a18ca7e1aef4f49fc64f8207ec",
+     "bytes": 80161
+    },
+    {
+     "source_url": "https://raw.githubusercontent.com/MaYIHEI/paperclip/refs/heads/main/app/wps/wps.cookie.js",
+     "local_path": "QuantumultX/Rewrite/Scripts/MaYIHEI/wps.cookie.js",
+     "author": "MaYIHEI",
+     "sha256": "e51fcc7088848dc49dce3fa1ebcbf4f4d464dd391ecedc3b39c88611c48b54b5",
+     "bytes": 4765
+    },
+    {
+     "source_url": "https://raw.githubusercontent.com/ZenmoFeiShi/Qx/refs/heads/main/PingMe.js",
+     "local_path": "QuantumultX/Rewrite/Scripts/ZenmoFeiShi/PingMe.js",
+     "author": "ZenmoFeiShi",
+     "sha256": "bedeeb0af02ca926844b10506945437d08697b3ebc2772d7d991c42a187cdcb8",
+     "bytes": 18263
+    },
+    {
+     "source_url": "https://raw.githubusercontent.com/ZenmoFeiShi/Qx/refs/heads/main/WeTalk.js",
+     "local_path": "QuantumultX/Rewrite/Scripts/ZenmoFeiShi/WeTalk.js",
+     "author": "ZenmoFeiShi",
+     "sha256": "68361ab1428311f1b88ad5b37b8e0fa76dfd61a77328c837da4450b4f5042d16",
+     "bytes": 17660
+    },
+    {
+     "source_url": "https://raw.githubusercontent.com/m20104600/zeekr-checkin/main/dist/zeekr.js",
+     "local_path": "QuantumultX/Rewrite/Scripts/m20104600/zeekr.js",
+     "author": "m20104600",
+     "sha256": "7f001f19af4dd2ef3cb0df1fc3511d2cc5197516a262f8977b6adff5743f16de",
+     "bytes": 76130
+    }
+   ]
+  },
+  {
+   "id": "checkin",
+   "name": "Checkin 合集",
+   "author": "pangmf",
+   "type": "task",
+   "source_url": "https://raw.githubusercontent.com/pangmf/Rules/master/Loon/Plugin/Checkin.lpx",
+   "source_format": "txt",
+   "resolved_url": "https://raw.githubusercontent.com/pangmf/Rules/master/Loon/Plugin/Checkin.lpx",
+   "local_path": null,
+   "egern_module": true,
+   "enabled_in_conf": false,
+   "conf_section": "task_local",
+   "conf_tag": null,
+   "update_interval": 2592000,
+   "fetch_ua": null,
+   "script_subdir": null,
+   "upstream_sha256": "b91e85e151538c65b3448d86da14b897d6d9aec450f45efb1216e8616f244676",
+   "local_sha256": null,
+   "bytes": null,
+   "fetched_at": "2026-12-11T05:12:53.921371+00:00",
+   "scripts": [
+    "https://raw.githubusercontent.com/pangmf/Rules/master/Loon/Script/pingme.js",
+    "https://raw.githubusercontent.com/pangmf/Rules/master/Loon/Script/wetalk.js",
+    "https://raw.githubusercontent.com/pangmf/Rules/master/Loon/Script/zeekr.js",
+    "https://raw.githubusercontent.com/pangmf/Rules/refs/heads/master/Loon/Script/summary.js"
+   ],
+   "notes": "拆 task_local",
+   "task_lines": [
+    "[task_local]",
+    "30 11 * * * https://raw.githubusercontent.com/pangmf/Rules/master/QuantumultX/Rewrite/Scripts/pangmf/summary.js#zeekr=true&pingme=true&wetalk=true, tag=签到汇总, img-url=https://raw.githubusercontent.com/sooyaaabo/IconLibrary/main/App/Notifyman.png, enabled=false",
+    "0 21 * * * https://raw.githubusercontent.com/pangmf/Rules/master/QuantumultX/Rewrite/Scripts/pangmf/summary.js#zeekr=true&pingme=true&wetalk=true, tag=签到汇总·晚间, img-url=https://raw.githubusercontent.com/sooyaaabo/IconLibrary/main/App/Notifyman.png, enabled=false",
+    "40 10,20 * * * https://raw.githubusercontent.com/pangmf/Rules/master/QuantumultX/Rewrite/Scripts/pangmf/zeekr.js#merge=true, tag=极氪签到, img-url=https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/43/a2/ab/43a2ab42-0f91-3ecc-dee7-90d54bf26b1f/ZeekrAppIcon-0-0-1x_U007emarketing-0-11-0-85-220.png/512x512bb.png, enabled=false",
+    "30 8,20 * * * https://raw.githubusercontent.com/pangmf/Rules/master/QuantumultX/Rewrite/Scripts/pangmf/pingme.js#merge=true, tag=PingMe签到, img-url=https://raw.githubusercontent.com/fmz200/wool_scripts/main/icons/apps/PingMe.png, enabled=false",
+    "20 8,20 * * * https://raw.githubusercontent.com/pangmf/Rules/master/QuantumultX/Rewrite/Scripts/pangmf/wetalk.js#merge=true, tag=WeTalk签到, img-url=https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/45/e6/49/45e64994-7147-60c8-6e7a-9c35f15afd20/AppIcon-WeTalk-1x_U007emarketing-0-5-0-sRGB-85-220-0.png/512x512bb.png, enabled=false"
+   ],
+   "script_records": [
+    {
+     "source_url": "https://raw.githubusercontent.com/pangmf/Rules/master/Loon/Script/pingme.js",
+     "local_path": "QuantumultX/Rewrite/Scripts/pangmf/pingme.js",
+     "author": "pangmf",
+     "sha256": "05fff0be1a506ea2b5ff0801442e5453bc44f4907ed2917ee7fed5c9ab5ce7aa",
+     "bytes": 26229
+    },
+    {
+     "source_url": "https://raw.githubusercontent.com/pangmf/Rules/master/Loon/Script/wetalk.js",
+     "local_path": "QuantumultX/Rewrite/Scripts/pangmf/wetalk.js",
+     "author": "pangmf",
+     "sha256": "a2b0f87ee486f388f6d4a7808eb80c2d892df60f336f55a76f6b07686589f821",
+     "bytes": 35310
+    },
+    {
+     "source_url": "https://raw.githubusercontent.com/pangmf/Rules/master/Loon/Script/zeekr.js",
+     "local_path": "QuantumultX/Rewrite/Scripts/pangmf/zeekr.js",
+     "author": "pangmf",
+     "sha256": "03ef04ce905120465105bd62fe07d61a0d004e5d88a6c3b92b2df1b4efb7662f",
+     "bytes": 61215
+    },
+    {
+     "source_url": "https://raw.githubusercontent.com/pangmf/Rules/refs/heads/master/Loon/Script/summary.js",
+     "local_path": "QuantumultX/Rewrite/Scripts/pangmf/summary.js",
+     "author": "pangmf",
+     "sha256": "d8b6ad9a14a82543338baafdbd1619f796061e6239200fa2e17e9bd23507f108",
+     "bytes": 3846
+    }
+   ]
+  },
+  {
+   "id": "paperclip-cookie",
+   "name": "paperclip-cookie",
+   "author": "MaYIHEI",
+   "type": "manual",
+   "source_url": "https://raw.githubusercontent.com/MaYIHEI/paperclip/main/loon/paperclip-cookie/paperclip-cookie.lpx",
+   "source_format": "conf",
+   "resolved_url": "https://raw.githubusercontent.com/MaYIHEI/paperclip/main/loon/paperclip-cookie/paperclip-cookie.lpx",
+   "local_path": "QuantumultX/Rewrite/paperclip-cookie.conf",
+   "egern_module": true,
+   "enabled_in_conf": false,
+   "conf_section": "rewrite_remote",
+   "conf_tag": "paperclip-cookie@MaYIHEI",
+   "update_interval": 2592000,
+   "fetch_ua": null,
+   "script_subdir": null,
+   "upstream_sha256": "c836689ef05834a7580c90bc831b8896c92ad7c04e376704ffd59047ae3b6aa3",
+   "local_sha256": "c6f37388a006c661acac182b8f33a1617198e717d4ee0bec20d6a18101fe02f4",
+   "bytes": 10469,
+   "fetched_at": "2026-12-11T05:12:53.945639+00:00",
+   "scripts": [
+    "https://raw.githubusercontent.com/MaYIHEI/paperclip/refs/heads/main/app/baidunetdisk/baidunetdisk.js",
+    "https://raw.githubusercontent.com/MaYIHEI/paperclip/refs/heads/main/app/camscanner/camscanner.cookie.js",
+    "https://raw.githubusercontent.com/MaYIHEI/paperclip/refs/heads/main/app/cmcc/cmcc.js",
+    "https://raw.githubusercontent.com/MaYIHEI/paperclip/refs/heads/main/app/dreame/dreame.js",
+    "https://raw.githubusercontent.com/MaYIHEI/paperclip/refs/heads/main/app/heybox/heybox.js",
+    "https://raw.githubusercontent.com/MaYIHEI/paperclip/refs/heads/main/app/laifen/laifen.js",
+    "https://raw.githubusercontent.com/MaYIHEI/paperclip/refs/heads/main/app/lhtj/lhtj.js",
+    "https://raw.githubusercontent.com/MaYIHEI/paperclip/refs/heads/main/app/linghu/linghu.js",
+    "https://raw.githubusercontent.com/MaYIHEI/paperclip/refs/heads/main/app/mihoyo/mihoyo.cookie.js",
+    "https://raw.githubusercontent.com/MaYIHEI/paperclip/refs/heads/main/app/milottery/milottery.js",
+    "https://raw.githubusercontent.com/MaYIHEI/paperclip/refs/heads/main/app/mishop/mishop.cookie.js",
+    "https://raw.githubusercontent.com/MaYIHEI/paperclip/refs/heads/main/app/newmixc/newmixc.cookie.js",
+    "https://raw.githubusercontent.com/MaYIHEI/paperclip/refs/heads/main/app/nodeseek/nodeseek.cookie.js",
+    "https://raw.githubusercontent.com/MaYIHEI/paperclip/refs/heads/main/app/pan1/pan1.js",
+    "https://raw.githubusercontent.com/MaYIHEI/paperclip/refs/heads/main/app/qqmusic/qqmusic.js",
+    "https://raw.githubusercontent.com/MaYIHEI/paperclip/refs/heads/main/app/tenvideo/tenvideo.js",
+    "https://raw.githubusercontent.com/MaYIHEI/paperclip/refs/heads/main/app/tingtingfm/tingtingfm.js",
+    "https://raw.githubusercontent.com/MaYIHEI/paperclip/refs/heads/main/app/wanda/wanda.cookie.js",
+    "https://raw.githubusercontent.com/MaYIHEI/paperclip/refs/heads/main/app/weibotalk/weibotalk.cookie.js",
+    "https://raw.githubusercontent.com/MaYIHEI/paperclip/refs/heads/main/app/wps/wps.cookie.js",
+    "https://raw.githubusercontent.com/MaYIHEI/paperclip/refs/heads/main/app/youpin/youpin.js",
+    "https://raw.githubusercontent.com/MaYIHEI/paperclip/refs/heads/main/miniprogram/bhg/bhg.js",
+    "https://raw.githubusercontent.com/MaYIHEI/paperclip/refs/heads/main/miniprogram/haidilao/haidilao.js",
+    "https://raw.githubusercontent.com/MaYIHEI/paperclip/refs/heads/main/miniprogram/huisheng/huisheng.cookie.js",
+    "https://raw.githubusercontent.com/MaYIHEI/paperclip/refs/heads/main/miniprogram/lhtj/lhtj.js",
+    "https://raw.githubusercontent.com/MaYIHEI/paperclip/refs/heads/main/miniprogram/linli/linli.js",
+    "https://raw.githubusercontent.com/MaYIHEI/paperclip/refs/heads/main/miniprogram/longde/longde.js",
+    "https://raw.githubusercontent.com/MaYIHEI/paperclip/refs/heads/main/miniprogram/miniso/miniso.js",
+    "https://raw.githubusercontent.com/MaYIHEI/paperclip/refs/heads/main/miniprogram/ppmt/ppmt.js",
+    "https://raw.githubusercontent.com/MaYIHEI/paperclip/refs/heads/main/miniprogram/tuhu/tuhu.js",
+    "https://raw.githubusercontent.com/MaYIHEI/paperclip/refs/heads/main/miniprogram/wedome/wedome.js"
+   ],
+   "notes": null,
+   "script_records": [
+    {
+     "source_url": "https://raw.githubusercontent.com/MaYIHEI/paperclip/refs/heads/main/app/baidunetdisk/baidunetdisk.js",
+     "local_path": "QuantumultX/Rewrite/Scripts/MaYIHEI/baidunetdisk.js",
+     "author": "MaYIHEI",
+     "sha256": "82646c692929c5ee5197443cd94faadcaa7c68077b5addd2b26975051028caee",
+     "bytes": 18897
+    },
+    {
+     "source_url": "https://raw.githubusercontent.com/MaYIHEI/paperclip/refs/heads/main/app/camscanner/camscanner.cookie.js",
+     "local_path": "QuantumultX/Rewrite/Scripts/MaYIHEI/camscanner.cookie.js",
+     "author": "MaYIHEI",
+     "sha256": "76db980fdf5315b5a4af9def23c1347e6c2116831bbcd19d0730f2d3671e18bc",
+     "bytes": 3778
+    },
+    {
+     "source_url": "https://raw.githubusercontent.com/MaYIHEI/paperclip/refs/heads/main/app/cmcc/cmcc.js",
+     "local_path": "QuantumultX/Rewrite/Scripts/MaYIHEI/cmcc.js",
+     "author": "MaYIHEI",
+     "sha256": "aeb78684c9e9e7ddd46e01272be3bdd9fed966fe83b1bf25bd9874be4ee9e020",
+     "bytes": 499380
+    },
+    {
+     "source_url": "https://raw.githubusercontent.com/MaYIHEI/paperclip/refs/heads/main/app/dreame/dreame.js",
+     "local_path": "QuantumultX/Rewrite/Scripts/MaYIHEI/dreame.js",
+     "author": "MaYIHEI",
+     "sha256": "9fc216f3077e71d6ff5567293b4714751c0360dd3e494e3e19a1fe1097260d43",
+     "bytes": 28219
+    },
+    {
+     "source_url": "https://raw.githubusercontent.com/MaYIHEI/paperclip/refs/heads/main/app/heybox/heybox.js",
+     "local_path": "QuantumultX/Rewrite/Scripts/MaYIHEI/heybox.js",
+     "author": "MaYIHEI",
+     "sha256": "a5b46033960336c188d52180b305ed54dd2f1a739d51bb2ebbb1a53b345bc4db",
+     "bytes": 392581
+    },
+    {
+     "source_url": "https://raw.githubusercontent.com/MaYIHEI/paperclip/refs/heads/main/app/laifen/laifen.js",
+     "local_path": "QuantumultX/Rewrite/Scripts/MaYIHEI/laifen.js",
+     "author": "MaYIHEI",
+     "sha256": "3da3f4fd5375244722f19895631cbd76e07af69154bd501e7b766d1460c48df3",
+     "bytes": 16216
+    },
+    {
+     "source_url": "https://raw.githubusercontent.com/MaYIHEI/paperclip/refs/heads/main/app/lhtj/lhtj.js",
+     "local_path": "QuantumultX/Rewrite/Scripts/MaYIHEI/lhtj.js",
+     "author": "MaYIHEI",
+     "sha256": "3fbeb001f6f1a2b4d93fc519562f9137d045ea2ff4a5ad68e8237d07b6f33ba1",
+     "bytes": 31997
+    },
+    {
+     "source_url": "https://raw.githubusercontent.com/MaYIHEI/paperclip/refs/heads/main/app/linghu/linghu.js",
+     "local_path": "QuantumultX/Rewrite/Scripts/MaYIHEI/linghu.js",
+     "author": "MaYIHEI",
+     "sha256": "e1c69f30e3144d1070b74dbca3819cc0448690d97eebd416f9877e6f7def2753",
+     "bytes": 27794
+    },
+    {
+     "source_url": "https://raw.githubusercontent.com/MaYIHEI/paperclip/refs/heads/main/app/mihoyo/mihoyo.cookie.js",
+     "local_path": "QuantumultX/Rewrite/Scripts/MaYIHEI/mihoyo.cookie.js",
+     "author": "MaYIHEI",
+     "sha256": "22b8156594368baf4749246d137fde6048e304d398620b764284ec5c6ad7470b",
+     "bytes": 6267
+    },
+    {
+     "source_url": "https://raw.githubusercontent.com/MaYIHEI/paperclip/refs/heads/main/app/milottery/milottery.js",
+     "local_path": "QuantumultX/Rewrite/Scripts/MaYIHEI/milottery.js",
+     "author": "MaYIHEI",
+     "sha256": "dfe53b19e3091df17b9e213f74eaf36e3d456b2a4187f58cbdce7c5f2c4e7ea1",
+     "bytes": 25635
+    },
+    {
+     "source_url": "https://raw.githubusercontent.com/MaYIHEI/paperclip/refs/heads/main/app/mishop/mishop.cookie.js",
+     "local_path": "QuantumultX/Rewrite/Scripts/MaYIHEI/mishop.cookie.js",
+     "author": "MaYIHEI",
+     "sha256": "f58fbdbac4afba87e8ae443bf60403be1216455a29742680721b4c22319ac1fa",
+     "bytes": 5301
+    },
+    {
+     "source_url": "https://raw.githubusercontent.com/MaYIHEI/paperclip/refs/heads/main/app/newmixc/newmixc.cookie.js",
+     "local_path": "QuantumultX/Rewrite/Scripts/MaYIHEI/newmixc.cookie.js",
+     "author": "MaYIHEI",
+     "sha256": "40e62aefec20f06e906f466677307f8b802c81aaf51ccc8866f4d39a4151a787",
+     "bytes": 4690
+    },
+    {
+     "source_url": "https://raw.githubusercontent.com/MaYIHEI/paperclip/refs/heads/main/app/nodeseek/nodeseek.cookie.js",
+     "local_path": "QuantumultX/Rewrite/Scripts/MaYIHEI/nodeseek.cookie.js",
+     "author": "MaYIHEI",
+     "sha256": "072a8094b00fd953b77868fd7be2551f81ff34e270b4f6ce291ac41c1f61e1ef",
+     "bytes": 2466
+    },
+    {
+     "source_url": "https://raw.githubusercontent.com/MaYIHEI/paperclip/refs/heads/main/app/pan1/pan1.js",
+     "local_path": "QuantumultX/Rewrite/Scripts/MaYIHEI/pan1.js",
+     "author": "MaYIHEI",
+     "sha256": "e320341c255428689b3ccd8fb2b33eacabf14449ae3dbb4c6e02c88cc7015335",
+     "bytes": 16047
+    },
+    {
+     "source_url": "https://raw.githubusercontent.com/MaYIHEI/paperclip/refs/heads/main/app/qqmusic/qqmusic.js",
+     "local_path": "QuantumultX/Rewrite/Scripts/MaYIHEI/qqmusic.js",
+     "author": "MaYIHEI",
+     "sha256": "d2d0c248fb1987a108c7358a7de3a09b7e41b3a18ca7e1aef4f49fc64f8207ec",
+     "bytes": 80161
+    },
+    {
+     "source_url": "https://raw.githubusercontent.com/MaYIHEI/paperclip/refs/heads/main/app/tenvideo/tenvideo.js",
+     "local_path": "QuantumultX/Rewrite/Scripts/MaYIHEI/tenvideo.js",
+     "author": "MaYIHEI",
+     "sha256": "ff4366f5e64ebb0d5f36412ddd510f50ecb405859b0973e13498c0a35dc516a5",
+     "bytes": 25300
+    },
+    {
+     "source_url": "https://raw.githubusercontent.com/MaYIHEI/paperclip/refs/heads/main/app/tingtingfm/tingtingfm.js",
+     "local_path": "QuantumultX/Rewrite/Scripts/MaYIHEI/tingtingfm.js",
+     "author": "MaYIHEI",
+     "sha256": "7d9ec79bc1be291b2d99a50e426410b44ab5e1dbd9db133dcb25321862de64db",
+     "bytes": 16540
+    },
+    {
+     "source_url": "https://raw.githubusercontent.com/MaYIHEI/paperclip/refs/heads/main/app/wanda/wanda.cookie.js",
+     "local_path": "QuantumultX/Rewrite/Scripts/MaYIHEI/wanda.cookie.js",
+     "author": "MaYIHEI",
+     "sha256": "41029f7df6fe8f5ed4a7139f7fb201b128fce3af5810bfb96390e80b1b5860a2",
+     "bytes": 3604
+    },
+    {
+     "source_url": "https://raw.githubusercontent.com/MaYIHEI/paperclip/refs/heads/main/app/weibotalk/weibotalk.cookie.js",
+     "local_path": "QuantumultX/Rewrite/Scripts/MaYIHEI/weibotalk.cookie.js",
+     "author": "MaYIHEI",
+     "sha256": "cb4e01175daaf00459963f8d6c9d14db9f28ea8cf59628438f6d9e43a8ddb6d7",
+     "bytes": 5100
+    },
+    {
+     "source_url": "https://raw.githubusercontent.com/MaYIHEI/paperclip/refs/heads/main/app/wps/wps.cookie.js",
+     "local_path": "QuantumultX/Rewrite/Scripts/MaYIHEI/wps.cookie.js",
+     "author": "MaYIHEI",
+     "sha256": "e51fcc7088848dc49dce3fa1ebcbf4f4d464dd391ecedc3b39c88611c48b54b5",
+     "bytes": 4765
+    },
+    {
+     "source_url": "https://raw.githubusercontent.com/MaYIHEI/paperclip/refs/heads/main/app/youpin/youpin.js",
+     "local_path": "QuantumultX/Rewrite/Scripts/MaYIHEI/youpin.js",
+     "author": "MaYIHEI",
+     "sha256": "8f91f08ff7a7a5c334e55c362bbd0f8cb8ccd0ec31067339aef5c0cee4978374",
+     "bytes": 18422
+    },
+    {
+     "source_url": "https://raw.githubusercontent.com/MaYIHEI/paperclip/refs/heads/main/miniprogram/bhg/bhg.js",
+     "local_path": "QuantumultX/Rewrite/Scripts/MaYIHEI/bhg.js",
+     "author": "MaYIHEI",
+     "sha256": "eaedfa44312381a15aabfcf96627a1e6571746df596ad1bde9682b041e62577c",
+     "bytes": 32209
+    },
+    {
+     "source_url": "https://raw.githubusercontent.com/MaYIHEI/paperclip/refs/heads/main/miniprogram/haidilao/haidilao.js",
+     "local_path": "QuantumultX/Rewrite/Scripts/MaYIHEI/haidilao.js",
+     "author": "MaYIHEI",
+     "sha256": "d31535c20df54fe8008dc7b2d8a13a8465ae363a4a2480419cca74969f38d2a6",
+     "bytes": 29715
+    },
+    {
+     "source_url": "https://raw.githubusercontent.com/MaYIHEI/paperclip/refs/heads/main/miniprogram/huisheng/huisheng.cookie.js",
+     "local_path": "QuantumultX/Rewrite/Scripts/MaYIHEI/huisheng.cookie.js",
+     "author": "MaYIHEI",
+     "sha256": "484f91bbb4347b13bee6e0ad13089aa34d53c56a1869417537958e7a53bdbb6a",
+     "bytes": 4427
+    },
+    {
+     "source_url": "https://raw.githubusercontent.com/MaYIHEI/paperclip/refs/heads/main/miniprogram/lhtj/lhtj.js",
+     "local_path": "QuantumultX/Rewrite/Scripts/MaYIHEI/lhtj/lhtj.js",
+     "author": "MaYIHEI",
+     "sha256": "1c218e9afadd3d0c8257b23fdb3771bdaa5861012da41fe2b1d2320d12f1f635",
+     "bytes": 23642
+    },
+    {
+     "source_url": "https://raw.githubusercontent.com/MaYIHEI/paperclip/refs/heads/main/miniprogram/linli/linli.js",
+     "local_path": "QuantumultX/Rewrite/Scripts/MaYIHEI/linli.js",
+     "author": "MaYIHEI",
+     "sha256": "563030926744eec3f3d9a27bddcb6e4e18e734ab3283039e2903d3fc14e58c44",
+     "bytes": 24399
+    },
+    {
+     "source_url": "https://raw.githubusercontent.com/MaYIHEI/paperclip/refs/heads/main/miniprogram/longde/longde.js",
+     "local_path": "QuantumultX/Rewrite/Scripts/MaYIHEI/longde.js",
+     "author": "MaYIHEI",
+     "sha256": "7c5ac1199f816416aa932184f72dde5364189599b87f991cde9f33379e5dcf14",
+     "bytes": 29088
+    },
+    {
+     "source_url": "https://raw.githubusercontent.com/MaYIHEI/paperclip/refs/heads/main/miniprogram/miniso/miniso.js",
+     "local_path": "QuantumultX/Rewrite/Scripts/MaYIHEI/miniso.js",
+     "author": "MaYIHEI",
+     "sha256": "c59fce9b27f99b10c50c193e2b0106a71971de7c8e2e7a5dbeb24c1de777f2bb",
+     "bytes": 37945
+    },
+    {
+     "source_url": "https://raw.githubusercontent.com/MaYIHEI/paperclip/refs/heads/main/miniprogram/ppmt/ppmt.js",
+     "local_path": "QuantumultX/Rewrite/Scripts/MaYIHEI/ppmt.js",
+     "author": "MaYIHEI",
+     "sha256": "24ee2391772665cb7f0aec505d7582028b738e8dc917a2631f247c4a71761278",
+     "bytes": 33669
+    },
+    {
+     "source_url": "https://raw.githubusercontent.com/MaYIHEI/paperclip/refs/heads/main/miniprogram/tuhu/tuhu.js",
+     "local_path": "QuantumultX/Rewrite/Scripts/MaYIHEI/tuhu.js",
+     "author": "MaYIHEI",
+     "sha256": "f3062e10ffe92e13702b0cc0079360353b80d4fcfe228b7d7f3f3e180074f3f2",
+     "bytes": 30700
+    },
+    {
+     "source_url": "https://raw.githubusercontent.com/MaYIHEI/paperclip/refs/heads/main/miniprogram/wedome/wedome.js",
+     "local_path": "QuantumultX/Rewrite/Scripts/MaYIHEI/wedome.js",
+     "author": "MaYIHEI",
+     "sha256": "9f22eb7dd2d2895f7eeb12f14e8d9580d9007314079be27d4caab4bd1e7ff44b",
+     "bytes": 26152
+    }
+   ]
+  },
+  {
+   "id": "paperclip-checkin",
+   "name": "paperclip-checkin",
+   "author": "MaYIHEI",
+   "type": "gallery",
+   "source_url": "https://raw.githubusercontent.com/MaYIHEI/paperclip/main/qx/paperclip-checkin/paperclip-checkin.json",
+   "source_format": "json",
+   "resolved_url": "https://raw.githubusercontent.com/MaYIHEI/paperclip/main/qx/paperclip-checkin/paperclip-checkin.json",
+   "local_path": "QuantumultX/Rewrite/paperclip-checkin.json",
+   "egern_module": true,
+   "enabled_in_conf": false,
+   "conf_section": "task_local",
+   "conf_tag": "paperclip-checkin@MaYIHEI",
+   "update_interval": 2592000,
+   "fetch_ua": null,
+   "script_subdir": null,
+   "upstream_sha256": "814eab5dd1a7c90ae0bcd42cf2e6cc26b0b7702667a38a67f6a438d1656ae196",
+   "local_sha256": "254dd3e8a17c7dc493bb322256ab567f672da1f5fdabb89ae466f626b2822f4c",
+   "bytes": 11184,
+   "fetched_at": "2026-12-11T05:13:05.414307+00:00",
+   "scripts": [
+    "https://raw.githubusercontent.com/MaYIHEI/paperclip/refs/heads/main/app/agentrouter/agentrouter.js",
+    "https://raw.githubusercontent.com/MaYIHEI/paperclip/refs/heads/main/app/amap/amap.js",
+    "https://raw.githubusercontent.com/MaYIHEI/paperclip/refs/heads/main/app/baidunetdisk/baidunetdisk.js",
+    "https://raw.githubusercontent.com/MaYIHEI/paperclip/refs/heads/main/app/camscanner/camscanner.js",
+    "https://raw.githubusercontent.com/MaYIHEI/paperclip/refs/heads/main/app/cmcc/cmcc.js",
+    "https://raw.githubusercontent.com/MaYIHEI/paperclip/refs/heads/main/app/dreame/dreame.js",
+    "https://raw.githubusercontent.com/MaYIHEI/paperclip/refs/heads/main/app/hellobike/hellobike.js",
+    "https://raw.githubusercontent.com/MaYIHEI/paperclip/refs/heads/main/app/heybox/heybox.js",
+    "https://raw.githubusercontent.com/MaYIHEI/paperclip/refs/heads/main/app/ikang/ikang.js",
+    "https://raw.githubusercontent.com/MaYIHEI/paperclip/refs/heads/main/app/laifen/laifen.js",
+    "https://raw.githubusercontent.com/MaYIHEI/paperclip/refs/heads/main/app/lhtj/lhtj.js",
+    "https://raw.githubusercontent.com/MaYIHEI/paperclip/refs/heads/main/app/linghu/linghu.js",
+    "https://raw.githubusercontent.com/MaYIHEI/paperclip/refs/heads/main/app/mihoyo/mihoyo.js",
+    "https://raw.githubusercontent.com/MaYIHEI/paperclip/refs/heads/main/app/milottery/milottery.js",
+    "https://raw.githubusercontent.com/MaYIHEI/paperclip/refs/heads/main/app/mishop/mishop.js",
+    "https://raw.githubusercontent.com/MaYIHEI/paperclip/refs/heads/main/app/netease/netease.js",
+    "https://raw.githubusercontent.com/MaYIHEI/paperclip/refs/heads/main/app/newmixc/newmixc.js",
+    "https://raw.githubusercontent.com/MaYIHEI/paperclip/refs/heads/main/app/nodeseek/nodeseek.js",
+    "https://raw.githubusercontent.com/MaYIHEI/paperclip/refs/heads/main/app/pan1/pan1.js",
+    "https://raw.githubusercontent.com/MaYIHEI/paperclip/refs/heads/main/app/qqmusic/qqmusic.js",
+    "https://raw.githubusercontent.com/MaYIHEI/paperclip/refs/heads/main/app/sfexpress/sfexpress.js",
+    "https://raw.githubusercontent.com/MaYIHEI/paperclip/refs/heads/main/app/sgcc/sgcc.js",
+    "https://raw.githubusercontent.com/MaYIHEI/paperclip/refs/heads/main/app/smzdm/smzdm.js",
+    "https://raw.githubusercontent.com/MaYIHEI/paperclip/refs/heads/main/app/tenvideo/tenvideo.js",
+    "https://raw.githubusercontent.com/MaYIHEI/paperclip/refs/heads/main/app/tingtingfm/tingtingfm.js",
+    "https://raw.githubusercontent.com/MaYIHEI/paperclip/refs/heads/main/app/unicom/unicom.js",
+    "https://raw.githubusercontent.com/MaYIHEI/paperclip/refs/heads/main/app/wanda/wanda.js",
+    "https://raw.githubusercontent.com/MaYIHEI/paperclip/refs/heads/main/app/weibotalk/weibotalk.js",
+    "https://raw.githubusercontent.com/MaYIHEI/paperclip/refs/heads/main/app/wps/wps.js",
+    "https://raw.githubusercontent.com/MaYIHEI/paperclip/refs/heads/main/app/youpin/youpin.js",
+    "https://raw.githubusercontent.com/MaYIHEI/paperclip/refs/heads/main/miniprogram/bhg/bhg.js",
+    "https://raw.githubusercontent.com/MaYIHEI/paperclip/refs/heads/main/miniprogram/haidilao/haidilao.js",
+    "https://raw.githubusercontent.com/MaYIHEI/paperclip/refs/heads/main/miniprogram/huisheng/huisheng.js",
+    "https://raw.githubusercontent.com/MaYIHEI/paperclip/refs/heads/main/miniprogram/lhtj/lhtj.js",
+    "https://raw.githubusercontent.com/MaYIHEI/paperclip/refs/heads/main/miniprogram/linli/linli.js",
+    "https://raw.githubusercontent.com/MaYIHEI/paperclip/refs/heads/main/miniprogram/longde/longde.js",
+    "https://raw.githubusercontent.com/MaYIHEI/paperclip/refs/heads/main/miniprogram/miniso/miniso.js",
+    "https://raw.githubusercontent.com/MaYIHEI/paperclip/refs/heads/main/miniprogram/ppmt/ppmt.js",
+    "https://raw.githubusercontent.com/MaYIHEI/paperclip/refs/heads/main/miniprogram/tuhu/tuhu.js",
+    "https://raw.githubusercontent.com/MaYIHEI/paperclip/refs/heads/main/miniprogram/wedome/wedome.js",
+    "https://raw.githubusercontent.com/MaYIHEI/paperclip/refs/heads/main/miniprogram/youzan/youzan.js"
+   ],
+   "notes": null,
+   "script_records": [
+    {
+     "source_url": "https://raw.githubusercontent.com/MaYIHEI/paperclip/refs/heads/main/app/agentrouter/agentrouter.js",
+     "local_path": "QuantumultX/Rewrite/Scripts/MaYIHEI/agentrouter.js",
+     "author": "MaYIHEI",
+     "sha256": "bca413bd00f30ae6ee65b91eb697552d8908cb2eff0d62d2bf60cf5e9c2e127b",
+     "bytes": 20977
+    },
+    {
+     "source_url": "https://raw.githubusercontent.com/MaYIHEI/paperclip/refs/heads/main/app/amap/amap.js",
+     "local_path": "QuantumultX/Rewrite/Scripts/MaYIHEI/amap.js",
+     "author": "MaYIHEI",
+     "sha256": "1f0c1bcd76d14c12ac66f00eee1f39c5ad7f4c9b2fa84d5260cc28cddeb993cc",
+     "bytes": 28568
+    },
+    {
+     "source_url": "https://raw.githubusercontent.com/MaYIHEI/paperclip/refs/heads/main/app/baidunetdisk/baidunetdisk.js",
+     "local_path": "QuantumultX/Rewrite/Scripts/MaYIHEI/baidunetdisk.js",
+     "author": "MaYIHEI",
+     "sha256": "82646c692929c5ee5197443cd94faadcaa7c68077b5addd2b26975051028caee",
+     "bytes": 18897
+    },
+    {
+     "source_url": "https://raw.githubusercontent.com/MaYIHEI/paperclip/refs/heads/main/app/camscanner/camscanner.js",
+     "local_path": "QuantumultX/Rewrite/Scripts/MaYIHEI/camscanner.js",
+     "author": "MaYIHEI",
+     "sha256": "ed06ba009aec511fb4e38fe457727d15246bb4acf7ab36ba1f84f477f7bce5b7",
+     "bytes": 23268
+    },
+    {
+     "source_url": "https://raw.githubusercontent.com/MaYIHEI/paperclip/refs/heads/main/app/cmcc/cmcc.js",
+     "local_path": "QuantumultX/Rewrite/Scripts/MaYIHEI/cmcc.js",
+     "author": "MaYIHEI",
+     "sha256": "aeb78684c9e9e7ddd46e01272be3bdd9fed966fe83b1bf25bd9874be4ee9e020",
+     "bytes": 499380
+    },
+    {
+     "source_url": "https://raw.githubusercontent.com/MaYIHEI/paperclip/refs/heads/main/app/dreame/dreame.js",
+     "local_path": "QuantumultX/Rewrite/Scripts/MaYIHEI/dreame.js",
+     "author": "MaYIHEI",
+     "sha256": "9fc216f3077e71d6ff5567293b4714751c0360dd3e494e3e19a1fe1097260d43",
+     "bytes": 28219
+    },
+    {
+     "source_url": "https://raw.githubusercontent.com/MaYIHEI/paperclip/refs/heads/main/app/hellobike/hellobike.js",
+     "local_path": "QuantumultX/Rewrite/Scripts/MaYIHEI/hellobike.js",
+     "author": "MaYIHEI",
+     "sha256": "b38e1e4f018c77ce1225916681d7c6fb021ad3cbaaf4c6d6b9f6a391ee7608fc",
+     "bytes": 19053
+    },
+    {
+     "source_url": "https://raw.githubusercontent.com/MaYIHEI/paperclip/refs/heads/main/app/heybox/heybox.js",
+     "local_path": "QuantumultX/Rewrite/Scripts/MaYIHEI/heybox.js",
+     "author": "MaYIHEI",
+     "sha256": "a5b46033960336c188d52180b305ed54dd2f1a739d51bb2ebbb1a53b345bc4db",
+     "bytes": 392581
+    },
+    {
+     "source_url": "https://raw.githubusercontent.com/MaYIHEI/paperclip/refs/heads/main/app/ikang/ikang.js",
+     "local_path": "QuantumultX/Rewrite/Scripts/MaYIHEI/ikang.js",
+     "author": "MaYIHEI",
+     "sha256": "8244cdb54bdf145e1e3dd5fc5e8e373245adc64219704646356fe1259cb49a57",
+     "bytes": 15743
+    },
+    {
+     "source_url": "https://raw.githubusercontent.com/MaYIHEI/paperclip/refs/heads/main/app/laifen/laifen.js",
+     "local_path": "QuantumultX/Rewrite/Scripts/MaYIHEI/laifen.js",
+     "author": "MaYIHEI",
+     "sha256": "3da3f4fd5375244722f19895631cbd76e07af69154bd501e7b766d1460c48df3",
+     "bytes": 16216
+    },
+    {
+     "source_url": "https://raw.githubusercontent.com/MaYIHEI/paperclip/refs/heads/main/app/lhtj/lhtj.js",
+     "local_path": "QuantumultX/Rewrite/Scripts/MaYIHEI/lhtj.js",
+     "author": "MaYIHEI",
+     "sha256": "3fbeb001f6f1a2b4d93fc519562f9137d045ea2ff4a5ad68e8237d07b6f33ba1",
+     "bytes": 31997
+    },
+    {
+     "source_url": "https://raw.githubusercontent.com/MaYIHEI/paperclip/refs/heads/main/app/linghu/linghu.js",
+     "local_path": "QuantumultX/Rewrite/Scripts/MaYIHEI/linghu.js",
+     "author": "MaYIHEI",
+     "sha256": "e1c69f30e3144d1070b74dbca3819cc0448690d97eebd416f9877e6f7def2753",
+     "bytes": 27794
+    },
+    {
+     "source_url": "https://raw.githubusercontent.com/MaYIHEI/paperclip/refs/heads/main/app/mihoyo/mihoyo.js",
+     "local_path": "QuantumultX/Rewrite/Scripts/MaYIHEI/mihoyo.js",
+     "author": "MaYIHEI",
+     "sha256": "5137be92c3aae81d69dc42be2c644922101084606378bf7054741d1fddd113e5",
+     "bytes": 19799
+    },
+    {
+     "source_url": "https://raw.githubusercontent.com/MaYIHEI/paperclip/refs/heads/main/app/milottery/milottery.js",
+     "local_path": "QuantumultX/Rewrite/Scripts/MaYIHEI/milottery.js",
+     "author": "MaYIHEI",
+     "sha256": "dfe53b19e3091df17b9e213f74eaf36e3d456b2a4187f58cbdce7c5f2c4e7ea1",
+     "bytes": 25635
+    },
+    {
+     "source_url": "https://raw.githubusercontent.com/MaYIHEI/paperclip/refs/heads/main/app/mishop/mishop.js",
+     "local_path": "QuantumultX/Rewrite/Scripts/MaYIHEI/mishop.js",
+     "author": "MaYIHEI",
+     "sha256": "96192d4aace501684e31d7dab2ba6b1c3a3158b38b6448b5db6d05932a99a59d",
+     "bytes": 14898
+    },
+    {
+     "source_url": "https://raw.githubusercontent.com/MaYIHEI/paperclip/refs/heads/main/app/netease/netease.js",
+     "local_path": "QuantumultX/Rewrite/Scripts/MaYIHEI/netease.js",
+     "author": "MaYIHEI",
+     "sha256": "dcf21e9e8bfb6b68ff2682c59c1a859d3217a61da195a56ff270c1e280e4cd48",
+     "bytes": 33529
+    },
+    {
+     "source_url": "https://raw.githubusercontent.com/MaYIHEI/paperclip/refs/heads/main/app/newmixc/newmixc.js",
+     "local_path": "QuantumultX/Rewrite/Scripts/MaYIHEI/newmixc.js",
+     "author": "MaYIHEI",
+     "sha256": "02655176b1270be0cd80c9e970c9230a16561d46d806c296a70eb74a2601a1d2",
+     "bytes": 28454
+    },
+    {
+     "source_url": "https://raw.githubusercontent.com/MaYIHEI/paperclip/refs/heads/main/app/nodeseek/nodeseek.js",
+     "local_path": "QuantumultX/Rewrite/Scripts/MaYIHEI/nodeseek.js",
+     "author": "MaYIHEI",
+     "sha256": "dc67c9a0ed20a8a763e49a52474fc18593a8150357ed3506fd9eaf932300ced5",
+     "bytes": 11708
+    },
+    {
+     "source_url": "https://raw.githubusercontent.com/MaYIHEI/paperclip/refs/heads/main/app/pan1/pan1.js",
+     "local_path": "QuantumultX/Rewrite/Scripts/MaYIHEI/pan1.js",
+     "author": "MaYIHEI",
+     "sha256": "e320341c255428689b3ccd8fb2b33eacabf14449ae3dbb4c6e02c88cc7015335",
+     "bytes": 16047
+    },
+    {
+     "source_url": "https://raw.githubusercontent.com/MaYIHEI/paperclip/refs/heads/main/app/qqmusic/qqmusic.js",
+     "local_path": "QuantumultX/Rewrite/Scripts/MaYIHEI/qqmusic.js",
+     "author": "MaYIHEI",
+     "sha256": "d2d0c248fb1987a108c7358a7de3a09b7e41b3a18ca7e1aef4f49fc64f8207ec",
+     "bytes": 80161
+    },
+    {
+     "source_url": "https://raw.githubusercontent.com/MaYIHEI/paperclip/refs/heads/main/app/sfexpress/sfexpress.js",
+     "local_path": "QuantumultX/Rewrite/Scripts/MaYIHEI/sfexpress.js",
+     "author": "MaYIHEI",
+     "sha256": "ca0a38e332c8415717bfc32a89d40fa3672df3c965c6826fbb868db0620d0576",
+     "bytes": 28935
+    },
+    {
+     "source_url": "https://raw.githubusercontent.com/MaYIHEI/paperclip/refs/heads/main/app/sgcc/sgcc.js",
+     "local_path": "QuantumultX/Rewrite/Scripts/MaYIHEI/sgcc.js",
+     "author": "MaYIHEI",
+     "sha256": "060f6a87de65b309df39826581d413d27996c59c114b52957c4f17ed7fbd0f59",
+     "bytes": 61902
+    },
+    {
+     "source_url": "https://raw.githubusercontent.com/MaYIHEI/paperclip/refs/heads/main/app/smzdm/smzdm.js",
+     "local_path": "QuantumultX/Rewrite/Scripts/MaYIHEI/smzdm.js",
+     "author": "MaYIHEI",
+     "sha256": "0cd4863e677afa165f51ce337578e0aa5e0d368db355345035bb985ad09a57b0",
+     "bytes": 22555
+    },
+    {
+     "source_url": "https://raw.githubusercontent.com/MaYIHEI/paperclip/refs/heads/main/app/tenvideo/tenvideo.js",
+     "local_path": "QuantumultX/Rewrite/Scripts/MaYIHEI/tenvideo.js",
+     "author": "MaYIHEI",
+     "sha256": "ff4366f5e64ebb0d5f36412ddd510f50ecb405859b0973e13498c0a35dc516a5",
+     "bytes": 25300
+    },
+    {
+     "source_url": "https://raw.githubusercontent.com/MaYIHEI/paperclip/refs/heads/main/app/tingtingfm/tingtingfm.js",
+     "local_path": "QuantumultX/Rewrite/Scripts/MaYIHEI/tingtingfm.js",
+     "author": "MaYIHEI",
+     "sha256": "7d9ec79bc1be291b2d99a50e426410b44ab5e1dbd9db133dcb25321862de64db",
+     "bytes": 16540
+    },
+    {
+     "source_url": "https://raw.githubusercontent.com/MaYIHEI/paperclip/refs/heads/main/app/unicom/unicom.js",
+     "local_path": "QuantumultX/Rewrite/Scripts/MaYIHEI/unicom.js",
+     "author": "MaYIHEI",
+     "sha256": "d9805cb88362dfe78ae492b626c91bfdc228e3f22c80be91dbe27144a40602d9",
+     "bytes": 30014
+    },
+    {
+     "source_url": "https://raw.githubusercontent.com/MaYIHEI/paperclip/refs/heads/main/app/wanda/wanda.js",
+     "local_path": "QuantumultX/Rewrite/Scripts/MaYIHEI/wanda.js",
+     "author": "MaYIHEI",
+     "sha256": "0d3ae745d4751c7b53a9f7abcdaaaeeec74f09b05745af68b0d677e9913ecaa0",
+     "bytes": 172918
+    },
+    {
+     "source_url": "https://raw.githubusercontent.com/MaYIHEI/paperclip/refs/heads/main/app/weibotalk/weibotalk.js",
+     "local_path": "QuantumultX/Rewrite/Scripts/MaYIHEI/weibotalk.js",
+     "author": "MaYIHEI",
+     "sha256": "c68ff1f1f1e69d6fd203065ba8c89eb89b8a938569e9e4b68cdda9e2f198b7ff",
+     "bytes": 20879
+    },
+    {
+     "source_url": "https://raw.githubusercontent.com/MaYIHEI/paperclip/refs/heads/main/app/wps/wps.js",
+     "local_path": "QuantumultX/Rewrite/Scripts/MaYIHEI/wps.js",
+     "author": "MaYIHEI",
+     "sha256": "c446f1592b2ccc32ca67376ad5b310e04986e2231cf3645e2462523716963a87",
+     "bytes": 62724
+    },
+    {
+     "source_url": "https://raw.githubusercontent.com/MaYIHEI/paperclip/refs/heads/main/app/youpin/youpin.js",
+     "local_path": "QuantumultX/Rewrite/Scripts/MaYIHEI/youpin.js",
+     "author": "MaYIHEI",
+     "sha256": "8f91f08ff7a7a5c334e55c362bbd0f8cb8ccd0ec31067339aef5c0cee4978374",
+     "bytes": 18422
+    },
+    {
+     "source_url": "https://raw.githubusercontent.com/MaYIHEI/paperclip/refs/heads/main/miniprogram/bhg/bhg.js",
+     "local_path": "QuantumultX/Rewrite/Scripts/MaYIHEI/bhg.js",
+     "author": "MaYIHEI",
+     "sha256": "eaedfa44312381a15aabfcf96627a1e6571746df596ad1bde9682b041e62577c",
+     "bytes": 32209
+    },
+    {
+     "source_url": "https://raw.githubusercontent.com/MaYIHEI/paperclip/refs/heads/main/miniprogram/haidilao/haidilao.js",
+     "local_path": "QuantumultX/Rewrite/Scripts/MaYIHEI/haidilao.js",
+     "author": "MaYIHEI",
+     "sha256": "d31535c20df54fe8008dc7b2d8a13a8465ae363a4a2480419cca74969f38d2a6",
+     "bytes": 29715
+    },
+    {
+     "source_url": "https://raw.githubusercontent.com/MaYIHEI/paperclip/refs/heads/main/miniprogram/huisheng/huisheng.js",
+     "local_path": "QuantumultX/Rewrite/Scripts/MaYIHEI/huisheng.js",
+     "author": "MaYIHEI",
+     "sha256": "0e767d8d17b256a02bc815e878174cf1e8b1e93e99bddcdf910c85eacebdf59e",
+     "bytes": 381066
+    },
+    {
+     "source_url": "https://raw.githubusercontent.com/MaYIHEI/paperclip/refs/heads/main/miniprogram/lhtj/lhtj.js",
+     "local_path": "QuantumultX/Rewrite/Scripts/MaYIHEI/lhtj/lhtj.js",
+     "author": "MaYIHEI",
+     "sha256": "1c218e9afadd3d0c8257b23fdb3771bdaa5861012da41fe2b1d2320d12f1f635",
+     "bytes": 23642
+    },
+    {
+     "source_url": "https://raw.githubusercontent.com/MaYIHEI/paperclip/refs/heads/main/miniprogram/linli/linli.js",
+     "local_path": "QuantumultX/Rewrite/Scripts/MaYIHEI/linli.js",
+     "author": "MaYIHEI",
+     "sha256": "563030926744eec3f3d9a27bddcb6e4e18e734ab3283039e2903d3fc14e58c44",
+     "bytes": 24399
+    },
+    {
+     "source_url": "https://raw.githubusercontent.com/MaYIHEI/paperclip/refs/heads/main/miniprogram/longde/longde.js",
+     "local_path": "QuantumultX/Rewrite/Scripts/MaYIHEI/longde.js",
+     "author": "MaYIHEI",
+     "sha256": "7c5ac1199f816416aa932184f72dde5364189599b87f991cde9f33379e5dcf14",
+     "bytes": 29088
+    },
+    {
+     "source_url": "https://raw.githubusercontent.com/MaYIHEI/paperclip/refs/heads/main/miniprogram/miniso/miniso.js",
+     "local_path": "QuantumultX/Rewrite/Scripts/MaYIHEI/miniso.js",
+     "author": "MaYIHEI",
+     "sha256": "c59fce9b27f99b10c50c193e2b0106a71971de7c8e2e7a5dbeb24c1de777f2bb",
+     "bytes": 37945
+    },
+    {
+     "source_url": "https://raw.githubusercontent.com/MaYIHEI/paperclip/refs/heads/main/miniprogram/ppmt/ppmt.js",
+     "local_path": "QuantumultX/Rewrite/Scripts/MaYIHEI/ppmt.js",
+     "author": "MaYIHEI",
+     "sha256": "24ee2391772665cb7f0aec505d7582028b738e8dc917a2631f247c4a71761278",
+     "bytes": 33669
+    },
+    {
+     "source_url": "https://raw.githubusercontent.com/MaYIHEI/paperclip/refs/heads/main/miniprogram/tuhu/tuhu.js",
+     "local_path": "QuantumultX/Rewrite/Scripts/MaYIHEI/tuhu.js",
+     "author": "MaYIHEI",
+     "sha256": "f3062e10ffe92e13702b0cc0079360353b80d4fcfe228b7d7f3f3e180074f3f2",
+     "bytes": 30700
+    },
+    {
+     "source_url": "https://raw.githubusercontent.com/MaYIHEI/paperclip/refs/heads/main/miniprogram/wedome/wedome.js",
+     "local_path": "QuantumultX/Rewrite/Scripts/MaYIHEI/wedome.js",
+     "author": "MaYIHEI",
+     "sha256": "9f22eb7dd2d2895f7eeb12f14e8d9580d9007314079be27d4caab4bd1e7ff44b",
+     "bytes": 26152
+    },
+    {
+     "source_url": "https://raw.githubusercontent.com/MaYIHEI/paperclip/refs/heads/main/miniprogram/youzan/youzan.js",
+     "local_path": "QuantumultX/Rewrite/Scripts/MaYIHEI/youzan.js",
+     "author": "MaYIHEI",
+     "sha256": "00ce23705d719135dc084b1f65e2f42ff9632882d97c0206bfa634e73e5834a8",
+     "bytes": 16357
+    }
+   ]
+  },
+  {
+   "id": "google-redirect",
+   "name": "Google-Redirect",
+   "author": "pangmf",
+   "type": "manual",
+   "source_url": "https://raw.githubusercontent.com/pangmf/Rules/master/Loon/Plugin/Google-Redirect.lpx",
+   "source_format": "conf",
+   "resolved_url": "https://raw.githubusercontent.com/pangmf/Rules/master/Loon/Plugin/Google-Redirect.lpx",
+   "local_path": "QuantumultX/Rewrite/Google-Redirect.conf",
+   "egern_module": true,
+   "enabled_in_conf": true,
+   "conf_section": "rewrite_remote",
+   "conf_tag": "Google重定向@pangmf",
+   "update_interval": 2592000,
+   "fetch_ua": null,
+   "script_subdir": null,
+   "upstream_sha256": "b9fc90bba153dd42922d666831cf9de002005784a8b58a3a9c33efe571863486",
+   "local_sha256": "043f4b3a3ac5c5402759e9ed605d3f62e12a0f6a7c32f02bbb2cfa5943997328",
+   "bytes": 1232,
+   "fetched_at": "2026-12-11T05:13:13.928495+00:00",
+   "scripts": [],
+   "notes": null,
+   "script_records": []
+  },
+  {
+   "id": "weatherkit",
+   "name": "iRingo WeatherKit",
+   "author": "NSRingo",
+   "type": "native",
+   "source_url": "https://github.com/NSRingo/WeatherKit/releases/latest/download/iRingo.WeatherKit.snippet",
+   "source_format": "snippet",
+   "resolved_url": "https://github.com/NSRingo/WeatherKit/releases/latest/download/iRingo.WeatherKit.snippet",
+   "local_path": "QuantumultX/Rewrite/iRingo.WeatherKit.conf",
+   "egern_module": true,
+   "enabled_in_conf": true,
+   "conf_section": "rewrite_remote",
+   "conf_tag": "WeatherKit@NSRingo",
+   "update_interval": 2592000,
+   "fetch_ua": null,
+   "script_subdir": "NSRingo/WeatherKit",
+   "upstream_sha256": "9a153d575761dda3b25116c751085ec56ad9c312991892cc6d18de58bae89256",
+   "local_sha256": "f3eb3787a98d041aa2f22288633b14890f8dcd39663d6bac098b0a976713eac8",
+   "bytes": 2238,
+   "fetched_at": "2026-12-11T05:13:13.928766+00:00",
+   "scripts": [
+    "https://github.com/NSRingo/WeatherKit/releases/download/v3.3.2/request.bundle.js",
+    "https://github.com/NSRingo/WeatherKit/releases/download/v3.3.2/response.bundle.js"
+   ],
+   "notes": null,
+   "script_records": [
+    {
+     "source_url": "https://github.com/NSRingo/WeatherKit/releases/download/v3.3.2/request.bundle.js",
+     "local_path": "QuantumultX/Rewrite/Scripts/NSRingo/WeatherKit/request.bundle.js",
+     "author": "NSRingo",
+     "sha256": "2cee3efd26374dc501d829fedfe5f0157b895c177338d394498220f2697c5462",
+     "bytes": 180168
+    },
+    {
+     "source_url": "https://github.com/NSRingo/WeatherKit/releases/download/v3.3.2/response.bundle.js",
+     "local_path": "QuantumultX/Rewrite/Scripts/NSRingo/WeatherKit/response.bundle.js",
+     "author": "NSRingo",
+     "sha256": "495fa3a3f6f80f5d9cf2e7cc97a059d56638ed68a24047c1cea266745e8b8bec",
+     "bytes": 286491
+    }
+   ]
+  },
+  {
+   "id": "itunes",
+   "name": "iTunes",
+   "author": "chxm1023",
+   "type": "extracted",
+   "source_url": "https://raw.githubusercontent.com/chxm1023/Script_X/main/Collections.conf",
+   "source_format": "conf",
+   "resolved_url": "https://raw.githubusercontent.com/chxm1023/Script_X/main/Collections.conf",
+   "local_path": "QuantumultX/Rewrite/iTunes.conf",
+   "egern_module": true,
+   "enabled_in_conf": true,
+   "conf_section": "rewrite_remote",
+   "conf_tag": "iTunes@chxm1023",
+   "update_interval": 2592000,
+   "fetch_ua": null,
+   "script_subdir": null,
+   "upstream_sha256": "e44e392d97acdc2e0ff868c91f53b5a9d649396ba726e9fff69ba815908d74b6",
+   "local_sha256": "632736607867c58fffcab0f36dac7a3fbafb263eb46c8d778b1dffa8ff442361",
+   "bytes": 346,
+   "fetched_at": "2026-12-11T05:13:18.266586+00:00",
+   "scripts": [
+    "https://raw.githubusercontent.com/chxm1023/Rewrite/main/iTunes.js"
+   ],
+   "notes": null,
+   "extract": {
+    "start": "buy.itunes",
+    "end": "^$",
+    "header": "#!name=iTunes\n#!desc=iTunes系列解锁（提取自 chxm1023 App解锁合集 Collections.conf）\n#!author=@chxm1023\n",
+    "footer": "hostname = buy.itunes.apple.com"
+   },
+   "script_records": [
+    {
+     "source_url": "https://raw.githubusercontent.com/chxm1023/Rewrite/main/iTunes.js",
+     "local_path": "QuantumultX/Rewrite/Scripts/chxm1023/iTunes.js",
+     "author": "chxm1023",
+     "sha256": "c5e8f695304c5fd14f1cfe28a8c2424c83c538a767cb7510fa129f0f76def1cd",
+     "bytes": 46427
+    }
+   ]
+  },
+  {
+   "id": "revenuecat",
+   "name": "RevenueCat",
+   "author": "chxm1023",
+   "type": "extracted",
+   "source_url": "https://raw.githubusercontent.com/chxm1023/Script_X/main/Collections.conf",
+   "source_format": "conf",
+   "resolved_url": "https://raw.githubusercontent.com/chxm1023/Script_X/main/Collections.conf",
+   "local_path": "QuantumultX/Rewrite/RevenueCat.conf",
+   "egern_module": true,
+   "enabled_in_conf": true,
+   "conf_section": "rewrite_remote",
+   "conf_tag": "RevenueCat@chxm1023",
+   "update_interval": 2592000,
+   "fetch_ua": null,
+   "script_subdir": null,
+   "upstream_sha256": "e44e392d97acdc2e0ff868c91f53b5a9d649396ba726e9fff69ba815908d74b6",
+   "local_sha256": "42e94e02d79db113fb7f28ce4a27c366d299895ff4e84f32d6274a4111b0610a",
+   "bytes": 636,
+   "fetched_at": "2026-12-11T05:13:18.703970+00:00",
+   "scripts": [
+    "https://raw.githubusercontent.com/chxm1023/Rewrite/main/Reheji.js"
+   ],
+   "notes": null,
+   "extract": {
+    "start": "api.revenuecat",
+    "end": "^$",
+    "header": "#!name=RevenueCat\n#!desc=RevenueCat系列解锁（提取自 chxm1023 App解锁合集 Collections.conf）\n#!author=@chxm1023\n",
+    "footer": "hostname = api.revenuecat.com, api.rc-backup.com"
+   },
+   "script_records": [
+    {
+     "source_url": "https://raw.githubusercontent.com/chxm1023/Rewrite/main/Reheji.js",
+     "local_path": "QuantumultX/Rewrite/Scripts/chxm1023/Reheji.js",
+     "author": "chxm1023",
+     "sha256": "7c0c074d486533faa6abb918a2fd1c32248bcb1135f881e82040cf3f89a74f8c",
+     "bytes": 84182
+    }
+   ]
+  },
+  {
+   "id": "spotify",
+   "name": "Spotify_CN",
+   "author": "app2smile",
+   "type": "same",
+   "source_url": "https://raw.githubusercontent.com/app2smile/rules/master/module/spotify.conf",
+   "source_format": "conf",
+   "resolved_url": "https://raw.githubusercontent.com/app2smile/rules/master/module/spotify.conf",
+   "local_path": "QuantumultX/Rewrite/Spotify.conf",
+   "egern_module": true,
+   "enabled_in_conf": true,
+   "conf_section": "rewrite_remote",
+   "conf_tag": "Spotify@app2smile",
+   "update_interval": 2592000,
+   "fetch_ua": null,
+   "script_subdir": null,
+   "upstream_sha256": "eec2c8e4004dd0b0b4753369a5bd108f02519e0597bdea64962ccc0d38cc612e",
+   "local_sha256": "b3c7cb0a3c268f092bf52edbb857088c7b334ab75c277d5a54c473e84f2e9be6",
+   "bytes": 1112,
+   "fetched_at": "2026-12-11T05:13:19.539439+00:00",
+   "scripts": [
+    "https://raw.githubusercontent.com/app2smile/rules/master/js/spotify-json.js",
+    "https://raw.githubusercontent.com/app2smile/rules/master/js/spotify-proto.js",
+    "https://raw.githubusercontent.com/app2smile/rules/master/js/spotify-qx-header.js"
+   ],
+   "notes": "同功能版，功能窄于 Loon 版",
+   "script_records": [
+    {
+     "source_url": "https://raw.githubusercontent.com/app2smile/rules/master/js/spotify-json.js",
+     "local_path": "QuantumultX/Rewrite/Scripts/app2smile/spotify-json.js",
+     "author": "app2smile",
+     "sha256": "41cf1074770cdef3948baa12ff4a8db9045d1cac888714c8b7e69909eb531bc9",
+     "bytes": 381
+    },
+    {
+     "source_url": "https://raw.githubusercontent.com/app2smile/rules/master/js/spotify-proto.js",
+     "local_path": "QuantumultX/Rewrite/Scripts/app2smile/spotify-proto.js",
+     "author": "app2smile",
+     "sha256": "2e6850e888d092905c766f0bbedc4b4afb9a712330970cc1265105d7fb4995d0",
+     "bytes": 71920
+    },
+    {
+     "source_url": "https://raw.githubusercontent.com/app2smile/rules/master/js/spotify-qx-header.js",
+     "local_path": "QuantumultX/Rewrite/Scripts/app2smile/spotify-qx-header.js",
+     "author": "app2smile",
+     "sha256": "77267bc9bdcc8a2bc8eb1e70fffaeee0fb0c097a076bc9040b6c430acf051f3c",
+     "bytes": 135
+    }
+   ]
+  },
+  {
+   "id": "camscanner",
+   "name": "CamScanner",
+   "author": "pangmf",
+   "type": "manual",
+   "source_url": "https://raw.githubusercontent.com/pangmf/Rules/master/Loon/Plugin/CamScanner.lpx",
+   "source_format": "conf",
+   "resolved_url": "https://raw.githubusercontent.com/pangmf/Rules/master/Loon/Plugin/CamScanner.lpx",
+   "local_path": "QuantumultX/Rewrite/CamScanner.conf",
+   "egern_module": true,
+   "enabled_in_conf": true,
+   "conf_section": "rewrite_remote",
+   "conf_tag": "扫描全能王VIP@pangmf",
+   "update_interval": 2592000,
+   "fetch_ua": null,
+   "script_subdir": null,
+   "upstream_sha256": "4439a7095badd0842662853744c8135d789237a3ac988bdaf1034e146ea6939f",
+   "local_sha256": "18ddd99d565b081a14d00d1ccba7905e8a0d23a29ac057cb01b991b4e5d92ae2",
+   "bytes": 1021,
+   "fetched_at": "2026-12-11T05:13:20.632636+00:00",
+   "scripts": [
+    "https://raw.githubusercontent.com/NobyDa/Script/master/Surge/JS/CamScanner.js"
+   ],
+   "notes": null,
+   "script_records": [
+    {
+     "source_url": "https://raw.githubusercontent.com/NobyDa/Script/master/Surge/JS/CamScanner.js",
+     "local_path": "QuantumultX/Rewrite/Scripts/NobyDa/CamScanner.js",
+     "author": "NobyDa",
+     "sha256": "95ecdbed477540cfd4eacd1f7f2f79eb8c4736912c64967c1dde40148bd1024a",
+     "bytes": 1054
+    }
+   ]
+  },
+  {
+   "id": "cadreader",
+   "name": "CADReader",
+   "author": "ios151",
+   "type": "extracted",
+   "source_url": "https://raw.githubusercontent.com/ios151/Rewrite/main/cad.js",
+   "source_format": "conf",
+   "resolved_url": "https://raw.githubusercontent.com/ios151/Rewrite/main/cad.js",
+   "local_path": "QuantumultX/Rewrite/CADReader.conf",
+   "egern_module": true,
+   "enabled_in_conf": true,
+   "conf_section": "rewrite_remote",
+   "conf_tag": "CADReader@ios151",
+   "update_interval": 2592000,
+   "fetch_ua": null,
+   "script_subdir": null,
+   "upstream_sha256": "01666028647f796b11acbdc2cf4484204b03cb22007087cb2cbac16f3ce5607f",
+   "local_sha256": "6fa9fd3c45d41ed449bc8f62f46f146d574f0caa2912797e2fe0d1279fee94d2",
+   "bytes": 361,
+   "fetched_at": "2026-12-11T05:13:21.004990+00:00",
+   "scripts": [
+    "https://raw.githubusercontent.com/ios151/Rewrite/refs/heads/main/cad.js"
+   ],
+   "notes": null,
+   "extract": {
+    "start": "rewrite_local",
+    "end": "mitm",
+    "header": "#!name=CAD快速看图\n#!author=@ios151\n"
+   },
+   "script_records": [
+    {
+     "source_url": "https://raw.githubusercontent.com/ios151/Rewrite/refs/heads/main/cad.js",
+     "local_path": "QuantumultX/Rewrite/Scripts/ios151/cad.js",
+     "author": "ios151",
+     "sha256": "01666028647f796b11acbdc2cf4484204b03cb22007087cb2cbac16f3ce5607f",
+     "bytes": 189317
+    }
+   ]
+  },
+  {
+   "id": "biliverse-enhanced",
+   "name": "Biliverse Enhanced",
+   "author": "Biliverse",
+   "type": "native",
+   "source_url": "https://github.com/Biliverse/Enhanced/releases/latest/download/Biliverse.Enhanced.snippet",
+   "source_format": "snippet",
+   "resolved_url": "https://github.com/Biliverse/Enhanced/releases/latest/download/Biliverse.Enhanced.snippet",
+   "local_path": "QuantumultX/Rewrite/Biliverse.Enhanced.conf",
+   "egern_module": true,
+   "enabled_in_conf": true,
+   "conf_section": "rewrite_remote",
+   "conf_tag": "Biliverse增强@Biliverse",
+   "update_interval": 2592000,
+   "fetch_ua": null,
+   "script_subdir": "Biliverse/Enhanced",
+   "upstream_sha256": "43eb6c73b7e89701475054dbf5f45bb4627b1b1fbaadf58be3d38ede9be0d63e",
+   "local_sha256": "22b57f6006a64f49b95acef1209c2bf658f0763094797843804be391acd55243",
+   "bytes": 3728,
+   "fetched_at": "2026-12-11T05:13:21.481940+00:00",
+   "scripts": [
+    "https://biliverse.github.io/settings/bridge.mjs",
+    "https://biliverse.github.io/settings/home.json",
+    "https://biliverse.github.io/settings/theme.css",
+    "https://github.com/Biliverse/Enhanced/releases/download/v0.6.4/Biliverse.Enhanced.PreferencePanes.json",
+    "https://github.com/Biliverse/Enhanced/releases/download/v0.6.4/request.bundle.js",
+    "https://github.com/Biliverse/Enhanced/releases/download/v0.6.4/response.bundle.js",
+    "https://github.com/NSNanoCat/PreferencePanes/releases/latest/download/api.js",
+    "https://github.com/NSNanoCat/PreferencePanes/releases/latest/download/home.html"
+   ],
+   "notes": null,
+   "script_records": [
+    {
+     "source_url": "https://biliverse.github.io/settings/bridge.mjs",
+     "local_path": "QuantumultX/Rewrite/Scripts/Biliverse/Enhanced/bridge.mjs",
+     "author": "Biliverse",
+     "sha256": "83134692a70806ae146ec4007038412c1b2ba07c5831becee9a0186edf2f3e01",
+     "bytes": 6715
+    },
+    {
+     "source_url": "https://biliverse.github.io/settings/home.json",
+     "local_path": "QuantumultX/Rewrite/Scripts/Biliverse/Enhanced/home.json",
+     "author": "Biliverse",
+     "sha256": "ebc6828c5c96e630f381b6bb63d533f08c16285ae4335b3eb2f0bd0e1d7b2ed8",
+     "bytes": 2077
+    },
+    {
+     "source_url": "https://biliverse.github.io/settings/theme.css",
+     "local_path": "QuantumultX/Rewrite/Scripts/Biliverse/Enhanced/theme.css",
+     "author": "Biliverse",
+     "sha256": "373b08e83a4727826a35df50ff889c95088783cc4a9d299f57c47d40be8a575f",
+     "bytes": 1584
+    },
+    {
+     "source_url": "https://github.com/Biliverse/Enhanced/releases/download/v0.6.4/Biliverse.Enhanced.PreferencePanes.json",
+     "local_path": "QuantumultX/Rewrite/Scripts/Biliverse/Enhanced/Biliverse.Enhanced.PreferencePanes.json",
+     "author": "Biliverse",
+     "sha256": "c2a52e91be335056009f1834157c1cda86537bffa2e28d329d6fdd40168f2bf5",
+     "bytes": 8158
+    },
+    {
+     "source_url": "https://github.com/Biliverse/Enhanced/releases/download/v0.6.4/request.bundle.js",
+     "local_path": "QuantumultX/Rewrite/Scripts/Biliverse/Enhanced/request.bundle.js",
+     "author": "Biliverse",
+     "sha256": "5b440fb492899ddbdc25846ad750af3cf8577b9bb1f497a0630ca32820b58ea4",
+     "bytes": 149812
+    },
+    {
+     "source_url": "https://github.com/Biliverse/Enhanced/releases/download/v0.6.4/response.bundle.js",
+     "local_path": "QuantumultX/Rewrite/Scripts/Biliverse/Enhanced/response.bundle.js",
+     "author": "Biliverse",
+     "sha256": "54cb339ebdaa3f1da03cb11e0baa0aaf4dd1464b561618a219001b80f4b61a29",
+     "bytes": 165562
+    },
+    {
+     "source_url": "https://github.com/NSNanoCat/PreferencePanes/releases/latest/download/api.js",
+     "local_path": "QuantumultX/Rewrite/Scripts/NSNanoCat/api.js",
+     "author": "NSNanoCat",
+     "sha256": "2892d3dbc2544207faf73a6f46f11b6247d6f0ac994a79a6159a993eb57db13e",
+     "bytes": 56479
+    },
+    {
+     "source_url": "https://github.com/NSNanoCat/PreferencePanes/releases/latest/download/home.html",
+     "local_path": "QuantumultX/Rewrite/Scripts/NSNanoCat/home.html",
+     "author": "NSNanoCat",
+     "sha256": "ded5d3650176881f3284379ea78f06d047c255ef0a23c4db9738cf891b91145d",
+     "bytes": 117536
+    }
+   ]
+  },
+  {
+   "id": "bilibili-adblock",
+   "name": "BiliBili ADBlock",
+   "author": "Biliverse",
+   "type": "native",
+   "source_url": "https://github.com/Biliverse/ADBlock/releases/latest/download/BiliBili.ADBlock.snippet",
+   "source_format": "snippet",
+   "resolved_url": "https://github.com/Biliverse/ADBlock/releases/latest/download/BiliBili.ADBlock.snippet",
+   "local_path": "QuantumultX/Rewrite/BiliBili.ADBlock.conf",
+   "egern_module": true,
+   "enabled_in_conf": true,
+   "conf_section": "rewrite_remote",
+   "conf_tag": "哔哩哔哩去广告@Biliverse",
+   "update_interval": 2592000,
+   "fetch_ua": null,
+   "script_subdir": "Biliverse/ADBlock",
+   "upstream_sha256": "0f3c76f7fbae9438942df186dfb142bb8f9d3ad6ac3a5fe17ed330de92b7ebe0",
+   "local_sha256": "f92d3d8fcc112cb7d1603055404fe7cbf5fb1c326e300b656575f541609bd961",
+   "bytes": 6601,
+   "fetched_at": "2026-12-11T05:13:30.013567+00:00",
+   "scripts": [
+    "https://github.com/Biliverse/ADBlock/releases/download/v0.7.5/BiliBili.ADBlock.boxjs.json",
+    "https://github.com/Biliverse/ADBlock/releases/download/v0.7.5/request.bundle.js",
+    "https://github.com/Biliverse/ADBlock/releases/download/v0.7.5/response.bundle.js",
+    "https://raw.githubusercontent.com/Biliverse/ADBlock/v0.7.5/src/assets/empty.grpc"
+   ],
+   "notes": null,
+   "script_records": [
+    {
+     "source_url": "https://github.com/Biliverse/ADBlock/releases/download/v0.7.5/BiliBili.ADBlock.boxjs.json",
+     "local_path": "QuantumultX/Rewrite/Scripts/Biliverse/ADBlock/BiliBili.ADBlock.boxjs.json",
+     "author": "Biliverse",
+     "sha256": "f5fb1319de5b2258064ac9180e73654b9c0ed29ee395d4c36b6e22e05990360b",
+     "bytes": 5981
+    },
+    {
+     "source_url": "https://github.com/Biliverse/ADBlock/releases/download/v0.7.5/request.bundle.js",
+     "local_path": "QuantumultX/Rewrite/Scripts/Biliverse/ADBlock/request.bundle.js",
+     "author": "Biliverse",
+     "sha256": "47d002c07da40357110c8ae5406f117bc608812d075eb54a54b2cbd768ea5b1a",
+     "bytes": 215238
+    },
+    {
+     "source_url": "https://github.com/Biliverse/ADBlock/releases/download/v0.7.5/response.bundle.js",
+     "local_path": "QuantumultX/Rewrite/Scripts/Biliverse/ADBlock/response.bundle.js",
+     "author": "Biliverse",
+     "sha256": "e8768eb5c75bbfaea78f5798ac7827c431f81a61416a7877753f36dd36b9cb60",
+     "bytes": 1091042
+    },
+    {
+     "source_url": "https://raw.githubusercontent.com/Biliverse/ADBlock/v0.7.5/src/assets/empty.grpc",
+     "local_path": "QuantumultX/Rewrite/Scripts/Biliverse/ADBlock/empty.grpc",
+     "author": "Biliverse",
+     "sha256": "8855508aade16ec573d21e6a485dfd0a7624085c1a14b5ecdd6485de0c6839a4",
+     "bytes": 5
+    }
+   ]
+  },
+  {
+   "id": "weibo",
+   "name": "WeiboEnhanced",
+   "author": "ddgksf2013",
+   "type": "native",
+   "source_url": "https://raw.githubusercontent.com/ddgksf2013/Rewrite/master/AdBlock/WeiboAds.conf",
+   "source_format": "conf",
+   "resolved_url": "https://raw.githubusercontent.com/ddgksf2013/Rewrite/master/AdBlock/WeiboAds.conf",
+   "local_path": "QuantumultX/Rewrite/WeiboAds.conf",
+   "egern_module": true,
+   "enabled_in_conf": true,
+   "conf_section": "rewrite_remote",
+   "conf_tag": "微博去广告@ddgksf2013",
+   "update_interval": 2592000,
+   "fetch_ua": null,
+   "script_subdir": null,
+   "upstream_sha256": "9cc47e68231ae05324f50eea108e0f1e5175fa2cfeeb6c8bae241db1556b038a",
+   "local_sha256": "7566e53a2b559312912540c5fd24e821aef6f44748cad60e6489f3e296a2a8af",
+   "bytes": 20428,
+   "fetched_at": "2026-12-11T05:13:33.912229+00:00",
+   "scripts": [
+    "https://raw.githubusercontent.com/ddgksf2013/Scripts/refs/heads/master/weibo_json.js",
+    "https://raw.githubusercontent.com/ddgksf2013/Scripts/refs/heads/master/weibo_search_info.json",
+    "https://raw.githubusercontent.com/ddgksf2013/Scripts/refs/heads/master/weibo_search_topic.json"
+   ],
+   "notes": null,
+   "script_records": [
+    {
+     "source_url": "https://raw.githubusercontent.com/ddgksf2013/Scripts/refs/heads/master/weibo_json.js",
+     "local_path": "QuantumultX/Rewrite/Scripts/ddgksf2013/weibo_json.js",
+     "author": "ddgksf2013",
+     "sha256": "1714a128eb1e2cc5c333e93bd66c860cbaa6a76bae0a3c9d15d5138fcd30b151",
+     "bytes": 15462
+    },
+    {
+     "source_url": "https://raw.githubusercontent.com/ddgksf2013/Scripts/refs/heads/master/weibo_search_info.json",
+     "local_path": "QuantumultX/Rewrite/Scripts/ddgksf2013/weibo_search_info.json",
+     "author": "ddgksf2013",
+     "sha256": "5404166f304ace3d4749e18500d595acadaf5c913d13c5b196657a05149872ac",
+     "bytes": 130
+    },
+    {
+     "source_url": "https://raw.githubusercontent.com/ddgksf2013/Scripts/refs/heads/master/weibo_search_topic.json",
+     "local_path": "QuantumultX/Rewrite/Scripts/ddgksf2013/weibo_search_topic.json",
+     "author": "ddgksf2013",
+     "sha256": "57881f577f253467924a5ce8698997bdc1dfaa102ca93c2538065d44a564215d",
+     "bytes": 378
+    }
+   ]
+  },
+  {
+   "id": "mt",
+   "name": "MT 美团",
+   "author": "ZenmoFeiShi",
+   "type": "native",
+   "source_url": "https://raw.githubusercontent.com/ZenmoFeiShi/Qx/main/MT.snippet",
+   "source_format": "snippet",
+   "resolved_url": "https://raw.githubusercontent.com/ZenmoFeiShi/Qx/main/MT.snippet",
+   "local_path": "QuantumultX/Rewrite/MT.conf",
+   "egern_module": true,
+   "enabled_in_conf": true,
+   "conf_section": "rewrite_remote",
+   "conf_tag": "美团去广告@ZenmoFeiShi",
+   "update_interval": 2592000,
+   "fetch_ua": null,
+   "script_subdir": null,
+   "upstream_sha256": "e2c72b6676ad026b4f3c67f70614d7c2c7dafe0343c2dae4bb80b2762bf4e07a",
+   "local_sha256": "739f765a19b4f70e6378a555dd0cb4a2e848b5d08337eee15cfb9cf9f8ba53ac",
+   "bytes": 3814,
+   "fetched_at": "2026-12-11T05:13:34.996673+00:00",
+   "scripts": [
+    "https://raw.githubusercontent.com/ZenmoFeiShi/Qx/refs/heads/main/MT.js"
+   ],
+   "notes": null,
+   "script_records": [
+    {
+     "source_url": "https://raw.githubusercontent.com/ZenmoFeiShi/Qx/refs/heads/main/MT.js",
+     "local_path": "QuantumultX/Rewrite/Scripts/ZenmoFeiShi/MT.js",
+     "author": "ZenmoFeiShi",
+     "sha256": "9a48981f5d1cdac2d7c72c8f1164752ce712113eaf687aeeba2829e78c66308a",
+     "bytes": 4652
+    }
+   ]
+  },
+  {
+   "id": "colorfulclouds",
+   "name": "ColorfulCloudsWeatherPro",
+   "author": "ishowshu",
+   "type": "same",
+   "source_url": "https://raw.githubusercontent.com/ishowshu/qx/main/rewrite/caiyun.snippet",
+   "source_format": "snippet",
+   "resolved_url": "https://raw.githubusercontent.com/ishowshu/qx/main/rewrite/caiyun.snippet",
+   "local_path": "QuantumultX/Rewrite/ColorfulClouds.conf",
+   "egern_module": true,
+   "enabled_in_conf": true,
+   "conf_section": "rewrite_remote",
+   "conf_tag": "彩云天气@ishowshu",
+   "update_interval": 2592000,
+   "fetch_ua": null,
+   "script_subdir": null,
+   "upstream_sha256": "f82e697ee0436738949c813eed61eccd71178d6f7e1c9316dcc929a5836de54c",
+   "local_sha256": "954c6f47615838dd1f81a7c689f99cc1c2356d15c43e930aff490d565e1cef2e",
+   "bytes": 1026,
+   "fetched_at": "2026-12-11T05:13:35.312007+00:00",
+   "scripts": [
+    "https://github.com/ishowshu/qx/raw/refs/heads/main/script/caiyun.js"
+   ],
+   "notes": "同功能版，无 SVIP 解锁",
+   "script_records": [
+    {
+     "source_url": "https://github.com/ishowshu/qx/raw/refs/heads/main/script/caiyun.js",
+     "local_path": "QuantumultX/Rewrite/Scripts/ishowshu/caiyun.js",
+     "author": "ishowshu",
+     "sha256": "ba4fcf0b0b4efd9562f315466ea00a47f9f072cfd26a656b54e4aca536e35517",
+     "bytes": 2185
+    }
+   ]
+  },
+  {
+   "id": "coolapk",
+   "name": "CoolApk",
+   "author": "ZenmoFeiShi",
+   "type": "native",
+   "source_url": "https://raw.githubusercontent.com/ZenmoFeiShi/Qx/main/KuAn.snippet",
+   "source_format": "snippet",
+   "resolved_url": "https://raw.githubusercontent.com/ZenmoFeiShi/Qx/main/KuAn.snippet",
+   "local_path": "QuantumultX/Rewrite/KuAn.conf",
+   "egern_module": true,
+   "enabled_in_conf": true,
+   "conf_section": "rewrite_remote",
+   "conf_tag": "酷安去广告@ZenmoFeiShi",
+   "update_interval": 2592000,
+   "fetch_ua": null,
+   "script_subdir": null,
+   "upstream_sha256": "462290777e5cdd56864523a4074bec543c8dda3f7efe12c21d8871423581804b",
+   "local_sha256": "2b918e9d9831715827d7b03375dd5bc05882412bec7a23def858de0d736afb4c",
+   "bytes": 2009,
+   "fetched_at": "2026-12-11T05:13:36.093923+00:00",
+   "scripts": [],
+   "notes": null,
+   "script_records": []
+  },
+  {
+   "id": "xcameraad",
+   "name": "XCameraAD",
+   "author": "ZenmoFeiShi",
+   "type": "native",
+   "source_url": "https://raw.githubusercontent.com/ZenmoFeiShi/Qx/main/xhey-ad-clean.snippet",
+   "source_format": "snippet",
+   "resolved_url": "https://raw.githubusercontent.com/ZenmoFeiShi/Qx/main/xhey-ad-clean.snippet",
+   "local_path": "QuantumultX/Rewrite/xhey-ad-clean.conf",
+   "egern_module": true,
+   "enabled_in_conf": true,
+   "conf_section": "rewrite_remote",
+   "conf_tag": "小红书相机@ZenmoFeiShi",
+   "update_interval": 2592000,
+   "fetch_ua": null,
+   "script_subdir": null,
+   "upstream_sha256": "2c8f3bea0d896165531a8581ffedb264248668acde87671bd9db4dd07778bdd1",
+   "local_sha256": "61b32f709e9508745071b355847fe3eee36148b3bbf0bdf50cfd9095f4d26ba4",
+   "bytes": 2371,
+   "fetched_at": "2026-12-11T05:13:36.094332+00:00",
+   "scripts": [
+    "https://raw.githubusercontent.com/ZenmoFeiShi/Qx/main/xhey-ad-clean.js"
+   ],
+   "notes": null,
+   "script_records": [
+    {
+     "source_url": "https://raw.githubusercontent.com/ZenmoFeiShi/Qx/main/xhey-ad-clean.js",
+     "local_path": "QuantumultX/Rewrite/Scripts/ZenmoFeiShi/xhey-ad-clean.js",
+     "author": "ZenmoFeiShi",
+     "sha256": "2d49b52df9ba6234d60235d0c2f6e56b1ad251566976fc718221b5e32f8a71d6",
+     "bytes": 3061
+    }
+   ]
+  },
+  {
+   "id": "wechat",
+   "name": "WeChat",
+   "author": "ddgksf2013",
+   "type": "same",
+   "source_url": "https://raw.githubusercontent.com/ddgksf2013/Rewrite/master/Function/UnblockURLinWeChat.conf",
+   "source_format": "conf",
+   "resolved_url": "https://raw.githubusercontent.com/ddgksf2013/Rewrite/master/Function/UnblockURLinWeChat.conf",
+   "local_path": "QuantumultX/Rewrite/UnblockURLinWeChat.conf",
+   "egern_module": true,
+   "enabled_in_conf": true,
+   "conf_section": "rewrite_remote",
+   "conf_tag": "微信解锁URL@ddgksf2013",
+   "update_interval": 2592000,
+   "fetch_ua": null,
+   "script_subdir": null,
+   "upstream_sha256": "6e5d2e1cea11294a3ac97a606041803d79fa4839a30aa0341f4bc25531c631c2",
+   "local_sha256": "583c3973475c166cb2f9e0bc280ef8e150cb18a60952b1a41d8d9d64bf500d5e",
+   "bytes": 699,
+   "fetched_at": "2026-12-11T05:13:36.449715+00:00",
+   "scripts": [
+    "https://raw.githubusercontent.com/ddgksf2013/Scripts/refs/heads/master/weixin110.js"
+   ],
+   "notes": "同功能子集",
+   "script_records": [
+    {
+     "source_url": "https://raw.githubusercontent.com/ddgksf2013/Scripts/refs/heads/master/weixin110.js",
+     "local_path": "QuantumultX/Rewrite/Scripts/ddgksf2013/weixin110.js",
+     "author": "ddgksf2013",
+     "sha256": "46067f2f84b38afedc9115b881f1d06018feb76a17b949a596fb261abae36a7b",
+     "bytes": 88342
+    }
+   ]
+  },
+  {
+   "id": "baidunetdisk",
+   "name": "BaiduNetDisk",
+   "author": "fmz200",
+   "type": "same",
+   "source_url": "https://raw.githubusercontent.com/fmz200/wool_scripts/main/QuantumultX/rewrite/split/partB/BaiduNetdisk.snippet",
+   "source_format": "snippet",
+   "resolved_url": "https://raw.githubusercontent.com/fmz200/wool_scripts/main/QuantumultX/rewrite/split/partB/BaiduNetdisk.snippet",
+   "local_path": "QuantumultX/Rewrite/BaiduNetdisk.conf",
+   "egern_module": true,
+   "enabled_in_conf": true,
+   "conf_section": "rewrite_remote",
+   "conf_tag": "百度网盘@fmz200",
+   "update_interval": 2592000,
+   "fetch_ua": null,
+   "script_subdir": null,
+   "upstream_sha256": "be1617e5ebda0097f47b9f9e02fcf80423067a61879b2756ed6f183dfd1ae3ff",
+   "local_sha256": "be1617e5ebda0097f47b9f9e02fcf80423067a61879b2756ed6f183dfd1ae3ff",
+   "bytes": 1769,
+   "fetched_at": "2026-12-11T05:13:36.868512+00:00",
+   "scripts": [],
+   "notes": "同功能版",
+   "script_records": []
+  },
+  {
+   "id": "chinamobile",
+   "name": "ChinaMobile",
+   "author": "Yuheng0101",
+   "type": "extracted",
+   "source_url": "https://raw.githubusercontent.com/Yuheng0101/X/main/Scripts/ChinaMobile/NoAds.js",
+   "source_format": "conf",
+   "resolved_url": "https://raw.githubusercontent.com/Yuheng0101/X/main/Scripts/ChinaMobile/NoAds.js",
+   "local_path": "QuantumultX/Rewrite/ChinaMobile.conf",
+   "egern_module": true,
+   "enabled_in_conf": true,
+   "conf_section": "rewrite_remote",
+   "conf_tag": "中国移动去广告@Yuheng0101",
+   "update_interval": 2592000,
+   "fetch_ua": null,
+   "script_subdir": null,
+   "upstream_sha256": "26d560b8c5fa038bc0f8f0ac751b1739e72b3c9d228a1bee064c420bfb5c76dd",
+   "local_sha256": "e2389e87acc6465e1620f241829dc67b42b580f3544a1ec5f1596dc90c1e98c0",
+   "bytes": 1774,
+   "fetched_at": "2026-12-11T05:13:36.868820+00:00",
+   "scripts": [
+    "https://raw.githubusercontent.com/Yuheng0101/X/main/Scripts/ChinaMobile/NoAds.js"
+   ],
+   "notes": "提取段，无自定义开关",
+   "extract": {
+    "start": "hostname = client",
+    "end": "^..*/",
+    "header": "#!name=中国移动\n#!desc=广告移不动（提取自 Yuheng0101/X NoAds.js 头部段）\n#!author=@Yuheng0101\n"
+   },
+   "script_records": [
+    {
+     "source_url": "https://raw.githubusercontent.com/Yuheng0101/X/main/Scripts/ChinaMobile/NoAds.js",
+     "local_path": "QuantumultX/Rewrite/Scripts/Yuheng0101/NoAds.js",
+     "author": "Yuheng0101",
+     "sha256": "26d560b8c5fa038bc0f8f0ac751b1739e72b3c9d228a1bee064c420bfb5c76dd",
+     "bytes": 433855
+    }
+   ]
+  },
+  {
+   "id": "amap",
+   "name": "Amap",
+   "author": "ishowshu",
+   "type": "native",
+   "source_url": "https://raw.githubusercontent.com/ishowshu/qx/main/rewrite/amap.snippet",
+   "source_format": "snippet",
+   "resolved_url": "https://raw.githubusercontent.com/ishowshu/qx/main/rewrite/amap.snippet",
+   "local_path": "QuantumultX/Rewrite/amap.conf",
+   "egern_module": true,
+   "enabled_in_conf": true,
+   "conf_section": "rewrite_remote",
+   "conf_tag": "高德地图@ishowshu",
+   "update_interval": 2592000,
+   "fetch_ua": null,
+   "script_subdir": null,
+   "upstream_sha256": "f16ff0ee3054f6fcc296a59fe00dbc5c5f4dd4b053e63711cec32502271b7025",
+   "local_sha256": "29223429cd0a3409cd432ec9d12815709fa5054ef980719d2de4417ff9562a30",
+   "bytes": 7542,
+   "fetched_at": "2026-12-11T05:13:37.800953+00:00",
+   "scripts": [
+    "https://github.com/ishowshu/qx/raw/refs/heads/main/script/amap.js"
+   ],
+   "notes": null,
+   "script_records": [
+    {
+     "source_url": "https://github.com/ishowshu/qx/raw/refs/heads/main/script/amap.js",
+     "local_path": "QuantumultX/Rewrite/Scripts/ishowshu/amap.js",
+     "author": "ishowshu",
+     "sha256": "9755019569d8cdbf3050b5b90e16e71cf6f6c957713dbe964ba544fe84dab6a0",
+     "bytes": 22191
+    }
+   ]
+  },
+  {
+   "id": "youtube",
+   "name": "YouTube",
+   "author": "ishowshu",
+   "type": "native",
+   "source_url": "https://raw.githubusercontent.com/ishowshu/qx/main/rewrite/youtube.snippet",
+   "source_format": "snippet",
+   "resolved_url": "https://raw.githubusercontent.com/ishowshu/qx/main/rewrite/youtube.snippet",
+   "local_path": "QuantumultX/Rewrite/youtube.conf",
+   "egern_module": true,
+   "enabled_in_conf": true,
+   "conf_section": "rewrite_remote",
+   "conf_tag": "YouTube去广告@ishowshu",
+   "update_interval": 2592000,
+   "fetch_ua": null,
+   "script_subdir": null,
+   "upstream_sha256": "fee091c80c3fdc6bf1e12a9b05c21aa15503a5a5211d2b8187c111bbbccb52c1",
+   "local_sha256": "800227f47a7bcefef546fa254d1f6ba5a15c09a41789eab6d25124acd82fc171",
+   "bytes": 2277,
+   "fetched_at": "2026-12-11T05:13:38.680186+00:00",
+   "scripts": [
+    "https://github.com/Maasea/sgmodule/raw/refs/heads/master/Script/Youtube/youtube.response.js"
+   ],
+   "notes": null,
+   "script_records": [
+    {
+     "source_url": "https://github.com/Maasea/sgmodule/raw/refs/heads/master/Script/Youtube/youtube.response.js",
+     "local_path": "QuantumultX/Rewrite/Scripts/Maasea/youtube.response.js",
+     "author": "Maasea",
+     "sha256": "f98483d5f5017514f82502253c0db5ce2d4ffb7839887aa2cadc22666f5a7f12",
+     "bytes": 132973
+    }
+   ]
+  },
+  {
+   "id": "zhihu",
+   "name": "ZhiHu",
+   "author": "fmz200",
+   "type": "same",
+   "source_url": "https://raw.githubusercontent.com/fmz200/wool_scripts/main/QuantumultX/rewrite/split/partZ/Zhihu.snippet",
+   "source_format": "snippet",
+   "resolved_url": "https://raw.githubusercontent.com/fmz200/wool_scripts/main/QuantumultX/rewrite/split/partZ/Zhihu.snippet",
+   "local_path": "QuantumultX/Rewrite/Zhihu.conf",
+   "egern_module": true,
+   "enabled_in_conf": true,
+   "conf_section": "rewrite_remote",
+   "conf_tag": "知乎去广告@fmz200",
+   "update_interval": 2592000,
+   "fetch_ua": null,
+   "script_subdir": null,
+   "upstream_sha256": "e63d18cdf460f5a12c12a8ab03c5c44a4f1510ff0b09c42705974ca9a375f53e",
+   "local_sha256": "be32ee95748710688c10476c98077ae92e5abcda09b3e06d175ec85aae1cb614",
+   "bytes": 5512,
+   "fetched_at": "2026-12-11T05:13:39.852033+00:00",
+   "scripts": [
+    "https://raw.githubusercontent.com/fmz200/wool_scripts/main/Scripts/zhihu/zhihu.js"
+   ],
+   "notes": "同功能版",
+   "script_records": [
+    {
+     "source_url": "https://raw.githubusercontent.com/fmz200/wool_scripts/main/Scripts/zhihu/zhihu.js",
+     "local_path": "QuantumultX/Rewrite/Scripts/fmz200/zhihu.js",
+     "author": "fmz200",
+     "sha256": "544fd88207b9d7005bb5cf427a1994028f91a95a65fde3db72a501983bff99f4",
+     "bytes": 7358
+    }
+   ]
+  },
+  {
+   "id": "rednote",
+   "name": "RedNote",
+   "author": "fmz200",
+   "type": "native",
+   "source_url": "https://raw.githubusercontent.com/fmz200/wool_scripts/main/QuantumultX/rewrite/split/partX/Xiaohongshu.snippet",
+   "source_format": "snippet",
+   "resolved_url": "https://raw.githubusercontent.com/fmz200/wool_scripts/main/QuantumultX/rewrite/split/partX/Xiaohongshu.snippet",
+   "local_path": "QuantumultX/Rewrite/Xiaohongshu.conf",
+   "egern_module": true,
+   "enabled_in_conf": true,
+   "conf_section": "rewrite_remote",
+   "conf_tag": "小红书去广告@fmz200",
+   "update_interval": 2592000,
+   "fetch_ua": null,
+   "script_subdir": null,
+   "upstream_sha256": "403ec754b35d76b4391e7bb37ba76393a1ab4c8a95adf3d2801b8c543aecca92",
+   "local_sha256": "0701530521dfdfadedc9a0bd628e4a8357c030bfdc6f31224d7161f25b9ee551",
+   "bytes": 4682,
+   "fetched_at": "2026-12-11T05:13:40.243365+00:00",
+   "scripts": [
+    "https://github.com/fmz200/wool_scripts/raw/main/Scripts/xiaohongshu/xiaohongshu.js"
+   ],
+   "notes": null,
+   "script_records": [
+    {
+     "source_url": "https://github.com/fmz200/wool_scripts/raw/main/Scripts/xiaohongshu/xiaohongshu.js",
+     "local_path": "QuantumultX/Rewrite/Scripts/fmz200/xiaohongshu.js",
+     "author": "fmz200",
+     "sha256": "318d89bce1117edb26a93b383804e195649ec4674a04efa9e3ddb4ef7f34b498",
+     "bytes": 28643
+    }
+   ]
+  },
+  {
+   "id": "meetyou",
+   "name": "MeetYou",
+   "author": "ddgksf2013",
+   "type": "native",
+   "source_url": "https://ddgksf2013.top/rewrite/MeiYouAds.conf",
+   "source_format": "conf",
+   "resolved_url": "https://ddgksf2013.top/rewrite/MeiYouAds.conf",
+   "local_path": "QuantumultX/Rewrite/MeiYouAds.conf",
+   "egern_module": true,
+   "enabled_in_conf": true,
+   "conf_section": "rewrite_remote",
+   "conf_tag": "美柚去广告@ddgksf2013",
+   "update_interval": 2592000,
+   "fetch_ua": "qx",
+   "script_subdir": null,
+   "upstream_sha256": "eabe8cca7fa17156492a454a7120d639a15575228f88670eab474d08f2b8669f",
+   "local_sha256": "eabe8cca7fa17156492a454a7120d639a15575228f88670eab474d08f2b8669f",
+   "bytes": 1488,
+   "fetched_at": "2026-12-11T05:13:41.186150+00:00",
+   "scripts": [],
+   "notes": null,
+   "script_records": []
+  },
+  {
+   "id": "hupu",
+   "name": "HUPU",
+   "author": "ishowshu",
+   "type": "native",
+   "source_url": "https://raw.githubusercontent.com/ishowshu/qx/main/rewrite/hupu.snippet",
+   "source_format": "snippet",
+   "resolved_url": "https://raw.githubusercontent.com/ishowshu/qx/main/rewrite/hupu.snippet",
+   "local_path": "QuantumultX/Rewrite/hupu.conf",
+   "egern_module": true,
+   "enabled_in_conf": true,
+   "conf_section": "rewrite_remote",
+   "conf_tag": "虎扑去广告@ishowshu",
+   "update_interval": 2592000,
+   "fetch_ua": null,
+   "script_subdir": null,
+   "upstream_sha256": "8ad149ddd1a3f6b2ccda3a3ffd1bdf7aed20e4e3cbf0492474e01ed68d3a9b91",
+   "local_sha256": "8ad149ddd1a3f6b2ccda3a3ffd1bdf7aed20e4e3cbf0492474e01ed68d3a9b91",
+   "bytes": 2321,
+   "fetched_at": "2026-12-11T05:13:41.186404+00:00",
+   "scripts": [],
+   "notes": null,
+   "script_records": []
+  },
+  {
+   "id": "baidutieba",
+   "name": "BaiduTieba",
+   "author": "app2smile",
+   "type": "native",
+   "source_url": "https://raw.githubusercontent.com/app2smile/rules/master/module/tieba-qx.conf",
+   "source_format": "conf",
+   "resolved_url": "https://raw.githubusercontent.com/app2smile/rules/master/module/tieba-qx.conf",
+   "local_path": "QuantumultX/Rewrite/tieba-qx.conf",
+   "egern_module": true,
+   "enabled_in_conf": true,
+   "conf_section": "rewrite_remote",
+   "conf_tag": "百度贴吧@app2smile",
+   "update_interval": 2592000,
+   "fetch_ua": null,
+   "script_subdir": null,
+   "upstream_sha256": "4b8070ddc17a013d7cd38ac92550b3d9eade6660129fc27f01f06e3f260fb6f1",
+   "local_sha256": "f2236413a7ef4c04d147924c0002d56e887a475ea7f579594141e3ae96bf0269",
+   "bytes": 1031,
+   "fetched_at": "2026-12-11T05:13:41.186629+00:00",
+   "scripts": [
+    "https://raw.githubusercontent.com/app2smile/rules/master/js/tieba-json.js",
+    "https://raw.githubusercontent.com/app2smile/rules/master/js/tieba-proto.js"
+   ],
+   "notes": null,
+   "script_records": [
+    {
+     "source_url": "https://raw.githubusercontent.com/app2smile/rules/master/js/tieba-json.js",
+     "local_path": "QuantumultX/Rewrite/Scripts/app2smile/tieba-json.js",
+     "author": "app2smile",
+     "sha256": "91040c0d5bf906357829d8df344a3bdce00b59e6c24f255e54a2ef7a46d04c69",
+     "bytes": 9971
+    },
+    {
+     "source_url": "https://raw.githubusercontent.com/app2smile/rules/master/js/tieba-proto.js",
+     "local_path": "QuantumultX/Rewrite/Scripts/app2smile/tieba-proto.js",
+     "author": "app2smile",
+     "sha256": "6015d737870b6d89c38a0181479ed715e07d11b5a2c3746f96f95e25835e8610",
+     "bytes": 97069
+    }
+   ]
+  },
+  {
+   "id": "wyy",
+   "name": "wyy 网易云",
+   "author": "Yu9191",
+   "type": "native",
+   "source_url": "https://raw.githubusercontent.com/Yu9191/NeteasemusicAd/main/wyy.quanx.conf",
+   "source_format": "conf",
+   "resolved_url": "https://raw.githubusercontent.com/Yu9191/NeteasemusicAd/main/wyy.quanx.conf",
+   "local_path": "QuantumultX/Rewrite/wyy.conf",
+   "egern_module": true,
+   "enabled_in_conf": true,
+   "conf_section": "rewrite_remote",
+   "conf_tag": "网易云音乐@Yu9191",
+   "update_interval": 2592000,
+   "fetch_ua": null,
+   "script_subdir": null,
+   "upstream_sha256": "379aab1ce2b734ce255c162276ba08feeb5c73a74be485e9ca2dcbf6b0026214",
+   "local_sha256": "4116a5a93eb250291a9c97a9ff90694705ff1b54dbe62116e2e335a7ac8368ab",
+   "bytes": 4749,
+   "fetched_at": "2026-12-11T05:13:41.915185+00:00",
+   "scripts": [
+    "https://raw.githubusercontent.com/Yu9191/NeteasemusicAd/main/wyyad.js"
+   ],
+   "notes": null,
+   "script_records": [
+    {
+     "source_url": "https://raw.githubusercontent.com/Yu9191/NeteasemusicAd/main/wyyad.js",
+     "local_path": "QuantumultX/Rewrite/Scripts/Yu9191/wyyad.js",
+     "author": "Yu9191",
+     "sha256": "a903f5c79f69e2eb82428318f454c26d311c1d77cec13a9e827d3008119c14ce",
+     "bytes": 143810
+    }
+   ]
+  },
+  {
+   "id": "qqmusic",
+   "name": "QQMusic_remove_ads",
+   "author": "kelee",
+   "type": "manual",
+   "source_url": "https://kelee.one/Tool/Loon/Lpx/QQMusic_remove_ads.lpx",
+   "source_format": "conf",
+   "resolved_url": "https://kelee.one/Tool/Loon/Lpx/QQMusic_remove_ads.lpx",
+   "local_path": "QuantumultX/Rewrite/QQMusic_remove_ads.conf",
+   "egern_module": true,
+   "enabled_in_conf": true,
+   "conf_section": "rewrite_remote",
+   "conf_tag": "QQ音乐去广告@kelee",
+   "update_interval": 2592000,
+   "fetch_ua": "loon",
+   "script_subdir": null,
+   "upstream_sha256": "cdf745f6baa1872216ca1a1b1146d97c5f1ee38fd7ce493729dc1fe3c412f80e",
+   "local_sha256": "3670ef82de17c48258b282f1caaed486df4a23ddd77867aee3a49ff7fef01b79",
+   "bytes": 948,
+   "fetched_at": "2026-12-11T05:13:42.597084+00:00",
+   "scripts": [],
+   "notes": null,
+   "script_records": []
+  },
+  {
+   "id": "pinduoduo",
+   "name": "PinDuoDuo",
+   "author": "ZenmoFeiShi",
+   "type": "native",
+   "source_url": "https://raw.githubusercontent.com/ZenmoFeiShi/Qx/main/Pinduoduo.snippet",
+   "source_format": "snippet",
+   "resolved_url": "https://raw.githubusercontent.com/ZenmoFeiShi/Qx/main/Pinduoduo.snippet",
+   "local_path": "QuantumultX/Rewrite/Pinduoduo.conf",
+   "egern_module": true,
+   "enabled_in_conf": true,
+   "conf_section": "rewrite_remote",
+   "conf_tag": "拼多多去广告@ZenmoFeiShi",
+   "update_interval": 2592000,
+   "fetch_ua": null,
+   "script_subdir": null,
+   "upstream_sha256": "e098a68e61241bfd0bf2378da3c14ecfe99d9579c03f8cee0459542e9ebf3e1a",
+   "local_sha256": "2a5808255e009aa606bb075ff69660ff5b95da9efa17b2fd2273f806ddd12e5f",
+   "bytes": 1422,
+   "fetched_at": "2026-12-11T05:13:42.597321+00:00",
+   "scripts": [
+    "https://raw.githubusercontent.com/ZenmoFeiShi/Qx/refs/heads/main/Pinduoduo.js"
+   ],
+   "notes": null,
+   "script_records": [
+    {
+     "source_url": "https://raw.githubusercontent.com/ZenmoFeiShi/Qx/refs/heads/main/Pinduoduo.js",
+     "local_path": "QuantumultX/Rewrite/Scripts/ZenmoFeiShi/Pinduoduo.js",
+     "author": "ZenmoFeiShi",
+     "sha256": "587448986828c98251a8ca26d7322ca61a57f27beb8600cf96c4e3819f47c39c",
+     "bytes": 2848
+    }
+   ]
+  },
+  {
+   "id": "jingdong",
+   "name": "JingDong",
+   "author": "fmz200",
+   "type": "same",
+   "source_url": "https://raw.githubusercontent.com/fmz200/wool_scripts/main/QuantumultX/rewrite/split/partJ/JD.com.snippet",
+   "source_format": "snippet",
+   "resolved_url": "https://raw.githubusercontent.com/fmz200/wool_scripts/main/QuantumultX/rewrite/split/partJ/JD.com.snippet",
+   "local_path": "QuantumultX/Rewrite/JD.conf",
+   "egern_module": true,
+   "enabled_in_conf": true,
+   "conf_section": "rewrite_remote",
+   "conf_tag": "京东去广告@fmz200",
+   "update_interval": 2592000,
+   "fetch_ua": null,
+   "script_subdir": null,
+   "upstream_sha256": "b44bf86a5af9c0482cf9778c0a4c9023774dfcf8a0c588e5e2a531c58c3a3cb7",
+   "local_sha256": "08131d52be2d0c0a0e58a819c6ef67d2169c2c248662e2a545d5e0fa24b14375",
+   "bytes": 1450,
+   "fetched_at": "2026-12-11T05:13:43.072643+00:00",
+   "scripts": [
+    "https://raw.githubusercontent.com/fmz200/wool_scripts/main/Scripts/jingdong/jingdong.js"
+   ],
+   "notes": "同功能版，无比价",
+   "script_records": [
+    {
+     "source_url": "https://raw.githubusercontent.com/fmz200/wool_scripts/main/Scripts/jingdong/jingdong.js",
+     "local_path": "QuantumultX/Rewrite/Scripts/fmz200/jingdong.js",
+     "author": "fmz200",
+     "sha256": "3e7cc975f8985a4d2dbdbdefc405d0e3e6c9c07bf3c5361da1ecae206b6c04a1",
+     "bytes": 10303
+    }
+   ]
+  },
+  {
+   "id": "taobao",
+   "name": "TaoBao",
+   "author": "ishowshu",
+   "type": "native",
+   "source_url": "https://raw.githubusercontent.com/ishowshu/qx/main/rewrite/taobao.snippet",
+   "source_format": "snippet",
+   "resolved_url": "https://raw.githubusercontent.com/ishowshu/qx/main/rewrite/taobao.snippet",
+   "local_path": "QuantumultX/Rewrite/taobao.conf",
+   "egern_module": true,
+   "enabled_in_conf": true,
+   "conf_section": "rewrite_remote",
+   "conf_tag": "淘宝去开屏@ishowshu",
+   "update_interval": 2592000,
+   "fetch_ua": null,
+   "script_subdir": null,
+   "upstream_sha256": "c6989320173a48fa169a6de54e025df7c9be5dba9e7ec0dd2d6c54c5b390b9ac",
+   "local_sha256": "c6989320173a48fa169a6de54e025df7c9be5dba9e7ec0dd2d6c54c5b390b9ac",
+   "bytes": 928,
+   "fetched_at": "2026-12-11T05:13:43.376964+00:00",
+   "scripts": [],
+   "notes": "子集，仅去开屏",
+   "script_records": []
+  },
+  {
+   "id": "goofish",
+   "name": "Goofish",
+   "author": "ishowshu",
+   "type": "native",
+   "source_url": "https://raw.githubusercontent.com/ishowshu/qx/main/rewrite/goofish.snippet",
+   "source_format": "snippet",
+   "resolved_url": "https://raw.githubusercontent.com/ishowshu/qx/main/rewrite/goofish.snippet",
+   "local_path": "QuantumultX/Rewrite/goofish.conf",
+   "egern_module": true,
+   "enabled_in_conf": true,
+   "conf_section": "rewrite_remote",
+   "conf_tag": "闲鱼去广告@ishowshu",
+   "update_interval": 2592000,
+   "fetch_ua": null,
+   "script_subdir": null,
+   "upstream_sha256": "4604a68889c9e86e7c5dddc4602c53dd62d90c494b5216c777a9b2040d1ea868",
+   "local_sha256": "2d2b8588e0b5843596a665cd5ea8168865057191bb4cc796c0b93b32904ffcd9",
+   "bytes": 6150,
+   "fetched_at": "2026-12-11T05:13:43.384317+00:00",
+   "scripts": [
+    "https://github.com/ishowshu/qx/raw/refs/heads/main/script/goofish.js"
+   ],
+   "notes": null,
+   "script_records": [
+    {
+     "source_url": "https://github.com/ishowshu/qx/raw/refs/heads/main/script/goofish.js",
+     "local_path": "QuantumultX/Rewrite/Scripts/ishowshu/goofish.js",
+     "author": "ishowshu",
+     "sha256": "d76d0a65d975a523ad4bb62c5d90dc9898a5a93ad79cf03dea01150705792b20",
+     "bytes": 7810
+    }
+   ]
+  },
+  {
+   "id": "iqiyi",
+   "name": "IQIYI",
+   "author": "fmz200",
+   "type": "same",
+   "source_url": "https://raw.githubusercontent.com/fmz200/wool_scripts/main/QuantumultX/rewrite/split/partA/iQIYI.snippet",
+   "source_format": "snippet",
+   "resolved_url": "https://raw.githubusercontent.com/fmz200/wool_scripts/main/QuantumultX/rewrite/split/partA/iQIYI.snippet",
+   "local_path": "QuantumultX/Rewrite/iQIYI.conf",
+   "egern_module": true,
+   "enabled_in_conf": true,
+   "conf_section": "rewrite_remote",
+   "conf_tag": "爱奇艺去广告@fmz200",
+   "update_interval": 2592000,
+   "fetch_ua": null,
+   "script_subdir": null,
+   "upstream_sha256": "e5822db6cba6626069b17bb853b8bb805dcc3e30d289b4f8a2a6197483d1ed34",
+   "local_sha256": "697aeb5f6d93e462ac89d368fc7b5a84b4ac636f8e2ae9900543bbf5e1ba6b21",
+   "bytes": 5721,
+   "fetched_at": "2026-12-11T05:13:44.374329+00:00",
+   "scripts": [
+    "https://raw.githubusercontent.com/fmz200/wool_scripts/main/Scripts/cnftp.js"
+   ],
+   "notes": "同功能版",
+   "script_records": [
+    {
+     "source_url": "https://raw.githubusercontent.com/fmz200/wool_scripts/main/Scripts/cnftp.js",
+     "local_path": "QuantumultX/Rewrite/Scripts/fmz200/cnftp.js",
+     "author": "fmz200",
+     "sha256": "4a95ce816c3e0bbaddf99e76c0f4b5ae3adb74318b9509e24ace40b675f11954",
+     "bytes": 31606
+    }
+   ]
+  },
+  {
+   "id": "youku",
+   "name": "YoukuVideo",
+   "author": "fmz200",
+   "type": "same",
+   "source_url": "https://raw.githubusercontent.com/fmz200/wool_scripts/main/QuantumultX/rewrite/split/partY/Youku.snippet",
+   "source_format": "snippet",
+   "resolved_url": "https://raw.githubusercontent.com/fmz200/wool_scripts/main/QuantumultX/rewrite/split/partY/Youku.snippet",
+   "local_path": "QuantumultX/Rewrite/Youku.conf",
+   "egern_module": true,
+   "enabled_in_conf": true,
+   "conf_section": "rewrite_remote",
+   "conf_tag": "优酷去广告@fmz200",
+   "update_interval": 2592000,
+   "fetch_ua": null,
+   "script_subdir": null,
+   "upstream_sha256": "5f3102767033c1280e344c8ca66290e04ec132197b5b3e49f408b896ab92cae6",
+   "local_sha256": "26bd583b00f000415259aef27e88c86081ab34ed039e2e4608a50b7418b31365",
+   "bytes": 4764,
+   "fetched_at": "2026-12-11T05:13:44.778561+00:00",
+   "scripts": [
+    "https://raw.githubusercontent.com/fmz200/wool_scripts/main/Scripts/cnftp.js"
+   ],
+   "notes": "同功能版",
+   "script_records": [
+    {
+     "source_url": "https://raw.githubusercontent.com/fmz200/wool_scripts/main/Scripts/cnftp.js",
+     "local_path": "QuantumultX/Rewrite/Scripts/fmz200/cnftp.js",
+     "author": "fmz200",
+     "sha256": "4a95ce816c3e0bbaddf99e76c0f4b5ae3adb74318b9509e24ace40b675f11954",
+     "bytes": 31606
+    }
+   ]
+  },
+  {
+   "id": "txvideo",
+   "name": "TxVideoAD",
+   "author": "ZenmoFeiShi",
+   "type": "native",
+   "source_url": "https://raw.githubusercontent.com/ZenmoFeiShi/Qx/main/TxvideoAD.snippet",
+   "source_format": "snippet",
+   "resolved_url": "https://raw.githubusercontent.com/ZenmoFeiShi/Qx/main/TxvideoAD.snippet",
+   "local_path": "QuantumultX/Rewrite/TxvideoAD.conf",
+   "egern_module": true,
+   "enabled_in_conf": true,
+   "conf_section": "rewrite_remote",
+   "conf_tag": "腾讯视频去广告@ZenmoFeiShi",
+   "update_interval": 2592000,
+   "fetch_ua": null,
+   "script_subdir": null,
+   "upstream_sha256": "b7f26fd7e01b50111129a71fb58c8f268289bc504bd8c29c22ad3b38ec1fb0a6",
+   "local_sha256": "426a3c3ef9f63950b9e53f65817c4356e3a1b1042354fef3e4d2d4ac233cdbed",
+   "bytes": 1328,
+   "fetched_at": "2026-12-11T05:13:44.779076+00:00",
+   "scripts": [
+    "https://raw.githubusercontent.com/ZenmoFeiShi/Qx/refs/heads/main/Txvideoad.js"
+   ],
+   "notes": null,
+   "script_records": [
+    {
+     "source_url": "https://raw.githubusercontent.com/ZenmoFeiShi/Qx/refs/heads/main/Txvideoad.js",
+     "local_path": "QuantumultX/Rewrite/Scripts/ZenmoFeiShi/Txvideoad.js",
+     "author": "ZenmoFeiShi",
+     "sha256": "1c8d1129acbdc4f61098463eef6911ccd076249f343775c299f7f9342f1ec9c9",
+     "bytes": 32256
+    }
+   ]
+  },
+  {
+   "id": "mgtv",
+   "name": "MgtvAd",
+   "author": "Yu9191",
+   "type": "native",
+   "source_url": "https://raw.githubusercontent.com/Yu9191/MgtvAd/main/mgtv.quanx.conf",
+   "source_format": "conf",
+   "resolved_url": "https://raw.githubusercontent.com/Yu9191/MgtvAd/main/mgtv.quanx.conf",
+   "local_path": "QuantumultX/Rewrite/mgtv.conf",
+   "egern_module": true,
+   "enabled_in_conf": true,
+   "conf_section": "rewrite_remote",
+   "conf_tag": "芒果TV@Yu9191",
+   "update_interval": 2592000,
+   "fetch_ua": null,
+   "script_subdir": null,
+   "upstream_sha256": "2a7568fdc2b7135e1bf8abe08c604a83d32437417937370c51e9a47c5b7ff03e",
+   "local_sha256": "335481be82e73d5fdd4d7db93317a40e4e1f33c2f1b0869969fe9311d31c6601",
+   "bytes": 3985,
+   "fetched_at": "2026-12-11T05:13:45.139820+00:00",
+   "scripts": [
+    "https://raw.githubusercontent.com/Yu9191/MgtvAd/main/mgtvad.js"
+   ],
+   "notes": null,
+   "script_records": [
+    {
+     "source_url": "https://raw.githubusercontent.com/Yu9191/MgtvAd/main/mgtvad.js",
+     "local_path": "QuantumultX/Rewrite/Scripts/Yu9191/mgtvad.js",
+     "author": "Yu9191",
+     "sha256": "07493a4a6563067139e509337e1b91d50db8eff3ac9ec956efd998b7f0882e89",
+     "bytes": 24833
+    }
+   ]
+  },
+  {
+   "id": "startupads",
+   "name": "StartUpAds",
+   "author": "ddgksf2013",
+   "type": "native",
+   "source_url": "https://ddgksf2013.top/rewrite/StartUpAds.conf",
+   "source_format": "conf",
+   "resolved_url": "https://ddgksf2013.top/rewrite/StartUpAds.conf",
+   "local_path": "QuantumultX/Rewrite/StartUpAds.conf",
+   "egern_module": true,
+   "enabled_in_conf": true,
+   "conf_section": "rewrite_remote",
+   "conf_tag": "墨鱼去开屏@ddgksf2013",
+   "update_interval": 604800,
+   "fetch_ua": "qx",
+   "script_subdir": null,
+   "upstream_sha256": "9a3443554fe38d94c1b65d648c89f408c87574c674d4a7f4550c758d5d75639b",
+   "local_sha256": "75712a3bcfb50d27ffb27ec04d9f4784bb9dd01499592dd014a9b7bd65861200",
+   "bytes": 62657,
+   "fetched_at": "2026-12-11T05:13:45.681793+00:00",
+   "scripts": [
+    "https://raw.githubusercontent.com/NobyDa/Script/master/Bahamut/BahamutAnimeAds.js",
+    "https://raw.githubusercontent.com/app2smile/rules/master/js/baidumap.js",
+    "https://raw.githubusercontent.com/app2smile/rules/master/js/spotify-json.js",
+    "https://raw.githubusercontent.com/app2smile/rules/master/js/spotify-proto.js",
+    "https://raw.githubusercontent.com/ddgksf2013/Scripts/master/abchina.js",
+    "https://raw.githubusercontent.com/ddgksf2013/Scripts/master/baishitv.js",
+    "https://raw.githubusercontent.com/ddgksf2013/Scripts/master/pinganads.js",
+    "https://raw.githubusercontent.com/ddgksf2013/Scripts/master/pupumarket.js",
+    "https://raw.githubusercontent.com/ddgksf2013/Scripts/master/quark.js",
+    "https://raw.githubusercontent.com/ddgksf2013/Scripts/master/weixin110.js",
+    "https://raw.githubusercontent.com/ddgksf2013/Scripts/refs/heads/master/12306.js",
+    "https://raw.githubusercontent.com/ddgksf2013/Scripts/refs/heads/master/123pan.js",
+    "https://raw.githubusercontent.com/ddgksf2013/Scripts/refs/heads/master/555Ad.js",
+    "https://raw.githubusercontent.com/ddgksf2013/Scripts/refs/heads/master/ahfs.js",
+    "https://raw.githubusercontent.com/ddgksf2013/Scripts/refs/heads/master/amdc.js",
+    "https://raw.githubusercontent.com/ddgksf2013/Scripts/refs/heads/master/caixinads.js",
+    "https://raw.githubusercontent.com/ddgksf2013/Scripts/refs/heads/master/coolapk.js",
+    "https://raw.githubusercontent.com/ddgksf2013/Scripts/refs/heads/master/dict.js",
+    "https://raw.githubusercontent.com/ddgksf2013/Scripts/refs/heads/master/fly.js",
+    "https://raw.githubusercontent.com/ddgksf2013/Scripts/refs/heads/master/hanglvzongheng.js",
+    "https://raw.githubusercontent.com/ddgksf2013/Scripts/refs/heads/master/iqiyi_open_ads.js",
+    "https://raw.githubusercontent.com/ddgksf2013/Scripts/refs/heads/master/ithome.js",
+    "https://raw.githubusercontent.com/ddgksf2013/Scripts/refs/heads/master/jd_json.js",
+    "https://raw.githubusercontent.com/ddgksf2013/Scripts/refs/heads/master/qidian.js",
+    "https://raw.githubusercontent.com/ddgksf2013/Scripts/refs/heads/master/shunfeng_json.js",
+    "https://raw.githubusercontent.com/ddgksf2013/Scripts/refs/heads/master/smzdm_json.js",
+    "https://raw.githubusercontent.com/ddgksf2013/Scripts/refs/heads/master/startup.js",
+    "https://raw.githubusercontent.com/ddgksf2013/Scripts/refs/heads/master/stay.js",
+    "https://raw.githubusercontent.com/ddgksf2013/Scripts/refs/heads/master/zhihu_openads.js"
+   ],
+   "notes": null,
+   "script_records": [
+    {
+     "source_url": "https://raw.githubusercontent.com/NobyDa/Script/master/Bahamut/BahamutAnimeAds.js",
+     "local_path": "QuantumultX/Rewrite/Scripts/NobyDa/BahamutAnimeAds.js",
+     "author": "NobyDa",
+     "sha256": "7be309316b34c0272bdfef7ababd2219e79e3c85d38b525fa97e3ae409c40252",
+     "bytes": 1860
+    },
+    {
+     "source_url": "https://raw.githubusercontent.com/app2smile/rules/master/js/baidumap.js",
+     "local_path": "QuantumultX/Rewrite/Scripts/app2smile/baidumap.js",
+     "author": "app2smile",
+     "sha256": "7cd5425ff0dcdd24d0fd42a4ca4a21b30c5d6edcd8052b3b7ca95c4722fcb500",
+     "bytes": 80453
+    },
+    {
+     "source_url": "https://raw.githubusercontent.com/app2smile/rules/master/js/spotify-json.js",
+     "local_path": "QuantumultX/Rewrite/Scripts/app2smile/spotify-json.js",
+     "author": "app2smile",
+     "sha256": "41cf1074770cdef3948baa12ff4a8db9045d1cac888714c8b7e69909eb531bc9",
+     "bytes": 381
+    },
+    {
+     "source_url": "https://raw.githubusercontent.com/app2smile/rules/master/js/spotify-proto.js",
+     "local_path": "QuantumultX/Rewrite/Scripts/app2smile/spotify-proto.js",
+     "author": "app2smile",
+     "sha256": "2e6850e888d092905c766f0bbedc4b4afb9a712330970cc1265105d7fb4995d0",
+     "bytes": 71920
+    },
+    {
+     "source_url": "https://raw.githubusercontent.com/ddgksf2013/Scripts/master/abchina.js",
+     "local_path": "QuantumultX/Rewrite/Scripts/ddgksf2013/abchina.js",
+     "author": "ddgksf2013",
+     "sha256": "26d2b77d365bed05baac95d6bf42f8950b0899fd8e49d60ce5e8a26caa8be2c8",
+     "bytes": 27666
+    },
+    {
+     "source_url": "https://raw.githubusercontent.com/ddgksf2013/Scripts/master/baishitv.js",
+     "local_path": "QuantumultX/Rewrite/Scripts/ddgksf2013/baishitv.js",
+     "author": "ddgksf2013",
+     "sha256": "b4af6e3ea6d58d20567a04e47f7dc7de137307773a6f06e5916b9278c9c00717",
+     "bytes": 160
+    },
+    {
+     "source_url": "https://raw.githubusercontent.com/ddgksf2013/Scripts/master/pinganads.js",
+     "local_path": "QuantumultX/Rewrite/Scripts/ddgksf2013/pinganads.js",
+     "author": "ddgksf2013",
+     "sha256": "645e358b4f666d5e10678041d873a7e69e0b4e93ae491223af19f549eee03f08",
+     "bytes": 5201
+    },
+    {
+     "source_url": "https://raw.githubusercontent.com/ddgksf2013/Scripts/master/pupumarket.js",
+     "local_path": "QuantumultX/Rewrite/Scripts/ddgksf2013/pupumarket.js",
+     "author": "ddgksf2013",
+     "sha256": "2a2357b324e04b5cf254db77710e523be895e4ba61082a77cd0773f7a706baf2",
+     "bytes": 623
+    },
+    {
+     "source_url": "https://raw.githubusercontent.com/ddgksf2013/Scripts/master/quark.js",
+     "local_path": "QuantumultX/Rewrite/Scripts/ddgksf2013/quark.js",
+     "author": "ddgksf2013",
+     "sha256": "a80632f4308d8971f2ee1b42cb1b2c3b72c90ec5619ed33849fcc0fcbf0f1bcc",
+     "bytes": 14279
+    },
+    {
+     "source_url": "https://raw.githubusercontent.com/ddgksf2013/Scripts/master/weixin110.js",
+     "local_path": "QuantumultX/Rewrite/Scripts/ddgksf2013/master/weixin110.js",
+     "author": "ddgksf2013",
+     "sha256": "46067f2f84b38afedc9115b881f1d06018feb76a17b949a596fb261abae36a7b",
+     "bytes": 88342
+    },
+    {
+     "source_url": "https://raw.githubusercontent.com/ddgksf2013/Scripts/refs/heads/master/12306.js",
+     "local_path": "QuantumultX/Rewrite/Scripts/ddgksf2013/12306.js",
+     "author": "ddgksf2013",
+     "sha256": "4723bc2236835eea0a8b79529c832a9af1cfd37fa1b160becb3a4b51f9067cd5",
+     "bytes": 1174
+    },
+    {
+     "source_url": "https://raw.githubusercontent.com/ddgksf2013/Scripts/refs/heads/master/123pan.js",
+     "local_path": "QuantumultX/Rewrite/Scripts/ddgksf2013/123pan.js",
+     "author": "ddgksf2013",
+     "sha256": "bde5bed66b502a330e67725183fc28a7ad5d3da74fcb20067b8c9013cd21f1aa",
+     "bytes": 30188
+    },
+    {
+     "source_url": "https://raw.githubusercontent.com/ddgksf2013/Scripts/refs/heads/master/555Ad.js",
+     "local_path": "QuantumultX/Rewrite/Scripts/ddgksf2013/555Ad.js",
+     "author": "ddgksf2013",
+     "sha256": "24e580861f900fb775adb4cbbd106ef46d946c7f47db132e3036ee29d90d2dec",
+     "bytes": 1171
+    },
+    {
+     "source_url": "https://raw.githubusercontent.com/ddgksf2013/Scripts/refs/heads/master/ahfs.js",
+     "local_path": "QuantumultX/Rewrite/Scripts/ddgksf2013/ahfs.js",
+     "author": "ddgksf2013",
+     "sha256": "faebd8707d3d25183764ceceda4620fc1be6d1c34e6b9abf19722df42a48b9ba",
+     "bytes": 1111
+    },
+    {
+     "source_url": "https://raw.githubusercontent.com/ddgksf2013/Scripts/refs/heads/master/amdc.js",
+     "local_path": "QuantumultX/Rewrite/Scripts/ddgksf2013/amdc.js",
+     "author": "ddgksf2013",
+     "sha256": "8217f2150f8d12ae04d2c49b5da0a838e83f4de68b34df71c2da16cc1267898f",
+     "bytes": 633
+    },
+    {
+     "source_url": "https://raw.githubusercontent.com/ddgksf2013/Scripts/refs/heads/master/caixinads.js",
+     "local_path": "QuantumultX/Rewrite/Scripts/ddgksf2013/caixinads.js",
+     "author": "ddgksf2013",
+     "sha256": "592c181611f5b89682c93cfc59a29de84e35606e8ab1837118a175886acd6e58",
+     "bytes": 875
+    },
+    {
+     "source_url": "https://raw.githubusercontent.com/ddgksf2013/Scripts/refs/heads/master/coolapk.js",
+     "local_path": "QuantumultX/Rewrite/Scripts/ddgksf2013/coolapk.js",
+     "author": "ddgksf2013",
+     "sha256": "79b28bcbeb4b7b150a21ed20d7d50d9cee2bb91ff5110e9f34dc3be54b0991e4",
+     "bytes": 10789
+    },
+    {
+     "source_url": "https://raw.githubusercontent.com/ddgksf2013/Scripts/refs/heads/master/dict.js",
+     "local_path": "QuantumultX/Rewrite/Scripts/ddgksf2013/dict.js",
+     "author": "ddgksf2013",
+     "sha256": "cb80f9bcc73f21bb2a61650db6c203faf40373d97b99c752a07c113cd2c635a1",
+     "bytes": 19
+    },
+    {
+     "source_url": "https://raw.githubusercontent.com/ddgksf2013/Scripts/refs/heads/master/fly.js",
+     "local_path": "QuantumultX/Rewrite/Scripts/ddgksf2013/fly.js",
+     "author": "ddgksf2013",
+     "sha256": "83a8f1d03b3b5fa903b9d31102f12bce0eadd238eac5325f1e1ee032c090cdeb",
+     "bytes": 934
+    },
+    {
+     "source_url": "https://raw.githubusercontent.com/ddgksf2013/Scripts/refs/heads/master/hanglvzongheng.js",
+     "local_path": "QuantumultX/Rewrite/Scripts/ddgksf2013/hanglvzongheng.js",
+     "author": "ddgksf2013",
+     "sha256": "24173b13433fc3c46b29577301c044425b1159f24f6fe577eef9a8227120f201",
+     "bytes": 518
+    },
+    {
+     "source_url": "https://raw.githubusercontent.com/ddgksf2013/Scripts/refs/heads/master/iqiyi_open_ads.js",
+     "local_path": "QuantumultX/Rewrite/Scripts/ddgksf2013/iqiyi_open_ads.js",
+     "author": "ddgksf2013",
+     "sha256": "e98f28a8d930fa2c873ed6fa1b618d60a7360ced8b6bd6a4ed40f76085400f5f",
+     "bytes": 824
+    },
+    {
+     "source_url": "https://raw.githubusercontent.com/ddgksf2013/Scripts/refs/heads/master/ithome.js",
+     "local_path": "QuantumultX/Rewrite/Scripts/ddgksf2013/ithome.js",
+     "author": "ddgksf2013",
+     "sha256": "e8e1210c6a10d98258e56821267bcc2c66455633765263acb3d3ff423d254ece",
+     "bytes": 508
+    },
+    {
+     "source_url": "https://raw.githubusercontent.com/ddgksf2013/Scripts/refs/heads/master/jd_json.js",
+     "local_path": "QuantumultX/Rewrite/Scripts/ddgksf2013/jd_json.js",
+     "author": "ddgksf2013",
+     "sha256": "07973f97d8ae97beac1b106e858e9ebfdbc973127d7badd73912cf9ec41ddd55",
+     "bytes": 1093
+    },
+    {
+     "source_url": "https://raw.githubusercontent.com/ddgksf2013/Scripts/refs/heads/master/qidian.js",
+     "local_path": "QuantumultX/Rewrite/Scripts/ddgksf2013/qidian.js",
+     "author": "ddgksf2013",
+     "sha256": "020399e7a5571227ad7cb7e8515c39bb3b5fbab9874e0ab3c2a6bee5240163a5",
+     "bytes": 575
+    },
+    {
+     "source_url": "https://raw.githubusercontent.com/ddgksf2013/Scripts/refs/heads/master/shunfeng_json.js",
+     "local_path": "QuantumultX/Rewrite/Scripts/ddgksf2013/shunfeng_json.js",
+     "author": "ddgksf2013",
+     "sha256": "63d75bd700e36799dfa1b2fd0111e5ed26c27e9db910b096e902ae62d017cb56",
+     "bytes": 614
+    },
+    {
+     "source_url": "https://raw.githubusercontent.com/ddgksf2013/Scripts/refs/heads/master/smzdm_json.js",
+     "local_path": "QuantumultX/Rewrite/Scripts/ddgksf2013/smzdm_json.js",
+     "author": "ddgksf2013",
+     "sha256": "cbcabf770447117a66358314950a4233448eeb86274ccfb96d148294d327eece",
+     "bytes": 2631
+    },
+    {
+     "source_url": "https://raw.githubusercontent.com/ddgksf2013/Scripts/refs/heads/master/startup.js",
+     "local_path": "QuantumultX/Rewrite/Scripts/ddgksf2013/startup.js",
+     "author": "ddgksf2013",
+     "sha256": "94c0f1d3a0e6c9e0188a78d9cc937c8fdcf7c06ce87a3225ae37c3a3468f21aa",
+     "bytes": 281
+    },
+    {
+     "source_url": "https://raw.githubusercontent.com/ddgksf2013/Scripts/refs/heads/master/stay.js",
+     "local_path": "QuantumultX/Rewrite/Scripts/ddgksf2013/stay.js",
+     "author": "ddgksf2013",
+     "sha256": "7f4a7b8170640d7479f0e0d9124dc29ee8764e5260ff39d1b67394c16294a147",
+     "bytes": 852
+    },
+    {
+     "source_url": "https://raw.githubusercontent.com/ddgksf2013/Scripts/refs/heads/master/zhihu_openads.js",
+     "local_path": "QuantumultX/Rewrite/Scripts/ddgksf2013/zhihu_openads.js",
+     "author": "ddgksf2013",
+     "sha256": "3f12b578e30b4f6f7d54fd0091789491c444ed9cc2353b91406927438b201dc7",
+     "bytes": 1001
+    }
+   ]
+  },
+  {
+   "id": "scripthub",
+   "name": "ScriptHub",
+   "author": "Script-Hub-Org",
+   "type": "native",
+   "source_url": "https://raw.githubusercontent.com/Script-Hub-Org/Script-Hub/main/modules/script-hub.qx.conf",
+   "source_format": "conf",
+   "resolved_url": "https://raw.githubusercontent.com/Script-Hub-Org/Script-Hub/main/modules/script-hub.qx.conf",
+   "local_path": "QuantumultX/Rewrite/script-hub.conf",
+   "egern_module": true,
+   "enabled_in_conf": true,
+   "conf_section": "rewrite_remote",
+   "conf_tag": "ScriptHub@Script-Hub-Org",
+   "update_interval": 2592000,
+   "fetch_ua": null,
+   "script_subdir": null,
+   "upstream_sha256": "17d34fbcde31ba3b4d79bbdb3a5a10a5ce82227881dea22eae42fdf884d7d638",
+   "local_sha256": "342e418a95786f54100af94d00f6ce49bd280e615a57583e483f4da682779cb9",
+   "bytes": 552,
+   "fetched_at": "2026-12-11T05:13:55.872312+00:00",
+   "scripts": [
+    "https://raw.githubusercontent.com/Script-Hub-Org/Script-Hub/main/Rewrite-Parser.js",
+    "https://raw.githubusercontent.com/Script-Hub-Org/Script-Hub/main/rule-parser.js"
+   ],
+   "notes": "官方 QX 版；parser 模板保留上游",
+   "script_records": [
+    {
+     "source_url": "https://raw.githubusercontent.com/Script-Hub-Org/Script-Hub/main/Rewrite-Parser.js",
+     "local_path": "QuantumultX/Rewrite/Scripts/Script-Hub-Org/Rewrite-Parser.js",
+     "author": "Script-Hub-Org",
+     "sha256": "bf7a27284a64a62c595ac6d54b55d38a152cb95832839d71de5d1942c590ee9d",
+     "bytes": 224768
+    },
+    {
+     "source_url": "https://raw.githubusercontent.com/Script-Hub-Org/Script-Hub/main/rule-parser.js",
+     "local_path": "QuantumultX/Rewrite/Scripts/Script-Hub-Org/rule-parser.js",
+     "author": "Script-Hub-Org",
+     "sha256": "aca523a4e23ba7a3372e070e2d4f9cb4dfc6ecebef8b7e8d2cb6bd00f9b09d61",
+     "bytes": 25016
+    }
+   ]
+  },
+  {
+   "id": "fimo",
+   "name": "Fimo会员解锁",
+   "author": "ddgksf2013",
+   "type": "extracted",
+   "source_url": "https://ddgksf2013.top/scripts/fimo.vip.js",
+   "source_format": "conf",
+   "resolved_url": "https://ddgksf2013.top/scripts/fimo.vip.js",
+   "local_path": "QuantumultX/Rewrite/Fimo.conf",
+   "egern_module": false,
+   "enabled_in_conf": true,
+   "conf_section": "rewrite_remote",
+   "conf_tag": "Fimo会员解锁@ddgksf2013",
+   "update_interval": 2592000,
+   "fetch_ua": "qx",
+   "script_subdir": null,
+   "upstream_sha256": "f070f757821c5656a813780b6a9e5168825341b67d592f22b7a8daeb98f234ac",
+   "local_sha256": "61fe642b2032ff9987e5a7d9d7bef5c9f0f0f74779a8765151fef347e831dc8a",
+   "bytes": 332,
+   "fetched_at": "2026-12-11T05:13:56.734057+00:00",
+   "scripts": [
+    "https://ddgksf2013.top/scripts/fimo.vip.js"
+   ],
+   "notes": null,
+   "extract": {
+    "start": "rewrite_local",
+    "end": "mitm",
+    "header": "#!name=Fimo会员解锁\n#!author=@ddgksf2013\n"
+   },
+   "script_records": [
+    {
+     "source_url": "https://ddgksf2013.top/scripts/fimo.vip.js",
+     "local_path": "QuantumultX/Rewrite/Scripts/ddgksf2013/fimo.vip.js",
+     "author": "ddgksf2013",
+     "sha256": "f070f757821c5656a813780b6a9e5168825341b67d592f22b7a8daeb98f234ac",
+     "bytes": 408
+    }
+   ]
+  },
+  {
+   "id": "pornhub",
+   "name": "P站会员",
+   "author": "yqc007",
+   "type": "extracted",
+   "source_url": "https://raw.githubusercontent.com/yqc007/QuantumultX/master/PornHubPremiumCrack.js",
+   "source_format": "conf",
+   "resolved_url": "https://raw.githubusercontent.com/yqc007/QuantumultX/master/PornHubPremiumCrack.js",
+   "local_path": "QuantumultX/Rewrite/PornHub.conf",
+   "egern_module": false,
+   "enabled_in_conf": true,
+   "conf_section": "rewrite_remote",
+   "conf_tag": "P站会员@yqc007",
+   "update_interval": 2592000,
+   "fetch_ua": null,
+   "script_subdir": null,
+   "upstream_sha256": "9fd1f6dc726b25825392829ebfebfbc9dcfdb4cbcceaef4b1791546cb38bcf3a",
+   "local_sha256": "1a85f6c8097919a6c3017008470a7c3eefee3e27383a3ac1c5e02dc7a921c782",
+   "bytes": 431,
+   "fetched_at": "2026-12-11T05:13:57.161816+00:00",
+   "scripts": [
+    "https://raw.githubusercontent.com/yqc007/QuantumultX/master/PornHubPremiumCrack.js"
+   ],
+   "notes": null,
+   "extract": {
+    "start": "rewrite_local",
+    "end": "mitm",
+    "header": "#!name=P站会员\n#!author=@yqc007\n"
+   },
+   "script_records": [
+    {
+     "source_url": "https://raw.githubusercontent.com/yqc007/QuantumultX/master/PornHubPremiumCrack.js",
+     "local_path": "QuantumultX/Rewrite/Scripts/yqc007/PornHubPremiumCrack.js",
+     "author": "yqc007",
+     "sha256": "9fd1f6dc726b25825392829ebfebfbc9dcfdb4cbcceaef4b1791546cb38bcf3a",
+     "bytes": 7522
+    }
+   ]
+  },
+  {
+   "id": "caiyun-purify",
+   "name": "彩云天气净化",
+   "author": "ddgksf2013",
+   "type": "unique",
+   "source_url": "https://raw.githubusercontent.com/ddgksf2013/Rewrite/master/AdBlock/CaiYunAds.conf",
+   "source_format": "conf",
+   "resolved_url": "https://raw.githubusercontent.com/ddgksf2013/Rewrite/master/AdBlock/CaiYunAds.conf",
+   "local_path": "QuantumultX/Rewrite/CaiYunAds.conf",
+   "egern_module": false,
+   "enabled_in_conf": true,
+   "conf_section": "rewrite_remote",
+   "conf_tag": "彩云天气净化@ddgksf2013",
+   "update_interval": 2592000,
+   "fetch_ua": null,
+   "script_subdir": null,
+   "upstream_sha256": "8ba68f9affa24bf759d157d1ab88c9920e1ea25b2cfc36720d0966ceb9220842",
+   "local_sha256": "02d16d744a91f3e0b62918b89d46fde9d52101662781a0e6a3b3e2fc3e0e86e6",
+   "bytes": 3709,
+   "fetched_at": "2026-12-11T05:13:57.596001+00:00",
+   "scripts": [
+    "https://raw.githubusercontent.com/ddgksf2013/Scripts/refs/heads/master/caiyun_json.js"
+   ],
+   "notes": null,
+   "script_records": [
+    {
+     "source_url": "https://raw.githubusercontent.com/ddgksf2013/Scripts/refs/heads/master/caiyun_json.js",
+     "local_path": "QuantumultX/Rewrite/Scripts/ddgksf2013/caiyun_json.js",
+     "author": "ddgksf2013",
+     "sha256": "1a165112aac24bf3830fa47b77d223d85beffdeaf91ee96eef05ab9429b36844",
+     "bytes": 2337
+    }
+   ]
+  },
+  {
+   "id": "cainiao",
+   "name": "菜鸟去广告",
+   "author": "ddgksf2013",
+   "type": "unique",
+   "source_url": "https://raw.githubusercontent.com/ddgksf2013/Rewrite/master/AdBlock/CainiaoAds.conf",
+   "source_format": "conf",
+   "resolved_url": "https://raw.githubusercontent.com/ddgksf2013/Rewrite/master/AdBlock/CainiaoAds.conf",
+   "local_path": "QuantumultX/Rewrite/CainiaoAds.conf",
+   "egern_module": false,
+   "enabled_in_conf": true,
+   "conf_section": "rewrite_remote",
+   "conf_tag": "菜鸟去广告@ddgksf2013",
+   "update_interval": 2592000,
+   "fetch_ua": null,
+   "script_subdir": null,
+   "upstream_sha256": "c45b9717c6f474b652a2c8c49f0cb224c2592d222912932ffd127455c257ab6c",
+   "local_sha256": "d4708ea5befac23aaa4f9bfcff15dcb698ec542fb17a0f82882f54bae71bf044",
+   "bytes": 3499,
+   "fetched_at": "2026-12-11T05:13:57.957736+00:00",
+   "scripts": [
+    "https://raw.githubusercontent.com/ddgksf2013/Scripts/refs/heads/master/amdc.js",
+    "https://raw.githubusercontent.com/ddgksf2013/Scripts/refs/heads/master/cainiao_json.js"
+   ],
+   "notes": null,
+   "script_records": [
+    {
+     "source_url": "https://raw.githubusercontent.com/ddgksf2013/Scripts/refs/heads/master/amdc.js",
+     "local_path": "QuantumultX/Rewrite/Scripts/ddgksf2013/amdc.js",
+     "author": "ddgksf2013",
+     "sha256": "8217f2150f8d12ae04d2c49b5da0a838e83f4de68b34df71c2da16cc1267898f",
+     "bytes": 633
+    },
+    {
+     "source_url": "https://raw.githubusercontent.com/ddgksf2013/Scripts/refs/heads/master/cainiao_json.js",
+     "local_path": "QuantumultX/Rewrite/Scripts/ddgksf2013/cainiao_json.js",
+     "author": "ddgksf2013",
+     "sha256": "508701b04e3289d37d9baa649dce8a317329b21ebd4433872dc7906866bcdd5c",
+     "bytes": 1805
+    }
+   ]
+  },
+  {
+   "id": "smzdm",
+   "name": "什么值得买去广告",
+   "author": "ddgksf2013",
+   "type": "unique",
+   "source_url": "https://raw.githubusercontent.com/ddgksf2013/Rewrite/master/AdBlock/SmzdmAds.conf",
+   "source_format": "conf",
+   "resolved_url": "https://raw.githubusercontent.com/ddgksf2013/Rewrite/master/AdBlock/SmzdmAds.conf",
+   "local_path": "QuantumultX/Rewrite/SmzdmAds.conf",
+   "egern_module": false,
+   "enabled_in_conf": true,
+   "conf_section": "rewrite_remote",
+   "conf_tag": "什么值得买@ddgksf2013",
+   "update_interval": 2592000,
+   "fetch_ua": null,
+   "script_subdir": null,
+   "upstream_sha256": "1a7b0c4a4c4bcb6ab474c447f2def2b526fa60fec36e21cf4d10fe327fe7ba33",
+   "local_sha256": "d981c3122d371a1a678748fa627c0d58f2c4659859af6158e4edcda118227db0",
+   "bytes": 3702,
+   "fetched_at": "2026-12-11T05:13:58.386603+00:00",
+   "scripts": [
+    "https://raw.githubusercontent.com/ddgksf2013/Scripts/refs/heads/master/smzdm_json.js"
+   ],
+   "notes": null,
+   "script_records": [
+    {
+     "source_url": "https://raw.githubusercontent.com/ddgksf2013/Scripts/refs/heads/master/smzdm_json.js",
+     "local_path": "QuantumultX/Rewrite/Scripts/ddgksf2013/smzdm_json.js",
+     "author": "ddgksf2013",
+     "sha256": "cbcabf770447117a66358314950a4233448eeb86274ccfb96d148294d327eece",
+     "bytes": 2631
+    }
+   ]
+  },
+  {
+   "id": "fanqie",
+   "name": "番茄小说去广告",
+   "author": "fmz200",
+   "type": "unique",
+   "source_url": "https://raw.githubusercontent.com/fmz200/wool_scripts/main/QuantumultX/rewrite/split/partF/FanQieNovel.snippet",
+   "source_format": "conf",
+   "resolved_url": "https://raw.githubusercontent.com/fmz200/wool_scripts/main/QuantumultX/rewrite/split/partF/FanQieNovel.snippet",
+   "local_path": "QuantumultX/Rewrite/FanQieNovel.conf",
+   "egern_module": false,
+   "enabled_in_conf": true,
+   "conf_section": "rewrite_remote",
+   "conf_tag": "番茄小说@fmz200",
+   "update_interval": 2592000,
+   "fetch_ua": null,
+   "script_subdir": null,
+   "upstream_sha256": "30d044c3aa08a59878e1bba13869f631234f917a60912bbb8447054fdbfec76f",
+   "local_sha256": "30d044c3aa08a59878e1bba13869f631234f917a60912bbb8447054fdbfec76f",
+   "bytes": 2709,
+   "fetched_at": "2026-12-11T05:13:58.386851+00:00",
+   "scripts": [],
+   "notes": null,
+   "script_records": []
+  },
+  {
+   "id": "boxjs",
+   "name": "BoxJS",
+   "author": "chavyleung",
+   "type": "unique",
+   "source_url": "https://raw.githubusercontent.com/chavyleung/scripts/master/box/rewrite/boxjs.rewrite.quanx.conf",
+   "source_format": "conf",
+   "resolved_url": "https://raw.githubusercontent.com/chavyleung/scripts/master/box/rewrite/boxjs.rewrite.quanx.conf",
+   "local_path": "QuantumultX/Rewrite/BoxJS.conf",
+   "egern_module": false,
+   "enabled_in_conf": true,
+   "conf_section": "rewrite_remote",
+   "conf_tag": "BoxJS@chavyleung",
+   "update_interval": 2592000,
+   "fetch_ua": null,
+   "script_subdir": null,
+   "upstream_sha256": "39bbc01168931bc67f333468c743b8022d770e240d41b36847bc96a2aa5510f5",
+   "local_sha256": "29904476a5950a434c1cbdd6c7a4a46d43cfde7ae235f54e01db72e40ef3cf40",
+   "bytes": 236,
+   "fetched_at": "2026-12-11T05:13:58.387062+00:00",
+   "scripts": [
+    "https://raw.githubusercontent.com/chavyleung/scripts/master/box/chavy.boxjs.js"
+   ],
+   "notes": null,
+   "script_records": [
+    {
+     "source_url": "https://raw.githubusercontent.com/chavyleung/scripts/master/box/chavy.boxjs.js",
+     "local_path": "QuantumultX/Rewrite/Scripts/chavyleung/chavy.boxjs.js",
+     "author": "chavyleung",
+     "sha256": "24ab4513d9b210d3921f87660175ddf408f2c4728a01ecb391082e82d8f8ffa6",
+     "bytes": 52473
+    }
+   ]
+  },
+  {
+   "id": "rewrite-local-taopiaopiao",
+   "name": "淘票票评分",
+   "author": "Peng-YM",
+   "type": "script",
+   "source_url": "https://raw.githubusercontent.com/Peng-YM/QuanX/master/Rewrites/TaoPiaoPiao/taopiaopiao.js",
+   "resolved_url": "https://raw.githubusercontent.com/Peng-YM/QuanX/master/Rewrites/TaoPiaoPiao/taopiaopiao.js",
+   "local_path": "QuantumultX/Rewrite/Scripts/Peng-YM/taopiaopiao.js",
+   "egern_module": false,
+   "enabled_in_conf": true,
+   "conf_section": "rewrite_local",
+   "upstream_sha256": "a23597ddd23bc1d38f0118c22bce39f9ea7e45888343c74b8c6866c0261ee188",
+   "bytes": 7779,
+   "scripts": [],
+   "script_records": [],
+   "notes": "QX 独有保留组脚本"
+  },
+  {
+   "id": "rewrite-local-douban",
+   "name": "豆瓣便捷播放",
+   "author": "Neurogram-R",
+   "type": "script",
+   "source_url": "https://raw.githubusercontent.com/Neurogram-R/Quantumult-X/main/Douban.js",
+   "resolved_url": "https://raw.githubusercontent.com/Neurogram-R/Quantumult-X/main/Douban.js",
+   "local_path": "QuantumultX/Rewrite/Scripts/Neurogram-R/Douban.js",
+   "egern_module": false,
+   "enabled_in_conf": true,
+   "conf_section": "rewrite_local",
+   "upstream_sha256": "5a74fcd1a9392cc397e9576cf8e9d055b5415f0f02cad0c16abba8b6f2b0ab7b",
+   "bytes": 3745,
+   "scripts": [],
+   "script_records": [],
+   "notes": "QX 独有保留组脚本"
+  },
+  {
+   "id": "streaming-check",
+   "name": "流媒体解锁查询",
+   "author": "KOP-XIAO",
+   "type": "script",
+   "source_url": "https://raw.githubusercontent.com/KOP-XIAO/QuantumultX/master/Scripts/streaming-ui-check.js",
+   "resolved_url": "https://raw.githubusercontent.com/KOP-XIAO/QuantumultX/master/Scripts/streaming-ui-check.js",
+   "local_path": "QuantumultX/Rewrite/Scripts/KOP-XIAO/streaming-ui-check.js",
+   "egern_module": false,
+   "enabled_in_conf": true,
+   "conf_section": "rewrite_local",
+   "upstream_sha256": "64970f9a7b230da08d7d5989605c9a9f73fbb7b94c3b3c01b2cab3eea8f09783",
+   "bytes": 25217,
+   "scripts": [],
+   "script_records": [],
+   "notes": "QX 独有保留组脚本"
+  }
+ ]
+}

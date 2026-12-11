@@ -1,6 +1,6 @@
 {
   "name": "Paperclip · 签到合集",
-  "description": "paperclip 全部在用签到脚本的定时签到，带统一通知汇总（与 Loon 原版一致，QX 原版任务仓库无汇总，本镜像补齐）：43 条签到任务均带 #merge=true，启用后各脚本不再单独弹通知、只登记结果，每天 11:30 由「签到汇总」发一条汇总，另含手动汇总。注意：启用任意签到任务时请同时启用「签到汇总」，否则通知被抑制又没有汇总。全部任务默认禁用，按需启用；Cookie 先用对应脚本的方法抓取。",
+  "description": "paperclip 全部在用签到脚本的定时签到，带统一通知汇总（与 Loon 原版一致，QX 原版任务仓库无汇总，本镜像补齐，汇总逻辑与自用签到合集一致）：43 条签到任务均带 #merge=true，启用后各脚本不再单独弹通知、只登记结果；「签到汇总」每天 11:30 发一条汇总（默认启用），「签到汇总·晚间」21:00 再汇总一次（默认禁用），另含手动汇总。签到任务默认禁用、按需启用；若一条签到都不启用，可把签到汇总也关掉。Cookie 先用对应脚本的方法抓取。",
   "task": [
     "10 8 * * * https://raw.githubusercontent.com/pangmf/Rules/master/QuantumultX/Rewrite/Scripts/MaYIHEI/pan1.js#merge=true, tag=123网盘社区签到, img-url=https://raw.githubusercontent.com/MaYIHEI/pin/refs/heads/main/app/pan1.png, enabled=false",
     "0 9 * * * https://raw.githubusercontent.com/pangmf/Rules/master/QuantumultX/Rewrite/Scripts/MaYIHEI/agentrouter.js#merge=true, tag=AgentRouter 签到, img-url=https://raw.githubusercontent.com/MaYIHEI/paperclip/refs/heads/main/app/agentrouter/icon.png, enabled=false",
@@ -45,7 +45,8 @@
     "55 8 * * * https://raw.githubusercontent.com/pangmf/Rules/master/QuantumultX/Rewrite/Scripts/MaYIHEI/youzan.js#merge=true, tag=影视飓风签到, img-url=https://raw.githubusercontent.com/MaYIHEI/pin/refs/heads/main/app/youzan.png, enabled=false",
     "20 8 * * * https://raw.githubusercontent.com/pangmf/Rules/master/QuantumultX/Rewrite/Scripts/MaYIHEI/cmcc.js#merge=true, tag=中国移动签到, img-url=https://raw.githubusercontent.com/MaYIHEI/pin/refs/heads/main/app/cmcc.png, enabled=false",
     "33 8 * * * https://raw.githubusercontent.com/pangmf/Rules/master/QuantumultX/Rewrite/Scripts/MaYIHEI/dreame.js#merge=true, tag=追觅签到, img-url=https://raw.githubusercontent.com/MaYIHEI/pin/refs/heads/main/app/dreame.png, enabled=false",
-    "30 11 * * * https://raw.githubusercontent.com/pangmf/Rules/master/QuantumultX/Rewrite/Scripts/MaYIHEI/summary.js, tag=签到汇总, img-url=https://raw.githubusercontent.com/MaYIHEI/pin/refs/heads/main/app/paperclip-checkin.png, enabled=false",
-    "event-interaction https://raw.githubusercontent.com/pangmf/Rules/master/QuantumultX/Rewrite/Scripts/MaYIHEI/summary.js, tag=签到汇总·手动运行, img-url=https://raw.githubusercontent.com/MaYIHEI/pin/refs/heads/main/app/paperclip-checkin.png, enabled=false"
+    "30 11 * * * https://raw.githubusercontent.com/pangmf/Rules/master/QuantumultX/Rewrite/Scripts/MaYIHEI/summary.js, tag=签到汇总, img-url=https://raw.githubusercontent.com/MaYIHEI/pin/refs/heads/main/app/paperclip-checkin.png, enabled=true",
+    "0 21 * * * https://raw.githubusercontent.com/pangmf/Rules/master/QuantumultX/Rewrite/Scripts/MaYIHEI/summary.js, tag=签到汇总·晚间, img-url=https://raw.githubusercontent.com/MaYIHEI/pin/refs/heads/main/app/paperclip-checkin.png, enabled=false",
+    "event-interaction https://raw.githubusercontent.com/pangmf/Rules/master/QuantumultX/Rewrite/Scripts/MaYIHEI/summary.js, tag=签到汇总·手动运行, img-url=https://raw.githubusercontent.com/MaYIHEI/pin/refs/heads/main/app/paperclip-checkin.png, enabled=true"
   ]
 }

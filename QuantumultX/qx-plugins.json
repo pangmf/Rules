@@ -498,8 +498,8 @@
    "fetch_ua": null,
    "script_subdir": null,
    "upstream_sha256": "814eab5dd1a7c90ae0bcd42cf2e6cc26b0b7702667a38a67f6a438d1656ae196",
-   "local_sha256": "e1946874dd2bf031e593d784f99d2d2127636239e0e8e2cc80ee13df9901a94c",
-   "bytes": 12103,
+   "local_sha256": "d1d0382c99bf78f7d1b462f026b842c90cbb03230a8dec74e118c4811012eff9",
+   "bytes": 12432,
    "fetched_at": "2026-12-11T05:13:05.414307+00:00",
    "scripts": [
     "https://raw.githubusercontent.com/MaYIHEI/paperclip/refs/heads/main/app/agentrouter/agentrouter.js",
@@ -545,7 +545,7 @@
     "https://raw.githubusercontent.com/MaYIHEI/paperclip/refs/heads/main/miniprogram/wedome/wedome.js",
     "https://raw.githubusercontent.com/MaYIHEI/paperclip/refs/heads/main/miniprogram/youzan/youzan.js"
    ],
-   "notes": "QX 原版任务仓库无通知汇总，本镜像按 Loon 原版补齐：43 条签到任务加 #merge=true，补 11:30 签到汇总与手动汇总（summary.js 镜像至 Scripts/MaYIHEI/）；sync_qx.py 靠 merge_summary 标记在同步时自动保留",
+   "notes": "QX 原版任务仓库无通知汇总，本镜像按 Loon 原版补齐且汇总逻辑与自用签到合集一致：43 条签到任务加 #merge=true（默认禁用），补 11:30 签到汇总（默认启用）、21:00 晚间汇总（默认禁用）与手动汇总（summary.js 镜像至 Scripts/MaYIHEI/）；sync_qx.py 靠 merge_summary 标记在同步时自动保留",
    "script_records": [
     {
      "source_url": "https://raw.githubusercontent.com/MaYIHEI/paperclip/refs/heads/main/app/agentrouter/agentrouter.js",

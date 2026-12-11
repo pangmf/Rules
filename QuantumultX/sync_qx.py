@@ -184,14 +184,14 @@ def process_conf(text, entry, records):
 
 
 MERGE_SUMMARY_TASKS = [
-    "30 11 * * * https://raw.githubusercontent.com/MaYIHEI/paperclip/refs/heads/main/app/summary/summary.js, tag=签到汇总, img-url=https://raw.githubusercontent.com/MaYIHEI/pin/refs/heads/main/app/paperclip-checkin.png, enabled=true",
+    "30 11 * * * https://raw.githubusercontent.com/MaYIHEI/paperclip/refs/heads/main/app/summary/summary.js, tag=签到汇总, img-url=https://raw.githubusercontent.com/MaYIHEI/pin/refs/heads/main/app/paperclip-checkin.png, enabled=false",
     "0 21 * * * https://raw.githubusercontent.com/MaYIHEI/paperclip/refs/heads/main/app/summary/summary.js, tag=签到汇总·晚间, img-url=https://raw.githubusercontent.com/MaYIHEI/pin/refs/heads/main/app/paperclip-checkin.png, enabled=false",
-    "event-interaction https://raw.githubusercontent.com/MaYIHEI/paperclip/refs/heads/main/app/summary/summary.js, tag=签到汇总·手动运行, img-url=https://raw.githubusercontent.com/MaYIHEI/pin/refs/heads/main/app/paperclip-checkin.png, enabled=true",
+    "event-interaction https://raw.githubusercontent.com/MaYIHEI/paperclip/refs/heads/main/app/summary/summary.js, tag=签到汇总·手动运行, img-url=https://raw.githubusercontent.com/MaYIHEI/pin/refs/heads/main/app/paperclip-checkin.png, enabled=false",
 ]
 MERGE_SUMMARY_DESC = (
     "paperclip 全部在用签到脚本的定时签到，带统一通知汇总（与 Loon 原版一致，QX 原版任务仓库无汇总，本镜像补齐，汇总逻辑与自用签到合集一致）："
-    "43 条签到任务均带 #merge=true，启用后各脚本不再单独弹通知、只登记结果；「签到汇总」每天 11:30 发一条汇总（默认启用），「签到汇总·晚间」21:00 再汇总一次（默认禁用），另含手动汇总。"
-    "签到任务默认禁用、按需启用；若一条签到都不启用，可把签到汇总也关掉。Cookie 先用对应脚本的方法抓取。"
+    "43 条签到任务均带 #merge=true，启用后各脚本不再单独弹通知、只登记结果；「签到汇总」每天 11:30 发一条汇总，「签到汇总·晚间」21:00 再汇总一次，另含手动汇总。"
+    "全部任务默认禁用、按需启用；启用任意签到任务时请同时启用「签到汇总」，否则通知被抑制又没有汇总。Cookie 先用对应脚本的方法抓取。"
 )
 
 
@@ -218,8 +218,7 @@ def process_gallery(text, entry, records):
             if raw:
                 t = t.replace(url, raw + ("#" + frag if frag else ""))
                 refs.append(base)
-        if not (entry.get("merge_summary") and "summary.js" in t and "晚间" not in t):
-            t = re.sub(r"enabled\s*=\s*true", "enabled=false", t)
+        t = re.sub(r"enabled\s*=\s*true", "enabled=false", t)
         if "enabled" not in t:
             t += ", enabled=false"
         tasks.append(t)

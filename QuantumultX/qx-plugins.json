@@ -1,6 +1,6 @@
 {
  "description": "Quantumult X 重写插件清单（与 Egern modules 对齐 + QX 独有保留组）。手动同步：python3 QuantumultX/sync_qx.py（--check 只检查）；不启用自动同步。",
- "updated_at": "2026-12-11T06:03:47.479060+00:00",
+ "updated_at": "2026-12-12T01:34:22.334647+00:00",
  "plugins": [
   {
    "id": "almanac",
@@ -561,10 +561,10 @@
    "update_interval": 2592000,
    "fetch_ua": null,
    "script_subdir": null,
-   "upstream_sha256": "814eab5dd1a7c90ae0bcd42cf2e6cc26b0b7702667a38a67f6a438d1656ae196",
-   "local_sha256": "621ac29b156941ebc9757af93929e56e1b4f8bc5d5299532573ce12852cada60",
-   "bytes": 12494,
-   "fetched_at": "2026-12-11T05:13:05.414307+00:00",
+   "upstream_sha256": "1a0371bebb322f9036ada6649ab6d9a543d844f901af876173a8137dee046c48",
+   "local_sha256": "2c54fa5528f04f0a5b28ea08f9b7adcab34fde1a1bc6e124bd60eb61888490e5",
+   "bytes": 12491,
+   "fetched_at": "2026-12-12T01:33:45.819842+00:00",
    "scripts": [
     "https://raw.githubusercontent.com/MaYIHEI/paperclip/refs/heads/main/app/agentrouter/agentrouter.js",
     "https://raw.githubusercontent.com/MaYIHEI/paperclip/refs/heads/main/app/amap/amap.js",

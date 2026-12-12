@@ -165,8 +165,8 @@
    "fetch_ua": null,
    "script_subdir": null,
    "upstream_sha256": "b91e85e151538c65b3448d86da14b897d6d9aec450f45efb1216e8616f244676",
-   "local_sha256": "e9430f61ac7147710d510c4e9bfa6305a200c34eedf588717d3760b34971fdec",
-   "bytes": 2378,
+   "local_sha256": "89e4c08304d0f4d3829f4dcb3586ba3b44c4e45ec7d2c259cc449265dce443d6",
+   "bytes": 2606,
    "fetched_at": "2026-12-11T05:12:53.921371+00:00",
    "scripts": [
     "https://raw.githubusercontent.com/pangmf/Rules/master/Loon/Script/pingme.js",
@@ -562,8 +562,8 @@
    "fetch_ua": null,
    "script_subdir": null,
    "upstream_sha256": "1a0371bebb322f9036ada6649ab6d9a543d844f901af876173a8137dee046c48",
-   "local_sha256": "2c54fa5528f04f0a5b28ea08f9b7adcab34fde1a1bc6e124bd60eb61888490e5",
-   "bytes": 12491,
+   "local_sha256": "692fce40be7d99fb6ac0a8ef498ad2d37a2561398bd4e507154f862f670e07dd",
+   "bytes": 12692,
    "fetched_at": "2026-12-12T01:33:45.819842+00:00",
    "scripts": [
     "https://raw.githubusercontent.com/MaYIHEI/paperclip/refs/heads/main/app/agentrouter/agentrouter.js",

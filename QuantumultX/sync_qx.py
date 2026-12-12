@@ -184,9 +184,9 @@ def process_conf(text, entry, records):
 
 
 MERGE_SUMMARY_TASKS = [
-    "30 11 * * * https://raw.githubusercontent.com/MaYIHEI/paperclip/refs/heads/main/app/summary/summary.js, tag=Paperclip签到汇总, img-url=https://raw.githubusercontent.com/MaYIHEI/pin/refs/heads/main/app/paperclip-checkin.png, enabled=false",
-    "0 21 * * * https://raw.githubusercontent.com/MaYIHEI/paperclip/refs/heads/main/app/summary/summary.js, tag=Paperclip签到汇总·晚间, img-url=https://raw.githubusercontent.com/MaYIHEI/pin/refs/heads/main/app/paperclip-checkin.png, enabled=false",
-    "event-interaction https://raw.githubusercontent.com/MaYIHEI/paperclip/refs/heads/main/app/summary/summary.js, tag=Paperclip签到汇总·手动运行, img-url=https://raw.githubusercontent.com/MaYIHEI/pin/refs/heads/main/app/paperclip-checkin.png, enabled=false",
+    "30 11 * * * https://raw.githubusercontent.com/MaYIHEI/paperclip/refs/heads/main/app/summary/summary.js, tag=Paperclip签到汇总, img-url=https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/0f/0f/6f/0f0f6f07-9509-fe15-c7ca-9acdfc201e6d/AppIcon-0-0-1x_U007ephone-0-1-85-220.png/144x144bb.png, enabled=false",
+    "0 21 * * * https://raw.githubusercontent.com/MaYIHEI/paperclip/refs/heads/main/app/summary/summary.js, tag=Paperclip签到汇总·晚间, img-url=https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/0f/0f/6f/0f0f6f07-9509-fe15-c7ca-9acdfc201e6d/AppIcon-0-0-1x_U007ephone-0-1-85-220.png/144x144bb.png, enabled=false",
+    "event-interaction https://raw.githubusercontent.com/MaYIHEI/paperclip/refs/heads/main/app/summary/summary.js, tag=Paperclip签到汇总·手动运行, img-url=https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/0f/0f/6f/0f0f6f07-9509-fe15-c7ca-9acdfc201e6d/AppIcon-0-0-1x_U007ephone-0-1-85-220.png/144x144bb.png, enabled=false",
 ]
 MERGE_SUMMARY_DESC = (
     "paperclip 全部在用签到脚本的定时签到，带统一通知汇总（与 Loon 原版一致，QX 原版任务仓库无汇总，本镜像补齐，汇总逻辑与自用签到合集一致）："

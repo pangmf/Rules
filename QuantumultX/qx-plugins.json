@@ -165,8 +165,8 @@
    "fetch_ua": null,
    "script_subdir": null,
    "upstream_sha256": "b91e85e151538c65b3448d86da14b897d6d9aec450f45efb1216e8616f244676",
-   "local_sha256": "89e4c08304d0f4d3829f4dcb3586ba3b44c4e45ec7d2c259cc449265dce443d6",
-   "bytes": 2606,
+   "local_sha256": "b9064929ff1ccb3138c91affcfdf22cad88eb45c48b6f16b42da7e7f56a756f0",
+   "bytes": 2654,
    "fetched_at": "2026-12-11T05:12:53.921371+00:00",
    "scripts": [
     "https://raw.githubusercontent.com/pangmf/Rules/master/Loon/Script/pingme.js",

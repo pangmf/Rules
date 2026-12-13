@@ -1780,9 +1780,10 @@
    "qx": {
     "kind": "native",
     "path": "Plugins/qx/MT.conf",
-    "source_url": "https://raw.githubusercontent.com/ZenmoFeiShi/Qx/main/MT.snippet",
+    "source_url": "https://raw.githubusercontent.com/ZenmoFeiShi/Qx/refs/heads/main/MT.snippet",
     "upstream_sha256": "e2c72b6676ad026b4f3c67f70614d7c2c7dafe0343c2dae4bb80b2762bf4e07a",
-    "manifest_type": "native"
+    "manifest_type": "native",
+    "note": "上游以 Pan 2026-12-14 指定链接为准，覆盖仓库版"
    },
    "exclusive": null
   },
@@ -2983,9 +2984,10 @@
    "qx": {
     "kind": "native",
     "path": "Plugins/qx/TxvideoAD.conf",
-    "source_url": "https://raw.githubusercontent.com/ZenmoFeiShi/Qx/main/TxvideoAD.snippet",
+    "source_url": "https://raw.githubusercontent.com/ZenmoFeiShi/Qx/refs/heads/main/TxvideoAD.snippet",
     "upstream_sha256": "b7f26fd7e01b50111129a71fb58c8f268289bc504bd8c29c22ad3b38ec1fb0a6",
-    "manifest_type": "native"
+    "manifest_type": "native",
+    "note": "上游以 Pan 2026-12-14 指定链接为准，覆盖仓库版"
    },
    "exclusive": null
   },
@@ -4030,10 +4032,12 @@
     "kind": "none"
    },
    "qx": {
-    "kind": "exclusive",
+    "kind": "native",
     "path": "Plugins/qx/xhey-ad-clean.conf",
     "source_url": "https://raw.githubusercontent.com/ZenmoFeiShi/Qx/main/xhey-ad-clean.snippet",
-    "manifest_type": "native"
+    "manifest_type": "native",
+    "upstream_sha256": "2c8f3bea0d896165531a8581ffedb264248668acde87671bd9db4dd07778bdd1",
+    "note": "上游以 Pan 2026-12-14 指定链接为准，覆盖仓库版"
    },
    "exclusive": "qx"
   },

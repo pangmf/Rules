@@ -49,7 +49,7 @@ QuantumultX/
 
 ## 同步维护
 
-手动同步，不启用自动同步：`python3 QuantumultX/sync_qx.py` 同步重写插件与引用脚本（`--check` 只检查），清单见 `qx-plugins.json`，说明见 `Rewrite/README.md`。同步不自动修改 `QuantumultX.conf`。
+手动同步，不启用自动同步：`python3 Plugins/sync/sync_qx.py` 同步重写插件与引用脚本（`--check` 只检查），清单见 `qx-plugins.json`，说明见 `Rewrite/README.md`。同步不自动修改 `QuantumultX.conf`。
 
 ## 说明
 

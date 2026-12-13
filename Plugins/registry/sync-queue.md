@@ -6,3 +6,4 @@ Pan 新发的上游登记于此：日期、地址、说明。审计报告确认�
 | 日期 | 上游地址 | 说明 | 状态 |
 |---|---|---|---|
 | 2026-12-14 | xingjiu29/Dianping、Damai、Taobao | 大众点评/大麦/淘宝去广告（杏九） | 已入库：Loon 原版+脚本镜像+QX 转写，注册表 175 条 |
+| 2026-12-14 | Hey-sayiwanna/JDPure.qx.conf；ZenmoFeiShi TxvideoAD/MT/xhey-ad-clean | 京东去广告 QX 原版；后三者仓库已有同版 | JDPure 已入库（QX native+Loon 转写+Egern reference）；后三者核对已存在未重复添加 |

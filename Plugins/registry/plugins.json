@@ -4165,6 +4165,31 @@
     "note": "手工转写自 Loon 版；30 条规则，未转换 4 条，未承载 34 条；默认不进主配置"
    },
    "exclusive": null
+  },
+  {
+   "id": "jdpure",
+   "name": "Hey京东！",
+   "author": "Hey-sayiwanna",
+   "category": [
+    "去广告"
+   ],
+   "loon": {
+    "kind": "converted",
+    "path": "Plugins/loon/JDPure.lpx",
+    "source_url": null,
+    "note": "手工转写自 QX 版"
+   },
+   "egern": {
+    "kind": "reference",
+    "note": "引用 Loon .lpx"
+   },
+   "qx": {
+    "kind": "native",
+    "path": "Plugins/qx/JDPure.conf",
+    "source_url": "https://raw.githubusercontent.com/Hey-sayiwanna/Surge-Modules/main/JDPure.qx.conf",
+    "upstream_sha256": "a10447b616f7f6f360a5a90fb8eb158bfb6857d63e823a86cd8a4dc78e584767"
+   },
+   "exclusive": null
   }
  ]
 }

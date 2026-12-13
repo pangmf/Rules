@@ -26,8 +26,12 @@
     "note": "Egern 未引用，待判定 reference 兼容性"
    },
    "qx": {
-    "kind": "none",
-    "note": "待阶段2补齐"
+    "kind": "converted",
+    "path": "Plugins/qx/1.1.1.1.conf",
+    "source_url": null,
+    "upstream_sha256": "4414bfc4f45e0528784f77753dfc29ee1fa8d2b0735e54703f5eb8f67bfcdb46",
+    "note": "手工转写自 Loon 版；4 条规则，未转换 0 条，未承载 0 条；默认不进主配置",
+    "gallery": "Plugins/qx/1.1.1.1.json"
    },
    "exclusive": null
   },
@@ -144,7 +148,7 @@
    },
    "qx": {
     "kind": "none",
-    "note": "待阶段2补齐"
+    "note": "无法转换：[Host] 指定 DNS 服务器映射，QX 重写无对应"
    },
    "exclusive": null
   },
@@ -188,8 +192,12 @@
     "note": "Egern 未引用，待判定 reference 兼容性"
    },
    "qx": {
-    "kind": "none",
-    "note": "待阶段2补齐"
+    "kind": "converted",
+    "path": "Plugins/qx/AppStoreMonitor.json",
+    "source_url": null,
+    "upstream_sha256": "4304d8316007aee5e2cd93a98ae76b57a2e8d0834b113cf1997618f437c86549",
+    "note": "手工转写自 Loon 版；0 条规则，未转换 0 条，未承载 6 条；默认不进主配置",
+    "gallery": "Plugins/qx/AppStoreMonitor.json"
    },
    "exclusive": null
   },
@@ -209,8 +217,12 @@
     "note": "Egern 未引用，待判定 reference 兼容性"
    },
    "qx": {
-    "kind": "none",
-    "note": "待阶段2补齐"
+    "kind": "converted",
+    "path": "Plugins/qx/AppleOSMonitor.json",
+    "source_url": null,
+    "upstream_sha256": "4655bc8230fcb1aed7c33b2241c038e2f2500a14d09fa98b65cb7e74b70044d0",
+    "note": "手工转写自 Loon 版；0 条规则，未转换 0 条，未承载 12 条；默认不进主配置",
+    "gallery": "Plugins/qx/AppleOSMonitor.json"
    },
    "exclusive": null
   },
@@ -470,8 +482,11 @@
     "note": "Egern 未引用，待判定 reference 兼容性"
    },
    "qx": {
-    "kind": "none",
-    "note": "待阶段2补齐"
+    "kind": "converted",
+    "path": "Plugins/qx/BlockAds.conf",
+    "source_url": null,
+    "upstream_sha256": "decaffa65d6e3aa640ce4ef60d2fd0ed5ece1bec845a8dce0d6b68a6082ce64c",
+    "note": "手工转写自 Loon 版；1028 条规则，未转换 0 条，未承载 41 条；默认不进主配置"
    },
    "exclusive": null
   },
@@ -851,8 +866,12 @@
     "note": "Egern 未引用，待判定 reference 兼容性"
    },
    "qx": {
-    "kind": "none",
-    "note": "待阶段2补齐"
+    "kind": "converted",
+    "path": "Plugins/qx/CookieTask.conf",
+    "source_url": null,
+    "upstream_sha256": "b68a2b38cb702c0cabba34bc698cdc1ae7d05a65f01df5a5dc13ca478247982d",
+    "note": "手工转写自 Loon 版；6 条规则，未转换 0 条，未承载 16 条；默认不进主配置",
+    "gallery": "Plugins/qx/CookieTask.json"
    },
    "exclusive": null
   },
@@ -1184,8 +1203,12 @@
     "note": "Egern 未引用，待判定 reference 兼容性"
    },
    "qx": {
-    "kind": "none",
-    "note": "待阶段2补齐"
+    "kind": "converted",
+    "path": "Plugins/qx/GLaDOS.conf",
+    "source_url": null,
+    "upstream_sha256": "f1ae54ffd12ef678d4eb5db47b7046660e51ab0923eaf2dfca59afb21b5cbf25",
+    "note": "手工转写自 Loon 版；1 条规则，未转换 0 条，未承载 8 条；默认不进主配置",
+    "gallery": "Plugins/qx/GLaDOS.json"
    },
    "exclusive": null
   },
@@ -1397,8 +1420,12 @@
     "note": "Egern 未引用，待判定 reference 兼容性"
    },
    "qx": {
-    "kind": "none",
-    "note": "待阶段2补齐"
+    "kind": "converted",
+    "path": "Plugins/qx/IPPure.json",
+    "source_url": null,
+    "upstream_sha256": "f0fc0c50097ad3dcbe4c196c3e8d46519f499628d87c4242c0cdd31021479af0",
+    "note": "手工转写自 Loon 版；0 条规则，未转换 0 条，未承载 0 条；默认不进主配置",
+    "gallery": "Plugins/qx/IPPure.json"
    },
    "exclusive": null
   },
@@ -1707,7 +1734,7 @@
    },
    "qx": {
     "kind": "none",
-    "note": "待阶段2补齐"
+    "note": "无法转换：靠 Loon IP Rewrite/include-tun 实现本机回环，QX 无对应机制"
    },
    "exclusive": null
   },
@@ -1991,8 +2018,12 @@
     "note": "Egern 未引用，待判定 reference 兼容性"
    },
    "qx": {
-    "kind": "none",
-    "note": "待阶段2补齐"
+    "kind": "converted",
+    "path": "Plugins/qx/Netisp-x.conf",
+    "source_url": null,
+    "upstream_sha256": "f675c5fb6f625be180d683ac1e4b85637a356d4ab100dc0ecdef76eea52c57c4",
+    "note": "手工转写自 Loon 版；1 条规则，未转换 1 条，未承载 3 条；默认不进主配置",
+    "gallery": "Plugins/qx/Netisp-x.json"
    },
    "exclusive": null
   },
@@ -2012,8 +2043,12 @@
     "note": "Egern 未引用，待判定 reference 兼容性"
    },
    "qx": {
-    "kind": "none",
-    "note": "待阶段2补齐"
+    "kind": "converted",
+    "path": "Plugins/qx/Ninebot.conf",
+    "source_url": null,
+    "upstream_sha256": "f369bb2a657c307c005c81b6e2663276eade3a22419e368c6704daca26320c47",
+    "note": "手工转写自 Loon 版；1 条规则，未转换 0 条，未承载 3 条；默认不进主配置",
+    "gallery": "Plugins/qx/Ninebot.json"
    },
    "exclusive": null
   },
@@ -2033,8 +2068,12 @@
     "note": "Egern 未引用，待判定 reference 兼容性"
    },
    "qx": {
-    "kind": "none",
-    "note": "待阶段2补齐"
+    "kind": "converted",
+    "path": "Plugins/qx/NodeSeek.conf",
+    "source_url": null,
+    "upstream_sha256": "60448a24121dc8c4138a43ad17434f44f145b89d76e10f4223d908897747057a",
+    "note": "手工转写自 Loon 版；2 条规则，未转换 0 条，未承载 10 条；默认不进主配置",
+    "gallery": "Plugins/qx/NodeSeek.json"
    },
    "exclusive": null
   },
@@ -2054,8 +2093,12 @@
     "note": "Egern 未引用，待判定 reference 兼容性"
    },
    "qx": {
-    "kind": "none",
-    "note": "待阶段2补齐"
+    "kind": "converted",
+    "path": "Plugins/qx/NodeTools.json",
+    "source_url": null,
+    "upstream_sha256": "643a6ca46cf62e9cf8c7a891c0da5c731e15b9dc61d0d30c6c5202c767e65182",
+    "note": "手工转写自 Loon 版；0 条规则，未转换 0 条，未承载 0 条；默认不进主配置",
+    "gallery": "Plugins/qx/NodeTools.json"
    },
    "exclusive": null
   },
@@ -2508,7 +2551,7 @@
    },
    "qx": {
     "kind": "none",
-    "note": "待阶段2补齐"
+    "note": "无法转换：Loon General skip-proxy/real-ip 设置，QX 无插件形态对应"
    },
    "exclusive": null
   },
@@ -2576,8 +2619,11 @@
     "note": "Egern 未引用，待判定 reference 兼容性"
    },
    "qx": {
-    "kind": "none",
-    "note": "待阶段2补齐"
+    "kind": "converted",
+    "path": "Plugins/qx/SourceCode.conf",
+    "source_url": null,
+    "upstream_sha256": "c6b2885882c814e11e8acadc313160b030575952a17160c05c0da540e8274830",
+    "note": "手工转写自 Loon 版；5 条规则，未转换 16 条，未承载 7 条；默认不进主配置"
    },
    "exclusive": null
   },
@@ -2693,8 +2739,12 @@
     "note": "Egern 未引用，待判定 reference 兼容性"
    },
    "qx": {
-    "kind": "none",
-    "note": "待阶段2补齐"
+    "kind": "converted",
+    "path": "Plugins/qx/Sub-Store.conf",
+    "source_url": null,
+    "upstream_sha256": "b848d16299c89403bcd64d72304d94daf7bccf6b8ce554ed37603124b70dc41d",
+    "note": "手工转写自 Loon 版；2 条规则，未转换 0 条，未承载 4 条；默认不进主配置",
+    "gallery": "Plugins/qx/Sub-Store.json"
    },
    "exclusive": null
   },
@@ -2882,8 +2932,12 @@
     "note": "Egern 未引用，待判定 reference 兼容性"
    },
    "qx": {
-    "kind": "none",
-    "note": "待阶段2补齐"
+    "kind": "converted",
+    "path": "Plugins/qx/TestFlightMonitor.conf",
+    "source_url": null,
+    "upstream_sha256": "e021fe4ff207309823cf435fd87cc3e7fb2cfb26de2b7cb1e066cf433eb2c35a",
+    "note": "手工转写自 Loon 版；1 条规则，未转换 0 条，未承载 6 条；默认不进主配置",
+    "gallery": "Plugins/qx/TestFlightMonitor.json"
    },
    "exclusive": null
   },
@@ -2951,8 +3005,12 @@
     "note": "Egern 未引用，待判定 reference 兼容性"
    },
    "qx": {
-    "kind": "none",
-    "note": "待阶段2补齐"
+    "kind": "converted",
+    "path": "Plugins/qx/UAPI_HotBoard.json",
+    "source_url": null,
+    "upstream_sha256": "df2fe42d52bc689d3bf322cc34d5f6f4b5304a5840d18f1ea5da1c94dced5a10",
+    "note": "手工转写自 Loon 版；0 条规则，未转换 0 条，未承载 4 条；默认不进主配置",
+    "gallery": "Plugins/qx/UAPI_HotBoard.json"
    },
    "exclusive": null
   },
@@ -2996,8 +3054,12 @@
     "note": "Egern 未引用，待判定 reference 兼容性"
    },
    "qx": {
-    "kind": "none",
-    "note": "待阶段2补齐"
+    "kind": "converted",
+    "path": "Plugins/qx/V2EX.conf",
+    "source_url": null,
+    "upstream_sha256": "33458ce5b70cafefe8c76b5c961028ab9612ae8d69dca969d8b08b4960ba03c2",
+    "note": "手工转写自 Loon 版；4 条规则，未转换 0 条，未承载 4 条；默认不进主配置",
+    "gallery": "Plugins/qx/V2EX.json"
    },
    "exclusive": null
   },
@@ -3425,8 +3487,12 @@
     "note": "Egern 未引用，待判定 reference 兼容性"
    },
    "qx": {
-    "kind": "none",
-    "note": "待阶段2补齐"
+    "kind": "converted",
+    "path": "Plugins/qx/YouTube_CN.conf",
+    "source_url": null,
+    "upstream_sha256": "a749337f6d0940f64fa409993fc4b9ce2fdcdc52246a711a22e64a46da44ffc8",
+    "note": "手工转写自 Loon 版；7 条规则，未转换 4 条，未承载 16 条；默认不进主配置",
+    "gallery": "Plugins/qx/YouTube_CN.json"
    },
    "exclusive": null
   },
@@ -3519,7 +3585,7 @@
    },
    "qx": {
     "kind": "none",
-    "note": "待阶段2补齐"
+    "note": "无法转换：靠 Loon IP Rewrite/include-tun 实现本机回环，QX 无对应机制"
    },
    "exclusive": null
   },

@@ -1,0 +1,7 @@
+{
+  "name": "AppleOS Monitor",
+  "description": "定时监控Apple系统的版本更新。\\n可自定义选择需要监控的设备系统。\\n可输入多个OS版本，不填则默认所有OS版本，以逗号分隔。\\n可选择版本类型，默认为all即所有版本。\\n可填入Bark Group分组名称，默认为空值，无分组。\\n可填入Bark Key使用Bark推送通知，不填则默认使用Loon推送通知。（Quantumult X 任务仓库，手工转写自 Loon 插件 AppleOSMonitor.lpx；定时任务默认禁用，启用前确认脚本参数；图标为上游外链，非 144px 时可能不显示）",
+  "task": [
+    "0 9 * * * https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/scripts/loon/loon.103516.xyz/Script/AppleOS/AppleOSMonitor.js, tag=[AppleOS Monitor]版本监控Task, img-url=https://raw.githubusercontent.com/sooyaaabo/IconLibrary/main/App/iBetame.png, enabled=false"
+  ]
+}

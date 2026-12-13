@@ -1,0 +1,10 @@
+{
+  "name": "节点检测工具 𝕂",
+  "description": "节点网速测试、节点解锁状况、节点风险查询、节点入口落地查询（Quantumult X 任务仓库，手工转写自 Loon 插件 NodeTools.lpx；定时任务默认禁用，启用前确认脚本参数；图标为上游外链，非 144px 时可能不显示）",
+  "task": [
+    "event-interaction https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/scripts/shared/loon.103516.xyz/Script/NodeTools/NodeSpeedtest.js, tag=节点网速测试 𝕂, img-url=https://raw.githubusercontent.com/sooyaaabo/IconLibrary/main/Other/Netisp.png, enabled=true",
+    "event-interaction https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/scripts/loon/loon.103516.xyz/Script/NodeTools/NodeUnlockDetection.js, tag=节点解锁查询 𝕂, img-url=https://raw.githubusercontent.com/sooyaaabo/IconLibrary/main/Other/Netisp.png, enabled=true",
+    "event-interaction https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/scripts/loon/loon.103516.xyz/Script/NodeTools/NodeLocation.js, tag=节点风险查询 𝕂, img-url=https://raw.githubusercontent.com/sooyaaabo/IconLibrary/main/Other/Netisp.png, enabled=true",
+    "event-interaction https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/scripts/loon/raw.githubusercontent.com/Keywos__rule/master/script/netisp/js/loon.js, tag=入口落地查询 𝕂, img-url=https://raw.githubusercontent.com/sooyaaabo/IconLibrary/main/Other/Netisp.png, enabled=true"
+  ]
+}

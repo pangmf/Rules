@@ -1,0 +1,24 @@
+#!name = 腾讯文档
+#!desc = 过滤腾讯文档广告
+#!openUrl = https://apps.apple.com/app/id1370780836
+#!author = 可莉🅥[https://github.com/luestr/ProxyResource/blob/main/README.md]
+#!tag = 去广告
+#!system = 
+#!system_version = 
+#!loon_version = 3.5.2(1005)
+#!homepage = https://github.com/harmonizr/loon-plugins
+#!icon = https://raw.githubusercontent.com/sooyaaabo/IconLibrary/main/App/TencentDocs.png
+#!date = 2026-10-02 12:00
+
+# 2026-10-02 13:57:49
+# https://kelee.one/Tool/Loon/Lpx/TXDocs_remove_ads.lpx
+
+[Rewrite]
+# 弹窗广告
+request if ${url} ~= /^https:\/\/tianshu\.qq\.com\/open\/ts_access\/GetAds\?/i then reject_dict(200)
+
+# 首页横幅推广
+request if ${url} ~= /^https:\/\/h5\.qzone\.qq\.com\/p\/adboss\/api\/json\/ts_access\/GetAds$/i then reject_dict(200)
+
+[MitM]
+hostname = tianshu.qq.com, h5.qzone.qq.com

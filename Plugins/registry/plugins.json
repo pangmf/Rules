@@ -654,7 +654,7 @@
    "qx": {
     "kind": "converted",
     "path": "Plugins/qx/CamScanner.conf",
-    "source_url": "https://raw.githubusercontent.com/pangmf/Rules/master/Loon/Plugin/CamScanner.lpx",
+    "source_url": "https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/loon/CamScanner.lpx",
     "upstream_sha256": "4439a7095badd0842662853744c8135d789237a3ac988bdaf1034e146ea6939f",
     "manifest_type": "manual"
    },
@@ -726,7 +726,7 @@
    "qx": {
     "kind": "converted",
     "path": "Plugins/qx/Checkin.json",
-    "source_url": "https://raw.githubusercontent.com/pangmf/Rules/master/Loon/Plugin/Checkin.lpx",
+    "source_url": "https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/loon/Checkin.lpx",
     "upstream_sha256": "b91e85e151538c65b3448d86da14b897d6d9aec450f45efb1216e8616f244676",
     "manifest_type": "task"
    },
@@ -846,7 +846,7 @@
    "qx": {
     "kind": "converted",
     "path": "Plugins/qx/Cookie.conf",
-    "source_url": "https://raw.githubusercontent.com/pangmf/Rules/master/Loon/Plugin/Cookie.lpx",
+    "source_url": "https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/loon/Cookie.lpx",
     "upstream_sha256": "0471f43d7247ded40361e4f8e3d9354b68cce7f22ac8f226d80502102637a141",
     "manifest_type": "manual"
    },
@@ -1282,7 +1282,7 @@
    "qx": {
     "kind": "converted",
     "path": "Plugins/qx/Google-Redirect.conf",
-    "source_url": "https://raw.githubusercontent.com/pangmf/Rules/master/Loon/Plugin/Google-Redirect.lpx",
+    "source_url": "https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/loon/Google-Redirect.lpx",
     "upstream_sha256": "b9fc90bba153dd42922d666831cf9de002005784a8b58a3a9c33efe571863486",
     "manifest_type": "manual"
    },

@@ -31,7 +31,7 @@ env_schema:
 scriptings:
 - generic:
     name: 岁时黄历
-    script_url: https://raw.githubusercontent.com/pangmf/Rules/refs/heads/master/Egern/Widget/Almanac.js
+    script_url: https://raw.githubusercontent.com/pangmf/Rules/refs/heads/master/Plugins/egern/widget/Almanac.js
     timeout: 30
 widgets:
 - name: 岁时黄历

@@ -5,7 +5,7 @@
 
 处理方式（清单 type 字段）：
 - native / same / unique：拉取源 QX 文件，sha256 未变跳过，变化才写入；
-  写入前把生效行脚本/echo 资源引用镜像到 Rewrite/Scripts/<作者>/ 并改写
+  写入前把生效行脚本/echo 资源引用镜像到 Plugins/scripts/shared/<作者>/ 并改写
   为本仓库 raw 地址（注释行出处保留原文）。
 - extracted：拉取合集/脚本头源文件，按清单 extract 标记提取段落生成 .conf。
 - gallery：拉取 task gallery JSON，改写 task 脚本地址并置 enabled=false。
@@ -39,7 +39,9 @@ from datetime import datetime, timezone
 HERE = os.path.dirname(os.path.abspath(__file__))          # .../QuantumultX
 ROOT = os.path.dirname(os.path.dirname(HERE))                               # 仓库根目录
 MANIFEST_PATH = os.path.join(HERE, "qx-plugins.json")
-REWRITE_DIR = os.path.join(HERE, "Rewrite")
+REWRITE_DIR = os.path.join(os.path.dirname(HERE), "qx")
+SCRIPTS_DIR = os.path.join(os.path.dirname(HERE), "scripts", "shared")
+RAW_SCRIPTS = "https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/scripts/shared/"
 RAW = "https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/qx/"
 QX_UA = "Quantumult%20X/1.5.0"
 CHECK = "--check" in sys.argv
@@ -99,15 +101,15 @@ def local_script_path(url, entry):
     author = author_of(url)
     sub = entry.get("script_subdir")
     if sub and author in ("NSRingo", "Biliverse"):
-        cand = f"Scripts/{sub}/{base}"
+        cand = f"{sub}/{base}"
     else:
-        cand = f"Scripts/{author}/{base}"
+        cand = f"{author}/{base}"
     if cand in _used_paths and _used_paths[cand] != url:
         parent = os.path.basename(os.path.dirname(p.path))
-        cand2 = f"Scripts/{author}/{parent}/{base}" if parent else cand
+        cand2 = f"{author}/{parent}/{base}" if parent else cand
         if cand2 in _used_paths and _used_paths[cand2] != url:
             h = hashlib.sha256(url.encode()).hexdigest()[:6]
-            cand2 = f"Scripts/{author}/{h}-{base}"
+            cand2 = f"{author}/{h}-{base}"
         cand = cand2
     _used_paths[cand] = url
     return cand
@@ -116,7 +118,7 @@ def local_script_path(url, entry):
 def mirror_script(url, entry, records):
     """镜像单个脚本/资源，返回本仓库 raw 地址；失败返回 None。"""
     if url in records:
-        return RAW + records[url]["local_path"].split("Rewrite/", 1)[1]
+        return "https://raw.githubusercontent.com/pangmf/Rules/master/" + records[url]["local_path"]
     try:
         data = fetch(url, QX_UA if "ddgksf2013.top" in url else None)
     except Exception as e:  # noqa: BLE001
@@ -140,15 +142,15 @@ def mirror_script(url, entry, records):
     except UnicodeDecodeError:
         pass
     lp = local_script_path(url, entry)
-    records[url] = dict(source_url=url, local_path="Plugins/qx/" + lp,
+    records[url] = dict(source_url=url, local_path="Plugins/scripts/shared/" + lp,
                         author=author_of(url),
                         sha256=hashlib.sha256(data).hexdigest(), bytes=len(data))
     if not CHECK:
-        dest = os.path.join(REWRITE_DIR, lp)
+        dest = os.path.join(SCRIPTS_DIR, lp)
         os.makedirs(os.path.dirname(dest), exist_ok=True)
         if not (os.path.exists(dest) and open(dest, "rb").read() == data):
             open(dest, "wb").write(data)
-    return RAW + lp
+    return RAW_SCRIPTS + lp
 
 
 def process_conf(text, entry, records):
@@ -168,7 +170,7 @@ def process_conf(text, entry, records):
             if "#" in url:
                 url, frag = url.split("#", 1)
                 frag = "#" + frag
-            if url.startswith(RAW + "Scripts/"):
+            if url.startswith(RAW_SCRIPTS) or url.startswith(RAW):
                 refs.append(url)
                 return m.group(0)
             raw = mirror_script(url, entry, records)

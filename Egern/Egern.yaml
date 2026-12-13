@@ -761,10 +761,10 @@ mitm:
 # 模块配置列表
 modules:
   # 模块 URL。可以是本地路径或远程代理链接
-  - url: https://raw.githubusercontent.com/pangmf/Rules/refs/heads/master/Egern/Module/Almanac.yaml
+  - url: https://raw.githubusercontent.com/pangmf/Rules/refs/heads/master/Plugins/egern/module/Almanac.yaml
     update_interval: 0
     enabled: true
-  - url: https://raw.githubusercontent.com/pangmf/Rules/refs/heads/master/Egern/Module/Oil_Widget.yaml
+  - url: https://raw.githubusercontent.com/pangmf/Rules/refs/heads/master/Plugins/egern/module/Oil_Widget.yaml
     update_interval: 0
     enabled: true
   - url: https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/loon/Cookie.lpx

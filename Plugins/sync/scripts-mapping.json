@@ -309,7 +309,7 @@
   "bytes": 60202,
   "sha256": "2cc94b71e330c17e7c79a67f3522ba02a485f18078ec88793ad8c3939b5f8428",
   "rewrite_in": [
-   "Loon/Script/raw.githubusercontent.com/MaYIHEI__paperclip/main/miniprogram/ppmt/ppmt.js"
+   "Plugins/scripts/shared/raw.githubusercontent.com/MaYIHEI__paperclip/main/miniprogram/ppmt/ppmt.js"
   ]
  },
  "https://raw.githubusercontent.com/NSRingo/QWeather-Location-Grid/refs/heads/main/data/qweather-china-city-list-grid.json": {
@@ -317,8 +317,8 @@
   "bytes": 892348,
   "sha256": "5080e37990cda958f562c9c1cea7b80bb9e489b70fbb04b3cbfe653234041072",
   "rewrite_in": [
-   "Loon/Script/github.comNSRingo/WeatherKit/releases/download/v3.3.2/request.bundle.js",
-   "Loon/Script/github.comNSRingo/WeatherKit/releases/download/v3.3.2/response.bundle.js"
+   "Plugins/scripts/shared/github.comNSRingo/WeatherKit/releases/download/v3.3.2/request.bundle.js",
+   "Plugins/scripts/shared/github.comNSRingo/WeatherKit/releases/download/v3.3.2/response.bundle.js"
   ]
  },
  "https://ddgksf2013.top/scripts/weibo_json.js": {

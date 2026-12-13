@@ -4087,6 +4087,84 @@
     "kind": "none"
    },
    "exclusive": "egern"
+  },
+  {
+   "id": "dianping",
+   "name": "大众点评去广告",
+   "author": "杏九",
+   "category": [
+    "去广告"
+   ],
+   "loon": {
+    "kind": "native",
+    "path": "Plugins/loon/Dianping.lpx",
+    "source_url": "https://raw.githubusercontent.com/xingjiu29/Dianping/refs/heads/main/Dianping.plugin",
+    "upstream_sha256": "c6ae9336b6e251ccb7ef5b5a925974db0ae942976d209e4f4332ea15ee23b8e8"
+   },
+   "egern": {
+    "kind": "reference",
+    "note": "引用 Loon .lpx"
+   },
+   "qx": {
+    "kind": "converted",
+    "path": "Plugins/qx/Dianping.conf",
+    "source_url": null,
+    "upstream_sha256": "d7fba670f36fe1b4f1d02cb36770ca62ca91a12b6e6210579db9ced3b0fc520c",
+    "note": "手工转写自 Loon 版；16 条规则，未转换 0 条，未承载 6 条；默认不进主配置"
+   },
+   "exclusive": null
+  },
+  {
+   "id": "damai_xingjiu",
+   "name": "大麦去广告",
+   "author": "杏九",
+   "category": [
+    "去广告"
+   ],
+   "loon": {
+    "kind": "native",
+    "path": "Plugins/loon/Damai_xingjiu.lpx",
+    "source_url": "https://raw.githubusercontent.com/xingjiu29/Damai/refs/heads/main/Damai.plugin",
+    "upstream_sha256": "5a19e7ecc3de7dfc78f51db8373af027a553acd790d1e19d3faeaa7b9e557977"
+   },
+   "egern": {
+    "kind": "reference",
+    "note": "引用 Loon .lpx"
+   },
+   "qx": {
+    "kind": "converted",
+    "path": "Plugins/qx/Damai_xingjiu.conf",
+    "source_url": null,
+    "upstream_sha256": "21a81bdad073571792327d5009b13a9a159e1569c4a0ead5e45785f12277a16b",
+    "note": "手工转写自 Loon 版；3 条规则，未转换 2 条，未承载 7 条；默认不进主配置"
+   },
+   "exclusive": null
+  },
+  {
+   "id": "taobao_xingjiu",
+   "name": "淘宝去广告",
+   "author": "杏九",
+   "category": [
+    "去广告"
+   ],
+   "loon": {
+    "kind": "native",
+    "path": "Plugins/loon/Taobao_xingjiu.lpx",
+    "source_url": "https://raw.githubusercontent.com/xingjiu29/Taobao/refs/heads/main/Taobao.plugin",
+    "upstream_sha256": "11318cf6503c38104c22f5320b1cb1f942288faed18d0b42a004d3e5bfb21e0f"
+   },
+   "egern": {
+    "kind": "reference",
+    "note": "引用 Loon .lpx"
+   },
+   "qx": {
+    "kind": "converted",
+    "path": "Plugins/qx/Taobao_xingjiu.conf",
+    "source_url": null,
+    "upstream_sha256": "71153a176f022c390aade73459989d31ef14abc138b69086987985d3e88fe7f3",
+    "note": "手工转写自 Loon 版；30 条规则，未转换 4 条，未承载 34 条；默认不进主配置"
+   },
+   "exclusive": null
   }
  ]
 }

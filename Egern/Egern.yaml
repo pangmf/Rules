@@ -679,14 +679,14 @@ scriptings:
   - schedule:
       name: WeTalk签到
       cron: 20 8,20 * * *
-      script_url: https://raw.githubusercontent.com/pangmf/Rules/refs/heads/master/Loon/Script/WeTalk.js
+      script_url: https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/scripts/qx/ZenmoFeiShi/WeTalk.js
       update_interval: 0
       timeout: 120
       disabled: true
   - schedule:
       name: PingMe签到
       cron: 30 8,20 * * *
-      script_url: https://raw.githubusercontent.com/pangmf/Rules/refs/heads/master/Loon/Script/PingMe.js
+      script_url: https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/scripts/qx/ZenmoFeiShi/PingMe.js
       update_interval: 0
       timeout: 120
       disabled: true
@@ -767,10 +767,10 @@ modules:
   - url: https://raw.githubusercontent.com/pangmf/Rules/refs/heads/master/Egern/Module/Oil_Widget.yaml
     update_interval: 0
     enabled: true
-  - url: https://raw.githubusercontent.com/pangmf/Rules/refs/heads/master/Loon/Plugin/Cookie.lpx
+  - url: https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/loon/Cookie.lpx
     update_interval: 0
     enabled: false
-  - url: https://raw.githubusercontent.com/pangmf/Rules/refs/heads/master/Loon/Plugin/Checkin.lpx
+  - url: https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/loon/Checkin.lpx
     update_interval: 0
     enabled: false
   - url: https://raw.githubusercontent.com/MaYIHEI/paperclip/refs/heads/main/loon/paperclip-cookie/paperclip-cookie.lpx
@@ -779,7 +779,7 @@ modules:
   - url: https://raw.githubusercontent.com/MaYIHEI/paperclip/refs/heads/main/loon/paperclip-checkin/paperclip-checkin.lpx
     update_interval: 0
     enabled: false
-  - url: https://raw.githubusercontent.com/pangmf/Rules/refs/heads/master/Loon/Plugin/Google-Redirect.lpx
+  - url: https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/loon/Google-Redirect.lpx
     update_interval: 0
     enabled: true
   - url: https://github.com/NSRingo/WeatherKit/releases/latest/download/iRingo.WeatherKit.lpx
@@ -802,10 +802,10 @@ modules:
   - url: https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/loon/Spotify_CN.lpx
     update_interval: 0
     enabled: true
-  - url: https://raw.githubusercontent.com/pangmf/Rules/refs/heads/master/Loon/Plugin/CamScanner.lpx
+  - url: https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/loon/CamScanner.lpx
     update_interval: 0
     enabled: true
-  - url: https://raw.githubusercontent.com/pangmf/Rules/refs/heads/master/Loon/Plugin/CADReader.lpx
+  - url: https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/loon/CADReader.lpx
     update_interval: 0
     enabled: true
   - url: https://github.com/Biliverse/Enhanced/releases/latest/download/Biliverse.Enhanced.plugin
@@ -814,7 +814,7 @@ modules:
   - url: https://github.com/Biliverse/ADBlock/releases/latest/download/BiliBili.ADBlock.plugin
     update_interval: 0
     enabled: true
-  - url: https://raw.githubusercontent.com/pangmf/Rules/refs/heads/master/Loon/Plugin/WeiboEnhanced.lpx
+  - url: https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/loon/WeiboEnhanced.lpx
     update_interval: 0
     enabled: true
   - url: https://raw.githubusercontent.com/MaYIHEI/paperclip/refs/heads/main/loon/meituan/MT.lpx
@@ -826,10 +826,10 @@ modules:
   - url: https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/loon/CoolApk.lpx
     update_interval: 0
     enabled: true
-  - url: https://raw.githubusercontent.com/pangmf/Rules/refs/heads/master/Loon/Plugin/XCameraAD.lpx
+  - url: https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/loon/XCameraAD.lpx
     update_interval: 0
     enabled: true
-  - url: https://raw.githubusercontent.com/pangmf/Rules/refs/heads/master/Loon/Plugin/WeChat.lpx
+  - url: https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/loon/WeChat.lpx
     update_interval: 0
     enabled: true
   - url: https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/loon/BaiduNetDisk.lpx
@@ -878,7 +878,7 @@ modules:
   - url: https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/loon/HUPU.lpx
     update_interval: 0
     enabled: true
-  - url: https://raw.githubusercontent.com/pangmf/Rules/refs/heads/master/Loon/Plugin/BaiduTieba.lpx
+  - url: https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/loon/BaiduTieba.lpx
     update_interval: 0
     enabled: true
   - url: https://raw.githubusercontent.com/Yu9191/NeteasemusicAd/main/wyy.lpx
@@ -899,16 +899,16 @@ modules:
   - url: https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/loon/Goofish.lpx
     update_interval: 0
     enabled: true
-  - url: https://raw.githubusercontent.com/pangmf/Rules/refs/heads/master/Loon/Plugin/IQIYI.lpx
+  - url: https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/loon/IQIYI.lpx
     update_interval: 0
     enabled: true
   - url: https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/loon/YoukuVideo.lpx
     update_interval: 0
     enabled: true
-  - url: https://raw.githubusercontent.com/pangmf/Rules/refs/heads/master/Loon/Plugin/TxVideoAD.lpx
+  - url: https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/loon/TxVideoAD.lpx
     update_interval: 0
     enabled: true
-  - url: https://raw.githubusercontent.com/pangmf/Rules/refs/heads/master/Loon/Plugin/MgtvAd.lpx
+  - url: https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/loon/MgtvAd.lpx
     update_interval: 0
     enabled: true
   - url: http://script.hub/file/_start_/https://ddgksf2013.top/rewrite/StartUpAds.conf/_end_/StartUpAds.sgmodule?type=qx-rewrite&n=%E5%A2%A8%E9%B1%BC%E5%8E%BB%E5%BC%80%E5%B1%8F2.0%E5%8E%BB%E5%B9%BF%E5%91%8A%40ddgksf2013+%E5%B7%B2%E6%8A%93%E5%8C%85400%E4%BD%99%E5%BA%94%E7%94%A8%E5%8E%BB%E5%BC%80%E5%B1%8F&headers=User-Agent:surge&del=true&jqEnabled=true&target=surge-module&category=ddgksf2013

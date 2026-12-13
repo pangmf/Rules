@@ -530,7 +530,7 @@
     "note": "引用 Loon .lpx"
    },
    "qx": {
-    "kind": "exclusive",
+    "kind": "native",
     "path": "Plugins/qx/BoxJS.conf",
     "source_url": "https://raw.githubusercontent.com/chavyleung/scripts/master/box/rewrite/boxjs.rewrite.quanx.conf",
     "upstream_sha256": "39bbc01168931bc67f333468c743b8022d770e240d41b36847bc96a2aa5510f5",
@@ -604,7 +604,7 @@
     "note": "引用 Loon .lpx"
    },
    "qx": {
-    "kind": "exclusive",
+    "kind": "native",
     "path": "Plugins/qx/CainiaoAds.conf",
     "source_url": "https://raw.githubusercontent.com/ddgksf2013/Rewrite/master/AdBlock/CainiaoAds.conf",
     "upstream_sha256": "c45b9717c6f474b652a2c8c49f0cb224c2592d222912932ffd127455c257ab6c",
@@ -989,11 +989,11 @@
     "note": "引用 Loon .lpx"
    },
    "qx": {
-    "kind": "converted",
+    "kind": "native",
     "path": "Plugins/qx/DiDi.conf",
-    "source_url": null,
-    "upstream_sha256": "950bd56c825630da2650af967e61ab72f5de3a2b65bc6c331c8e17c8e15d1ac7",
-    "note": "手工转写自 Loon 版；52 条规则，未转换 0 条，未承载 39 条；默认不进主配置"
+    "source_url": "https://raw.githubusercontent.com/ZenmoFeiShi/Qx/main/Didichuxing.snippet",
+    "upstream_sha256": "6fb275fdac5599c88c1bda47ee7f43dab25429fc1a9678b4013835436b1d2a40",
+    "note": "上游 QX 原版（2026-12-14 多端原版同步替换转写版）"
    },
    "exclusive": null
   },
@@ -1376,11 +1376,11 @@
     "note": "引用 Loon .lpx"
    },
    "qx": {
-    "kind": "converted",
+    "kind": "native",
     "path": "Plugins/qx/HimalayaFM.conf",
-    "source_url": null,
-    "upstream_sha256": "0ed4f3ea36b454bc3165186f43ceb4361a811b28e50ff5967ee6edf47d1845c9",
-    "note": "手工转写自 Loon 版；27 条规则，未转换 0 条，未承载 0 条；默认不进主配置"
+    "source_url": "https://raw.githubusercontent.com/ddgksf2013/Rewrite/master/AdBlock/Ximalaya.conf",
+    "upstream_sha256": "b8f2f7b8b5de969969de29f9a41dfc94bd7bd1dee34f7225bc9b7db47fa41974",
+    "note": "上游 QX 原版（2026-12-14 多端原版同步替换转写版）"
    },
    "exclusive": null
   },
@@ -1593,11 +1593,11 @@
     "note": "引用 Loon .lpx"
    },
    "qx": {
-    "kind": "converted",
+    "kind": "native",
     "path": "Plugins/qx/Keep.conf",
-    "source_url": null,
-    "upstream_sha256": "6eff07b1c3f0890556bd1eefbf5783c1c348d541db1bcb687b852477c77fecda",
-    "note": "手工转写自 Loon 版；19 条规则，未转换 0 条，未承载 0 条；默认不进主配置"
+    "source_url": "https://raw.githubusercontent.com/ddgksf2013/Rewrite/master/AdBlock/KeepAds.conf",
+    "upstream_sha256": "a9d5ec743aed3d7fedc2874d3cefd2d623b7fcd290647f70cf7fec7ff83aa41e",
+    "note": "上游 QX 原版（2026-12-14 多端原版同步替换转写版）"
    },
    "exclusive": null
   },
@@ -2001,11 +2001,11 @@
     "note": "引用 Loon .lpx"
    },
    "qx": {
-    "kind": "converted",
+    "kind": "native",
     "path": "Plugins/qx/NeteaseMusic.conf",
-    "source_url": null,
-    "upstream_sha256": "c8d724be08322c4204564dff4be3573a58d7e5c668e235e1692c1326ed8fed0e",
-    "note": "手工转写自 Loon 版；31 条规则，未转换 2 条，未承载 17 条；默认不进主配置"
+    "source_url": "https://raw.githubusercontent.com/ddgksf2013/Rewrite/master/AdBlock/NeteaseAds.conf",
+    "upstream_sha256": "3d09d41ed78536e091612afd10fc471455ae82b274bbbf2f0b37399078e1677b",
+    "note": "上游 QX 原版（2026-12-14 多端原版同步替换转写版）"
    },
    "exclusive": null
   },
@@ -2389,11 +2389,11 @@
     "note": "引用 Loon .lpx"
    },
    "qx": {
-    "kind": "converted",
+    "kind": "native",
     "path": "Plugins/qx/Reddit.conf",
-    "source_url": null,
-    "upstream_sha256": "7372d0ae34968073aaa1bd29b2829e29b273ea7289e78a015d3ac3239cb8fd12",
-    "note": "手工转写自 Loon 版；1 条规则，未转换 0 条，未承载 0 条；默认不进主配置"
+    "source_url": "https://raw.githubusercontent.com/ddgksf2013/Rewrite/master/AdBlock/RedditAds.conf",
+    "upstream_sha256": "15a17fb23d210144cc3530af925fb20116d89cbfbaf96abd9f2a140a8d24f595",
+    "note": "上游 QX 原版（2026-12-14 多端原版同步替换转写版）"
    },
    "exclusive": null
   },
@@ -2413,11 +2413,11 @@
     "note": "引用 Loon .lpx"
    },
    "qx": {
-    "kind": "converted",
+    "kind": "native",
     "path": "Plugins/qx/Redirect.conf",
-    "source_url": null,
-    "upstream_sha256": "6e8dbda61b5cc48a09e2715965c3d9060902659d7d4c95407112ff2ea3445418",
-    "note": "手工转写自 Loon 版；62 条规则，未转换 0 条，未承载 0 条；默认不进主配置"
+    "source_url": "https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rewrite/QuantumultX/Redirect/Redirect.conf",
+    "upstream_sha256": "85311fcf996fbaf7279daba3ec4c3cff31d6035d333ae6b3c939d86039d16357",
+    "note": "上游 QX 原版（2026-12-14 多端原版同步替换转写版）"
    },
    "exclusive": null
   },
@@ -2485,11 +2485,11 @@
     "note": "引用 Loon .lpx"
    },
    "qx": {
-    "kind": "converted",
+    "kind": "native",
     "path": "Plugins/qx/SF-Express.conf",
-    "source_url": null,
-    "upstream_sha256": "8a974adaeabb94cbb1998ec10904c5f0aa63257d5b7c7a186b17419e8290f172",
-    "note": "手工转写自 Loon 版；8 条规则，未转换 0 条，未承载 0 条；默认不进主配置"
+    "source_url": "https://raw.githubusercontent.com/ZenmoFeiShi/Qx/main/SF.snippet",
+    "upstream_sha256": "95445739907818f7513044a0e9f14c2bed502784cfae74c7d9cc75ccef8a09f0",
+    "note": "上游 QX 原版（2026-12-14 多端原版同步替换转写版）"
    },
    "exclusive": null
   },
@@ -2578,11 +2578,11 @@
     "note": "引用 Loon .lpx"
    },
    "qx": {
-    "kind": "converted",
+    "kind": "native",
     "path": "Plugins/qx/SodaMusic.conf",
-    "source_url": null,
-    "upstream_sha256": "94d395d4d96027cff215935a1165c47fef9f55ffcf7eb85cb9f021ae9a0dceae",
-    "note": "手工转写自 Loon 版；18 条规则，未转换 0 条，未承载 0 条；默认不进主配置"
+    "source_url": "https://raw.githubusercontent.com/ddgksf2013/Rewrite/master/AdBlock/QiShuiMusicAds.conf",
+    "upstream_sha256": "4754b7eeffc2c73b61b8abc23e4a2c3a51c3fdf63f1c374277c97625c6f0a150",
+    "note": "上游 QX 原版（2026-12-14 多端原版同步替换转写版）"
    },
    "exclusive": null
   },
@@ -2602,11 +2602,11 @@
     "note": "引用 Loon .lpx"
    },
    "qx": {
-    "kind": "converted",
+    "kind": "native",
     "path": "Plugins/qx/Soul.conf",
-    "source_url": null,
-    "upstream_sha256": "43d3106f97a457c0e752d735d1063aea21300f395f9376e0276436471a5b6571",
-    "note": "手工转写自 Loon 版；44 条规则，未转换 0 条，未承载 17 条；默认不进主配置"
+    "source_url": "https://raw.githubusercontent.com/ZenmoFeiShi/Qx/main/Soul.snippet",
+    "upstream_sha256": "f293bcd95b771eea905cbe6673f47816205cb0757f7fbb83ea1aac620ff28046",
+    "note": "上游 QX 原版（2026-12-14 多端原版同步替换转写版）"
    },
    "exclusive": null
   },
@@ -2795,11 +2795,11 @@
     "note": "引用 Loon .lpx"
    },
    "qx": {
-    "kind": "converted",
+    "kind": "native",
     "path": "Plugins/qx/TaoPiaoPiao.conf",
-    "source_url": null,
-    "upstream_sha256": "e5b7da4ead4e6141ca80d78bb1f43a79f94088e428cd765a516862c8faca70a4",
-    "note": "手工转写自 Loon 版；6 条规则，未转换 0 条，未承载 1 条；默认不进主配置"
+    "source_url": "https://raw.githubusercontent.com/ddgksf2013/Rewrite/master/AdBlock/TaoPiaoPiaoAds.conf",
+    "upstream_sha256": "c53eeb2abc507bf998e7823efa5547138d00665e44a6bd425ac245e2679830c8",
+    "note": "上游 QX 原版（2026-12-14 多端原版同步替换转写版）"
    },
    "exclusive": null
   },
@@ -2915,11 +2915,11 @@
     "note": "引用 Loon .lpx"
    },
    "qx": {
-    "kind": "converted",
+    "kind": "native",
     "path": "Plugins/qx/TestFlight.conf",
-    "source_url": null,
-    "upstream_sha256": "b3c5826c1af70e97a6b54e8fb7dcfa1e5041f826f96346dc6c5d378a9336920a",
-    "note": "手工转写自 Loon 版；1 条规则，未转换 0 条，未承载 2 条；默认不进主配置"
+    "source_url": "https://raw.githubusercontent.com/luestr/ProxyResource/main/Tool/QuantumultX/Rewrite/TestFlight.snippet",
+    "upstream_sha256": "e2220de1fddfc63991ff27a5136375056440c55a5d13fe471d9415352e6abcba",
+    "note": "上游 QX 原版（2026-12-14 多端原版同步替换转写版）"
    },
    "exclusive": null
   },
@@ -3231,11 +3231,11 @@
     "note": "引用 Loon .lpx"
    },
    "qx": {
-    "kind": "converted",
+    "kind": "native",
     "path": "Plugins/qx/WeiBo_ddgksf2013.conf",
-    "source_url": null,
-    "upstream_sha256": "a29608f577a46f3ea92b36030f5835fe0105741870d23aa34e448ec691a8ace9",
-    "note": "手工转写自 Loon 版；5 条规则，未转换 0 条，未承载 0 条；默认不进主配置"
+    "source_url": "https://raw.githubusercontent.com/ddgksf2013/Rewrite/master/AdBlock/WeiboAds.conf",
+    "upstream_sha256": "9cc47e68231ae05324f50eea108e0f1e5175fa2cfeeb6c8bae241db1556b038a",
+    "note": "上游 QX 原版（2026-12-14 多端原版同步替换转写版）"
    },
    "exclusive": null
   },
@@ -3497,11 +3497,11 @@
     "note": "引用 Loon .lpx"
    },
    "qx": {
-    "kind": "converted",
+    "kind": "native",
     "path": "Plugins/qx/YouTube_CN.conf",
-    "source_url": null,
-    "upstream_sha256": "a749337f6d0940f64fa409993fc4b9ce2fdcdc52246a711a22e64a46da44ffc8",
-    "note": "手工转写自 Loon 版；7 条规则，未转换 4 条，未承载 16 条；默认不进主配置",
+    "source_url": "https://raw.githubusercontent.com/ddgksf2013/Rewrite/master/AdBlock/YoutubeAds.conf",
+    "upstream_sha256": "480335f6327cd3a8e3c8dab4194bd7783f465dcc6f218a7b32c3aec89782b2b4",
+    "note": "上游 QX 原版（2026-12-14 多端原版同步替换转写版）",
     "gallery": "Plugins/qx/YouTube_CN.json"
    },
    "exclusive": null
@@ -3809,7 +3809,7 @@
     "note": "引用 Loon .lpx"
    },
    "qx": {
-    "kind": "exclusive",
+    "kind": "native",
     "path": "Plugins/qx/SmzdmAds.conf",
     "source_url": "https://raw.githubusercontent.com/ddgksf2013/Rewrite/master/AdBlock/SmzdmAds.conf",
     "upstream_sha256": "1a7b0c4a4c4bcb6ab474c447f2def2b526fa60fec36e21cf4d10fe327fe7ba33",
@@ -3897,11 +3897,15 @@
     "去广告"
    ],
    "loon": {
-    "kind": "none",
-    "note": "QX 独有/保留"
+    "kind": "native",
+    "path": "Plugins/loon/CaiYunWeather.lpx",
+    "source_url": "https://raw.githubusercontent.com/fmz200/wool_scripts/main/Loon/plugin/split/partC/CaiYunWeather.lpx",
+    "upstream_sha256": "914ff54448f62fe385a1bca4da5973b197ac2bb093326073e9eb631357886dfb",
+    "note": "fmz200 Loon 原版（2026-12-14 补齐）"
    },
    "egern": {
-    "kind": "none"
+    "kind": "reference",
+    "note": "引用 Loon .lpx"
    },
    "qx": {
     "kind": "exclusive",
@@ -3919,11 +3923,15 @@
     "去广告"
    ],
    "loon": {
-    "kind": "none",
-    "note": "QX 独有/保留"
+    "kind": "native",
+    "path": "Plugins/loon/FanQieNovel.lpx",
+    "source_url": "https://raw.githubusercontent.com/fmz200/wool_scripts/main/Loon/plugin/split/partF/FanQieNovel.lpx",
+    "upstream_sha256": "bb8891d705a22340f6bf739437e030df93f67ad6f9f9b5137f6e5fd882f78f45",
+    "note": "fmz200 Loon 原版（2026-12-14 补齐）"
    },
    "egern": {
-    "kind": "none"
+    "kind": "reference",
+    "note": "引用 Loon .lpx"
    },
    "qx": {
     "kind": "exclusive",
@@ -3963,11 +3971,15 @@
     "去广告"
    ],
    "loon": {
-    "kind": "none",
-    "note": "QX 独有/保留"
+    "kind": "native",
+    "path": "Plugins/loon/Coolapk.lpx",
+    "source_url": "https://raw.githubusercontent.com/fmz200/wool_scripts/main/Loon/plugin/split/partK/Coolapk.lpx",
+    "upstream_sha256": "5b2b1e14543eba6916a7f90ab9ff2c5a14354bf2609e22c1ecf10df023bcfc49",
+    "note": "fmz200 Loon 原版（2026-12-14 补齐）"
    },
    "egern": {
-    "kind": "none"
+    "kind": "reference",
+    "note": "引用 Loon .lpx"
    },
    "qx": {
     "kind": "exclusive",
@@ -3985,11 +3997,15 @@
     "去广告"
    ],
    "loon": {
-    "kind": "none",
-    "note": "QX 独有/保留"
+    "kind": "native",
+    "path": "Plugins/loon/Meiyou.lpx",
+    "source_url": "https://raw.githubusercontent.com/fmz200/wool_scripts/main/Loon/plugin/split/partM/Meiyou.lpx",
+    "upstream_sha256": "fc05ea43a5b285b9c5d25f6fadc6fc9e1ae755b432b70c0b1f3bbe004bcbac10",
+    "note": "fmz200 Loon 原版（2026-12-14 补齐）"
    },
    "egern": {
-    "kind": "none"
+    "kind": "reference",
+    "note": "引用 Loon .lpx"
    },
    "qx": {
     "kind": "exclusive",
@@ -4029,11 +4045,15 @@
     "功能增强"
    ],
    "loon": {
-    "kind": "none",
-    "note": "QX 独有/保留"
+    "kind": "native",
+    "path": "Plugins/loon/WeChatUnlockLinkRestrict.lpx",
+    "source_url": "https://raw.githubusercontent.com/fmz200/wool_scripts/main/Loon/plugin/split/partW/WeChatUnlockLinkRestrict.lpx",
+    "upstream_sha256": "9b5cca367b3ccff4358a5b81e29db13c0706eeaaab9108a3c7c3010f76ccba6a",
+    "note": "fmz200 Loon 原版（2026-12-14 补齐）"
    },
    "egern": {
-    "kind": "none"
+    "kind": "reference",
+    "note": "引用 Loon .lpx"
    },
    "qx": {
     "kind": "exclusive",
@@ -4210,10 +4230,11 @@
     "去广告"
    ],
    "loon": {
-    "kind": "converted",
+    "kind": "native",
     "path": "Plugins/loon/JDPure.lpx",
-    "source_url": null,
-    "note": "手工转写自 QX 版"
+    "source_url": "https://raw.githubusercontent.com/Hey-sayiwanna/Surge-Modules/main/JDPure.plugin",
+    "note": "上游 Loon 原版 JDPure.plugin",
+    "upstream_sha256": "3b2d00c93041f1c3a3a1677284afaddf6c13d9fa2a2f56e6d5ffd9518442677b"
    },
    "egern": {
     "kind": "reference",

@@ -16,20 +16,22 @@
 
 ## 快速入口
 
-各主配置的 raw 地址如下，导入方式（包括 Loon、Egern 的一键导入链接）见对应手册的「快速导入」章节：
+三端主配置一键导入（在 iOS 设备上点开）：
 
-- Loon：https://raw.githubusercontent.com/pangmf/Rules/master/Loon/Loon.conf
-- Egern：https://raw.githubusercontent.com/pangmf/Rules/master/Egern/Egern.yaml
-- Clash：https://raw.githubusercontent.com/pangmf/Rules/master/Clash/Clash.yaml
-- Quantumult X：https://raw.githubusercontent.com/pangmf/Rules/master/QuantumultX/QuantumultX.conf
-- Shadowrocket：https://raw.githubusercontent.com/pangmf/Rules/master/Shadowrocket/Shadowrocket.conf
+| 端 | 一键导入 | raw 地址 |
+|---|---|---|
+| Loon | [导入 Loon.conf](https://www.nsloon.com/openloon/import?sub=https://raw.githubusercontent.com/pangmf/Rules/master/Loon/Loon.conf) | https://raw.githubusercontent.com/pangmf/Rules/master/Loon/Loon.conf |
+| Egern | [导入 Egern.yaml](https://egernapp.com/profiles/new?name=Egern&url=https://raw.githubusercontent.com/pangmf/Rules/master/Egern/Egern.yaml) | https://raw.githubusercontent.com/pangmf/Rules/master/Egern/Egern.yaml |
+| Quantumult X | 手动导入 raw 地址（设置 → 配置文件 → 下载） | https://raw.githubusercontent.com/pangmf/Rules/master/QuantumultX/QuantumultX.conf |
+| Clash | 手动导入 raw 地址 | https://raw.githubusercontent.com/pangmf/Rules/master/Clash/Clash.yaml |
+| Shadowrocket | 手动导入 raw 地址 | https://raw.githubusercontent.com/pangmf/Rules/master/Shadowrocket/Shadowrocket.conf |
 
-单个 Loon 插件的导入地址格式为 `https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/loon/<文件名>`，全部插件见 [插件列表](Plugins/README.md)。
+单个插件三端导入（Loon / QX / Egern 逐条一键链接）见 [插件列表](Plugins/README.md)。地址格式：Loon `Plugins/loon/<文件名>`、QX `Plugins/qx/<文件名>`、Egern 引用 Loon .lpx 或 `Plugins/egern/module/` 原生模块。
 
-Quantumult X 签到任务仓库（在任务列表中手动添加订阅）：
+Quantumult X 签到任务仓库一键导入：
 
-- 自用签到合集：https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/qx/Checkin.json
-- Paperclip 签到合集：https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/qx/paperclip-checkin.json
+- 自用签到合集：[导入 gallery](quantumult-x:///ui?module=gallery&type=task&action=add&content=https%3A%2F%2Fraw.githubusercontent.com%2Fpangmf%2FRules%2Fmaster%2FPlugins%2Fqx%2FCheckin.json)（raw：https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/qx/Checkin.json）
+- Paperclip 签到合集：[导入 gallery](quantumult-x:///ui?module=gallery&type=task&action=add&content=https%3A%2F%2Fraw.githubusercontent.com%2Fpangmf%2FRules%2Fmaster%2FPlugins%2Fqx%2Fpaperclip-checkin.json)（raw：https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/qx/paperclip-checkin.json）
 
 ## 仓库现状
 

@@ -68,8 +68,11 @@
     "note": "Egern 未引用，待判定 reference 兼容性"
    },
    "qx": {
-    "kind": "none",
-    "note": "待阶段2补齐"
+    "kind": "converted",
+    "path": "Plugins/qx/AiHuiShou.conf",
+    "source_url": null,
+    "upstream_sha256": "75a3eb6c85ee08af2ba9b907095fa6a82463f73f65ff1bf42c2658bef9af648d",
+    "note": "手工转写自 Loon 版；22 条规则，未转换 0 条，未承载 0 条；默认不进主配置"
    },
    "exclusive": null
   },
@@ -218,8 +221,11 @@
     "note": "Egern 未引用，待判定 reference 兼容性"
    },
    "qx": {
-    "kind": "none",
-    "note": "待阶段2补齐"
+    "kind": "converted",
+    "path": "Plugins/qx/ArchimedesFM.conf",
+    "source_url": null,
+    "upstream_sha256": "94ca64cdd42971db8b3e359f9f07e655b2624c75d6043dedc887dd72ed27b035",
+    "note": "手工转写自 Loon 版；4 条规则，未转换 0 条，未承载 0 条；默认不进主配置"
    },
    "exclusive": null
   },
@@ -239,8 +245,11 @@
     "note": "Egern 未引用，待判定 reference 兼容性"
    },
    "qx": {
-    "kind": "none",
-    "note": "待阶段2补齐"
+    "kind": "converted",
+    "path": "Plugins/qx/BaiduMap.conf",
+    "source_url": null,
+    "upstream_sha256": "11e957d36367d81cdb41c40b9bd8cf99a55ca8196f06d169a6f3f405b3ae6aaf",
+    "note": "手工转写自 Loon 版；9 条规则，未转换 0 条，未承载 0 条；默认不进主配置"
    },
    "exclusive": null
   },
@@ -308,8 +317,11 @@
     "note": "Egern 未引用，待判定 reference 兼容性"
    },
    "qx": {
-    "kind": "none",
-    "note": "待阶段2补齐"
+    "kind": "converted",
+    "path": "Plugins/qx/BaiduWenku.conf",
+    "source_url": null,
+    "upstream_sha256": "ee562123a47877f5cb1abc7fa02cf8e52c1f2f4e0224c1e8ea794c4ae4f36476",
+    "note": "手工转写自 Loon 版；12 条规则，未转换 0 条，未承载 0 条；默认不进主配置"
    },
    "exclusive": null
   },
@@ -329,8 +341,11 @@
     "note": "Egern 未引用，待判定 reference 兼容性"
    },
    "qx": {
-    "kind": "none",
-    "note": "待阶段2补齐"
+    "kind": "converted",
+    "path": "Plugins/qx/Bank.conf",
+    "source_url": null,
+    "upstream_sha256": "8cf812898034be273404bb08cebfe183252722355694afd1e905d2c45df9f813",
+    "note": "手工转写自 Loon 版；66 条规则，未转换 0 条，未承载 1 条；默认不进主配置"
    },
    "exclusive": null
   },
@@ -575,8 +590,11 @@
     "note": "Egern 未引用，待判定 reference 兼容性"
    },
    "qx": {
-    "kind": "none",
-    "note": "待阶段2补齐"
+    "kind": "converted",
+    "path": "Plugins/qx/CaiXin.conf",
+    "source_url": null,
+    "upstream_sha256": "2d67aa1be2d6dfe085b806bb6dc5931884cf145099072ac9a41e1742566bd962",
+    "note": "手工转写自 Loon 版；10 条规则，未转换 0 条，未承载 0 条；默认不进主配置"
    },
    "exclusive": null
   },
@@ -620,8 +638,11 @@
     "note": "Egern 未引用，待判定 reference 兼容性"
    },
    "qx": {
-    "kind": "none",
-    "note": "待阶段2补齐"
+    "kind": "converted",
+    "path": "Plugins/qx/ChaoGeJiaoYu.conf",
+    "source_url": null,
+    "upstream_sha256": "c341091f849545d61a6b78373de40973e161371ca462f98a05513d9b692ee4c4",
+    "note": "手工转写自 Loon 版；5 条规则，未转换 0 条，未承载 0 条；默认不进主配置"
    },
    "exclusive": null
   },
@@ -641,8 +662,11 @@
     "note": "Egern 未引用，待判定 reference 兼容性"
    },
    "qx": {
-    "kind": "none",
-    "note": "待阶段2补齐"
+    "kind": "converted",
+    "path": "Plugins/qx/CheLaiLe.conf",
+    "source_url": null,
+    "upstream_sha256": "6e90e94469deb724eb9e7933cd4264228bc60a76189ad8af4ae83873182dede8",
+    "note": "手工转写自 Loon 版；14 条规则，未转换 0 条，未承载 0 条；默认不进主配置"
    },
    "exclusive": null
   },
@@ -686,8 +710,11 @@
     "note": "Egern 未引用，待判定 reference 兼容性"
    },
    "qx": {
-    "kind": "none",
-    "note": "待阶段2补齐"
+    "kind": "converted",
+    "path": "Plugins/qx/ChinaBroadnet.conf",
+    "source_url": null,
+    "upstream_sha256": "d1f016408b4099b1988fea63076bb852f864258b32bdd68df00d0dbc0a71c243",
+    "note": "手工转写自 Loon 版；3 条规则，未转换 0 条，未承载 0 条；默认不进主配置"
    },
    "exclusive": null
   },
@@ -731,8 +758,11 @@
     "note": "Egern 未引用，待判定 reference 兼容性"
    },
    "qx": {
-    "kind": "none",
-    "note": "待阶段2补齐"
+    "kind": "converted",
+    "path": "Plugins/qx/ChinaUnicom.conf",
+    "source_url": null,
+    "upstream_sha256": "3aa0faf0f56581343c7d4f23afbb440922c0389a6c1804477835f44cc863eaba",
+    "note": "手工转写自 Loon 版；10 条规则，未转换 0 条，未承载 0 条；默认不进主配置"
    },
    "exclusive": null
   },
@@ -842,8 +872,11 @@
     "note": "Egern 未引用，待判定 reference 兼容性"
    },
    "qx": {
-    "kind": "none",
-    "note": "待阶段2补齐"
+    "kind": "converted",
+    "path": "Plugins/qx/CosmosFM.conf",
+    "source_url": null,
+    "upstream_sha256": "e09278723d1a1ae52934ccc06a59234b8925f62bff855c3eb18262f09284a2c8",
+    "note": "手工转写自 Loon 版；7 条规则，未转换 0 条，未承载 0 条；默认不进主配置"
    },
    "exclusive": null
   },
@@ -863,8 +896,11 @@
     "note": "Egern 未引用，待判定 reference 兼容性"
    },
    "qx": {
-    "kind": "none",
-    "note": "待阶段2补齐"
+    "kind": "converted",
+    "path": "Plugins/qx/DaMai.conf",
+    "source_url": null,
+    "upstream_sha256": "3d8802d7e68a5d9578c2fd4166831d01fa5b3cfcf07e709814e9132bc665306f",
+    "note": "手工转写自 Loon 版；5 条规则，未转换 0 条，未承载 1 条；默认不进主配置"
    },
    "exclusive": null
   },
@@ -884,8 +920,11 @@
     "note": "Egern 未引用，待判定 reference 兼容性"
    },
    "qx": {
-    "kind": "none",
-    "note": "待阶段2补齐"
+    "kind": "converted",
+    "path": "Plugins/qx/DeWu.conf",
+    "source_url": null,
+    "upstream_sha256": "60e80e12db4f7541de647fdb1cadb402576a30c8845e403ea505a592db3b10ba",
+    "note": "手工转写自 Loon 版；10 条规则，未转换 0 条，未承载 0 条；默认不进主配置"
    },
    "exclusive": null
   },
@@ -905,8 +944,11 @@
     "note": "Egern 未引用，待判定 reference 兼容性"
    },
    "qx": {
-    "kind": "none",
-    "note": "待阶段2补齐"
+    "kind": "converted",
+    "path": "Plugins/qx/DiDi.conf",
+    "source_url": null,
+    "upstream_sha256": "950bd56c825630da2650af967e61ab72f5de3a2b65bc6c331c8e17c8e15d1ac7",
+    "note": "手工转写自 Loon 版；52 条规则，未转换 0 条，未承载 39 条；默认不进主配置"
    },
    "exclusive": null
   },
@@ -947,8 +989,11 @@
     "note": "Egern 未引用，待判定 reference 兼容性"
    },
    "qx": {
-    "kind": "none",
-    "note": "待阶段2补齐"
+    "kind": "converted",
+    "path": "Plugins/qx/DouBan.conf",
+    "source_url": null,
+    "upstream_sha256": "ed19c265b39ed038238c76b56bcc44aa51414e2bfd148b812fb3bb99d6129419",
+    "note": "手工转写自 Loon 版；3 条规则，未转换 0 条，未承载 0 条；默认不进主配置"
    },
    "exclusive": null
   },
@@ -968,8 +1013,11 @@
     "note": "Egern 未引用，待判定 reference 兼容性"
    },
    "qx": {
-    "kind": "none",
-    "note": "待阶段2补齐"
+    "kind": "converted",
+    "path": "Plugins/qx/Douyin_HK.conf",
+    "source_url": null,
+    "upstream_sha256": "56f509e3a09090c94889b8179771956926fbd5c97bfc97c9574d604e600af67e",
+    "note": "手工转写自 Loon 版；6 条规则，未转换 1 条，未承载 6 条；默认不进主配置"
    },
    "exclusive": null
   },
@@ -989,8 +1037,11 @@
     "note": "Egern 未引用，待判定 reference 兼容性"
    },
    "qx": {
-    "kind": "none",
-    "note": "待阶段2补齐"
+    "kind": "converted",
+    "path": "Plugins/qx/Ezviz.conf",
+    "source_url": null,
+    "upstream_sha256": "6b13c20da0cfdb57db5b781fcc781816bc9fa441c7ceda74e4ad87438683d217",
+    "note": "手工转写自 Loon 版；6 条规则，未转换 0 条，未承载 0 条；默认不进主配置"
    },
    "exclusive": null
   },
@@ -1031,8 +1082,11 @@
     "note": "Egern 未引用，待判定 reference 兼容性"
    },
    "qx": {
-    "kind": "none",
-    "note": "待阶段2补齐"
+    "kind": "converted",
+    "path": "Plugins/qx/FenBi.conf",
+    "source_url": null,
+    "upstream_sha256": "5e42f14a6178e4acda1e41ca5f0263271bde0ba871fdda5c8adcf505a2522677",
+    "note": "手工转写自 Loon 版；16 条规则，未转换 0 条，未承载 0 条；默认不进主配置"
    },
    "exclusive": null
   },
@@ -1052,8 +1106,11 @@
     "note": "Egern 未引用，待判定 reference 兼容性"
    },
    "qx": {
-    "kind": "none",
-    "note": "待阶段2补齐"
+    "kind": "converted",
+    "path": "Plugins/qx/Forward.conf",
+    "source_url": null,
+    "upstream_sha256": "fe393f83a742e7f9ba25edb5d7b094dc898bbfc039490b8be56850e456bb3a2b",
+    "note": "手工转写自 Loon 版；1 条规则，未转换 0 条，未承载 2 条；默认不进主配置"
    },
    "exclusive": null
   },
@@ -1073,8 +1130,11 @@
     "note": "Egern 未引用，待判定 reference 兼容性"
    },
    "qx": {
-    "kind": "none",
-    "note": "待阶段2补齐"
+    "kind": "converted",
+    "path": "Plugins/qx/Freshippo.conf",
+    "source_url": null,
+    "upstream_sha256": "9ea26f09aa81764e407d09356f27bfcda2ffe2929566f781ec340f19d878f992",
+    "note": "手工转写自 Loon 版；12 条规则，未转换 0 条，未承载 0 条；默认不进主配置"
    },
    "exclusive": null
   },
@@ -1184,8 +1244,11 @@
     "note": "Egern 未引用，待判定 reference 兼容性"
    },
    "qx": {
-    "kind": "none",
-    "note": "待阶段2补齐"
+    "kind": "converted",
+    "path": "Plugins/qx/Google.conf",
+    "source_url": null,
+    "upstream_sha256": "55e9393307b4b72b7924f15b90b6c0345fe81a44e0a4909e5b6c9deebbf89daa",
+    "note": "手工转写自 Loon 版；3 条规则，未转换 0 条，未承载 0 条；默认不进主配置"
    },
    "exclusive": null
   },
@@ -1205,8 +1268,11 @@
     "note": "Egern 未引用，待判定 reference 兼容性"
    },
    "qx": {
-    "kind": "none",
-    "note": "待阶段2补齐"
+    "kind": "converted",
+    "path": "Plugins/qx/HOK_GameHelper.conf",
+    "source_url": null,
+    "upstream_sha256": "db82bb2678ba09ba8e496b2db842576818d74729c6f5a3fa8eb2e4d97d8060cc",
+    "note": "手工转写自 Loon 版；3 条规则，未转换 0 条，未承载 0 条；默认不进主配置"
    },
    "exclusive": null
   },
@@ -1250,8 +1316,11 @@
     "note": "Egern 未引用，待判定 reference 兼容性"
    },
    "qx": {
-    "kind": "none",
-    "note": "待阶段2补齐"
+    "kind": "converted",
+    "path": "Plugins/qx/HimalayaFM.conf",
+    "source_url": null,
+    "upstream_sha256": "0ed4f3ea36b454bc3165186f43ceb4361a811b28e50ff5967ee6edf47d1845c9",
+    "note": "手工转写自 Loon 版；27 条规则，未转换 0 条，未承载 0 条；默认不进主配置"
    },
    "exclusive": null
   },
@@ -1337,8 +1406,11 @@
     "note": "Egern 未引用，待判定 reference 兼容性"
    },
    "qx": {
-    "kind": "none",
-    "note": "待阶段2补齐"
+    "kind": "converted",
+    "path": "Plugins/qx/IQIYI_Ssports.conf",
+    "source_url": null,
+    "upstream_sha256": "4dfa923b1ce1218d1d55af58a309995c96cc31f124de94e29cd8834b544d89fe",
+    "note": "手工转写自 Loon 版；4 条规则，未转换 0 条，未承载 0 条；默认不进主配置"
    },
    "exclusive": null
   },
@@ -1403,8 +1475,11 @@
     "note": "Egern 未引用，待判定 reference 兼容性"
    },
    "qx": {
-    "kind": "none",
-    "note": "待阶段2补齐"
+    "kind": "converted",
+    "path": "Plugins/qx/JingdongWaimai.conf",
+    "source_url": null,
+    "upstream_sha256": "23791d69210ba8bfd95fe9c3ac09356f590de7095605439f700ccb5ec01b3aae",
+    "note": "手工转写自 Loon 版；6 条规则，未转换 0 条，未承载 0 条；默认不进主配置"
    },
    "exclusive": null
   },
@@ -1424,8 +1499,11 @@
     "note": "Egern 未引用，待判定 reference 兼容性"
    },
    "qx": {
-    "kind": "none",
-    "note": "待阶段2补齐"
+    "kind": "converted",
+    "path": "Plugins/qx/KDocs.conf",
+    "source_url": null,
+    "upstream_sha256": "b9b41c5a86a01d849d7d7d3a67e2e1343fcd8988ab32f8cd6efde477f9eb9d69",
+    "note": "手工转写自 Loon 版；3 条规则，未转换 0 条，未承载 0 条；默认不进主配置"
    },
    "exclusive": null
   },
@@ -1445,8 +1523,11 @@
     "note": "Egern 未引用，待判定 reference 兼容性"
    },
    "qx": {
-    "kind": "none",
-    "note": "待阶段2补齐"
+    "kind": "converted",
+    "path": "Plugins/qx/Keep.conf",
+    "source_url": null,
+    "upstream_sha256": "6eff07b1c3f0890556bd1eefbf5783c1c348d541db1bcb687b852477c77fecda",
+    "note": "手工转写自 Loon 版；19 条规则，未转换 0 条，未承载 0 条；默认不进主配置"
    },
    "exclusive": null
   },
@@ -1487,8 +1568,11 @@
     "note": "Egern 未引用，待判定 reference 兼容性"
    },
    "qx": {
-    "kind": "none",
-    "note": "待阶段2补齐"
+    "kind": "converted",
+    "path": "Plugins/qx/Kwai.conf",
+    "source_url": null,
+    "upstream_sha256": "a5ced8e2a9c407b6ec539dda0ad6ff51898c6b546017148bc28fcef1c0b89571",
+    "note": "手工转写自 Loon 版；10 条规则，未转换 0 条，未承载 0 条；默认不进主配置"
    },
    "exclusive": null
   },
@@ -1508,8 +1592,11 @@
     "note": "Egern 未引用，待判定 reference 兼容性"
    },
    "qx": {
-    "kind": "none",
-    "note": "待阶段2补齐"
+    "kind": "converted",
+    "path": "Plugins/qx/LOL_Bible.conf",
+    "source_url": null,
+    "upstream_sha256": "0d3e994817edc182ca4733bbedcabadcddadb7099f473f6319917b1ef635c063",
+    "note": "手工转写自 Loon 版；9 条规则，未转换 0 条，未承载 0 条；默认不进主配置"
    },
    "exclusive": null
   },
@@ -1592,8 +1679,11 @@
     "note": "Egern 未引用，待判定 reference 兼容性"
    },
    "qx": {
-    "kind": "none",
-    "note": "待阶段2补齐"
+    "kind": "converted",
+    "path": "Plugins/qx/LuckinCoffee.conf",
+    "source_url": null,
+    "upstream_sha256": "b9fa2ae4dae0dc59e1e7dad3200aec3f4815860375b2411cb4befaadc58c2212",
+    "note": "手工转写自 Loon 版；8 条规则，未转换 0 条，未承载 0 条；默认不进主配置"
    },
    "exclusive": null
   },
@@ -1637,8 +1727,11 @@
     "note": "Egern 未引用，待判定 reference 兼容性"
    },
    "qx": {
-    "kind": "none",
-    "note": "待阶段2补齐"
+    "kind": "converted",
+    "path": "Plugins/qx/MaFengWo.conf",
+    "source_url": null,
+    "upstream_sha256": "583c5d8438e908c67a2688d1bf284a327b4a687ec3f32e5815b7d2c7600a6fa3",
+    "note": "手工转写自 Loon 版；4 条规则，未转换 0 条，未承载 0 条；默认不进主配置"
    },
    "exclusive": null
   },
@@ -1658,8 +1751,11 @@
     "note": "Egern 未引用，待判定 reference 兼容性"
    },
    "qx": {
-    "kind": "none",
-    "note": "待阶段2补齐"
+    "kind": "converted",
+    "path": "Plugins/qx/MaiDuiDui.conf",
+    "source_url": null,
+    "upstream_sha256": "9348a0d4e3cb1bb5a6e42ccb58c5cb779568a76eeac3833a055cc2d775af7adc",
+    "note": "手工转写自 Loon 版；7 条规则，未转换 0 条，未承载 1 条；默认不进主配置"
    },
    "exclusive": null
   },
@@ -1700,8 +1796,11 @@
     "ref": "loon"
    },
    "qx": {
-    "kind": "none",
-    "note": "待阶段2补齐"
+    "kind": "converted",
+    "path": "Plugins/qx/MeetYou.conf",
+    "source_url": null,
+    "upstream_sha256": "e5fa4c3b78014b62afe3c9695608a1d4085078732adf74907aad868a1d57d8f7",
+    "note": "手工转写自 Loon 版；12 条规则，未转换 0 条，未承载 0 条；默认不进主配置"
    },
    "exclusive": null
   },
@@ -1910,8 +2009,11 @@
     "note": "Egern 未引用，待判定 reference 兼容性"
    },
    "qx": {
-    "kind": "none",
-    "note": "待阶段2补齐"
+    "kind": "converted",
+    "path": "Plugins/qx/PandaTV.conf",
+    "source_url": null,
+    "upstream_sha256": "0502d42a5a90a8f9c3f1e10c9b502258d3e1115143e9968759ab3e6cd4780c3a",
+    "note": "手工转写自 Loon 版；1 条规则，未转换 0 条，未承载 4 条；默认不进主配置"
    },
    "exclusive": null
   },
@@ -1976,8 +2078,11 @@
     "note": "Egern 未引用，待判定 reference 兼容性"
    },
    "qx": {
-    "kind": "none",
-    "note": "待阶段2补齐"
+    "kind": "converted",
+    "path": "Plugins/qx/QQ.conf",
+    "source_url": null,
+    "upstream_sha256": "83089925351904683f171249882b221983918ef1b621802070d4e80e8bc9f735",
+    "note": "手工转写自 Loon 版；8 条规则，未转换 0 条，未承载 0 条；默认不进主配置"
    },
    "exclusive": null
   },
@@ -2045,8 +2150,11 @@
     "note": "Egern 未引用，待判定 reference 兼容性"
    },
    "qx": {
-    "kind": "none",
-    "note": "待阶段2补齐"
+    "kind": "converted",
+    "path": "Plugins/qx/QWeather.conf",
+    "source_url": null,
+    "upstream_sha256": "7c225e5baff09e27d587a7999c982bf6ab08f91fbc6a2c59440a4c4ef1c1e994",
+    "note": "手工转写自 Loon 版；1 条规则，未转换 0 条，未承载 0 条；默认不进主配置"
    },
    "exclusive": null
   },
@@ -2066,8 +2174,11 @@
     "note": "Egern 未引用，待判定 reference 兼容性"
    },
    "qx": {
-    "kind": "none",
-    "note": "待阶段2补齐"
+    "kind": "converted",
+    "path": "Plugins/qx/QuarkBrowser.conf",
+    "source_url": null,
+    "upstream_sha256": "680e17dd5be7d46007782a4fb241e9407072d473b08c551abc2b902db4c7458a",
+    "note": "手工转写自 Loon 版；3 条规则，未转换 0 条，未承载 0 条；默认不进主配置"
    },
    "exclusive": null
   },
@@ -2087,8 +2198,11 @@
     "note": "Egern 未引用，待判定 reference 兼容性"
    },
    "qx": {
-    "kind": "none",
-    "note": "待阶段2补齐"
+    "kind": "converted",
+    "path": "Plugins/qx/QuarkScanKing.conf",
+    "source_url": null,
+    "upstream_sha256": "810558473a479b21b3b458cee7466164ecce1273a2cb127d1386341a444267ca",
+    "note": "手工转写自 Loon 版；2 条规则，未转换 0 条，未承载 0 条；默认不进主配置"
    },
    "exclusive": null
   },
@@ -2153,8 +2267,11 @@
     "note": "Egern 未引用，待判定 reference 兼容性"
    },
    "qx": {
-    "kind": "none",
-    "note": "待阶段2补齐"
+    "kind": "converted",
+    "path": "Plugins/qx/Reddit.conf",
+    "source_url": null,
+    "upstream_sha256": "7372d0ae34968073aaa1bd29b2829e29b273ea7289e78a015d3ac3239cb8fd12",
+    "note": "手工转写自 Loon 版；1 条规则，未转换 0 条，未承载 0 条；默认不进主配置"
    },
    "exclusive": null
   },
@@ -2174,8 +2291,11 @@
     "note": "Egern 未引用，待判定 reference 兼容性"
    },
    "qx": {
-    "kind": "none",
-    "note": "待阶段2补齐"
+    "kind": "converted",
+    "path": "Plugins/qx/Redirect.conf",
+    "source_url": null,
+    "upstream_sha256": "6e8dbda61b5cc48a09e2715965c3d9060902659d7d4c95407112ff2ea3445418",
+    "note": "手工转写自 Loon 版；62 条规则，未转换 0 条，未承载 0 条；默认不进主配置"
    },
    "exclusive": null
   },
@@ -2240,8 +2360,11 @@
     "note": "Egern 未引用，待判定 reference 兼容性"
    },
    "qx": {
-    "kind": "none",
-    "note": "待阶段2补齐"
+    "kind": "converted",
+    "path": "Plugins/qx/SF-Express.conf",
+    "source_url": null,
+    "upstream_sha256": "8a974adaeabb94cbb1998ec10904c5f0aa63257d5b7c7a186b17419e8290f172",
+    "note": "手工转写自 Loon 版；8 条规则，未转换 0 条，未承载 0 条；默认不进主配置"
    },
    "exclusive": null
   },
@@ -2525,8 +2648,11 @@
     "note": "Egern 未引用，待判定 reference 兼容性"
    },
    "qx": {
-    "kind": "none",
-    "note": "待阶段2补齐"
+    "kind": "converted",
+    "path": "Plugins/qx/TaoPiaoPiao.conf",
+    "source_url": null,
+    "upstream_sha256": "e5b7da4ead4e6141ca80d78bb1f43a79f94088e428cd765a516862c8faca70a4",
+    "note": "手工转写自 Loon 版；6 条规则，未转换 0 条，未承载 1 条；默认不进主配置"
    },
    "exclusive": null
   },
@@ -2546,8 +2672,11 @@
     "note": "Egern 未引用，待判定 reference 兼容性"
    },
    "qx": {
-    "kind": "none",
-    "note": "待阶段2补齐"
+    "kind": "converted",
+    "path": "Plugins/qx/TaobaoTravel.conf",
+    "source_url": null,
+    "upstream_sha256": "8946a68adb56968cdd7f1b951a1284272870f06e400c09d23e5de10d2d1b9710",
+    "note": "手工转写自 Loon 版；5 条规则，未转换 0 条，未承载 1 条；默认不进主配置"
    },
    "exclusive": null
   },
@@ -2588,8 +2717,11 @@
     "note": "Egern 未引用，待判定 reference 兼容性"
    },
    "qx": {
-    "kind": "none",
-    "note": "待阶段2补齐"
+    "kind": "converted",
+    "path": "Plugins/qx/TencentDocs.conf",
+    "source_url": null,
+    "upstream_sha256": "4815a7eacfd87e4e473237fc9a7a1e12830829f489f339cfad44c49f643ac691",
+    "note": "手工转写自 Loon 版；2 条规则，未转换 0 条，未承载 0 条；默认不进主配置"
    },
    "exclusive": null
   },
@@ -2630,8 +2762,11 @@
     "note": "Egern 未引用，待判定 reference 兼容性"
    },
    "qx": {
-    "kind": "none",
-    "note": "待阶段2补齐"
+    "kind": "converted",
+    "path": "Plugins/qx/TestFlight.conf",
+    "source_url": null,
+    "upstream_sha256": "b3c5826c1af70e97a6b54e8fb7dcfa1e5041f826f96346dc6c5d378a9336920a",
+    "note": "手工转写自 Loon 版；1 条规则，未转换 0 条，未承载 2 条；默认不进主配置"
    },
    "exclusive": null
   },
@@ -2885,8 +3020,11 @@
     "note": "Egern 未引用，待判定 reference 兼容性"
    },
    "qx": {
-    "kind": "none",
-    "note": "待阶段2补齐"
+    "kind": "converted",
+    "path": "Plugins/qx/WeiBo_Intl.conf",
+    "source_url": null,
+    "upstream_sha256": "25a7e07040c740619b6958d0b569b27fbb2a29f54ce69dea7746aac1b0298c46",
+    "note": "手工转写自 Loon 版；16 条规则，未转换 0 条，未承载 0 条；默认不进主配置"
    },
    "exclusive": null
   },
@@ -3035,8 +3173,11 @@
     "note": "Egern 未引用，待判定 reference 兼容性"
    },
    "qx": {
-    "kind": "none",
-    "note": "待阶段2补齐"
+    "kind": "converted",
+    "path": "Plugins/qx/XiaoCan.conf",
+    "source_url": null,
+    "upstream_sha256": "4fc45b3bc161c00a5a99a940aa9b28e1d32262b971c6d6f769b1ad013592787f",
+    "note": "手工转写自 Loon 版；6 条规则，未转换 0 条，未承载 0 条；默认不进主配置"
    },
    "exclusive": null
   },
@@ -3056,8 +3197,11 @@
     "note": "Egern 未引用，待判定 reference 兼容性"
    },
    "qx": {
-    "kind": "none",
-    "note": "待阶段2补齐"
+    "kind": "converted",
+    "path": "Plugins/qx/XiaoHeiHe.conf",
+    "source_url": null,
+    "upstream_sha256": "50805ff14508526ea41ae60733be1f6ba97a65a137cbf3d2416de9468f9355d2",
+    "note": "手工转写自 Loon 版；2 条规则，未转换 0 条，未承载 0 条；默认不进主配置"
    },
    "exclusive": null
   },
@@ -3098,8 +3242,11 @@
     "note": "Egern 未引用，待判定 reference 兼容性"
    },
    "qx": {
-    "kind": "none",
-    "note": "待阶段2补齐"
+    "kind": "converted",
+    "path": "Plugins/qx/XueQiu.conf",
+    "source_url": null,
+    "upstream_sha256": "7942625ef551fd2525b9d069f3e24ee10c16af5c775c851766f449b111296761",
+    "note": "手工转写自 Loon 版；23 条规则，未转换 0 条，未承载 0 条；默认不进主配置"
    },
    "exclusive": null
   },
@@ -3212,8 +3359,11 @@
     "note": "Egern 未引用，待判定 reference 兼容性"
    },
    "qx": {
-    "kind": "none",
-    "note": "待阶段2补齐"
+    "kind": "converted",
+    "path": "Plugins/qx/ZhuanZhuan.conf",
+    "source_url": null,
+    "upstream_sha256": "f149bdb04490d897d5519290b120a5d0b752c58be516875f2be1d51eeba61097",
+    "note": "手工转写自 Loon 版；22 条规则，未转换 0 条，未承载 0 条；默认不进主配置"
    },
    "exclusive": null
   },
@@ -3371,8 +3521,11 @@
     "note": "Egern 未引用，待判定 reference 兼容性"
    },
    "qx": {
-    "kind": "none",
-    "note": "待阶段2补齐"
+    "kind": "converted",
+    "path": "Plugins/qx/miHoYoBBS.conf",
+    "source_url": null,
+    "upstream_sha256": "a3b2ef1775b55fecb03fa82c4aee18973d8c6dc2b9f315f5f1d7f068729ffd7d",
+    "note": "手工转写自 Loon 版；6 条规则，未转换 0 条，未承载 0 条；默认不进主配置"
    },
    "exclusive": null
   },

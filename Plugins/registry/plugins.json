@@ -22,8 +22,8 @@
     "upstream_sha256": null
    },
    "egern": {
-    "kind": "none",
-    "note": "Egern 未引用，待判定 reference 兼容性"
+    "kind": "reference",
+    "note": "引用 Loon .lpx"
    },
    "qx": {
     "kind": "converted",
@@ -47,8 +47,8 @@
     "upstream_sha256": null
    },
    "egern": {
-    "kind": "none",
-    "note": "Egern 未引用，待判定 reference 兼容性"
+    "kind": "reference",
+    "note": "引用 Loon .lpx"
    },
    "qx": {
     "kind": "converted",
@@ -71,8 +71,8 @@
     "upstream_sha256": null
    },
    "egern": {
-    "kind": "none",
-    "note": "Egern 未引用，待判定 reference 兼容性"
+    "kind": "reference",
+    "note": "引用 Loon .lpx"
    },
    "qx": {
     "kind": "converted",
@@ -95,8 +95,8 @@
     "upstream_sha256": null
    },
    "egern": {
-    "kind": "none",
-    "note": "Egern 未引用，待判定 reference 兼容性"
+    "kind": "reference",
+    "note": "引用 Loon .lpx"
    },
    "qx": {
     "kind": "converted",
@@ -143,8 +143,8 @@
     "upstream_sha256": null
    },
    "egern": {
-    "kind": "none",
-    "note": "Egern 未引用，待判定 reference 兼容性"
+    "kind": "reference",
+    "note": "引用 Loon .lpx"
    },
    "qx": {
     "kind": "none",
@@ -164,8 +164,8 @@
     "upstream_sha256": null
    },
    "egern": {
-    "kind": "none",
-    "note": "Egern 未引用，待判定 reference 兼容性"
+    "kind": "reference",
+    "note": "引用 Loon .lpx"
    },
    "qx": {
     "kind": "converted",
@@ -188,8 +188,8 @@
     "upstream_sha256": null
    },
    "egern": {
-    "kind": "none",
-    "note": "Egern 未引用，待判定 reference 兼容性"
+    "kind": "reference",
+    "note": "引用 Loon .lpx"
    },
    "qx": {
     "kind": "converted",
@@ -213,8 +213,8 @@
     "upstream_sha256": null
    },
    "egern": {
-    "kind": "none",
-    "note": "Egern 未引用，待判定 reference 兼容性"
+    "kind": "reference",
+    "note": "引用 Loon .lpx"
    },
    "qx": {
     "kind": "converted",
@@ -238,8 +238,8 @@
     "upstream_sha256": null
    },
    "egern": {
-    "kind": "none",
-    "note": "Egern 未引用，待判定 reference 兼容性"
+    "kind": "reference",
+    "note": "引用 Loon .lpx"
    },
    "qx": {
     "kind": "converted",
@@ -262,8 +262,8 @@
     "upstream_sha256": null
    },
    "egern": {
-    "kind": "none",
-    "note": "Egern 未引用，待判定 reference 兼容性"
+    "kind": "reference",
+    "note": "引用 Loon .lpx"
    },
    "qx": {
     "kind": "converted",
@@ -334,8 +334,8 @@
     "upstream_sha256": null
    },
    "egern": {
-    "kind": "none",
-    "note": "Egern 未引用，待判定 reference 兼容性"
+    "kind": "reference",
+    "note": "引用 Loon .lpx"
    },
    "qx": {
     "kind": "converted",
@@ -358,8 +358,8 @@
     "upstream_sha256": null
    },
    "egern": {
-    "kind": "none",
-    "note": "Egern 未引用，待判定 reference 兼容性"
+    "kind": "reference",
+    "note": "引用 Loon .lpx"
    },
    "qx": {
     "kind": "converted",
@@ -382,8 +382,8 @@
     "upstream_sha256": "d473481f4d566cb5187ddaed46cb3e80ee432f2101fe0cc7f6ea09fec3d622f8"
    },
    "egern": {
-    "kind": "none",
-    "note": "Egern 未引用，待判定 reference 兼容性"
+    "kind": "reference",
+    "note": "引用 Loon .lpx"
    },
    "qx": {
     "kind": "native",
@@ -406,8 +406,8 @@
     "upstream_sha256": null
    },
    "egern": {
-    "kind": "none",
-    "note": "Egern 未引用，待判定 reference 兼容性"
+    "kind": "reference",
+    "note": "引用 Loon .lpx"
    },
    "qx": {
     "kind": "converted",
@@ -430,8 +430,8 @@
     "upstream_sha256": null
    },
    "egern": {
-    "kind": "none",
-    "note": "Egern 未引用，待判定 reference 兼容性"
+    "kind": "reference",
+    "note": "引用 Loon .lpx"
    },
    "qx": {
     "kind": "converted",
@@ -454,8 +454,8 @@
     "upstream_sha256": "0579d8577ccfe633e1f336c08ac58a808ea14b4004544dc1db3bcc3d515d01a2"
    },
    "egern": {
-    "kind": "none",
-    "note": "Egern 未引用，待判定 reference 兼容性"
+    "kind": "reference",
+    "note": "引用 Loon .lpx"
    },
    "qx": {
     "kind": "native",
@@ -478,8 +478,8 @@
     "upstream_sha256": null
    },
    "egern": {
-    "kind": "none",
-    "note": "Egern 未引用，待判定 reference 兼容性"
+    "kind": "reference",
+    "note": "引用 Loon .lpx"
    },
    "qx": {
     "kind": "converted",
@@ -502,8 +502,8 @@
     "upstream_sha256": null
    },
    "egern": {
-    "kind": "none",
-    "note": "Egern 未引用，待判定 reference 兼容性"
+    "kind": "reference",
+    "note": "引用 Loon .lpx"
    },
    "qx": {
     "kind": "converted",
@@ -526,8 +526,8 @@
     "upstream_sha256": null
    },
    "egern": {
-    "kind": "none",
-    "note": "Egern 未引用，待判定 reference 兼容性"
+    "kind": "reference",
+    "note": "引用 Loon .lpx"
    },
    "qx": {
     "kind": "exclusive",
@@ -542,7 +542,9 @@
    "id": "cadreader",
    "name": "CAD快速看图",
    "author": "@ios151",
-   "category": [],
+   "category": [
+    "解锁会员"
+   ],
    "loon": {
     "kind": "native",
     "path": "Plugins/loon/CADReader.lpx",
@@ -574,8 +576,8 @@
     "upstream_sha256": null
    },
    "egern": {
-    "kind": "none",
-    "note": "Egern 未引用，待判定 reference 兼容性"
+    "kind": "reference",
+    "note": "引用 Loon .lpx"
    },
    "qx": {
     "kind": "converted",
@@ -598,8 +600,8 @@
     "upstream_sha256": null
    },
    "egern": {
-    "kind": "none",
-    "note": "Egern 未引用，待判定 reference 兼容性"
+    "kind": "reference",
+    "note": "引用 Loon .lpx"
    },
    "qx": {
     "kind": "exclusive",
@@ -622,8 +624,8 @@
     "upstream_sha256": null
    },
    "egern": {
-    "kind": "none",
-    "note": "Egern 未引用，待判定 reference 兼容性"
+    "kind": "reference",
+    "note": "引用 Loon .lpx"
    },
    "qx": {
     "kind": "converted",
@@ -670,8 +672,8 @@
     "upstream_sha256": null
    },
    "egern": {
-    "kind": "none",
-    "note": "Egern 未引用，待判定 reference 兼容性"
+    "kind": "reference",
+    "note": "引用 Loon .lpx"
    },
    "qx": {
     "kind": "converted",
@@ -694,8 +696,8 @@
     "upstream_sha256": null
    },
    "egern": {
-    "kind": "none",
-    "note": "Egern 未引用，待判定 reference 兼容性"
+    "kind": "reference",
+    "note": "引用 Loon .lpx"
    },
    "qx": {
     "kind": "converted",
@@ -742,8 +744,8 @@
     "upstream_sha256": null
    },
    "egern": {
-    "kind": "none",
-    "note": "Egern 未引用，待判定 reference 兼容性"
+    "kind": "reference",
+    "note": "引用 Loon .lpx"
    },
    "qx": {
     "kind": "converted",
@@ -790,8 +792,8 @@
     "upstream_sha256": null
    },
    "egern": {
-    "kind": "none",
-    "note": "Egern 未引用，待判定 reference 兼容性"
+    "kind": "reference",
+    "note": "引用 Loon .lpx"
    },
    "qx": {
     "kind": "converted",
@@ -862,8 +864,8 @@
     "upstream_sha256": null
    },
    "egern": {
-    "kind": "none",
-    "note": "Egern 未引用，待判定 reference 兼容性"
+    "kind": "reference",
+    "note": "引用 Loon .lpx"
    },
    "qx": {
     "kind": "converted",
@@ -911,8 +913,8 @@
     "upstream_sha256": null
    },
    "egern": {
-    "kind": "none",
-    "note": "Egern 未引用，待判定 reference 兼容性"
+    "kind": "reference",
+    "note": "引用 Loon .lpx"
    },
    "qx": {
     "kind": "converted",
@@ -935,8 +937,8 @@
     "upstream_sha256": null
    },
    "egern": {
-    "kind": "none",
-    "note": "Egern 未引用，待判定 reference 兼容性"
+    "kind": "reference",
+    "note": "引用 Loon .lpx"
    },
    "qx": {
     "kind": "converted",
@@ -959,8 +961,8 @@
     "upstream_sha256": null
    },
    "egern": {
-    "kind": "none",
-    "note": "Egern 未引用，待判定 reference 兼容性"
+    "kind": "reference",
+    "note": "引用 Loon .lpx"
    },
    "qx": {
     "kind": "converted",
@@ -983,8 +985,8 @@
     "upstream_sha256": null
    },
    "egern": {
-    "kind": "none",
-    "note": "Egern 未引用，待判定 reference 兼容性"
+    "kind": "reference",
+    "note": "引用 Loon .lpx"
    },
    "qx": {
     "kind": "converted",
@@ -1007,8 +1009,8 @@
     "upstream_sha256": null
    },
    "egern": {
-    "kind": "none",
-    "note": "Egern 未引用，待判定 reference 兼容性"
+    "kind": "reference",
+    "note": "引用 Loon .lpx"
    },
    "qx": {
     "kind": "converted",
@@ -1031,8 +1033,8 @@
     "upstream_sha256": null
    },
    "egern": {
-    "kind": "none",
-    "note": "Egern 未引用，待判定 reference 兼容性"
+    "kind": "reference",
+    "note": "引用 Loon .lpx"
    },
    "qx": {
     "kind": "converted",
@@ -1055,8 +1057,8 @@
     "upstream_sha256": null
    },
    "egern": {
-    "kind": "none",
-    "note": "Egern 未引用，待判定 reference 兼容性"
+    "kind": "reference",
+    "note": "引用 Loon .lpx"
    },
    "qx": {
     "kind": "converted",
@@ -1079,8 +1081,8 @@
     "upstream_sha256": null
    },
    "egern": {
-    "kind": "none",
-    "note": "Egern 未引用，待判定 reference 兼容性"
+    "kind": "reference",
+    "note": "引用 Loon .lpx"
    },
    "qx": {
     "kind": "converted",
@@ -1103,8 +1105,8 @@
     "upstream_sha256": null
    },
    "egern": {
-    "kind": "none",
-    "note": "Egern 未引用，待判定 reference 兼容性"
+    "kind": "reference",
+    "note": "引用 Loon .lpx"
    },
    "qx": {
     "kind": "converted",
@@ -1127,8 +1129,8 @@
     "upstream_sha256": null
    },
    "egern": {
-    "kind": "none",
-    "note": "Egern 未引用，待判定 reference 兼容性"
+    "kind": "reference",
+    "note": "引用 Loon .lpx"
    },
    "qx": {
     "kind": "converted",
@@ -1151,8 +1153,8 @@
     "upstream_sha256": null
    },
    "egern": {
-    "kind": "none",
-    "note": "Egern 未引用，待判定 reference 兼容性"
+    "kind": "reference",
+    "note": "引用 Loon .lpx"
    },
    "qx": {
     "kind": "converted",
@@ -1175,8 +1177,8 @@
     "upstream_sha256": null
    },
    "egern": {
-    "kind": "none",
-    "note": "Egern 未引用，待判定 reference 兼容性"
+    "kind": "reference",
+    "note": "引用 Loon .lpx"
    },
    "qx": {
     "kind": "converted",
@@ -1199,8 +1201,8 @@
     "upstream_sha256": null
    },
    "egern": {
-    "kind": "none",
-    "note": "Egern 未引用，待判定 reference 兼容性"
+    "kind": "reference",
+    "note": "引用 Loon .lpx"
    },
    "qx": {
     "kind": "converted",
@@ -1224,8 +1226,8 @@
     "upstream_sha256": null
    },
    "egern": {
-    "kind": "none",
-    "note": "Egern 未引用，待判定 reference 兼容性"
+    "kind": "reference",
+    "note": "引用 Loon .lpx"
    },
    "qx": {
     "kind": "converted",
@@ -1264,7 +1266,9 @@
    "id": "googleredirect",
    "name": "Google区域搜索重定向",
    "author": "pangmf",
-   "category": [],
+   "category": [
+    "功能增强"
+   ],
    "loon": {
     "kind": "native",
     "path": "Plugins/loon/Google-Redirect.lpx",
@@ -1296,8 +1300,8 @@
     "upstream_sha256": null
    },
    "egern": {
-    "kind": "none",
-    "note": "Egern 未引用，待判定 reference 兼容性"
+    "kind": "reference",
+    "note": "引用 Loon .lpx"
    },
    "qx": {
     "kind": "converted",
@@ -1320,8 +1324,8 @@
     "upstream_sha256": null
    },
    "egern": {
-    "kind": "none",
-    "note": "Egern 未引用，待判定 reference 兼容性"
+    "kind": "reference",
+    "note": "引用 Loon .lpx"
    },
    "qx": {
     "kind": "converted",
@@ -1368,8 +1372,8 @@
     "upstream_sha256": null
    },
    "egern": {
-    "kind": "none",
-    "note": "Egern 未引用，待判定 reference 兼容性"
+    "kind": "reference",
+    "note": "引用 Loon .lpx"
    },
    "qx": {
     "kind": "converted",
@@ -1392,8 +1396,8 @@
     "upstream_sha256": null
    },
    "egern": {
-    "kind": "none",
-    "note": "Egern 未引用，待判定 reference 兼容性"
+    "kind": "reference",
+    "note": "引用 Loon .lpx"
    },
    "qx": {
     "kind": "converted",
@@ -1416,8 +1420,8 @@
     "upstream_sha256": null
    },
    "egern": {
-    "kind": "none",
-    "note": "Egern 未引用，待判定 reference 兼容性"
+    "kind": "reference",
+    "note": "引用 Loon .lpx"
    },
    "qx": {
     "kind": "converted",
@@ -1465,8 +1469,8 @@
     "upstream_sha256": null
    },
    "egern": {
-    "kind": "none",
-    "note": "Egern 未引用，待判定 reference 兼容性"
+    "kind": "reference",
+    "note": "引用 Loon .lpx"
    },
    "qx": {
     "kind": "converted",
@@ -1489,8 +1493,8 @@
     "upstream_sha256": null
    },
    "egern": {
-    "kind": "none",
-    "note": "Egern 未引用，待判定 reference 兼容性"
+    "kind": "reference",
+    "note": "引用 Loon .lpx"
    },
    "qx": {
     "kind": "converted",
@@ -1537,8 +1541,8 @@
     "upstream_sha256": null
    },
    "egern": {
-    "kind": "none",
-    "note": "Egern 未引用，待判定 reference 兼容性"
+    "kind": "reference",
+    "note": "引用 Loon .lpx"
    },
    "qx": {
     "kind": "converted",
@@ -1561,8 +1565,8 @@
     "upstream_sha256": null
    },
    "egern": {
-    "kind": "none",
-    "note": "Egern 未引用，待判定 reference 兼容性"
+    "kind": "reference",
+    "note": "引用 Loon .lpx"
    },
    "qx": {
     "kind": "converted",
@@ -1585,8 +1589,8 @@
     "upstream_sha256": null
    },
    "egern": {
-    "kind": "none",
-    "note": "Egern 未引用，待判定 reference 兼容性"
+    "kind": "reference",
+    "note": "引用 Loon .lpx"
    },
    "qx": {
     "kind": "converted",
@@ -1609,8 +1613,8 @@
     "upstream_sha256": null
    },
    "egern": {
-    "kind": "none",
-    "note": "Egern 未引用，待判定 reference 兼容性"
+    "kind": "reference",
+    "note": "引用 Loon .lpx"
    },
    "qx": {
     "kind": "converted",
@@ -1633,8 +1637,8 @@
     "upstream_sha256": null
    },
    "egern": {
-    "kind": "none",
-    "note": "Egern 未引用，待判定 reference 兼容性"
+    "kind": "reference",
+    "note": "引用 Loon .lpx"
    },
    "qx": {
     "kind": "converted",
@@ -1657,8 +1661,8 @@
     "upstream_sha256": null
    },
    "egern": {
-    "kind": "none",
-    "note": "Egern 未引用，待判定 reference 兼容性"
+    "kind": "reference",
+    "note": "引用 Loon .lpx"
    },
    "qx": {
     "kind": "converted",
@@ -1681,8 +1685,8 @@
     "upstream_sha256": null
    },
    "egern": {
-    "kind": "none",
-    "note": "Egern 未引用，待判定 reference 兼容性"
+    "kind": "reference",
+    "note": "引用 Loon .lpx"
    },
    "qx": {
     "kind": "converted",
@@ -1705,8 +1709,8 @@
     "upstream_sha256": null
    },
    "egern": {
-    "kind": "none",
-    "note": "Egern 未引用，待判定 reference 兼容性"
+    "kind": "reference",
+    "note": "引用 Loon .lpx"
    },
    "qx": {
     "kind": "converted",
@@ -1721,7 +1725,9 @@
    "id": "loopback",
    "name": "本机开发服务回环",
    "author": "sooyaaabo[https://github.com/sooyaaabo]",
-   "category": [],
+   "category": [
+    "开发工具"
+   ],
    "loon": {
     "kind": "native",
     "path": "Plugins/loon/Loopback.lpx",
@@ -1729,8 +1735,8 @@
     "upstream_sha256": null
    },
    "egern": {
-    "kind": "none",
-    "note": "Egern 未引用，待判定 reference 兼容性"
+    "kind": "reference",
+    "note": "引用 Loon .lpx"
    },
    "qx": {
     "kind": "none",
@@ -1750,8 +1756,8 @@
     "upstream_sha256": null
    },
    "egern": {
-    "kind": "none",
-    "note": "Egern 未引用，待判定 reference 兼容性"
+    "kind": "reference",
+    "note": "引用 Loon .lpx"
    },
    "qx": {
     "kind": "converted",
@@ -1774,8 +1780,8 @@
     "upstream_sha256": "876655354c821daf702014908893a26aad4bf7de9c8a5e5c89784dfd8856f3cc"
    },
    "egern": {
-    "kind": "none",
-    "note": "Egern 未引用，待判定 reference 兼容性"
+    "kind": "reference",
+    "note": "引用 Loon .lpx"
    },
    "qx": {
     "kind": "native",
@@ -1799,8 +1805,8 @@
     "upstream_sha256": null
    },
    "egern": {
-    "kind": "none",
-    "note": "Egern 未引用，待判定 reference 兼容性"
+    "kind": "reference",
+    "note": "引用 Loon .lpx"
    },
    "qx": {
     "kind": "converted",
@@ -1823,8 +1829,8 @@
     "upstream_sha256": null
    },
    "egern": {
-    "kind": "none",
-    "note": "Egern 未引用，待判定 reference 兼容性"
+    "kind": "reference",
+    "note": "引用 Loon .lpx"
    },
    "qx": {
     "kind": "converted",
@@ -1847,8 +1853,8 @@
     "upstream_sha256": null
    },
    "egern": {
-    "kind": "none",
-    "note": "Egern 未引用，待判定 reference 兼容性"
+    "kind": "reference",
+    "note": "引用 Loon .lpx"
    },
    "qx": {
     "kind": "converted",
@@ -1895,8 +1901,8 @@
     "upstream_sha256": null
    },
    "egern": {
-    "kind": "none",
-    "note": "Egern 未引用，待判定 reference 兼容性"
+    "kind": "reference",
+    "note": "引用 Loon .lpx"
    },
    "qx": {
     "kind": "converted",
@@ -1943,8 +1949,8 @@
     "upstream_sha256": null
    },
    "egern": {
-    "kind": "none",
-    "note": "Egern 未引用，待判定 reference 兼容性"
+    "kind": "reference",
+    "note": "引用 Loon .lpx"
    },
    "qx": {
     "kind": "converted",
@@ -1967,8 +1973,8 @@
     "upstream_sha256": null
    },
    "egern": {
-    "kind": "none",
-    "note": "Egern 未引用，待判定 reference 兼容性"
+    "kind": "reference",
+    "note": "引用 Loon .lpx"
    },
    "qx": {
     "kind": "converted",
@@ -1991,8 +1997,8 @@
     "upstream_sha256": null
    },
    "egern": {
-    "kind": "none",
-    "note": "Egern 未引用，待判定 reference 兼容性"
+    "kind": "reference",
+    "note": "引用 Loon .lpx"
    },
    "qx": {
     "kind": "converted",
@@ -2015,8 +2021,8 @@
     "upstream_sha256": null
    },
    "egern": {
-    "kind": "none",
-    "note": "Egern 未引用，待判定 reference 兼容性"
+    "kind": "reference",
+    "note": "引用 Loon .lpx"
    },
    "qx": {
     "kind": "converted",
@@ -2040,8 +2046,8 @@
     "upstream_sha256": null
    },
    "egern": {
-    "kind": "none",
-    "note": "Egern 未引用，待判定 reference 兼容性"
+    "kind": "reference",
+    "note": "引用 Loon .lpx"
    },
    "qx": {
     "kind": "converted",
@@ -2065,8 +2071,8 @@
     "upstream_sha256": null
    },
    "egern": {
-    "kind": "none",
-    "note": "Egern 未引用，待判定 reference 兼容性"
+    "kind": "reference",
+    "note": "引用 Loon .lpx"
    },
    "qx": {
     "kind": "converted",
@@ -2090,8 +2096,8 @@
     "upstream_sha256": null
    },
    "egern": {
-    "kind": "none",
-    "note": "Egern 未引用，待判定 reference 兼容性"
+    "kind": "reference",
+    "note": "引用 Loon .lpx"
    },
    "qx": {
     "kind": "converted",
@@ -2115,8 +2121,8 @@
     "upstream_sha256": null
    },
    "egern": {
-    "kind": "none",
-    "note": "Egern 未引用，待判定 reference 兼容性"
+    "kind": "reference",
+    "note": "引用 Loon .lpx"
    },
    "qx": {
     "kind": "converted",
@@ -2163,8 +2169,8 @@
     "upstream_sha256": null
    },
    "egern": {
-    "kind": "none",
-    "note": "Egern 未引用，待判定 reference 兼容性"
+    "kind": "reference",
+    "note": "引用 Loon .lpx"
    },
    "qx": {
     "kind": "converted",
@@ -2187,8 +2193,8 @@
     "upstream_sha256": null
    },
    "egern": {
-    "kind": "none",
-    "note": "Egern 未引用，待判定 reference 兼容性"
+    "kind": "reference",
+    "note": "引用 Loon .lpx"
    },
    "qx": {
     "kind": "converted",
@@ -2211,8 +2217,8 @@
     "upstream_sha256": null
    },
    "egern": {
-    "kind": "none",
-    "note": "Egern 未引用，待判定 reference 兼容性"
+    "kind": "reference",
+    "note": "引用 Loon .lpx"
    },
    "qx": {
     "kind": "converted",
@@ -2259,8 +2265,8 @@
     "upstream_sha256": null
    },
    "egern": {
-    "kind": "none",
-    "note": "Egern 未引用，待判定 reference 兼容性"
+    "kind": "reference",
+    "note": "引用 Loon .lpx"
    },
    "qx": {
     "kind": "converted",
@@ -2283,8 +2289,8 @@
     "upstream_sha256": null
    },
    "egern": {
-    "kind": "none",
-    "note": "Egern 未引用，待判定 reference 兼容性"
+    "kind": "reference",
+    "note": "引用 Loon .lpx"
    },
    "qx": {
     "kind": "converted",
@@ -2307,8 +2313,8 @@
     "upstream_sha256": null
    },
    "egern": {
-    "kind": "none",
-    "note": "Egern 未引用，待判定 reference 兼容性"
+    "kind": "reference",
+    "note": "引用 Loon .lpx"
    },
    "qx": {
     "kind": "converted",
@@ -2331,8 +2337,8 @@
     "upstream_sha256": null
    },
    "egern": {
-    "kind": "none",
-    "note": "Egern 未引用，待判定 reference 兼容性"
+    "kind": "reference",
+    "note": "引用 Loon .lpx"
    },
    "qx": {
     "kind": "converted",
@@ -2379,8 +2385,8 @@
     "upstream_sha256": null
    },
    "egern": {
-    "kind": "none",
-    "note": "Egern 未引用，待判定 reference 兼容性"
+    "kind": "reference",
+    "note": "引用 Loon .lpx"
    },
    "qx": {
     "kind": "converted",
@@ -2403,8 +2409,8 @@
     "upstream_sha256": null
    },
    "egern": {
-    "kind": "none",
-    "note": "Egern 未引用，待判定 reference 兼容性"
+    "kind": "reference",
+    "note": "引用 Loon .lpx"
    },
    "qx": {
     "kind": "converted",
@@ -2451,8 +2457,8 @@
     "upstream_sha256": null
    },
    "egern": {
-    "kind": "none",
-    "note": "Egern 未引用，待判定 reference 兼容性"
+    "kind": "reference",
+    "note": "引用 Loon .lpx"
    },
    "qx": {
     "kind": "converted",
@@ -2475,8 +2481,8 @@
     "upstream_sha256": null
    },
    "egern": {
-    "kind": "none",
-    "note": "Egern 未引用，待判定 reference 兼容性"
+    "kind": "reference",
+    "note": "引用 Loon .lpx"
    },
    "qx": {
     "kind": "converted",
@@ -2499,8 +2505,8 @@
     "upstream_sha256": null
    },
    "egern": {
-    "kind": "none",
-    "note": "Egern 未引用，待判定 reference 兼容性"
+    "kind": "reference",
+    "note": "引用 Loon .lpx"
    },
    "qx": {
     "kind": "native",
@@ -2523,8 +2529,8 @@
     "upstream_sha256": "e0587a78c61416a1d7644ff49abd420779e34d0025032555fe110adacf0e3c49"
    },
    "egern": {
-    "kind": "none",
-    "note": "Egern 未引用，待判定 reference 兼容性"
+    "kind": "reference",
+    "note": "引用 Loon .lpx"
    },
    "qx": {
     "kind": "converted",
@@ -2547,8 +2553,8 @@
     "upstream_sha256": null
    },
    "egern": {
-    "kind": "none",
-    "note": "Egern 未引用，待判定 reference 兼容性"
+    "kind": "reference",
+    "note": "引用 Loon .lpx"
    },
    "qx": {
     "kind": "none",
@@ -2568,8 +2574,8 @@
     "upstream_sha256": null
    },
    "egern": {
-    "kind": "none",
-    "note": "Egern 未引用，待判定 reference 兼容性"
+    "kind": "reference",
+    "note": "引用 Loon .lpx"
    },
    "qx": {
     "kind": "converted",
@@ -2592,8 +2598,8 @@
     "upstream_sha256": null
    },
    "egern": {
-    "kind": "none",
-    "note": "Egern 未引用，待判定 reference 兼容性"
+    "kind": "reference",
+    "note": "引用 Loon .lpx"
    },
    "qx": {
     "kind": "converted",
@@ -2616,8 +2622,8 @@
     "upstream_sha256": null
    },
    "egern": {
-    "kind": "none",
-    "note": "Egern 未引用，待判定 reference 兼容性"
+    "kind": "reference",
+    "note": "引用 Loon .lpx"
    },
    "qx": {
     "kind": "converted",
@@ -2640,8 +2646,8 @@
     "upstream_sha256": null
    },
    "egern": {
-    "kind": "none",
-    "note": "Egern 未引用，待判定 reference 兼容性"
+    "kind": "reference",
+    "note": "引用 Loon .lpx"
    },
    "qx": {
     "kind": "native",
@@ -2688,8 +2694,8 @@
     "upstream_sha256": null
    },
    "egern": {
-    "kind": "none",
-    "note": "Egern 未引用，待判定 reference 兼容性"
+    "kind": "reference",
+    "note": "引用 Loon .lpx"
    },
    "qx": {
     "kind": "native",
@@ -2712,8 +2718,8 @@
     "upstream_sha256": null
    },
    "egern": {
-    "kind": "none",
-    "note": "Egern 未引用，待判定 reference 兼容性"
+    "kind": "reference",
+    "note": "引用 Loon .lpx"
    },
    "qx": {
     "kind": "converted",
@@ -2736,8 +2742,8 @@
     "upstream_sha256": null
    },
    "egern": {
-    "kind": "none",
-    "note": "Egern 未引用，待判定 reference 兼容性"
+    "kind": "reference",
+    "note": "引用 Loon .lpx"
    },
    "qx": {
     "kind": "converted",
@@ -2785,8 +2791,8 @@
     "upstream_sha256": null
    },
    "egern": {
-    "kind": "none",
-    "note": "Egern 未引用，待判定 reference 兼容性"
+    "kind": "reference",
+    "note": "引用 Loon .lpx"
    },
    "qx": {
     "kind": "converted",
@@ -2809,8 +2815,8 @@
     "upstream_sha256": null
    },
    "egern": {
-    "kind": "none",
-    "note": "Egern 未引用，待判定 reference 兼容性"
+    "kind": "reference",
+    "note": "引用 Loon .lpx"
    },
    "qx": {
     "kind": "converted",
@@ -2833,8 +2839,8 @@
     "upstream_sha256": null
    },
    "egern": {
-    "kind": "none",
-    "note": "Egern 未引用，待判定 reference 兼容性"
+    "kind": "reference",
+    "note": "引用 Loon .lpx"
    },
    "qx": {
     "kind": "converted",
@@ -2857,8 +2863,8 @@
     "upstream_sha256": null
    },
    "egern": {
-    "kind": "none",
-    "note": "Egern 未引用，待判定 reference 兼容性"
+    "kind": "reference",
+    "note": "引用 Loon .lpx"
    },
    "qx": {
     "kind": "converted",
@@ -2881,8 +2887,8 @@
     "upstream_sha256": null
    },
    "egern": {
-    "kind": "none",
-    "note": "Egern 未引用，待判定 reference 兼容性"
+    "kind": "reference",
+    "note": "引用 Loon .lpx"
    },
    "qx": {
     "kind": "converted",
@@ -2905,8 +2911,8 @@
     "upstream_sha256": null
    },
    "egern": {
-    "kind": "none",
-    "note": "Egern 未引用，待判定 reference 兼容性"
+    "kind": "reference",
+    "note": "引用 Loon .lpx"
    },
    "qx": {
     "kind": "converted",
@@ -2929,8 +2935,8 @@
     "upstream_sha256": null
    },
    "egern": {
-    "kind": "none",
-    "note": "Egern 未引用，待判定 reference 兼容性"
+    "kind": "reference",
+    "note": "引用 Loon .lpx"
    },
    "qx": {
     "kind": "converted",
@@ -2954,8 +2960,8 @@
     "upstream_sha256": null
    },
    "egern": {
-    "kind": "none",
-    "note": "Egern 未引用，待判定 reference 兼容性"
+    "kind": "reference",
+    "note": "引用 Loon .lpx"
    },
    "qx": {
     "kind": "converted",
@@ -3003,8 +3009,8 @@
     "upstream_sha256": null
    },
    "egern": {
-    "kind": "none",
-    "note": "Egern 未引用，待判定 reference 兼容性"
+    "kind": "reference",
+    "note": "引用 Loon .lpx"
    },
    "qx": {
     "kind": "converted",
@@ -3028,8 +3034,8 @@
     "upstream_sha256": null
    },
    "egern": {
-    "kind": "none",
-    "note": "Egern 未引用，待判定 reference 兼容性"
+    "kind": "reference",
+    "note": "引用 Loon .lpx"
    },
    "qx": {
     "kind": "converted",
@@ -3052,8 +3058,8 @@
     "upstream_sha256": null
    },
    "egern": {
-    "kind": "none",
-    "note": "Egern 未引用，待判定 reference 兼容性"
+    "kind": "reference",
+    "note": "引用 Loon .lpx"
    },
    "qx": {
     "kind": "converted",
@@ -3077,8 +3083,8 @@
     "upstream_sha256": null
    },
    "egern": {
-    "kind": "none",
-    "note": "Egern 未引用，待判定 reference 兼容性"
+    "kind": "reference",
+    "note": "引用 Loon .lpx"
    },
    "qx": {
     "kind": "converted",
@@ -3101,8 +3107,8 @@
     "upstream_sha256": null
    },
    "egern": {
-    "kind": "none",
-    "note": "Egern 未引用，待判定 reference 兼容性"
+    "kind": "reference",
+    "note": "引用 Loon .lpx"
    },
    "qx": {
     "kind": "converted",
@@ -3149,8 +3155,8 @@
     "upstream_sha256": null
    },
    "egern": {
-    "kind": "none",
-    "note": "Egern 未引用，待判定 reference 兼容性"
+    "kind": "reference",
+    "note": "引用 Loon .lpx"
    },
    "qx": {
     "kind": "converted",
@@ -3173,8 +3179,8 @@
     "upstream_sha256": null
    },
    "egern": {
-    "kind": "none",
-    "note": "Egern 未引用，待判定 reference 兼容性"
+    "kind": "reference",
+    "note": "引用 Loon .lpx"
    },
    "qx": {
     "kind": "converted",
@@ -3197,8 +3203,8 @@
     "upstream_sha256": null
    },
    "egern": {
-    "kind": "none",
-    "note": "Egern 未引用，待判定 reference 兼容性"
+    "kind": "reference",
+    "note": "引用 Loon .lpx"
    },
    "qx": {
     "kind": "converted",
@@ -3221,8 +3227,8 @@
     "upstream_sha256": null
    },
    "egern": {
-    "kind": "none",
-    "note": "Egern 未引用，待判定 reference 兼容性"
+    "kind": "reference",
+    "note": "引用 Loon .lpx"
    },
    "qx": {
     "kind": "converted",
@@ -3245,8 +3251,8 @@
     "upstream_sha256": null
    },
    "egern": {
-    "kind": "none",
-    "note": "Egern 未引用，待判定 reference 兼容性"
+    "kind": "reference",
+    "note": "引用 Loon .lpx"
    },
    "qx": {
     "kind": "converted",
@@ -3285,7 +3291,9 @@
    "id": "xcameraad",
    "name": "今日水印相机",
    "author": "@ZenMoFiShi",
-   "category": [],
+   "category": [
+    "去广告"
+   ],
    "loon": {
     "kind": "native",
     "path": "Plugins/loon/XCameraAD.lpx",
@@ -3317,8 +3325,8 @@
     "upstream_sha256": null
    },
    "egern": {
-    "kind": "none",
-    "note": "Egern 未引用，待判定 reference 兼容性"
+    "kind": "reference",
+    "note": "引用 Loon .lpx"
    },
    "qx": {
     "kind": "converted",
@@ -3341,8 +3349,8 @@
     "upstream_sha256": null
    },
    "egern": {
-    "kind": "none",
-    "note": "Egern 未引用，待判定 reference 兼容性"
+    "kind": "reference",
+    "note": "引用 Loon .lpx"
    },
    "qx": {
     "kind": "converted",
@@ -3365,8 +3373,8 @@
     "upstream_sha256": null
    },
    "egern": {
-    "kind": "none",
-    "note": "Egern 未引用，待判定 reference 兼容性"
+    "kind": "reference",
+    "note": "引用 Loon .lpx"
    },
    "qx": {
     "kind": "converted",
@@ -3389,8 +3397,8 @@
     "upstream_sha256": null
    },
    "egern": {
-    "kind": "none",
-    "note": "Egern 未引用，待判定 reference 兼容性"
+    "kind": "reference",
+    "note": "引用 Loon .lpx"
    },
    "qx": {
     "kind": "converted",
@@ -3413,8 +3421,8 @@
     "upstream_sha256": null
    },
    "egern": {
-    "kind": "none",
-    "note": "Egern 未引用，待判定 reference 兼容性"
+    "kind": "reference",
+    "note": "引用 Loon .lpx"
    },
    "qx": {
     "kind": "converted",
@@ -3437,8 +3445,8 @@
     "upstream_sha256": null
    },
    "egern": {
-    "kind": "none",
-    "note": "Egern 未引用，待判定 reference 兼容性"
+    "kind": "reference",
+    "note": "引用 Loon .lpx"
    },
    "qx": {
     "kind": "converted",
@@ -3485,8 +3493,8 @@
     "upstream_sha256": null
    },
    "egern": {
-    "kind": "none",
-    "note": "Egern 未引用，待判定 reference 兼容性"
+    "kind": "reference",
+    "note": "引用 Loon .lpx"
    },
    "qx": {
     "kind": "converted",
@@ -3558,8 +3566,8 @@
     "upstream_sha256": null
    },
    "egern": {
-    "kind": "none",
-    "note": "Egern 未引用，待判定 reference 兼容性"
+    "kind": "reference",
+    "note": "引用 Loon .lpx"
    },
    "qx": {
     "kind": "converted",
@@ -3574,7 +3582,9 @@
    "id": "devloopback",
    "name": "本机开发服务回环",
    "author": "bb",
-   "category": [],
+   "category": [
+    "开发工具"
+   ],
    "loon": {
     "kind": "native",
     "path": "Plugins/loon/dev-loopback.lpx",
@@ -3582,8 +3592,8 @@
     "upstream_sha256": "c24a4cbb631da36cf5a8237e0b14f53feafd8e391916a1f0ffa57a2c9f55fd99"
    },
    "egern": {
-    "kind": "none",
-    "note": "Egern 未引用，待判定 reference 兼容性"
+    "kind": "reference",
+    "note": "引用 Loon .lpx"
    },
    "qx": {
     "kind": "none",
@@ -3603,8 +3613,8 @@
     "upstream_sha256": "e994f11d8eb987b81bda0c682e95287d4ee166cabf8a5563d2fa8aa4bdfe3e24"
    },
    "egern": {
-    "kind": "none",
-    "note": "Egern 未引用，待判定 reference 兼容性"
+    "kind": "reference",
+    "note": "引用 Loon .lpx"
    },
    "qx": {
     "kind": "native",
@@ -3627,8 +3637,8 @@
     "upstream_sha256": null
    },
    "egern": {
-    "kind": "none",
-    "note": "Egern 未引用，待判定 reference 兼容性"
+    "kind": "reference",
+    "note": "引用 Loon .lpx"
    },
    "qx": {
     "kind": "native",
@@ -3675,8 +3685,8 @@
     "upstream_sha256": null
    },
    "egern": {
-    "kind": "none",
-    "note": "Egern 未引用，待判定 reference 兼容性"
+    "kind": "reference",
+    "note": "引用 Loon .lpx"
    },
    "qx": {
     "kind": "converted",
@@ -3699,8 +3709,8 @@
     "upstream_sha256": null
    },
    "egern": {
-    "kind": "none",
-    "note": "Egern 未引用，待判定 reference 兼容性"
+    "kind": "reference",
+    "note": "引用 Loon .lpx"
    },
    "qx": {
     "kind": "native",
@@ -3723,8 +3733,8 @@
     "upstream_sha256": null
    },
    "egern": {
-    "kind": "none",
-    "note": "Egern 未引用，待判定 reference 兼容性"
+    "kind": "reference",
+    "note": "引用 Loon .lpx"
    },
    "qx": {
     "kind": "converted",
@@ -3747,8 +3757,8 @@
     "upstream_sha256": "f1adc083385aba61736af6d359cc0ca239c4205b369c2349edf25a426ff07b39"
    },
    "egern": {
-    "kind": "none",
-    "note": "Egern 未引用，待判定 reference 兼容性"
+    "kind": "reference",
+    "note": "引用 Loon .lpx"
    },
    "qx": {
     "kind": "converted",
@@ -3771,8 +3781,8 @@
     "upstream_sha256": "c836689ef05834a7580c90bc831b8896c92ad7c04e376704ffd59047ae3b6aa3"
    },
    "egern": {
-    "kind": "none",
-    "note": "Egern 未引用，待判定 reference 兼容性"
+    "kind": "reference",
+    "note": "引用 Loon .lpx"
    },
    "qx": {
     "kind": "converted",
@@ -3795,8 +3805,8 @@
     "upstream_sha256": null
    },
    "egern": {
-    "kind": "none",
-    "note": "Egern 未引用，待判定 reference 兼容性"
+    "kind": "reference",
+    "note": "引用 Loon .lpx"
    },
    "qx": {
     "kind": "exclusive",
@@ -3819,8 +3829,8 @@
     "upstream_sha256": null
    },
    "egern": {
-    "kind": "none",
-    "note": "Egern 未引用，待判定 reference 兼容性"
+    "kind": "reference",
+    "note": "引用 Loon .lpx"
    },
    "qx": {
     "kind": "converted",
@@ -3843,8 +3853,8 @@
     "upstream_sha256": "ce0ecc49c923d24db168a47d9ba9853505ef0527e84a9a1fb97e4bc8a3077b81"
    },
    "egern": {
-    "kind": "none",
-    "note": "Egern 未引用，待判定 reference 兼容性"
+    "kind": "reference",
+    "note": "引用 Loon .lpx"
    },
    "qx": {
     "kind": "native",
@@ -3867,8 +3877,8 @@
     "upstream_sha256": null
    },
    "egern": {
-    "kind": "none",
-    "note": "Egern 未引用，待判定 reference 兼容性"
+    "kind": "reference",
+    "note": "引用 Loon .lpx"
    },
    "qx": {
     "kind": "converted",
@@ -3883,7 +3893,9 @@
    "id": "caiyunads",
    "name": "彩云天气净化",
    "author": "ddgksf2013",
-   "category": [],
+   "category": [
+    "去广告"
+   ],
    "loon": {
     "kind": "none",
     "note": "QX 独有/保留"
@@ -3903,7 +3915,9 @@
    "id": "fanqienovel",
    "name": "番茄小说去广告",
    "author": "fmz200",
-   "category": [],
+   "category": [
+    "去广告"
+   ],
    "loon": {
     "kind": "none",
     "note": "QX 独有/保留"
@@ -3923,7 +3937,9 @@
    "id": "fimo",
    "name": "Fimo会员解锁",
    "author": "ddgksf2013",
-   "category": [],
+   "category": [
+    "解锁会员"
+   ],
    "loon": {
     "kind": "none",
     "note": "QX 独有/保留"
@@ -3943,7 +3959,9 @@
    "id": "kuan",
    "name": "CoolApk",
    "author": "ZenmoFeiShi",
-   "category": [],
+   "category": [
+    "去广告"
+   ],
    "loon": {
     "kind": "none",
     "note": "QX 独有/保留"
@@ -3963,7 +3981,9 @@
    "id": "meiyouads",
    "name": "MeetYou",
    "author": "ddgksf2013",
-   "category": [],
+   "category": [
+    "去广告"
+   ],
    "loon": {
     "kind": "none",
     "note": "QX 独有/保留"
@@ -3983,7 +4003,9 @@
    "id": "pornhub",
    "name": "P站会员",
    "author": "yqc007",
-   "category": [],
+   "category": [
+    "解锁会员"
+   ],
    "loon": {
     "kind": "none",
     "note": "QX 独有/保留"
@@ -4003,7 +4025,9 @@
    "id": "unblockurlinwechat",
    "name": "WeChat",
    "author": "ddgksf2013",
-   "category": [],
+   "category": [
+    "功能增强"
+   ],
    "loon": {
     "kind": "none",
     "note": "QX 独有/保留"
@@ -4023,7 +4047,9 @@
    "id": "xheyadclean",
    "name": "XCameraAD",
    "author": "ZenmoFeiShi",
-   "category": [],
+   "category": [
+    "去广告"
+   ],
    "loon": {
     "kind": "none",
     "note": "QX 独有/保留"
@@ -4045,7 +4071,9 @@
    "id": "almanac",
    "name": "Almanac.yaml",
    "author": null,
-   "category": [],
+   "category": [
+    "功能增强"
+   ],
    "loon": {
     "kind": "none"
    },
@@ -4062,7 +4090,9 @@
    "id": "chinamobile",
    "name": "ChinaMobile.yaml",
    "author": null,
-   "category": [],
+   "category": [
+    "功能增强"
+   ],
    "loon": {
     "kind": "none"
    },
@@ -4079,7 +4109,9 @@
    "id": "oilwidget",
    "name": "Oil_Widget.yaml",
    "author": null,
-   "category": [],
+   "category": [
+    "功能增强"
+   ],
    "loon": {
     "kind": "none"
    },

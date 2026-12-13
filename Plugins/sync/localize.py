@@ -1,15 +1,15 @@
 #!/usr/bin/env python3
-"""把插件引用的第三方脚本镜像到本仓库 Loon/Script/ 下，并维护 URL -> 本地路径映射。
+"""把插件引用的第三方脚本镜像到本仓库 Plugins/scripts/shared/ 下，并维护 URL -> 本地路径映射。
 
 适配自 harmonizr/loon-plugins 的 localize.py。相对上游的修正：
-无参数时自动扫描 Loon/Plugin/*.lpx 提取引用（上游需外部先生成 refs.json）；
+无参数时自动扫描 Plugins/loon/*.lpx 提取引用（上游需外部先生成 refs.json）；
 映射表与已有 scripts-mapping.json 合并而非覆盖清空（上游每轮覆盖，
 导致 rewrite.py 失效）。
 
 用法:
-    python3 Loon/localize.py              # 扫描插件引用并镜像缺失的脚本
-    python3 Loon/localize.py --update     # 强制重下载比对 sha256，更新已变化的脚本
-    python3 Loon/localize.py refs.json    # 从指定的 refs.json 读取引用
+    python3 Plugins/sync/localize.py              # 扫描插件引用并镜像缺失的脚本
+    python3 Plugins/sync/localize.py --update     # 强制重下载比对 sha256，更新已变化的脚本
+    python3 Plugins/sync/localize.py refs.json    # 从指定的 refs.json 读取引用
 """
 import glob
 import hashlib
@@ -23,9 +23,9 @@ import urllib.request
 from urllib.parse import urlparse
 
 HERE = os.path.dirname(os.path.abspath(__file__))          # .../Loon
-ROOT = os.path.dirname(HERE)                               # 仓库根目录
-PLUGIN_DIR = os.path.join(HERE, "Plugin")
-SCRIPT_DIR = os.path.join(HERE, "Script")
+ROOT = os.path.dirname(os.path.dirname(HERE))                               # 仓库根目录
+PLUGIN_DIR = os.path.join(os.path.dirname(HERE), "loon")
+SCRIPT_DIR = os.path.join(os.path.dirname(HERE), "scripts", "shared")
 MAPPING_PATH = os.path.join(HERE, "scripts-mapping.json")
 LOON_UA = "Loon/3.5.2(1005) CFNetwork/3826 Darwin/24.0.0"
 
@@ -64,7 +64,7 @@ def is_mirrorable(u):
 
 
 def local_name(u):
-    """上游 URL -> 仓库根相对路径 Loon/Script/<域名>/<路径>。"""
+    """上游 URL -> 仓库根相对路径 Plugins/scripts/shared/<域名>/<路径>。"""
     p = urlparse(u)
     host = p.netloc
     if host == "raw.githubusercontent.com":
@@ -87,7 +87,7 @@ def local_name(u):
     rel = re.sub(r"[^\w./\-@]", "_", rel)
     if not os.path.splitext(rel)[1] and not rel.endswith(".js"):
         rel += ".js"
-    return "Loon/Script/" + rel
+    return "Plugins/scripts/shared/" + rel
 
 
 def scan_refs():

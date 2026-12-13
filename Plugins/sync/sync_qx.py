@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""同步 Quantumult X 重写插件（与 Egern modules 对齐）到本仓库 QuantumultX/Rewrite/。
+"""同步 Quantumult X 重写插件（与 Egern modules 对齐）到本仓库 Plugins/qx/。
 
 清单在同目录 qx-plugins.json。手动同步，不启用自动同步（无 GitHub Actions）。
 
@@ -24,8 +24,8 @@
 - 脚本只作文件复制，本脚本不执行任何外部代码。
 
 用法:
-    python3 QuantumultX/sync_qx.py           # 检查并写入有变化的条目
-    python3 QuantumultX/sync_qx.py --check   # 只检查，不写入
+    python3 Plugins/sync/sync_qx.py           # 检查并写入有变化的条目
+    python3 Plugins/sync/sync_qx.py --check   # 只检查，不写入
 """
 import hashlib
 import json
@@ -37,10 +37,10 @@ import urllib.request
 from datetime import datetime, timezone
 
 HERE = os.path.dirname(os.path.abspath(__file__))          # .../QuantumultX
-ROOT = os.path.dirname(HERE)                               # 仓库根目录
+ROOT = os.path.dirname(os.path.dirname(HERE))                               # 仓库根目录
 MANIFEST_PATH = os.path.join(HERE, "qx-plugins.json")
 REWRITE_DIR = os.path.join(HERE, "Rewrite")
-RAW = "https://raw.githubusercontent.com/pangmf/Rules/master/QuantumultX/Rewrite/"
+RAW = "https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/qx/"
 QX_UA = "Quantumult%20X/1.5.0"
 CHECK = "--check" in sys.argv
 
@@ -140,7 +140,7 @@ def mirror_script(url, entry, records):
     except UnicodeDecodeError:
         pass
     lp = local_script_path(url, entry)
-    records[url] = dict(source_url=url, local_path="QuantumultX/Rewrite/" + lp,
+    records[url] = dict(source_url=url, local_path="Plugins/qx/" + lp,
                         author=author_of(url),
                         sha256=hashlib.sha256(data).hexdigest(), bytes=len(data))
     if not CHECK:
@@ -179,7 +179,7 @@ def process_conf(text, entry, records):
 
         out.append(SCRIPT_RE.sub(repl, line))
     text = "\n".join(out) + "\n"
-    assert "QuantumultX/Rewrite/QuantumultX/Rewrite/" not in text, "生成产物含重复路径"
+    assert "Plugins/qx/Plugins/qx/" not in text, "生成产物含重复路径"
     return text, refs
 
 
@@ -297,8 +297,8 @@ def main():
             dest = os.path.join(ROOT, entry["local_path"]) if entry.get("local_path") else None
             if dest and os.path.exists(dest):
                 local = open(dest, encoding="utf-8").read()
-                fixed = local.replace("QuantumultX/Rewrite/QuantumultX/Rewrite/",
-                                      "QuantumultX/Rewrite/")
+                fixed = local.replace("Plugins/qx/Plugins/qx/",
+                                      "Plugins/qx/")
                 if fixed != local:
                     changed.append(entry["id"])
                     print(f"[修复本地产物] {entry['id']}: {entry['local_path']}")

@@ -26,7 +26,7 @@
       ],
       "url": "https://loon.103516.xyz/Plugin/1.1.1.1.lpx",
       "filename": "1.1.1.1.lpx",
-      "local_path": "Loon/Plugin/1.1.1.1.lpx",
+      "local_path": "Plugins/loon/1.1.1.1.lpx",
       "bytes": 2608,
       "sha256": "08c8d42e790383c80fcf9ec175f56833166dc9408076872614280ee16ec07445"
     },
@@ -53,7 +53,7 @@
       ],
       "url": "https://loon.103516.xyz/Plugin/123Pan.lpx",
       "filename": "123Pan.lpx",
-      "local_path": "Loon/Plugin/123Pan.lpx",
+      "local_path": "Plugins/loon/123Pan.lpx",
       "bytes": 1549,
       "sha256": "629ec01275ce35bd537e47a007b594ce714b9c6555f80e9f51716023092e2593"
     },
@@ -74,7 +74,7 @@
       ],
       "url": "https://loon.103516.xyz/Plugin/AiHuiShou.lpx",
       "filename": "AiHuiShou.lpx",
-      "local_path": "Loon/Plugin/AiHuiShou.lpx",
+      "local_path": "Plugins/loon/AiHuiShou.lpx",
       "bytes": 6825,
       "sha256": "75a3eb6c85ee08af2ba9b907095fa6a82463f73f65ff1bf42c2658bef9af648d"
     },
@@ -100,7 +100,7 @@
       ],
       "url": "https://loon.103516.xyz/Plugin/Alipan.lpx",
       "filename": "Alipan.lpx",
-      "local_path": "Loon/Plugin/Alipan.lpx",
+      "local_path": "Plugins/loon/Alipan.lpx",
       "bytes": 2298,
       "sha256": "02cfa66d1d13d536254bb738684b4e66d0f39358b54cfdf023aa4eb4a3d9a364"
     },
@@ -136,7 +136,7 @@
       ],
       "url": "https://loon.103516.xyz/Plugin/Amap.lpx",
       "filename": "Amap.lpx",
-      "local_path": "Loon/Plugin/Amap.lpx",
+      "local_path": "Plugins/loon/Amap.lpx",
       "bytes": 15162,
       "sha256": "6fef57571c6d93514c2febdb1fb3acf3d1ff7e9fa4192c2fd3e74b3cba615e17"
     },
@@ -157,7 +157,7 @@
       ],
       "url": "https://loon.103516.xyz/Plugin/Anti-DNS-Leaks.lpx",
       "filename": "Anti-DNS-Leaks.lpx",
-      "local_path": "Loon/Plugin/Anti-DNS-Leaks.lpx",
+      "local_path": "Plugins/loon/Anti-DNS-Leaks.lpx",
       "bytes": 1771,
       "sha256": "52a622dae02b95ecc38b65d16e765782b0d9f8004975e67da9a7379a80f9a423"
     },
@@ -179,7 +179,7 @@
       ],
       "url": "https://loon.103516.xyz/Plugin/AppleOSMonitor.lpx",
       "filename": "AppleOSMonitor.lpx",
-      "local_path": "Loon/Plugin/AppleOSMonitor.lpx",
+      "local_path": "Plugins/loon/AppleOSMonitor.lpx",
       "bytes": 2551,
       "sha256": "77108b9ffa697e973852cf4a6c4bf0f4900a9679d4532631f94f47580bee2131"
     },
@@ -200,7 +200,7 @@
       ],
       "url": "https://loon.103516.xyz/Plugin/AppRaven.lpx",
       "filename": "AppRaven.lpx",
-      "local_path": "Loon/Plugin/AppRaven.lpx",
+      "local_path": "Plugins/loon/AppRaven.lpx",
       "bytes": 759,
       "sha256": "d5f964c8cea89b3a6d1d61d8959da5de911eeafb7cbc705b0cfccf00b741d5c4"
     },
@@ -222,7 +222,7 @@
       ],
       "url": "https://loon.103516.xyz/Plugin/AppStoreMonitor.lpx",
       "filename": "AppStoreMonitor.lpx",
-      "local_path": "Loon/Plugin/AppStoreMonitor.lpx",
+      "local_path": "Plugins/loon/AppStoreMonitor.lpx",
       "bytes": 1934,
       "sha256": "4c598207d94235f4ca8c0303853f546b811f9371c1bc16e63d11a48b238fec97"
     },
@@ -243,7 +243,7 @@
       ],
       "url": "https://loon.103516.xyz/Plugin/ArchimedesFM.lpx",
       "filename": "ArchimedesFM.lpx",
-      "local_path": "Loon/Plugin/ArchimedesFM.lpx",
+      "local_path": "Plugins/loon/ArchimedesFM.lpx",
       "bytes": 2385,
       "sha256": "94ca64cdd42971db8b3e359f9f07e655b2624c75d6043dedc887dd72ed27b035"
     },
@@ -264,7 +264,7 @@
       ],
       "url": "https://loon.103516.xyz/Plugin/BaiduMap.lpx",
       "filename": "BaiduMap.lpx",
-      "local_path": "Loon/Plugin/BaiduMap.lpx",
+      "local_path": "Plugins/loon/BaiduMap.lpx",
       "bytes": 2000,
       "sha256": "11e957d36367d81cdb41c40b9bd8cf99a55ca8196f06d169a6f3f405b3ae6aaf"
     },
@@ -296,7 +296,7 @@
       ],
       "url": "https://loon.103516.xyz/Plugin/BaiduNetDisk.lpx",
       "filename": "BaiduNetDisk.lpx",
-      "local_path": "Loon/Plugin/BaiduNetDisk.lpx",
+      "local_path": "Plugins/loon/BaiduNetDisk.lpx",
       "bytes": 4752,
       "sha256": "64648c11bd8c7c5ed851c30a874a360a0330bdcb3f963939cb2f8ea2ea808a9b"
     },
@@ -322,7 +322,7 @@
       ],
       "url": "https://loon.103516.xyz/Plugin/BaiduTieba.lpx",
       "filename": "BaiduTieba.lpx",
-      "local_path": "Loon/Plugin/BaiduTieba.lpx",
+      "local_path": "Plugins/loon/BaiduTieba.lpx",
       "bytes": 5518,
       "sha256": "270af4a2bd5235dad1724de333183b5de932fb626caa9ecba892e922f38c0db2"
     },
@@ -343,7 +343,7 @@
       ],
       "url": "https://loon.103516.xyz/Plugin/BaiduWenku.lpx",
       "filename": "BaiduWenku.lpx",
-      "local_path": "Loon/Plugin/BaiduWenku.lpx",
+      "local_path": "Plugins/loon/BaiduWenku.lpx",
       "bytes": 2112,
       "sha256": "ee562123a47877f5cb1abc7fa02cf8e52c1f2f4e0224c1e8ea794c4ae4f36476"
     },
@@ -369,7 +369,7 @@
       ],
       "url": "https://loon.103516.xyz/Plugin/Bank.lpx",
       "filename": "Bank.lpx",
-      "local_path": "Loon/Plugin/Bank.lpx",
+      "local_path": "Plugins/loon/Bank.lpx",
       "bytes": 11103,
       "sha256": "9c8725d6fc2415bb8b09c047670d494731c9c7aa4d20add0ad02c9b0a01219e7"
     },
@@ -400,7 +400,7 @@
       ],
       "url": "https://loon.103516.xyz/Plugin/Bilibili.lpx",
       "filename": "Bilibili.lpx",
-      "local_path": "Loon/Plugin/Bilibili.lpx",
+      "local_path": "Plugins/loon/Bilibili.lpx",
       "bytes": 9618,
       "sha256": "bc9082f77768646dfbe59952ffdec7a0e524de2d961462c6956ebcecbfcb1714"
     },
@@ -421,7 +421,7 @@
       ],
       "url": "https://loon.103516.xyz/Plugin/Bilibili_VIP.lpx",
       "filename": "Bilibili_VIP.lpx",
-      "local_path": "Loon/Plugin/Bilibili_VIP.lpx",
+      "local_path": "Plugins/loon/Bilibili_VIP.lpx",
       "bytes": 1175,
       "sha256": "b40f262d0dea337f84e53cb567026b455d7f9cbf552826c43416500ba32989c9"
     },
@@ -447,7 +447,7 @@
       ],
       "url": "https://loon.103516.xyz/Plugin/BlockAds.lpx",
       "filename": "BlockAds.lpx",
-      "local_path": "Loon/Plugin/BlockAds.lpx",
+      "local_path": "Plugins/loon/BlockAds.lpx",
       "bytes": 174644,
       "sha256": "3dfd457589bd0a71bd73d7b9b9c2b1710fd15d87429a91cb59cb833702c227d9"
     },
@@ -484,7 +484,7 @@
       ],
       "url": "https://loon.103516.xyz/Plugin/BodianMusic.lpx",
       "filename": "BodianMusic.lpx",
-      "local_path": "Loon/Plugin/BodianMusic.lpx",
+      "local_path": "Plugins/loon/BodianMusic.lpx",
       "bytes": 6727,
       "sha256": "63ac88591ff3ab756c54358a86dcac56a98b0d14a22a3ea4d1dace46f800fe5a"
     },
@@ -505,7 +505,7 @@
       ],
       "url": "https://loon.103516.xyz/Plugin/BoxJs.lpx",
       "filename": "BoxJs.lpx",
-      "local_path": "Loon/Plugin/BoxJs.lpx",
+      "local_path": "Plugins/loon/BoxJs.lpx",
       "bytes": 942,
       "sha256": "38120292b32934a936fe9876282fecd13ec5ab8a3694fb750c69d84c1756e13b"
     },
@@ -526,7 +526,7 @@
       ],
       "url": "https://loon.103516.xyz/Plugin/CaiNiao.lpx",
       "filename": "CaiNiao.lpx",
-      "local_path": "Loon/Plugin/CaiNiao.lpx",
+      "local_path": "Plugins/loon/CaiNiao.lpx",
       "bytes": 2277,
       "sha256": "d0faad03e6fce9e83ee438eea4c00ac5ffa904f3c627447fcf91ea25fecaea51"
     },
@@ -547,7 +547,7 @@
       ],
       "url": "https://loon.103516.xyz/Plugin/CaiXin.lpx",
       "filename": "CaiXin.lpx",
-      "local_path": "Loon/Plugin/CaiXin.lpx",
+      "local_path": "Plugins/loon/CaiXin.lpx",
       "bytes": 1832,
       "sha256": "2d67aa1be2d6dfe085b806bb6dc5931884cf145099072ac9a41e1742566bd962"
     },
@@ -568,7 +568,7 @@
       ],
       "url": "https://loon.103516.xyz/Plugin/ChaoGeJiaoYu.lpx",
       "filename": "ChaoGeJiaoYu.lpx",
-      "local_path": "Loon/Plugin/ChaoGeJiaoYu.lpx",
+      "local_path": "Plugins/loon/ChaoGeJiaoYu.lpx",
       "bytes": 1895,
       "sha256": "c341091f849545d61a6b78373de40973e161371ca462f98a05513d9b692ee4c4"
     },
@@ -589,7 +589,7 @@
       ],
       "url": "https://loon.103516.xyz/Plugin/CheLaiLe.lpx",
       "filename": "CheLaiLe.lpx",
-      "local_path": "Loon/Plugin/CheLaiLe.lpx",
+      "local_path": "Plugins/loon/CheLaiLe.lpx",
       "bytes": 1756,
       "sha256": "6e90e94469deb724eb9e7933cd4264228bc60a76189ad8af4ae83873182dede8"
     },
@@ -610,7 +610,7 @@
       ],
       "url": "https://loon.103516.xyz/Plugin/ChinaBroadnet.lpx",
       "filename": "ChinaBroadnet.lpx",
-      "local_path": "Loon/Plugin/ChinaBroadnet.lpx",
+      "local_path": "Plugins/loon/ChinaBroadnet.lpx",
       "bytes": 1195,
       "sha256": "d1f016408b4099b1988fea63076bb852f864258b32bdd68df00d0dbc0a71c243"
     },
@@ -642,7 +642,7 @@
       ],
       "url": "https://loon.103516.xyz/Plugin/ChinaMobile.lpx",
       "filename": "ChinaMobile.lpx",
-      "local_path": "Loon/Plugin/ChinaMobile.lpx",
+      "local_path": "Plugins/loon/ChinaMobile.lpx",
       "bytes": 9016,
       "sha256": "c69de775e942cc3c0f95b15230d623520d30bd9d0b15c1a0b67ccddc0e950443"
     },
@@ -663,7 +663,7 @@
       ],
       "url": "https://loon.103516.xyz/Plugin/ChinaUnicom.lpx",
       "filename": "ChinaUnicom.lpx",
-      "local_path": "Loon/Plugin/ChinaUnicom.lpx",
+      "local_path": "Plugins/loon/ChinaUnicom.lpx",
       "bytes": 2405,
       "sha256": "3aa0faf0f56581343c7d4f23afbb440922c0389a6c1804477835f44cc863eaba"
     },
@@ -684,7 +684,7 @@
       ],
       "url": "https://loon.103516.xyz/Plugin/CMS_Adblock.lpx",
       "filename": "CMS_Adblock.lpx",
-      "local_path": "Loon/Plugin/CMS_Adblock.lpx",
+      "local_path": "Plugins/loon/CMS_Adblock.lpx",
       "bytes": 6696,
       "sha256": "49951834fda2bb59b2f7b2c1630ad81fb2e40fb36e1e6901244813f83da0022c"
     },
@@ -711,7 +711,7 @@
       ],
       "url": "https://loon.103516.xyz/Plugin/ColorfulCloudsWeatherPro.lpx",
       "filename": "ColorfulCloudsWeatherPro.lpx",
-      "local_path": "Loon/Plugin/ColorfulCloudsWeatherPro.lpx",
+      "local_path": "Plugins/loon/ColorfulCloudsWeatherPro.lpx",
       "bytes": 2389,
       "sha256": "975919cad5627e90c613425b99fe98b57f3c7d5a523af3df57f6bb14eb5d5ba1"
     },
@@ -752,7 +752,7 @@
       ],
       "url": "https://loon.103516.xyz/Plugin/CookieTask.lpx",
       "filename": "CookieTask.lpx",
-      "local_path": "Loon/Plugin/CookieTask.lpx",
+      "local_path": "Plugins/loon/CookieTask.lpx",
       "bytes": 7233,
       "sha256": "be335bc2f37cf2f6cb5471c7b7063da73588f8b6adb56c389675116e9b2975c0"
     },
@@ -788,7 +788,7 @@
       ],
       "url": "https://loon.103516.xyz/Plugin/CoolApk.lpx",
       "filename": "CoolApk.lpx",
-      "local_path": "Loon/Plugin/CoolApk.lpx",
+      "local_path": "Plugins/loon/CoolApk.lpx",
       "bytes": 3834,
       "sha256": "840ed565cf07c6c7f7415e83deb402ecbd58bf67ee8c4dc082c7f07d3ef051a9"
     },
@@ -809,7 +809,7 @@
       ],
       "url": "https://loon.103516.xyz/Plugin/CosmosFM.lpx",
       "filename": "CosmosFM.lpx",
-      "local_path": "Loon/Plugin/CosmosFM.lpx",
+      "local_path": "Plugins/loon/CosmosFM.lpx",
       "bytes": 1965,
       "sha256": "e09278723d1a1ae52934ccc06a59234b8925f62bff855c3eb18262f09284a2c8"
     },
@@ -830,7 +830,7 @@
       ],
       "url": "https://loon.103516.xyz/Plugin/DaMai.lpx",
       "filename": "DaMai.lpx",
-      "local_path": "Loon/Plugin/DaMai.lpx",
+      "local_path": "Plugins/loon/DaMai.lpx",
       "bytes": 1458,
       "sha256": "3d8802d7e68a5d9578c2fd4166831d01fa5b3cfcf07e709814e9132bc665306f"
     },
@@ -851,7 +851,7 @@
       ],
       "url": "https://loon.103516.xyz/Plugin/DeWu.lpx",
       "filename": "DeWu.lpx",
-      "local_path": "Loon/Plugin/DeWu.lpx",
+      "local_path": "Plugins/loon/DeWu.lpx",
       "bytes": 2478,
       "sha256": "60e80e12db4f7541de647fdb1cadb402576a30c8845e403ea505a592db3b10ba"
     },
@@ -887,7 +887,7 @@
       ],
       "url": "https://loon.103516.xyz/Plugin/DiDi.lpx",
       "filename": "DiDi.lpx",
-      "local_path": "Loon/Plugin/DiDi.lpx",
+      "local_path": "Plugins/loon/DiDi.lpx",
       "bytes": 18188,
       "sha256": "950bd56c825630da2650af967e61ab72f5de3a2b65bc6c331c8e17c8e15d1ac7"
     },
@@ -918,7 +918,7 @@
       ],
       "url": "https://loon.103516.xyz/Plugin/DingDongMaiCai.lpx",
       "filename": "DingDongMaiCai.lpx",
-      "local_path": "Loon/Plugin/DingDongMaiCai.lpx",
+      "local_path": "Plugins/loon/DingDongMaiCai.lpx",
       "bytes": 5069,
       "sha256": "b9f07f485cf0b927c5c7ad3da45d2c7ad47c00819944ef019bdcba26c1229fc6"
     },
@@ -944,7 +944,7 @@
       ],
       "url": "https://loon.103516.xyz/Plugin/DouBan.lpx",
       "filename": "DouBan.lpx",
-      "local_path": "Loon/Plugin/DouBan.lpx",
+      "local_path": "Plugins/loon/DouBan.lpx",
       "bytes": 974,
       "sha256": "ed19c265b39ed038238c76b56bcc44aa51414e2bfd148b812fb3bb99d6129419"
     },
@@ -965,7 +965,7 @@
       ],
       "url": "https://loon.103516.xyz/Plugin/Douyin_HK.lpx",
       "filename": "Douyin_HK.lpx",
-      "local_path": "Loon/Plugin/Douyin_HK.lpx",
+      "local_path": "Plugins/loon/Douyin_HK.lpx",
       "bytes": 3266,
       "sha256": "56f509e3a09090c94889b8179771956926fbd5c97bfc97c9574d604e600af67e"
     },
@@ -986,7 +986,7 @@
       ],
       "url": "https://loon.103516.xyz/Plugin/Ezviz.lpx",
       "filename": "Ezviz.lpx",
-      "local_path": "Loon/Plugin/Ezviz.lpx",
+      "local_path": "Plugins/loon/Ezviz.lpx",
       "bytes": 1539,
       "sha256": "6b13c20da0cfdb57db5b781fcc781816bc9fa441c7ceda74e4ad87438683d217"
     },
@@ -1007,7 +1007,7 @@
       ],
       "url": "https://loon.103516.xyz/Plugin/FanShu.lpx",
       "filename": "FanShu.lpx",
-      "local_path": "Loon/Plugin/FanShu.lpx",
+      "local_path": "Plugins/loon/FanShu.lpx",
       "bytes": 4648,
       "sha256": "3cf287ef2065285f103d66ca4f2d3eaf36edfccf44931bbb6212585acccc2332"
     },
@@ -1033,7 +1033,7 @@
       ],
       "url": "https://loon.103516.xyz/Plugin/FenBi.lpx",
       "filename": "FenBi.lpx",
-      "local_path": "Loon/Plugin/FenBi.lpx",
+      "local_path": "Plugins/loon/FenBi.lpx",
       "bytes": 3313,
       "sha256": "5e42f14a6178e4acda1e41ca5f0263271bde0ba871fdda5c8adcf505a2522677"
     },
@@ -1054,7 +1054,7 @@
       ],
       "url": "https://loon.103516.xyz/Plugin/Forward.lpx",
       "filename": "Forward.lpx",
-      "local_path": "Loon/Plugin/Forward.lpx",
+      "local_path": "Plugins/loon/Forward.lpx",
       "bytes": 803,
       "sha256": "fe393f83a742e7f9ba25edb5d7b094dc898bbfc039490b8be56850e456bb3a2b"
     },
@@ -1075,7 +1075,7 @@
       ],
       "url": "https://loon.103516.xyz/Plugin/Freshippo.lpx",
       "filename": "Freshippo.lpx",
-      "local_path": "Loon/Plugin/Freshippo.lpx",
+      "local_path": "Plugins/loon/Freshippo.lpx",
       "bytes": 3227,
       "sha256": "9ea26f09aa81764e407d09356f27bfcda2ffe2929566f781ec340f19d878f992"
     },
@@ -1101,7 +1101,7 @@
       ],
       "url": "https://loon.103516.xyz/Plugin/GitHub.lpx",
       "filename": "GitHub.lpx",
-      "local_path": "Loon/Plugin/GitHub.lpx",
+      "local_path": "Plugins/loon/GitHub.lpx",
       "bytes": 1320,
       "sha256": "7dea8dceef9c54d2e74a122350988ba7dad2201a4fa78fb61ac8d82d114ac068"
     },
@@ -1122,7 +1122,7 @@
       ],
       "url": "https://loon.103516.xyz/Plugin/GLaDOS.lpx",
       "filename": "GLaDOS.lpx",
-      "local_path": "Loon/Plugin/GLaDOS.lpx",
+      "local_path": "Plugins/loon/GLaDOS.lpx",
       "bytes": 1779,
       "sha256": "75aaf5f436c9da0cb65c1e846c58211f7d33e078119dfe76af359d723d8c1e93"
     },
@@ -1158,7 +1158,7 @@
       ],
       "url": "https://loon.103516.xyz/Plugin/Goofish.lpx",
       "filename": "Goofish.lpx",
-      "local_path": "Loon/Plugin/Goofish.lpx",
+      "local_path": "Plugins/loon/Goofish.lpx",
       "bytes": 10902,
       "sha256": "1dc83ea65319fdd75b7be41e1a8c156d2247ee60fb2ee8e813520def7cb8a7f3"
     },
@@ -1179,7 +1179,7 @@
       ],
       "url": "https://loon.103516.xyz/Plugin/Google.lpx",
       "filename": "Google.lpx",
-      "local_path": "Loon/Plugin/Google.lpx",
+      "local_path": "Plugins/loon/Google.lpx",
       "bytes": 944,
       "sha256": "55e9393307b4b72b7924f15b90b6c0345fe81a44e0a4909e5b6c9deebbf89daa"
     },
@@ -1200,7 +1200,7 @@
       ],
       "url": "https://loon.103516.xyz/Plugin/HimalayaFM.lpx",
       "filename": "HimalayaFM.lpx",
-      "local_path": "Loon/Plugin/HimalayaFM.lpx",
+      "local_path": "Plugins/loon/HimalayaFM.lpx",
       "bytes": 5205,
       "sha256": "0ed4f3ea36b454bc3165186f43ceb4361a811b28e50ff5967ee6edf47d1845c9"
     },
@@ -1221,7 +1221,7 @@
       ],
       "url": "https://loon.103516.xyz/Plugin/HOK_GameHelper.lpx",
       "filename": "HOK_GameHelper.lpx",
-      "local_path": "Loon/Plugin/HOK_GameHelper.lpx",
+      "local_path": "Plugins/loon/HOK_GameHelper.lpx",
       "bytes": 1013,
       "sha256": "db82bb2678ba09ba8e496b2db842576818d74729c6f5a3fa8eb2e4d97d8060cc"
     },
@@ -1242,7 +1242,7 @@
       ],
       "url": "https://loon.103516.xyz/Plugin/HUPU.lpx",
       "filename": "HUPU.lpx",
-      "local_path": "Loon/Plugin/HUPU.lpx",
+      "local_path": "Plugins/loon/HUPU.lpx",
       "bytes": 3369,
       "sha256": "b7cfa975471fb02827965ceaa77158ce68179fb0936f7b33eff8323b01e28e6e"
     },
@@ -1263,7 +1263,7 @@
       ],
       "url": "https://loon.103516.xyz/Plugin/IPAManager.lpx",
       "filename": "IPAManager.lpx",
-      "local_path": "Loon/Plugin/IPAManager.lpx",
+      "local_path": "Plugins/loon/IPAManager.lpx",
       "bytes": 1121,
       "sha256": "18ebc4828949211fc6d7a6cad7a39e049e20a6177d3acd41aa13892067809cd1"
     },
@@ -1284,7 +1284,7 @@
       ],
       "url": "https://loon.103516.xyz/Plugin/IPPure.lpx",
       "filename": "IPPure.lpx",
-      "local_path": "Loon/Plugin/IPPure.lpx",
+      "local_path": "Plugins/loon/IPPure.lpx",
       "bytes": 580,
       "sha256": "5d1e0a4c7a36bf4495dbebd698b900de205830dcc4f100e792561b770648d36f"
     },
@@ -1310,7 +1310,7 @@
       ],
       "url": "https://loon.103516.xyz/Plugin/IQIYI.lpx",
       "filename": "IQIYI.lpx",
-      "local_path": "Loon/Plugin/IQIYI.lpx",
+      "local_path": "Plugins/loon/IQIYI.lpx",
       "bytes": 10231,
       "sha256": "5ae3df443e09b51964569f1c717e7e699018772188cdb1b22efd0333b52e7779"
     },
@@ -1331,7 +1331,7 @@
       ],
       "url": "https://loon.103516.xyz/Plugin/IQIYI_Ssports.lpx",
       "filename": "IQIYI_Ssports.lpx",
-      "local_path": "Loon/Plugin/IQIYI_Ssports.lpx",
+      "local_path": "Plugins/loon/IQIYI_Ssports.lpx",
       "bytes": 1169,
       "sha256": "4dfa923b1ce1218d1d55af58a309995c96cc31f124de94e29cd8834b544d89fe"
     },
@@ -1362,7 +1362,7 @@
       ],
       "url": "https://loon.103516.xyz/Plugin/iRingo_WeatherKit.lpx",
       "filename": "iRingo_WeatherKit.lpx",
-      "local_path": "Loon/Plugin/iRingo_WeatherKit.lpx",
+      "local_path": "Plugins/loon/iRingo_WeatherKit.lpx",
       "bytes": 6386,
       "sha256": "42cef0ee53b13ac7c66b6407ed14c46ccf76691b7fbdb1dea09a118ab7c24627"
     },
@@ -1383,7 +1383,7 @@
       ],
       "url": "https://loon.103516.xyz/Plugin/IThome.lpx",
       "filename": "IThome.lpx",
-      "local_path": "Loon/Plugin/IThome.lpx",
+      "local_path": "Plugins/loon/IThome.lpx",
       "bytes": 1354,
       "sha256": "e296e97db1a98d9a2e7342c697b8e482455805fc5c876a9ab23d6161c6a8b640"
     },
@@ -1414,7 +1414,7 @@
       ],
       "url": "https://loon.103516.xyz/Plugin/iTunes.lpx",
       "filename": "iTunes.lpx",
-      "local_path": "Loon/Plugin/iTunes.lpx",
+      "local_path": "Plugins/loon/iTunes.lpx",
       "bytes": 2191,
       "sha256": "b5ac464f1bedf867b389a5180d3b9ba6ae1c4d93a028cb1cb0ebacbab0e76755"
     },
@@ -1435,7 +1435,7 @@
       ],
       "url": "https://loon.103516.xyz/Plugin/iTunes_baby.lpx",
       "filename": "iTunes_baby.lpx",
-      "local_path": "Loon/Plugin/iTunes_baby.lpx",
+      "local_path": "Plugins/loon/iTunes_baby.lpx",
       "bytes": 1467,
       "sha256": "aabceb79883476e0f7eeaa31fc0017fc3eb2282b00af9960888db71ab602d37d"
     },
@@ -1482,7 +1482,7 @@
       ],
       "url": "https://loon.103516.xyz/Plugin/JingDong.lpx",
       "filename": "JingDong.lpx",
-      "local_path": "Loon/Plugin/JingDong.lpx",
+      "local_path": "Plugins/loon/JingDong.lpx",
       "bytes": 5869,
       "sha256": "b5f7694f94dc7f82fe3cb05ac94c2873567d63f60f2ccd108b21076ccac11c5d"
     },
@@ -1503,7 +1503,7 @@
       ],
       "url": "https://loon.103516.xyz/Plugin/JingdongWaimai.lpx",
       "filename": "JingdongWaimai.lpx",
-      "local_path": "Loon/Plugin/JingdongWaimai.lpx",
+      "local_path": "Plugins/loon/JingdongWaimai.lpx",
       "bytes": 2112,
       "sha256": "23791d69210ba8bfd95fe9c3ac09356f590de7095605439f700ccb5ec01b3aae"
     },
@@ -1524,7 +1524,7 @@
       ],
       "url": "https://loon.103516.xyz/Plugin/KDocs.lpx",
       "filename": "KDocs.lpx",
-      "local_path": "Loon/Plugin/KDocs.lpx",
+      "local_path": "Plugins/loon/KDocs.lpx",
       "bytes": 1066,
       "sha256": "b9b41c5a86a01d849d7d7d3a67e2e1343fcd8988ab32f8cd6efde477f9eb9d69"
     },
@@ -1555,7 +1555,7 @@
       ],
       "url": "https://loon.103516.xyz/Plugin/Keep.lpx",
       "filename": "Keep.lpx",
-      "local_path": "Loon/Plugin/Keep.lpx",
+      "local_path": "Plugins/loon/Keep.lpx",
       "bytes": 5465,
       "sha256": "6eff07b1c3f0890556bd1eefbf5783c1c348d541db1bcb687b852477c77fecda"
     },
@@ -1582,7 +1582,7 @@
       ],
       "url": "https://loon.103516.xyz/Plugin/KuwoMusic.lpx",
       "filename": "KuwoMusic.lpx",
-      "local_path": "Loon/Plugin/KuwoMusic.lpx",
+      "local_path": "Plugins/loon/KuwoMusic.lpx",
       "bytes": 5786,
       "sha256": "728d11e5062020a09d27833245f88bd66e97b7d9e5eb2967ead0279be12f85b6"
     },
@@ -1603,7 +1603,7 @@
       ],
       "url": "https://loon.103516.xyz/Plugin/Kwai.lpx",
       "filename": "Kwai.lpx",
-      "local_path": "Loon/Plugin/Kwai.lpx",
+      "local_path": "Plugins/loon/Kwai.lpx",
       "bytes": 3108,
       "sha256": "a5ced8e2a9c407b6ec539dda0ad6ff51898c6b546017148bc28fcef1c0b89571"
     },
@@ -1624,7 +1624,7 @@
       ],
       "url": "https://loon.103516.xyz/Plugin/Listenify.lpx",
       "filename": "Listenify.lpx",
-      "local_path": "Loon/Plugin/Listenify.lpx",
+      "local_path": "Plugins/loon/Listenify.lpx",
       "bytes": 791,
       "sha256": "9d6634c849b3a69e6957b755d8098144d2e4dc60e581da57df17b63ec9e447a4"
     },
@@ -1645,7 +1645,7 @@
       ],
       "url": "https://loon.103516.xyz/Plugin/LoonGallery.lpx",
       "filename": "LoonGallery.lpx",
-      "local_path": "Loon/Plugin/LoonGallery.lpx",
+      "local_path": "Plugins/loon/LoonGallery.lpx",
       "bytes": 907,
       "sha256": "23a68ec2eaa8c74b51de9f822d03d20111158896334d2641bb79922efa5f12b0"
     },
@@ -1666,7 +1666,7 @@
       ],
       "url": "https://loon.103516.xyz/Plugin/Loopback.lpx",
       "filename": "Loopback.lpx",
-      "local_path": "Loon/Plugin/Loopback.lpx",
+      "local_path": "Plugins/loon/Loopback.lpx",
       "bytes": 947,
       "sha256": "c563fcb933a8749572126043a63f709e4932dea79a418ae6ccae36120b5430b0"
     },
@@ -1692,7 +1692,7 @@
       ],
       "url": "https://loon.103516.xyz/Plugin/LuckinCoffee.lpx",
       "filename": "LuckinCoffee.lpx",
-      "local_path": "Loon/Plugin/LuckinCoffee.lpx",
+      "local_path": "Plugins/loon/LuckinCoffee.lpx",
       "bytes": 1641,
       "sha256": "b9fa2ae4dae0dc59e1e7dad3200aec3f4815860375b2411cb4befaadc58c2212"
     },
@@ -1713,7 +1713,7 @@
       ],
       "url": "https://loon.103516.xyz/Plugin/MaFengWo.lpx",
       "filename": "MaFengWo.lpx",
-      "local_path": "Loon/Plugin/MaFengWo.lpx",
+      "local_path": "Plugins/loon/MaFengWo.lpx",
       "bytes": 1110,
       "sha256": "583c5d8438e908c67a2688d1bf284a327b4a687ec3f32e5815b7d2c7600a6fa3"
     },
@@ -1734,7 +1734,7 @@
       ],
       "url": "https://loon.103516.xyz/Plugin/MaiDuiDui.lpx",
       "filename": "MaiDuiDui.lpx",
-      "local_path": "Loon/Plugin/MaiDuiDui.lpx",
+      "local_path": "Plugins/loon/MaiDuiDui.lpx",
       "bytes": 1783,
       "sha256": "9348a0d4e3cb1bb5a6e42ccb58c5cb779568a76eeac3833a055cc2d775af7adc"
     },
@@ -1756,7 +1756,7 @@
       ],
       "url": "https://loon.103516.xyz/Plugin/MangoTV.lpx",
       "filename": "MangoTV.lpx",
-      "local_path": "Loon/Plugin/MangoTV.lpx",
+      "local_path": "Plugins/loon/MangoTV.lpx",
       "bytes": 5843,
       "sha256": "d3b0ed1c8d43ffb0fe0b56089d26d5548756d3453f162f8ece843e579127d912"
     },
@@ -1782,7 +1782,7 @@
       ],
       "url": "https://loon.103516.xyz/Plugin/MeetYou.lpx",
       "filename": "MeetYou.lpx",
-      "local_path": "Loon/Plugin/MeetYou.lpx",
+      "local_path": "Plugins/loon/MeetYou.lpx",
       "bytes": 1679,
       "sha256": "e5fa4c3b78014b62afe3c9695608a1d4085078732adf74907aad868a1d57d8f7"
     },
@@ -1803,7 +1803,7 @@
       ],
       "url": "https://loon.103516.xyz/Plugin/MeiTuan.lpx",
       "filename": "MeiTuan.lpx",
-      "local_path": "Loon/Plugin/MeiTuan.lpx",
+      "local_path": "Plugins/loon/MeiTuan.lpx",
       "bytes": 5679,
       "sha256": "fc53132c1c8c78799a804323d0c2aad9669487b9b930d117f28a91e935c6d291"
     },
@@ -1825,7 +1825,7 @@
       ],
       "url": "https://loon.103516.xyz/Plugin/MiguVideo.lpx",
       "filename": "MiguVideo.lpx",
-      "local_path": "Loon/Plugin/MiguVideo.lpx",
+      "local_path": "Plugins/loon/MiguVideo.lpx",
       "bytes": 2429,
       "sha256": "8870d96b48a132b3f5918350b40c0bf5e575423334c0225d05d78738528c2190"
     },
@@ -1846,7 +1846,7 @@
       ],
       "url": "https://loon.103516.xyz/Plugin/miHoYoBBS.lpx",
       "filename": "miHoYoBBS.lpx",
-      "local_path": "Loon/Plugin/miHoYoBBS.lpx",
+      "local_path": "Plugins/loon/miHoYoBBS.lpx",
       "bytes": 1809,
       "sha256": "a3b2ef1775b55fecb03fa82c4aee18973d8c6dc2b9f315f5f1d7f068729ffd7d"
     },
@@ -1867,7 +1867,7 @@
       ],
       "url": "https://loon.103516.xyz/Plugin/MyBlockAds.lpx",
       "filename": "MyBlockAds.lpx",
-      "local_path": "Loon/Plugin/MyBlockAds.lpx",
+      "local_path": "Plugins/loon/MyBlockAds.lpx",
       "bytes": 27512,
       "sha256": "0d24d4d8acd1a060ab317eedddb3e04b484d918ba14cf9b42b0fd6874fc72974"
     },
@@ -1889,7 +1889,7 @@
       ],
       "url": "https://loon.103516.xyz/Plugin/NeteaseMusic.lpx",
       "filename": "NeteaseMusic.lpx",
-      "local_path": "Loon/Plugin/NeteaseMusic.lpx",
+      "local_path": "Plugins/loon/NeteaseMusic.lpx",
       "bytes": 10996,
       "sha256": "0f32b9312fdaa598cee415070d0cf3abe7d89b129696fc560b2fc29cf3bb0f24"
     },
@@ -1915,7 +1915,7 @@
       ],
       "url": "https://loon.103516.xyz/Plugin/Netisp-x.lpx",
       "filename": "Netisp-x.lpx",
-      "local_path": "Loon/Plugin/Netisp-x.lpx",
+      "local_path": "Plugins/loon/Netisp-x.lpx",
       "bytes": 1836,
       "sha256": "2253af12df30075cb3a535c83a7026903dcba19007b5d70ce6014696d5ab17d2"
     },
@@ -1936,7 +1936,7 @@
       ],
       "url": "https://loon.103516.xyz/Plugin/Ninebot.lpx",
       "filename": "Ninebot.lpx",
-      "local_path": "Loon/Plugin/Ninebot.lpx",
+      "local_path": "Plugins/loon/Ninebot.lpx",
       "bytes": 1538,
       "sha256": "496c70ef0cbfbf491734b14ba92a53355c1a2cd27c4161843d227497644e61d9"
     },
@@ -1957,7 +1957,7 @@
       ],
       "url": "https://loon.103516.xyz/Plugin/NodeSeek.lpx",
       "filename": "NodeSeek.lpx",
-      "local_path": "Loon/Plugin/NodeSeek.lpx",
+      "local_path": "Plugins/loon/NodeSeek.lpx",
       "bytes": 2776,
       "sha256": "c37f141867eda86b575f147e38e978ddf030a75d4892eb4de35c25e09a914c9b"
     },
@@ -1998,7 +1998,7 @@
       ],
       "url": "https://loon.103516.xyz/Plugin/NodeTools.lpx",
       "filename": "NodeTools.lpx",
-      "local_path": "Loon/Plugin/NodeTools.lpx",
+      "local_path": "Plugins/loon/NodeTools.lpx",
       "bytes": 1912,
       "sha256": "d68046af2c509bd4e601ba54195deea2f2e69927b80aff3c34261b660151650d"
     },
@@ -2019,7 +2019,7 @@
       ],
       "url": "https://loon.103516.xyz/Plugin/PandaTV.lpx",
       "filename": "PandaTV.lpx",
-      "local_path": "Loon/Plugin/PandaTV.lpx",
+      "local_path": "Plugins/loon/PandaTV.lpx",
       "bytes": 806,
       "sha256": "0502d42a5a90a8f9c3f1e10c9b502258d3e1115143e9968759ab3e6cd4780c3a"
     },
@@ -2055,7 +2055,7 @@
       ],
       "url": "https://loon.103516.xyz/Plugin/PinDuoDuo.lpx",
       "filename": "PinDuoDuo.lpx",
-      "local_path": "Loon/Plugin/PinDuoDuo.lpx",
+      "local_path": "Plugins/loon/PinDuoDuo.lpx",
       "bytes": 8583,
       "sha256": "86f5e95545503332a6dfb0c11ed76f8d408459714de464f07fd5494d3c697178"
     },
@@ -2076,7 +2076,7 @@
       ],
       "url": "https://loon.103516.xyz/Plugin/QQ.lpx",
       "filename": "QQ.lpx",
-      "local_path": "Loon/Plugin/QQ.lpx",
+      "local_path": "Plugins/loon/QQ.lpx",
       "bytes": 2028,
       "sha256": "83089925351904683f171249882b221983918ef1b621802070d4e80e8bc9f735"
     },
@@ -2097,7 +2097,7 @@
       ],
       "url": "https://loon.103516.xyz/Plugin/QQMusic.lpx",
       "filename": "QQMusic.lpx",
-      "local_path": "Loon/Plugin/QQMusic.lpx",
+      "local_path": "Plugins/loon/QQMusic.lpx",
       "bytes": 925,
       "sha256": "38ddd1e0876f48c64b2f32e30616ca30d8aea6c7d9c29c0d728d4d8b28ab1281"
     },
@@ -2118,7 +2118,7 @@
       ],
       "url": "https://loon.103516.xyz/Plugin/QuarkBrowser.lpx",
       "filename": "QuarkBrowser.lpx",
-      "local_path": "Loon/Plugin/QuarkBrowser.lpx",
+      "local_path": "Plugins/loon/QuarkBrowser.lpx",
       "bytes": 28786,
       "sha256": "680e17dd5be7d46007782a4fb241e9407072d473b08c551abc2b902db4c7458a"
     },
@@ -2139,7 +2139,7 @@
       ],
       "url": "https://loon.103516.xyz/Plugin/QuarkScanKing.lpx",
       "filename": "QuarkScanKing.lpx",
-      "local_path": "Loon/Plugin/QuarkScanKing.lpx",
+      "local_path": "Plugins/loon/QuarkScanKing.lpx",
       "bytes": 6101,
       "sha256": "810558473a479b21b3b458cee7466164ecce1273a2cb127d1386341a444267ca"
     },
@@ -2160,7 +2160,7 @@
       ],
       "url": "https://loon.103516.xyz/Plugin/QWeather.lpx",
       "filename": "QWeather.lpx",
-      "local_path": "Loon/Plugin/QWeather.lpx",
+      "local_path": "Plugins/loon/QWeather.lpx",
       "bytes": 659,
       "sha256": "7c225e5baff09e27d587a7999c982bf6ab08f91fbc6a2c59440a4c4ef1c1e994"
     },
@@ -2186,7 +2186,7 @@
       ],
       "url": "https://loon.103516.xyz/Plugin/Railway12306.lpx",
       "filename": "Railway12306.lpx",
-      "local_path": "Loon/Plugin/Railway12306.lpx",
+      "local_path": "Plugins/loon/Railway12306.lpx",
       "bytes": 1206,
       "sha256": "7d436a50d688ad09886aec908b602d40b40e927a0557ee82a06e2828ba21d126"
     },
@@ -2212,7 +2212,7 @@
       ],
       "url": "https://loon.103516.xyz/Plugin/Reddit.lpx",
       "filename": "Reddit.lpx",
-      "local_path": "Loon/Plugin/Reddit.lpx",
+      "local_path": "Plugins/loon/Reddit.lpx",
       "bytes": 843,
       "sha256": "1f7df72c2ced38bbb6fe3447cc15255a3ed402bd9cdd19ed0325e365c45c4272"
     },
@@ -2233,7 +2233,7 @@
       ],
       "url": "https://loon.103516.xyz/Plugin/Redirect.lpx",
       "filename": "Redirect.lpx",
-      "local_path": "Loon/Plugin/Redirect.lpx",
+      "local_path": "Plugins/loon/Redirect.lpx",
       "bytes": 9980,
       "sha256": "6e8dbda61b5cc48a09e2715965c3d9060902659d7d4c95407112ff2ea3445418"
     },
@@ -2269,7 +2269,7 @@
       ],
       "url": "https://loon.103516.xyz/Plugin/RedNote.lpx",
       "filename": "RedNote.lpx",
-      "local_path": "Loon/Plugin/RedNote.lpx",
+      "local_path": "Plugins/loon/RedNote.lpx",
       "bytes": 8093,
       "sha256": "aafb06fab3d2ead03419f4e6cb06f1ff8248d824621fc5861b2635f6d84f7080"
     },
@@ -2300,7 +2300,7 @@
       ],
       "url": "https://loon.103516.xyz/Plugin/RevenueCat.lpx",
       "filename": "RevenueCat.lpx",
-      "local_path": "Loon/Plugin/RevenueCat.lpx",
+      "local_path": "Plugins/loon/RevenueCat.lpx",
       "bytes": 3594,
       "sha256": "31100ed474d022a29edc1677cb1e54f63e7b2c2d2f908623b8fb7b49bbb39b47"
     },
@@ -2321,7 +2321,7 @@
       ],
       "url": "https://loon.103516.xyz/Plugin/RevenueCat_baby.lpx",
       "filename": "RevenueCat_baby.lpx",
-      "local_path": "Loon/Plugin/RevenueCat_baby.lpx",
+      "local_path": "Plugins/loon/RevenueCat_baby.lpx",
       "bytes": 1725,
       "sha256": "65ccdce8a8cfea399b54022fb4151d3e3b669f3727b71afa14f9b4f1ec07033b"
     },
@@ -2357,7 +2357,7 @@
       ],
       "url": "https://loon.103516.xyz/Plugin/Script-Hub.lpx",
       "filename": "Script-Hub.lpx",
-      "local_path": "Loon/Plugin/Script-Hub.lpx",
+      "local_path": "Plugins/loon/Script-Hub.lpx",
       "bytes": 2525,
       "sha256": "0f1529e4526b7b60fe5c6116cb62f85c9ebe794fd84ba8483382105250f7ffe7"
     },
@@ -2378,7 +2378,7 @@
       ],
       "url": "https://loon.103516.xyz/Plugin/SF-Express.lpx",
       "filename": "SF-Express.lpx",
-      "local_path": "Loon/Plugin/SF-Express.lpx",
+      "local_path": "Plugins/loon/SF-Express.lpx",
       "bytes": 27582,
       "sha256": "8a974adaeabb94cbb1998ec10904c5f0aa63257d5b7c7a186b17419e8290f172"
     },
@@ -2399,7 +2399,7 @@
       ],
       "url": "https://loon.103516.xyz/Plugin/SkipProxy.lpx",
       "filename": "SkipProxy.lpx",
-      "local_path": "Loon/Plugin/SkipProxy.lpx",
+      "local_path": "Plugins/loon/SkipProxy.lpx",
       "bytes": 1561,
       "sha256": "abc8a9131cc109afa8dd169e765e903ccea142016bbfd5f431afc41b8ad6e774"
     },
@@ -2425,7 +2425,7 @@
       ],
       "url": "https://loon.103516.xyz/Plugin/smzdm.lpx",
       "filename": "smzdm.lpx",
-      "local_path": "Loon/Plugin/smzdm.lpx",
+      "local_path": "Plugins/loon/smzdm.lpx",
       "bytes": 8782,
       "sha256": "8aed090fdc0c3c2057dd910bb1248863c1d99ada6f14e8730912ab7b48496f3c"
     },
@@ -2446,7 +2446,7 @@
       ],
       "url": "https://loon.103516.xyz/Plugin/SodaMusic.lpx",
       "filename": "SodaMusic.lpx",
-      "local_path": "Loon/Plugin/SodaMusic.lpx",
+      "local_path": "Plugins/loon/SodaMusic.lpx",
       "bytes": 4396,
       "sha256": "92d5f02d83e55499e2805da6d2b18b6ef11646f79587429b4d85490303f741ca"
     },
@@ -2482,7 +2482,7 @@
       ],
       "url": "https://loon.103516.xyz/Plugin/Soul.lpx",
       "filename": "Soul.lpx",
-      "local_path": "Loon/Plugin/Soul.lpx",
+      "local_path": "Plugins/loon/Soul.lpx",
       "bytes": 11100,
       "sha256": "569b104490e314923c4c6524518910d78aaca01b6a48c9c6faf03617559c92fe"
     },
@@ -2503,7 +2503,7 @@
       ],
       "url": "https://loon.103516.xyz/Plugin/SourceCode.lpx",
       "filename": "SourceCode.lpx",
-      "local_path": "Loon/Plugin/SourceCode.lpx",
+      "local_path": "Plugins/loon/SourceCode.lpx",
       "bytes": 8090,
       "sha256": "c6b2885882c814e11e8acadc313160b030575952a17160c05c0da540e8274830"
     },
@@ -2529,7 +2529,7 @@
       ],
       "url": "https://loon.103516.xyz/Plugin/Spotify.lpx",
       "filename": "Spotify.lpx",
-      "local_path": "Loon/Plugin/Spotify.lpx",
+      "local_path": "Plugins/loon/Spotify.lpx",
       "bytes": 1889,
       "sha256": "4a812be1c3b32ee1da22a8845a52e95dcfbf1ef32fb9cfb6299b1e0f6e09cc98"
     },
@@ -2551,7 +2551,7 @@
       ],
       "url": "https://loon.103516.xyz/Plugin/Spotify_CN.lpx",
       "filename": "Spotify_CN.lpx",
-      "local_path": "Loon/Plugin/Spotify_CN.lpx",
+      "local_path": "Plugins/loon/Spotify_CN.lpx",
       "bytes": 4564,
       "sha256": "cfbaf55d4b5fdabe0d2f01f314afb6e12c85717735d8e5a9836070c76af8d3bc"
     },
@@ -2572,7 +2572,7 @@
       ],
       "url": "https://loon.103516.xyz/Plugin/StartUpAds.lpx",
       "filename": "StartUpAds.lpx",
-      "local_path": "Loon/Plugin/StartUpAds.lpx",
+      "local_path": "Plugins/loon/StartUpAds.lpx",
       "bytes": 82004,
       "sha256": "b00c8359aad98d17d493b6ba07a7aee5506202e8648c6a3408e5a11f0e18ff1c"
     },
@@ -2593,7 +2593,7 @@
       ],
       "url": "https://loon.103516.xyz/Plugin/StreamingMedia.lpx",
       "filename": "StreamingMedia.lpx",
-      "local_path": "Loon/Plugin/StreamingMedia.lpx",
+      "local_path": "Plugins/loon/StreamingMedia.lpx",
       "bytes": 8354,
       "sha256": "cc610ff25bcfc7a4fd3453d30dc03cbed2643a11e3cf080479960d694808f176"
     },
@@ -2614,7 +2614,7 @@
       ],
       "url": "https://loon.103516.xyz/Plugin/Sub-Store.lpx",
       "filename": "Sub-Store.lpx",
-      "local_path": "Loon/Plugin/Sub-Store.lpx",
+      "local_path": "Plugins/loon/Sub-Store.lpx",
       "bytes": 2145,
       "sha256": "648093adca187d758fb07bef0eb5103a9eacf6be614751678119c907b783015f"
     },
@@ -2645,7 +2645,7 @@
       ],
       "url": "https://loon.103516.xyz/Plugin/TaoBao.lpx",
       "filename": "TaoBao.lpx",
-      "local_path": "Loon/Plugin/TaoBao.lpx",
+      "local_path": "Plugins/loon/TaoBao.lpx",
       "bytes": 3770,
       "sha256": "057e304d875f891cd3d02a95509ce8d723f16c392e6297350d01946e8953796b"
     },
@@ -2666,7 +2666,7 @@
       ],
       "url": "https://loon.103516.xyz/Plugin/TaobaoTravel.lpx",
       "filename": "TaobaoTravel.lpx",
-      "local_path": "Loon/Plugin/TaobaoTravel.lpx",
+      "local_path": "Plugins/loon/TaobaoTravel.lpx",
       "bytes": 1358,
       "sha256": "8946a68adb56968cdd7f1b951a1284272870f06e400c09d23e5de10d2d1b9710"
     },
@@ -2687,7 +2687,7 @@
       ],
       "url": "https://loon.103516.xyz/Plugin/TaoPiaoPiao.lpx",
       "filename": "TaoPiaoPiao.lpx",
-      "local_path": "Loon/Plugin/TaoPiaoPiao.lpx",
+      "local_path": "Plugins/loon/TaoPiaoPiao.lpx",
       "bytes": 2026,
       "sha256": "e5b7da4ead4e6141ca80d78bb1f43a79f94088e428cd765a516862c8faca70a4"
     },
@@ -2708,7 +2708,7 @@
       ],
       "url": "https://loon.103516.xyz/Plugin/Telegram.lpx",
       "filename": "Telegram.lpx",
-      "local_path": "Loon/Plugin/Telegram.lpx",
+      "local_path": "Plugins/loon/Telegram.lpx",
       "bytes": 2548,
       "sha256": "1601bbc702568b6ded034a626462630fd50a9fd9e94695243901735301803143"
     },
@@ -2729,7 +2729,7 @@
       ],
       "url": "https://loon.103516.xyz/Plugin/TencentDocs.lpx",
       "filename": "TencentDocs.lpx",
-      "local_path": "Loon/Plugin/TencentDocs.lpx",
+      "local_path": "Plugins/loon/TencentDocs.lpx",
       "bytes": 837,
       "sha256": "4815a7eacfd87e4e473237fc9a7a1e12830829f489f339cfad44c49f643ac691"
     },
@@ -2755,7 +2755,7 @@
       ],
       "url": "https://loon.103516.xyz/Plugin/TencentVideo.lpx",
       "filename": "TencentVideo.lpx",
-      "local_path": "Loon/Plugin/TencentVideo.lpx",
+      "local_path": "Plugins/loon/TencentVideo.lpx",
       "bytes": 3455,
       "sha256": "a9e3704291ad30d0b4841d4f48782c1bad05512f65f0170554c954f091b2e931"
     },
@@ -2781,7 +2781,7 @@
       ],
       "url": "https://loon.103516.xyz/Plugin/TestFlight.lpx",
       "filename": "TestFlight.lpx",
-      "local_path": "Loon/Plugin/TestFlight.lpx",
+      "local_path": "Plugins/loon/TestFlight.lpx",
       "bytes": 1330,
       "sha256": "b3c5826c1af70e97a6b54e8fb7dcfa1e5041f826f96346dc6c5d378a9336920a"
     },
@@ -2813,7 +2813,7 @@
       ],
       "url": "https://loon.103516.xyz/Plugin/TestFlightMonitor.lpx",
       "filename": "TestFlightMonitor.lpx",
-      "local_path": "Loon/Plugin/TestFlightMonitor.lpx",
+      "local_path": "Plugins/loon/TestFlightMonitor.lpx",
       "bytes": 2173,
       "sha256": "84bef4794a79715b319f6522b59c4c8a7ea1f8a3b3ad34136bdca81b841605f7"
     },
@@ -2840,7 +2840,7 @@
       ],
       "url": "https://loon.103516.xyz/Plugin/ThunderCloudDisk.lpx",
       "filename": "ThunderCloudDisk.lpx",
-      "local_path": "Loon/Plugin/ThunderCloudDisk.lpx",
+      "local_path": "Plugins/loon/ThunderCloudDisk.lpx",
       "bytes": 1760,
       "sha256": "24007d041d61d3f3abf253079dc94384367fe4d9e22a6b9bd4703e8e246fc92c"
     },
@@ -2861,7 +2861,7 @@
       ],
       "url": "https://loon.103516.xyz/Plugin/UAPI_HotBoard.lpx",
       "filename": "UAPI_HotBoard.lpx",
-      "local_path": "Loon/Plugin/UAPI_HotBoard.lpx",
+      "local_path": "Plugins/loon/UAPI_HotBoard.lpx",
       "bytes": 2257,
       "sha256": "4da13d5c4464c62361d57d2c17bd315d8f04b210716a521b2e502307c34a489c"
     },
@@ -2882,7 +2882,7 @@
       ],
       "url": "https://loon.103516.xyz/Plugin/Umetrip.lpx",
       "filename": "Umetrip.lpx",
-      "local_path": "Loon/Plugin/Umetrip.lpx",
+      "local_path": "Plugins/loon/Umetrip.lpx",
       "bytes": 1712,
       "sha256": "ea5758c275bf0662cc2892a346755cd9237b039576f06854a39c31489c0d532f"
     },
@@ -2908,7 +2908,7 @@
       ],
       "url": "https://loon.103516.xyz/Plugin/V2EX.lpx",
       "filename": "V2EX.lpx",
-      "local_path": "Loon/Plugin/V2EX.lpx",
+      "local_path": "Plugins/loon/V2EX.lpx",
       "bytes": 2212,
       "sha256": "c01fef8144c6d824ed1c08d60c03a903ec08b4f1c1850b1e2dad90dca8232358"
     },
@@ -2935,7 +2935,7 @@
       ],
       "url": "https://loon.103516.xyz/Plugin/Vistopia.lpx",
       "filename": "Vistopia.lpx",
-      "local_path": "Loon/Plugin/Vistopia.lpx",
+      "local_path": "Plugins/loon/Vistopia.lpx",
       "bytes": 3893,
       "sha256": "3c81963c240de415434c46c91f53f08f0afe0de1f4d2d6e1294a97a69363fed7"
     },
@@ -2961,7 +2961,7 @@
       ],
       "url": "https://loon.103516.xyz/Plugin/VVebo.lpx",
       "filename": "VVebo.lpx",
-      "local_path": "Loon/Plugin/VVebo.lpx",
+      "local_path": "Plugins/loon/VVebo.lpx",
       "bytes": 1806,
       "sha256": "4e452a66163ba4e7c2597f3e3fd5243232d8cfe78bd04b018dc8d6689575c560"
     },
@@ -2987,7 +2987,7 @@
       ],
       "url": "https://loon.103516.xyz/Plugin/WebPage.lpx",
       "filename": "WebPage.lpx",
-      "local_path": "Loon/Plugin/WebPage.lpx",
+      "local_path": "Plugins/loon/WebPage.lpx",
       "bytes": 8214,
       "sha256": "4692c2831dee2614f6940b8481164bb587f8ef5d6a8f641d7f521b2b1b0f5a91"
     },
@@ -3028,7 +3028,7 @@
       ],
       "url": "https://loon.103516.xyz/Plugin/WeChat.lpx",
       "filename": "WeChat.lpx",
-      "local_path": "Loon/Plugin/WeChat.lpx",
+      "local_path": "Plugins/loon/WeChat.lpx",
       "bytes": 39100,
       "sha256": "f8fcd1cdf81e47695af02b556347a3ad0ae890d0ea92291bbdc403829a759f33"
     },
@@ -3064,7 +3064,7 @@
       ],
       "url": "https://loon.103516.xyz/Plugin/WeiBo.lpx",
       "filename": "WeiBo.lpx",
-      "local_path": "Loon/Plugin/WeiBo.lpx",
+      "local_path": "Plugins/loon/WeiBo.lpx",
       "bytes": 11964,
       "sha256": "62f9591d43c9e2ed0a62f9f77d5acd9fb6c7d98dd1238006f162baf9ae41f47f"
     },
@@ -3085,7 +3085,7 @@
       ],
       "url": "https://loon.103516.xyz/Plugin/WeiBo_ddgksf2013.lpx",
       "filename": "WeiBo_ddgksf2013.lpx",
-      "local_path": "Loon/Plugin/WeiBo_ddgksf2013.lpx",
+      "local_path": "Plugins/loon/WeiBo_ddgksf2013.lpx",
       "bytes": 2661,
       "sha256": "6ace6290f1f75c6db3a40807860b2cb08de560dac4d7463285b58919f61c18dd"
     },
@@ -3116,7 +3116,7 @@
       ],
       "url": "https://loon.103516.xyz/Plugin/WeiBo_Intl.lpx",
       "filename": "WeiBo_Intl.lpx",
-      "local_path": "Loon/Plugin/WeiBo_Intl.lpx",
+      "local_path": "Plugins/loon/WeiBo_Intl.lpx",
       "bytes": 3752,
       "sha256": "25a7e07040c740619b6958d0b569b27fbb2a29f54ce69dea7746aac1b0298c46"
     },
@@ -3137,7 +3137,7 @@
       ],
       "url": "https://loon.103516.xyz/Plugin/WeiDian.lpx",
       "filename": "WeiDian.lpx",
-      "local_path": "Loon/Plugin/WeiDian.lpx",
+      "local_path": "Plugins/loon/WeiDian.lpx",
       "bytes": 2586,
       "sha256": "4784ad918165aa037b9224b02358bdccac61d4602b3ad4f37d52eed1a071287d"
     },
@@ -3163,7 +3163,7 @@
       ],
       "url": "https://loon.103516.xyz/Plugin/X_Web.lpx",
       "filename": "X_Web.lpx",
-      "local_path": "Loon/Plugin/X_Web.lpx",
+      "local_path": "Plugins/loon/X_Web.lpx",
       "bytes": 2342,
       "sha256": "187a24a0deb23f40c8df6f65398ff1f489a1db1d88de58a790ca4fd60908cfed"
     },
@@ -3189,7 +3189,7 @@
       ],
       "url": "https://loon.103516.xyz/Plugin/XiaoCan.lpx",
       "filename": "XiaoCan.lpx",
-      "local_path": "Loon/Plugin/XiaoCan.lpx",
+      "local_path": "Plugins/loon/XiaoCan.lpx",
       "bytes": 1528,
       "sha256": "4fc45b3bc161c00a5a99a940aa9b28e1d32262b971c6d6f769b1ad013592787f"
     },
@@ -3210,7 +3210,7 @@
       ],
       "url": "https://loon.103516.xyz/Plugin/XiaoHeiHe.lpx",
       "filename": "XiaoHeiHe.lpx",
-      "local_path": "Loon/Plugin/XiaoHeiHe.lpx",
+      "local_path": "Plugins/loon/XiaoHeiHe.lpx",
       "bytes": 1014,
       "sha256": "50805ff14508526ea41ae60733be1f6ba97a65a137cbf3d2416de9468f9355d2"
     },
@@ -3231,7 +3231,7 @@
       ],
       "url": "https://loon.103516.xyz/Plugin/XiaoxiangSupermarket.lpx",
       "filename": "XiaoxiangSupermarket.lpx",
-      "local_path": "Loon/Plugin/XiaoxiangSupermarket.lpx",
+      "local_path": "Plugins/loon/XiaoxiangSupermarket.lpx",
       "bytes": 1781,
       "sha256": "138e2f7bfd17ab5c8b8c1472a23ec65d0ec94cc46e2f410da3cf661888914efa"
     },
@@ -3252,7 +3252,7 @@
       ],
       "url": "https://loon.103516.xyz/Plugin/XPTV.lpx",
       "filename": "XPTV.lpx",
-      "local_path": "Loon/Plugin/XPTV.lpx",
+      "local_path": "Plugins/loon/XPTV.lpx",
       "bytes": 4280,
       "sha256": "bb15493bf4fbc79b02ccb5380fa129b366ad4dd5748ec551251895216ae6efd5"
     },
@@ -3278,7 +3278,7 @@
       ],
       "url": "https://loon.103516.xyz/Plugin/XueQiu.lpx",
       "filename": "XueQiu.lpx",
-      "local_path": "Loon/Plugin/XueQiu.lpx",
+      "local_path": "Plugins/loon/XueQiu.lpx",
       "bytes": 4304,
       "sha256": "7942625ef551fd2525b9d069f3e24ee10c16af5c775c851766f449b111296761"
     },
@@ -3304,7 +3304,7 @@
       ],
       "url": "https://loon.103516.xyz/Plugin/YoukuVideo.lpx",
       "filename": "YoukuVideo.lpx",
-      "local_path": "Loon/Plugin/YoukuVideo.lpx",
+      "local_path": "Plugins/loon/YoukuVideo.lpx",
       "bytes": 3800,
       "sha256": "6b20462b8ecc61577aeaceecc041d7cbf22c573b25a98026e4367063d2d9169f"
     },
@@ -3331,7 +3331,7 @@
       ],
       "url": "https://loon.103516.xyz/Plugin/YouTube.lpx",
       "filename": "YouTube.lpx",
-      "local_path": "Loon/Plugin/YouTube.lpx",
+      "local_path": "Plugins/loon/YouTube.lpx",
       "bytes": 3006,
       "sha256": "36bb1600b5da98cb90a518cca4dbea43b39ef60e6de07d0105d1fc1df22a0319"
     },
@@ -3353,7 +3353,7 @@
       ],
       "url": "https://loon.103516.xyz/Plugin/YouTube_CN.lpx",
       "filename": "YouTube_CN.lpx",
-      "local_path": "Loon/Plugin/YouTube_CN.lpx",
+      "local_path": "Plugins/loon/YouTube_CN.lpx",
       "bytes": 11279,
       "sha256": "a6e5cd98f1714dadb06e68d6dd4be91bd925227db046ed78d0b1cf4f7718a731"
     },
@@ -3384,7 +3384,7 @@
       ],
       "url": "https://loon.103516.xyz/Plugin/ZhiHu.lpx",
       "filename": "ZhiHu.lpx",
-      "local_path": "Loon/Plugin/ZhiHu.lpx",
+      "local_path": "Plugins/loon/ZhiHu.lpx",
       "bytes": 13157,
       "sha256": "813f8bf518c2986a6031de0229728ac8af784987672020524481642c2134a757"
     },
@@ -3405,7 +3405,7 @@
       ],
       "url": "https://loon.103516.xyz/Plugin/ZhuanZhuan.lpx",
       "filename": "ZhuanZhuan.lpx",
-      "local_path": "Loon/Plugin/ZhuanZhuan.lpx",
+      "local_path": "Plugins/loon/ZhuanZhuan.lpx",
       "bytes": 4756,
       "sha256": "f149bdb04490d897d5519290b120a5d0b752c58be516875f2be1d51eeba61097"
     }

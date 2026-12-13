@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
 """
-同步 loonlab.103516.xyz 的 Loon 插件到本仓库 Loon/Plugin/。
+同步 loonlab.103516.xyz 的 Loon 插件到本仓库 Plugins/loon/。
 
 适配自 harmonizr/loon-plugins 的 sync.py，目录结构改为 pangmf/Rules 的
-Loon/Plugin + Loon/Script。相对上游的修正：每轮都下载上游插件并比对
+Loon/Plugin + Plugins/scripts。相对上游的修正：每轮都下载上游插件并比对
 sha256，只在上游确有变化时才写入（上游版只下载本地不存在的文件，
 上游更新拉不下来）；本地已改写脚本引用的文件在上游未变时不会被覆盖。
 首次运行基线：旧 manifest 里的 sha256 是 harmonizr 改写后版本的校验值，
@@ -12,9 +12,9 @@ sha256，只在上游确有变化时才写入（上游版只下载本地不存�
 （说明上游确实发布了新版）或使用 --force。
 
 用法（仓库根目录或任意目录均可）:
-    python3 Loon/sync.py            # 同步（默认）
-    python3 Loon/sync.py --force    # 全量写入上游版本（之后需跑 localize + rewrite）
-    python3 Loon/sync.py --check    # 只检查上游是否有更新，不写入
+    python3 Plugins/sync/sync.py            # 同步（默认）
+    python3 Plugins/sync/sync.py --force    # 全量写入上游版本（之后需跑 localize + rewrite）
+    python3 Plugins/sync/sync.py --check    # 只检查上游是否有更新，不写入
 
 要点:
     源站 loon.103516.xyz 对普通浏览器/curl 会把请求 302 跳到 Telegram，
@@ -31,7 +31,7 @@ import time
 import urllib.request
 
 HERE = os.path.dirname(os.path.abspath(__file__))          # .../Loon
-PLUGIN_DIR = os.path.join(HERE, "Plugin")
+PLUGIN_DIR = os.path.join(os.path.dirname(HERE), "loon")
 INDEX_URLS = {
     "plugins.all.json": "https://loonlab.103516.xyz/Plugin/plugins.all.json",
     "plugins.json": "https://loonlab.103516.xyz/Plugin/plugins.json",
@@ -107,7 +107,7 @@ def main():
         fn = p.get("filename") or os.path.basename(p["url"])
         dest = os.path.join(PLUGIN_DIR, fn)
         entry = dict(p)
-        entry["local_path"] = "Loon/Plugin/" + fn
+        entry["local_path"] = "Plugins/loon/" + fn
         try:
             body = http_get(p.get("url") or PLUGIN_URL.format(fn))
             digest = sha256(body)
@@ -167,7 +167,7 @@ def main():
     print("完成：新增 %s，更新 %s，未变 %d，登记基线 %d，失败 %d"
           % (added or "无", updated or "无", len(same), len(baseline), len(failed)))
     if added or updated:
-        print("插件有变化，接着运行: python3 Loon/localize.py && python3 Loon/rewrite.py")
+        print("插件有变化，接着运行: python3 Plugins/sync/localize.py && python3 Plugins/sync/rewrite.py")
     if failed:
         print("失败列表:", failed)
         sys.exit(1)

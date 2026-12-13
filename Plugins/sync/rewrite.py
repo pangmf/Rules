@@ -1,13 +1,13 @@
 #!/usr/bin/env python3
-"""把 Loon/Plugin/*.lpx 里所有第三方脚本 URL 重写为本仓库的 raw 地址。
+"""把 Plugins/loon/*.lpx 里所有第三方脚本 URL 重写为本仓库的 raw 地址。
 
 适配自 harmonizr/loon-plugins 的 rewrite.py，目标地址改为
-https://raw.githubusercontent.com/pangmf/Rules/master/Loon/Script/...
+https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/scripts/...
 
 幂等：已改过的插件再跑一次不会产生任何变化（不会自我嵌套）。
 
-用法: python3 Loon/rewrite.py --dry      # 只看会改什么
-      python3 Loon/rewrite.py            # 实际改写
+用法: python3 Plugins/sync/rewrite.py --dry      # 只看会改什么
+      python3 Plugins/sync/rewrite.py            # 实际改写
 """
 import json
 import os
@@ -15,7 +15,7 @@ import re
 import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))          # .../Loon
-PLUGIN_DIR = os.path.join(HERE, "Plugin")
+PLUGIN_DIR = os.path.join(os.path.dirname(HERE), "loon")
 RAW = "https://raw.githubusercontent.com/pangmf/Rules/master/"
 
 mapping_path = os.path.join(HERE, "scripts-mapping.json")

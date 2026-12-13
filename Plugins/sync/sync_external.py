@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""同步 Loon.conf 引用的外部插件（非 loonlab 上游）到本仓库 Loon/Plugin/。
+"""同步 Loon.conf 引用的外部插件（非 loonlab 上游）到本仓库 Plugins/loon/。
 
 清单在同目录 external-plugins.json，与 loonlab 的 manifest.json 分开维护，
 互不干扰。本脚本只同步插件本体：下载后校验是有效插件（#!name 元信息），
@@ -15,11 +15,11 @@ scripts-mapping.json 把插件内脚本/依赖地址改写为本仓库 raw 地�
 - releases/latest 类地址记录实际解析到的版本地址，版本变化时提示。
 
 用法:
-    python3 Loon/sync_external.py           # 检查并写入有变化的插件
-    python3 Loon/sync_external.py --check   # 只检查，不写入
+    python3 Plugins/sync/sync_external.py           # 检查并写入有变化的插件
+    python3 Plugins/sync/sync_external.py --check   # 只检查，不写入
 之后依次运行:
-    python3 Loon/localize.py --update       # 镜像/更新引用脚本与依赖
-    python3 Loon/rewrite.py                 # 改写插件内引用地址
+    python3 Plugins/sync/localize.py --update       # 镜像/更新引用脚本与依赖
+    python3 Plugins/sync/rewrite.py                 # 改写插件内引用地址
 """
 import hashlib
 import json
@@ -32,7 +32,7 @@ from datetime import datetime, timezone
 from urllib.parse import urlparse
 
 HERE = os.path.dirname(os.path.abspath(__file__))          # .../Loon
-ROOT = os.path.dirname(HERE)                               # 仓库根目录
+ROOT = os.path.dirname(os.path.dirname(HERE))                               # 仓库根目录
 MANIFEST_PATH = os.path.join(HERE, "external-plugins.json")
 MAPPING_PATH = os.path.join(HERE, "scripts-mapping.json")
 RAW = "https://raw.githubusercontent.com/pangmf/Rules/master/"

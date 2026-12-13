@@ -785,21 +785,21 @@ modules:
   - url: https://github.com/NSRingo/WeatherKit/releases/latest/download/iRingo.WeatherKit.lpx
     update_interval: 0
     enabled: true
-  - url: https://raw.githubusercontent.com/pangmf/Rules/master/Loon/Plugin/iTunes.lpx
+  - url: https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/loon/iTunes.lpx
     compat_arguments:
       iTunes-chxm1023: 'true'
       iTunes-ddgksf2013: 'false'
       iTunes-Guding88: 'false'
     update_interval: 0
     enabled: true
-  - url: https://raw.githubusercontent.com/pangmf/Rules/master/Loon/Plugin/RevenueCat.lpx
+  - url: https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/loon/RevenueCat.lpx
     compat_arguments:
       RevenueCat-chxm1023: 'true'
       RevenueCat-Guding88: 'false'
       RevenueCat-ddgksf2013: 'false'
     update_interval: 0
     enabled: true
-  - url: https://raw.githubusercontent.com/pangmf/Rules/master/Loon/Plugin/Spotify_CN.lpx
+  - url: https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/loon/Spotify_CN.lpx
     update_interval: 0
     enabled: true
   - url: https://raw.githubusercontent.com/pangmf/Rules/refs/heads/master/Loon/Plugin/CamScanner.lpx
@@ -820,10 +820,10 @@ modules:
   - url: https://raw.githubusercontent.com/MaYIHEI/paperclip/refs/heads/main/loon/meituan/MT.lpx
     update_interval: 0
     enabled: true
-  - url: https://raw.githubusercontent.com/pangmf/Rules/master/Loon/Plugin/ColorfulCloudsWeatherPro.lpx
+  - url: https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/loon/ColorfulCloudsWeatherPro.lpx
     update_interval: 0
     enabled: true
-  - url: https://raw.githubusercontent.com/pangmf/Rules/master/Loon/Plugin/CoolApk.lpx
+  - url: https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/loon/CoolApk.lpx
     update_interval: 0
     enabled: true
   - url: https://raw.githubusercontent.com/pangmf/Rules/refs/heads/master/Loon/Plugin/XCameraAD.lpx
@@ -832,10 +832,10 @@ modules:
   - url: https://raw.githubusercontent.com/pangmf/Rules/refs/heads/master/Loon/Plugin/WeChat.lpx
     update_interval: 0
     enabled: true
-  - url: https://raw.githubusercontent.com/pangmf/Rules/master/Loon/Plugin/BaiduNetDisk.lpx
+  - url: https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/loon/BaiduNetDisk.lpx
     update_interval: 0
     enabled: true
-  - url: https://raw.githubusercontent.com/pangmf/Rules/master/Loon/Plugin/ChinaMobile.lpx
+  - url: https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/loon/ChinaMobile.lpx
     compat_arguments:
       HomeBasicClean: 'true'
       HideTopFamily: 'false'
@@ -860,22 +860,22 @@ modules:
       HideMyLifeServices: 'true'
     update_interval: 0
     enabled: true
-  - url: https://raw.githubusercontent.com/pangmf/Rules/master/Loon/Plugin/Amap.lpx
+  - url: https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/loon/Amap.lpx
     update_interval: 0
     enabled: true
-  - url: https://raw.githubusercontent.com/pangmf/Rules/master/Loon/Plugin/YouTube.lpx
+  - url: https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/loon/YouTube.lpx
     update_interval: 0
     enabled: true
-  - url: https://raw.githubusercontent.com/pangmf/Rules/master/Loon/Plugin/ZhiHu.lpx
+  - url: https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/loon/ZhiHu.lpx
     update_interval: 0
     enabled: true
-  - url: https://raw.githubusercontent.com/pangmf/Rules/master/Loon/Plugin/RedNote.lpx
+  - url: https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/loon/RedNote.lpx
     update_interval: 0
     enabled: true
-  - url: https://raw.githubusercontent.com/pangmf/Rules/master/Loon/Plugin/MeetYou.lpx
+  - url: https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/loon/MeetYou.lpx
     update_interval: 0
     enabled: true
-  - url: https://raw.githubusercontent.com/pangmf/Rules/master/Loon/Plugin/HUPU.lpx
+  - url: https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/loon/HUPU.lpx
     update_interval: 0
     enabled: true
   - url: https://raw.githubusercontent.com/pangmf/Rules/refs/heads/master/Loon/Plugin/BaiduTieba.lpx
@@ -884,25 +884,25 @@ modules:
   - url: https://raw.githubusercontent.com/Yu9191/NeteasemusicAd/main/wyy.lpx
     update_interval: 0
     enabled: true
-  - url: https://raw.githubusercontent.com/pangmf/Rules/master/Loon/Plugin/QQMusic_remove_ads.lpx
+  - url: https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/loon/QQMusic_remove_ads.lpx
     update_interval: 0
     enabled: true
-  - url: https://raw.githubusercontent.com/pangmf/Rules/master/Loon/Plugin/PinDuoDuo.lpx
+  - url: https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/loon/PinDuoDuo.lpx
     update_interval: 0
     enabled: true
-  - url: https://raw.githubusercontent.com/pangmf/Rules/master/Loon/Plugin/JingDong.lpx
+  - url: https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/loon/JingDong.lpx
     update_interval: 0
     enabled: true
-  - url: https://raw.githubusercontent.com/pangmf/Rules/master/Loon/Plugin/TaoBao.lpx
+  - url: https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/loon/TaoBao.lpx
     update_interval: 0
     enabled: true
-  - url: https://raw.githubusercontent.com/pangmf/Rules/master/Loon/Plugin/Goofish.lpx
+  - url: https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/loon/Goofish.lpx
     update_interval: 0
     enabled: true
   - url: https://raw.githubusercontent.com/pangmf/Rules/refs/heads/master/Loon/Plugin/IQIYI.lpx
     update_interval: 0
     enabled: true
-  - url: https://raw.githubusercontent.com/pangmf/Rules/master/Loon/Plugin/YoukuVideo.lpx
+  - url: https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/loon/YoukuVideo.lpx
     update_interval: 0
     enabled: true
   - url: https://raw.githubusercontent.com/pangmf/Rules/refs/heads/master/Loon/Plugin/TxVideoAD.lpx

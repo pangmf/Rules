@@ -81,8 +81,8 @@ IP-CIDR6,2402:4e00:40:40::2:373/128,REJECT,no-resolve
 
 [Rewrite]
 # 拦截明文与 HTTPS HTTPDNS 请求
-request if ${url} ~= /^https?:\/\/(?:httpdns|httpdnsvip|httpdnsmultiapi|httpdnsmultiapivip)\.meituan\.com\//i then reject
-request if ${url} ~= /^http:\/\/103\.37\.155\.60\/fetch/i then reject
+request if ${url} ~= /^https?:\/\/(?:httpdns|httpdnsvip|httpdnsmultiapi|httpdnsmultiapivip)\.meituan\.com\//i then reject(404)
+request if ${url} ~= /^http:\/\/103\.37\.155\.60\/fetch/i then reject(404)
 
 # 剥离关键配置接口缓存协商头，避免返回 304 跳过响应体净化
 request if ${url} ~= /^https?:\/\/apimobile\.meituan\.com\/(?:aggroup\/indexTab|group\/v1\/deal\/searchpage\/)/i then request.header.del("If-None-Match") | request.header.del("If-Modified-Since")

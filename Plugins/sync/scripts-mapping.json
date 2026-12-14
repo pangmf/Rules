@@ -276,8 +276,8 @@
  },
  "https://raw.githubusercontent.com/MaYIHEI/paperclip/refs/heads/main/miniprogram/ppmt/ppmt.js": {
   "path": "Plugins/scripts/shared/raw.githubusercontent.com/MaYIHEI__paperclip/main/miniprogram/ppmt/ppmt.js",
-  "bytes": 33664,
-  "sha256": "30f9bee249642e4f6b8f034f80e437b9450e1d406718db0650cac58ab82353af"
+  "bytes": 33638,
+  "sha256": "bb595533a4bd581085a3d77bd9b16929a697b1b33c50ba05ce96a105ac1dc9a3"
  },
  "https://raw.githubusercontent.com/MaYIHEI/paperclip/refs/heads/main/miniprogram/tuhu/tuhu.js": {
   "path": "Plugins/scripts/shared/raw.githubusercontent.com/MaYIHEI__paperclip/main/miniprogram/tuhu/tuhu.js",

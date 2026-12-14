@@ -16,6 +16,7 @@
  *      不想在通知里显示 Token：CAPSHOW=0（仍会存起来，定时任务照常用）。
  * 3) 参数：MODE=all|sign|claim  POLL=0|1  WAITS=45,60,75  SETTLE=180  MAX=600
  *          STEPS=10000|off    TAG=凌晨场    LIKE=1    NOTIFY=0    CAPSHOW=0    VERBOSE=1
+ *          WALKTHRESHOLD=0（默认不积攒）；设置 2000 可按门槛积攒，跨天有效期待验证。
  *          前缀 ZEEKR_ 可有可无，大小写不敏感
  *
  * ── 为什么默认「只查一轮」────────────────────────────────────────────
@@ -44,7 +45,7 @@ var ZEEKR_DEFAULT_CONFIG = {
  * 依赖注入：RT = { platform, env, http(), notify(), log(), finish() }
  * ========================================================================== */
 
-var ZEEKR_PORT_VERSION = "2.3.3";
+var ZEEKR_PORT_VERSION = "3.5.4";
 /* 签名密钥由 build.py 从本地 checkin.mjs 抽取后注入（避免密钥出现在源码/终端里被安全屏蔽器打码） */
 var ZEEKR_SECRET = "MIGfMA0GCSqGSIb3DQEBAQUAA4GNADCBiQKBgQCz09z6e9WOcNq+nUMX8Vq1Xe2EmJxuR3XbturefioF)E(Fl";
 var ZEEKR_BASE = "https://api-gw-toc.zeekrlife.com";
@@ -60,6 +61,11 @@ var ZEEKR_API = {
   claimSevenDayLottery: "/zeekrlife-mp-mkt/toc/v1/applyV2/apply",
   claimWalk: "/zeekrlife-mp-val/v1/carEnergy/collectedAllEnergy",
   claimIntegral: "/zeekrlife-mp-val/v1/carEnergy/collectIntegralZeekrBalls",
+  festival: "/zeekrlife-mp-sic/v1/feign/signincalendar/festival",
+  taskGet: "/zeekrlife-mp-sic/v1/signinzgreen/toc/taskGet",
+  behaviorTrack: "/zeekrlife-search-api/search/open/api/new/behaviorTrack",
+  commentList: "/zeekrlife-bbs-theme/v1/comment/pub/list",
+  recommend: "/zeekrlife-bbs-theme/v1/invitation/pub/recommend",
 };
 var ZEEKR_VAL_DEBRIS = "DEBRIS";
 var ZEEKR_VAL_WALK = "CARBON_VALUE";
@@ -252,10 +258,27 @@ function zeekrResolveStepCounts(value, rng) {
     var fixed = Number(text);
     if (fixed > 0 && fixed <= 9007199254740991) return fixed;
   }
-  return pick(10000, 20000);
+  return pick(15000, 25000);
 }
 function zeekrRand(min, max) {
   return Math.floor(Math.random() * (max - min + 1)) + min;
+}
+// Opt-in time settings: strict integer/range, finite before sampling, bounded.
+function zeekrResolveSeconds(value, cap) {
+  var text = String(value == null ? "" : value).trim();
+  var range = text.match(/^(\d+)\s*-\s*(\d+)$/), min, max;
+  if (range) { min = Number(range[1]); max = Number(range[2]); }
+  else if (/^\d+$/.test(text)) { min = max = Number(text); }
+  else return 0;
+  if (min < 0 || max < min || max > 9007199254740991) return 0;
+  return zeekrRand(Math.min(min, cap), Math.min(max, cap));
+}
+function zeekrDailyRng(accountId) {
+  var day = zeekrCSTDate(Date.now());
+  return function (min, max) {
+    var hash = parseInt(zeekrSha1Hex("zeekr-steps:" + day + ":" + (accountId || "")).slice(0, 12), 16);
+    return min + (hash % (max - min + 1));
+  };
 }
 function zeekrRandomString(len) {
   var chars = "ABCDEFGHJKMNPQRSTWXYZabcdefhijkmnprstwxyz1234567890";
@@ -363,6 +386,13 @@ function zeekrTokenFromStore(raw) {
  *   MAX        领取阶段上限（秒，默认 600）
  *   APPVER     App 版本号，跳过 iTunes 查询，例如 4.9.33
  *   LIKE       1 = 不管本周是否已完成都点一次赞（排查用）
+ *   NATIVE     1 + APP_SECRET + 非零 JWT 设备 ID 才为文章/点赞启用原生头；默认仍 H5
+ *   NATIVE_REQUESTS  1 = 另启用原生阅读页行为/评论/推荐（仍需 NATIVE）
+ *   PAGE_CONTEXT    1 = 可选 festival/taskGet 预请求（网络错误软失败；认证错误立即退出）
+ *   UA / PHONE_MODEL / IOS_VERSION  可选覆盖 H5 UA / 原生机型 / 系统版本
+ *   READWAIT / DELAY  阅读停留 / 启动延迟秒数或范围，默认 0，每项最多 120 秒
+ *   DAILYSTEPS 1 = 按北京时间日期+账号固定范围步数；默认每次运行重新随机
+ *   附加请求和等待共享预算：QX 5秒（不发附加请求）、其它手机15秒、Node/青龙120秒。
  *   NOTIFY     0 = 不发通知
  *   CAPSHOW    1(默认) = 抓到 Token 时在通知里显示完整 Token（方便复制到青龙）；
  *              0 = 只显示账号/有效期（Token 仍会存进客户端持久化存储）
@@ -386,6 +416,28 @@ function zeekrDeviceIdFromStore(raw) {
   }
 }
 
+/** Select usable explicit credentials first; placeholders must not shadow storage.
+ * Return metadata only: neither credential nor device ID belongs in diagnostics.
+ */
+function zeekrSelectStoredConfig(env, storedRaw) {
+  var explicit = "";
+  var hasDevice = false;
+  for (var k in env) {
+    if (!Object.prototype.hasOwnProperty.call(env, k)) continue;
+    var name = zeekrNormKey(k);
+    if (name === "DEVICEID" && env[k] != null && String(env[k]).trim() !== "") hasDevice = true;
+    if (name !== "TOKEN") continue;
+    var cleaned = String(env[k] == null ? "" : env[k]).split(/[\r\n&]+/).map(zeekrCleanToken).filter(function (value) { return !!value; }).join("\n");
+    if (cleaned) explicit = cleaned;
+    delete env[k];
+  }
+  var selected = explicit || zeekrTokenFromStore(storedRaw);
+  if (selected) env.ZEEKR_TOKEN = selected;
+  // A captured device belongs to the captured credential, never to an explicit one.
+  if (!explicit && selected && !hasDevice) env.ZEEKR_DEVICE_ID = zeekrDeviceIdFromStore(storedRaw);
+  return explicit ? "env" : selected ? "storage" : "missing";
+}
+
 function zeekrLoadConfig(RT) {
   var raw = RT.env || {};
   var v = {};
@@ -402,7 +454,17 @@ function zeekrLoadConfig(RT) {
   };
   var cfg = {
     token: str("TOKEN", ""),
-    deviceId: str("DEVICE_ID", ""),
+    deviceId: str("DEVICEID", ""),
+    appSecret: str("APPSECRET", ""),
+    native: str("NATIVE", "0") === "1",
+    nativeRequests: str("NATIVEREQUESTS", "0") === "1",
+    pageContext: str("PAGECONTEXT", "0") === "1",
+    phoneModel: str("PHONEMODEL", "iPhone17,1"),
+    iosVersion: str("IOSVERSION", "26.0"),
+    ua: str("UA", ""),
+    readWait: str("READWAIT", ""),
+    delay: str("DELAY", ""),
+    dailySteps: str("DAILYSTEPS", "0") === "1",
     mode: str("MODE", "all").toLowerCase(),
     tag: str("TAG", ""),
     stepsRaw: str("STEPS", ""),
@@ -412,6 +474,7 @@ function zeekrLoadConfig(RT) {
     max: parseInt(str("MAX", "600"), 10) || 600,
     appver: str("APPVER", ""),
     forceLike: str("LIKE", "0") === "1",
+    walkThreshold: zeekrWalkThreshold(str("WALKTHRESHOLD", "0")),
     notify: str("NOTIFY", "1") !== "0",
     verbose: str("VERBOSE", "0") === "1",
   };
@@ -437,11 +500,19 @@ function zeekrLoadConfig(RT) {
   return cfg;
 }
 
+// Protect integer lexemes only (not JSON strings) before native JSON parsing.
+function zeekrParseJsonExact(raw) {
+  return JSON.parse(raw.replace(
+    /"(?:\\.|[^"\\])*"|-?\d+(?:\.\d+)?(?:[eE][+-]?\d+)?/g,
+    function (value) { return /^-?\d{16,}$/.test(value) ? '"' + value + '"' : value; }
+  ));
+}
+
 function zeekrParseToken(token) {
   var part = String(token).replace(/^Bearer\s+/i, "").split(".")[1] || "";
   var payload = {};
   try {
-    payload = JSON.parse(zeekrB64Decode(part));
+    payload = zeekrParseJsonExact(zeekrB64Decode(part));
   } catch (e) {
     payload = {};
   }
@@ -451,7 +522,7 @@ function zeekrParseToken(token) {
       : JSON.stringify(payload.sub || {});
   var sub = {};
   try {
-    sub = JSON.parse(subRaw);
+    sub = zeekrParseJsonExact(subRaw);
   } catch (e2) {
     sub = {};
   }
@@ -468,12 +539,13 @@ function zeekrParseToken(token) {
     "";
   var exp = (payload.exp || 0) * 1000;
   var daysLeft = exp ? Math.floor((exp - Date.now()) / 86400000) : 999;
-  return { accountId: accountId, deviceId: deviceId, exp: exp, daysLeft: daysLeft };
+  var sourcePlatform = (sub.accountLoginInfoDTO && sub.accountLoginInfoDTO.platform) || "";
+  return { accountId: accountId, deviceId: String(deviceId), sourcePlatform: sourcePlatform, exp: exp, daysLeft: daysLeft };
 }
 
 /* ---------------- 请求层 ---------------- */
 
-function zeekrHeaders(token, appVersion, deviceId) {
+function zeekrHeaders(token, appVersion, deviceId, sourcePlatform) {
   var timestamp = Date.now();
   var nonce = zeekrRandomString(15);
   return {
@@ -491,7 +563,7 @@ function zeekrHeaders(token, appVersion, deviceId) {
     Version: "2",
     app_type: "h5",
     app_code: "toc_h5_green_zeekrapp",
-    platform: "",
+    platform: sourcePlatform === "WEB_PC" ? "WEB_PC" : "",
     platform_h5: "IOS",
     risk_platform: "h5",
     riskTimeStamp: String(timestamp),
@@ -510,13 +582,96 @@ function zeekrHeaders(token, appVersion, deviceId) {
   };
 }
 
-async function zeekrRequest(ctx, path, method, body) {
+// Keep the legacy four-argument H5 helper for Issue #6 consumers; endpoint
+// selection belongs here, not in JWT parsing or runtime-specific wrappers.
+function zeekrPathIn(list, path) {
+  return list.indexOf(String(path).split("?")[0]) >= 0;
+}
+function zeekrH5Headers(ctx, path, method) {
+  var h = zeekrHeaders(ctx.token, ctx.appVersion, ctx.deviceId, ctx.sourcePlatform);
+  if (ctx.ua) h["User-Agent"] = ctx.ua;
+  if (method === "GET") delete h["Content-Type"];
+  if (!zeekrPathIn([ZEEKR_API.walkData, ZEEKR_API.uncollected], path)) delete h.x_gray_code;
+  if (!zeekrPathIn([ZEEKR_API.claimDebris], path)) delete h.riskVersion;
+  return h;
+}
+function zeekrNativeHeaders(ctx, method) {
+  var timestamp = String(Date.now()), nonce = "";
+  for (var i = 0; i < 8; i++) nonce += String(zeekrRand(0, 9));
+  var h = {
+    "User-Agent": "ZeekrLife/" + ctx.appVersion + " (iPhone; iOS " + ctx.iosVersion + "; Scale/3.00)" + ctx.nativeDeviceId,
+    x_ca_sign: zeekrSha1Hex([ctx.appSecret, nonce, timestamp].sort().join("")),
+    app_code: "toc_ios_zeekrapp", app_version: ctx.appVersion,
+    device_id: ctx.nativeDeviceId, phone_version: ctx.iosVersion,
+    x_ca_nonce: nonce, x_ca_key: "APP-SIGN-SECRET-KEY", Version: "2",
+    x_ca_timestamp: timestamp, "request-original": "zeekr-app",
+    WorkspaceId: "prod", riskVersion: "1", Authorization: ctx.token,
+    "Accept-Language": "zh-Hans-CN;q=1", app_type: "IOS",
+    phone_model: ctx.phoneModel, x_ca_secret: ctx.appSecret, Accept: "*/*",
+  };
+  if (method !== "GET") h["Content-Type"] = "application/json";
+  return h;
+}
+function zeekrBuildHeaders(ctx, path, method) {
+  if (ctx.nativeEnabled && zeekrPathIn([
+    ZEEKR_API.articleDetail, ZEEKR_API.fabulous, ZEEKR_API.squareList,
+    ZEEKR_API.behaviorTrack, ZEEKR_API.commentList, ZEEKR_API.recommend,
+  ], path)) return zeekrNativeHeaders(ctx, method);
+  return zeekrH5Headers(ctx, path, method);
+}
+
+// Optional page context/telemetry must never block the actual business action.
+// Authentication exceptions deliberately escape to the main abort boundary.
+async function zeekrOptionalRequest(ctx, path, method, body) {
+  if (ctx.authDead) throw zeekrAuthError(ctx);
+  // The existing QX adapter has no cancellation/deadline support. Exclude added
+  // context HTTP there rather than promise a timeout it cannot actually enforce.
+  if (ctx.RT.platform === "Quantumult X") return null;
+  if (ctx.optionalRemainingMs <= 0) return null;
+  var startedAt = Date.now();
+  try {
+    return await zeekrRequest(ctx, path, method, body, Math.min(5000, ctx.optionalRemainingMs));
+  } catch (err) {
+    if (err && err.zeekrAuth) throw err;
+    ctx.vlog("可选页面请求失败，跳过");
+    return null;
+  } finally {
+    ctx.optionalRemainingMs = Math.max(0, ctx.optionalRemainingMs - Math.max(0, Date.now() - startedAt));
+  }
+}
+async function zeekrOptionalPause(ctx, value) {
+  if (ctx.authDead) throw zeekrAuthError(ctx);
+  var ms = Math.min(zeekrResolveSeconds(value, 120) * 1000, ctx.optionalRemainingMs);
+  if (ms > 0) {
+    ctx.optionalRemainingMs -= ms;
+    await zeekrSleep(ms);
+  }
+}
+
+// Authentication rejection is not necessarily expiration. Do not classify a
+// temporary login-service outage merely because its message contains 登录.
+function zeekrIsAuthDead(status, data) {
+  if (Number(status) === 401 || Number(status) === 403) return true;
+  if (!data || data.code === "000000") return false;
+  if (String(data.code) === "000009") return true;
+  return /认证失败|未授权|授权失败|登录(?:已)?(?:失效|过期)|未登录|请重新登录|请先登录|token\s*(?:失效|过期|无效|invalid|expired)/i.test(String(data.msg || data.message || ""));
+}
+
+function zeekrAuthError(ctx) {
+  ctx.authDead = true;
+  var err = new Error("认证失败，已停止本次后续请求；请检查或重新抓取 Token（不一定是过期）");
+  err.zeekrAuth = true;
+  return err;
+}
+
+async function zeekrRequest(ctx, path, method, body, timeoutMs) {
+  if (ctx.authDead) throw zeekrAuthError(ctx);
   var res = await ctx.RT.http({
     method: method,
     url: ZEEKR_BASE + path,
-    headers: zeekrHeaders(ctx.token, ctx.appVersion, ctx.deviceId),
+    headers: zeekrBuildHeaders(ctx, path, method),
     body: method === "GET" ? null : JSON.stringify(body === undefined ? {} : body),
-    timeoutMs: 20000,
+    timeoutMs: timeoutMs || 20000,
   });
   var text = res && res.body !== undefined && res.body !== null ? res.body : "";
   if (typeof text !== "string") {
@@ -526,11 +681,22 @@ async function zeekrRequest(ctx, path, method, body) {
       text = String(text);
     }
   }
+  var data;
   try {
-    return JSON.parse(text);
+    data = zeekrParseJsonExact(text);
   } catch (e2) {
-    return { code: "PARSE_ERROR", msg: String(text).slice(0, 200) };
+    data = { code: "PARSE_ERROR", msg: "响应不是有效 JSON" };
   }
+  if (zeekrIsAuthDead(res && res.status, data)) throw zeekrAuthError(ctx);
+  if (path === ZEEKR_API.claimDebris && res && Number(res.status) >= 500) return { code: "HTTP_ERROR", msg: "领取服务响应异常" };
+  // batchApply may report a successful outer envelope while an individual
+  // command is rejected for authentication. Inspect before retry or any sleep.
+  if (path === ZEEKR_API.claimDebris && data && Object.prototype.toString.call(data.data) === "[object Array]") {
+    for (var authIndex = 0; authIndex < data.data.length; authIndex++) {
+      if (zeekrIsAuthDead(200, data.data[authIndex])) throw zeekrAuthError(ctx);
+    }
+  }
+  return data;
 }
 
 function zeekrGet(ctx, path) {
@@ -550,6 +716,7 @@ function zeekrEncodeStepSecret(stepCounts, layers) {
 /* ---------------- 各业务动作 ---------------- */
 
 async function zeekrSignIn(ctx) {
+  if (ctx.pageContext) await zeekrOptionalRequest(ctx, ZEEKR_API.festival, "POST", {});
   var data = await zeekrPost(ctx, ZEEKR_API.signIn, {});
   if (data.code === "000000") {
     var info = (data.data && data.data.signInZgreenInfo) || [];
@@ -597,6 +764,7 @@ async function zeekrSyncWalk(ctx, steps, sourceType) {
 }
 
 async function zeekrGetTasks(ctx) {
+  if (ctx.pageContext) await zeekrOptionalRequest(ctx, ZEEKR_API.taskGet, "GET");
   var data = await zeekrPost(ctx, ZEEKR_API.taskMsg, {
     activityRecord: "medal_compose_task_manage",
     optional: { fetchTaskTakeAndReachTimesInfo: true },
@@ -613,21 +781,31 @@ async function zeekrReadArticle(ctx, tasks) {
   for (var i = 0; i < tasks.length; i++)
     if (tasks[i].name === ZEEKR_TASK_ARTICLE) task = tasks[i];
   if (!task) return null;
+  if (zeekrTaskDone(task)) {
+    ctx.out("📖 阅读文章: 今日已完成，跳过");
+    return null;
+  }
   var url = (task.doc && task.doc.path) || "";
   var m = url.match(/acticleId=([^&]+)/);
   if (!m) {
     ctx.out("❌ 阅读文章: 任务里没拿到文章 ID");
     return null;
   }
-  var data = await zeekrGet(
-    ctx,
-    ZEEKR_API.articleDetail + "?id=" + m[1]
-  );
+  if (ctx.nativeRequests) await zeekrOptionalRequest(ctx, ZEEKR_API.behaviorTrack, "POST", {
+    mobileType: "iOS", deviceId: ctx.nativeDeviceId, accountId: ctx.accountId,
+    appVersion: ctx.appVersion, type: 1, businessId: m[1],
+  });
+  var data = await zeekrGet(ctx, ZEEKR_API.articleDetail + "?id=" + m[1]);
   if (data.code === "000000") {
     ctx.out(
       "📖 阅读文章成功: " + ((data.data && data.data.title) || m[1])
     );
-    return true;
+    if (ctx.nativeRequests) {
+      await zeekrOptionalRequest(ctx, ZEEKR_API.commentList + "?moduleId=" + m[1] + "&moduleType=1&pageNo=1&pageSize=15", "GET");
+      await zeekrOptionalRequest(ctx, ZEEKR_API.recommend, "POST", { id: m[1] });
+    }
+    await zeekrOptionalPause(ctx, ctx.readWait);
+    return data.data || { id: m[1] };
   }
   ctx.out("❌ 阅读文章失败: " + (data.msg || JSON.stringify(data)));
   return null;
@@ -658,6 +836,10 @@ async function zeekrLikeSquarePost(ctx) {
     ctx.out("⚠️ 广场列表里没有可点赞的帖子（前三页都点过了）");
     return null;
   }
+  return zeekrLikePost(ctx, target);
+}
+
+async function zeekrLikePost(ctx, target) {
   var data = await zeekrPost(ctx, ZEEKR_API.fabulous, {
     moduleId: String(target.id),
     accountId: ctx.accountId,
@@ -692,14 +874,15 @@ async function zeekrDoTasks(ctx, forceLike) {
     ctx.out("⚠️ 未取到任务列表（跳过做任务）");
     return { tasks: tasks };
   }
-  await zeekrReadArticle(ctx, tasks);
+  var article = await zeekrReadArticle(ctx, tasks);
   var weekly = null;
   for (var i = 0; i < tasks.length; i++)
     if (tasks[i].name === ZEEKR_TASK_PRAISE) weekly = tasks[i];
   if (!forceLike && zeekrTaskDone(weekly)) {
     ctx.out("👍 每周点赞帖子: 本周已完成，跳过");
   } else {
-    await zeekrLikeSquarePost(ctx);
+    if (article && article.isFabulous === 0 && article.id && article.accountId) await zeekrLikePost(ctx, article);
+    else await zeekrLikeSquarePost(ctx);
   }
   return { tasks: tasks };
 }
@@ -710,7 +893,7 @@ async function zeekrGetUncollected(ctx) {
   });
   if (data.code !== "000000") {
     ctx.out("❌ 查询可领取奖品失败: " + (data.msg || JSON.stringify(data)));
-    return { debrisList: [], walkList: [], integralList: [], lotteryList: [] };
+    throw new Error("查询可领取奖品失败，无法确认是否还有奖励");
   }
   var items = (data.data && data.data.uncollectedVal) || [];
   var debrisList = [],
@@ -797,42 +980,61 @@ async function zeekrClaimDebris(ctx, debrisList) {
 
   var claimed = [];
   var pending = [];
-  var data = await zeekrPost(ctx, ZEEKR_API.claimDebris, {
-    applyCmdList: debrisList.map(toCmd),
-  });
-  if (data.code === "000000" && Object.prototype.toString.call(data.data) === "[object Array]") {
-    for (var i = 0; i < data.data.length; i++) {
-      var r = data.data[i];
-      var item = debrisList[i] || {};
-      if (r && r.success) claimed.push(zeekrDebrisName(r));
-      else pending.push({ item: item, reason: zeekrFailReason(r, data.msg || "") });
-    }
-    if (pending.length)
-      ctx.out("⚠️ 批量领取有 " + pending.length + " 个失败，改为逐个重试");
-  } else {
-    ctx.out(
-      "⚠️ 批量领取碎片失败（" +
-        (data.msg || JSON.stringify(data)) +
-        "），改为逐个领取"
-    );
-    for (var k = 0; k < debrisList.length; k++)
-      pending.push({ item: debrisList[k], reason: (data.msg || "批量接口返回异常") + "" });
+  var markUnknown = function (item, reason) {
+    var entry = { id: item.id, label: labelOf(item), reason: reason + "，结果未确认", unconfirmed: true };
+    ctx.unconfirmedDebris = ctx.unconfirmedDebris || {};
+    ctx.unconfirmedDebris[item.id] = entry;
+    return entry;
+  };
+  var data;
+  try {
+    data = await zeekrPost(ctx, ZEEKR_API.claimDebris, { applyCmdList: debrisList.map(toCmd) });
+  } catch (err) {
+    if (err && err.zeekrAuth) throw err;
+    data = { code: "NETWORK_ERROR" };
   }
-
+  if (!data || data.code !== "000000" || Object.prototype.toString.call(data.data) !== "[object Array]" || data.data.length !== debrisList.length) {
+    ctx.out("⚠️ 批量领取响应异常，结果未确认，本次不重复提交，稍后重新查询");
+    return { claimed: [], failed: debrisList.map(function (item) {
+      return markUnknown(item, "批量领取响应异常");
+    }) };
+  }
   var failed = [];
+  for (var i = 0; i < data.data.length; i++) {
+    var r = data.data[i], item = debrisList[i], why = zeekrFailReason(r, data.msg || "");
+    if (r && r.success === true) {
+      claimed.push(zeekrDebrisName(r));
+      if (ctx.RT && typeof ctx.RT.monthlyReward === "function") {
+        try { await ctx.RT.monthlyReward({kind:"debris", id:String(item.id || "")}); }
+        catch (e) { ctx.out("⚠️ 本月碎片统计记录失败，请查看青龙存储权限"); }
+      }
+    }
+    else if (!r || r.success !== false || /处理中|请勿重复|已核销/.test(why)) failed.push(markUnknown(item, "批量单项状态不明"));
+    else pending.push({ item: item, reason: why });
+  }
+  if (pending.length) ctx.out("⚠️ 批量领取有 " + pending.length + " 个失败，改为逐个重试");
+
   for (var p = 0; p < pending.length; p++) {
     var it = pending[p].item;
-    var one = await zeekrPost(ctx, ZEEKR_API.claimDebris, {
-      applyCmdList: [toCmd(it)],
-    });
-    var arr = one.data;
+    var one;
+    try { one = await zeekrPost(ctx, ZEEKR_API.claimDebris, { applyCmdList: [toCmd(it)] }); }
+    catch (err) { if (err && err.zeekrAuth) throw err; one = { code: "NETWORK_ERROR" }; }
+    var arr = one && one.data;
     var isArr = Object.prototype.toString.call(arr) === "[object Array]";
+    if (!one || one.code !== "000000" || !isArr || arr.length !== 1 || !arr[0] || typeof arr[0].success !== "boolean" || /处理中|请勿重复|已核销/.test(zeekrFailReason(arr[0], one.msg || ""))) {
+      failed.push(markUnknown(it, "单项领取响应异常"));
+      continue;
+    }
     var anyOk = false;
     if (one.code === "000000" && isArr) {
       for (var q = 0; q < arr.length; q++) {
         if (arr[q] && arr[q].success) {
           anyOk = true;
           claimed.push(zeekrDebrisName(arr[q]));
+          if (ctx.RT && typeof ctx.RT.monthlyReward === "function") {
+            try { await ctx.RT.monthlyReward({kind:"debris", id:String(it.id || "")}); }
+            catch (e) { ctx.out("⚠️ 本月碎片统计记录失败，请查看青龙存储权限"); }
+          }
         }
       }
     }
@@ -871,6 +1073,10 @@ async function zeekrClaimSevenDayLottery(ctx, lotteryList) {
           data.data.invoice.materialSnapshot.name) ||
         "七日连签奖励";
       claimed.push(prize);
+      if (ctx.RT && typeof ctx.RT.monthlyReward === "function") {
+        try { await ctx.RT.monthlyReward({ kind: "seven", id: String(item.id || ""), prize: String(prize) }); }
+        catch (e) { ctx.out("⚠️ 本月极值统计记录失败，请查看青龙存储权限"); }
+      }
       ctx.out("🎁 七日连签奖励已领: " + prize);
     } else {
       var why = zeekrFailReason(data.data, data.msg || "七日连签领取失败");
@@ -882,13 +1088,57 @@ async function zeekrClaimSevenDayLottery(ctx, lotteryList) {
   return { claimed: claimed, failed: failed };
 }
 
+// 0/off disables reservation; malformed input fails safe to 2000g.
+function zeekrWalkThreshold(raw) {
+  var s = String(raw == null ? "" : raw).trim().toLowerCase();
+  if (/^(0|off|false|no)$/.test(s)) return 0;
+  if (!/^[1-9]\d{0,4}$/.test(s)) return 2000;
+  var n = Number(s);
+  return n <= 10000 ? n : 2000;
+}
+
+// Minimal sum >= threshold, using immutable backtracking nodes and O(threshold) memory.
+// Null means values are invalid and must be deferred rather than spent.
+function zeekrSelectWalkBalls(list, threshold) {
+  if (!threshold) return list.slice();
+  var paths = new Array(threshold), best = null, bestSum = Infinity, total = 0;
+  paths[0] = { previous: null, index: -1 };
+  for (var i = 0; i < list.length; i++) {
+    var raw = list[i] && list[i].val;
+    if (!list[i] || !list[i].id || (typeof raw !== "number" && typeof raw !== "string") || !/^\d+$/.test(String(raw))) return null;
+    var value = Number(raw);
+    if (!Number.isSafeInteger(value) || value < 0 || value > Number.MAX_SAFE_INTEGER - total) return null;
+    total += value;
+    if (!value) continue;
+    for (var s = threshold - 1; s >= 0; s--) {
+      if (!paths[s]) continue;
+      var sum = s + value;
+      if (sum >= threshold) {
+        if (sum < bestSum) { bestSum = sum; best = { previous: paths[s], index: i }; }
+      } else if (!paths[sum]) paths[sum] = { previous: paths[s], index: i };
+    }
+  }
+  if (total < threshold || !best) return [];
+  var selected = [];
+  while (best && best.index >= 0) { selected.push(list[best.index]); best = best.previous; }
+  return selected.reverse();
+}
+
+function zeekrCarbonTaskState(tasks) {
+  var matches = (tasks || []).filter(function (t) { return t && t.name === "减碳2000g"; });
+  if (matches.length !== 1) return "unknown";
+  var d = matches[0].taskTakeDTO || {}, current = d.currentComplete, max = d.maxCompleteLimit;
+  if (current === null || current === undefined || max === null || max === undefined || !/^\d+$/.test(String(current)) || !/^[1-9]\d*$/.test(String(max))) return "unknown";
+  return Number(current) >= Number(max) ? "done" : "pending";
+}
+
 async function zeekrClaimWalk(ctx, walkList) {
   if (!walkList.length) return { val: 0, failed: [] };
   var total = 0;
   var failed = [];
   for (var i = 0; i < walkList.length; i++) {
     var it = walkList[i];
-    var val = it.val || 0;
+    var val = Number(it.val) || 0;
     var data = await zeekrPost(ctx, ZEEKR_API.claimWalk, { energyIds: [it.id] });
     if (data.code === "000000") {
       total += val;
@@ -916,6 +1166,11 @@ async function zeekrClaimIntegral(ctx, integralList) {
     });
     if (data.code === "000000") {
       total += val;
+      if (ctx.RT && typeof ctx.RT.monthlyReward === "function") {
+        try { await ctx.RT.monthlyReward({ kind: "integral", id: String(it.id || ""), value: val,
+          source: [it.sourceId, it.sceneRemark, it.sceneCode, it.eventCode].filter(Boolean).join(" ") }); }
+        catch (e) { ctx.out("⚠️ 本月极值统计记录失败，请查看青龙存储权限"); }
+      }
       ctx.out("🏆 极值已领: +" + val);
     } else {
       var why = (data.msg || JSON.stringify(data)) + "";
@@ -952,7 +1207,9 @@ async function zeekrClaimAll(ctx, cfg) {
   var startedAt = Date.now();
   var claimed = {};
   var attempts = {}; /* id → 已尝试次数：失败项下一轮再试，不再"领之前就记成已领" */
-  var failedMap = {}; /* id → { id, label, reason }：领失败且还没领到的项 */
+  var failedMap = {}; /* id → { id, label, reason } */
+  ctx.unconfirmedDebris = ctx.unconfirmedDebris || {};
+  for (var unknownId in ctx.unconfirmedDebris) if (Object.prototype.hasOwnProperty.call(ctx.unconfirmedDebris, unknownId)) failedMap[unknownId] = ctx.unconfirmedDebris[unknownId];
   var maxAttempts = 3;
   var debrisCount = 0,
     lotteryCount = 0,
@@ -962,6 +1219,7 @@ async function zeekrClaimAll(ctx, cfg) {
     round = 0,
     lastClaimAt = 0;
   var conclusion = "";
+  var deferredNote = "", carbonState = null, threshold = cfg.walkThreshold == null ? 0 : cfg.walkThreshold;
   var fresh = function (list) {
     var out = [];
     for (var i = 0; i < list.length; i++)
@@ -1000,21 +1258,38 @@ async function zeekrClaimAll(ctx, cfg) {
   while (true) {
     round++;
     var got = await zeekrGetUncollected(ctx);
-    var d = fresh(got.debrisList);
+    var d = fresh(got.debrisList).filter(function (item) { return !Object.prototype.hasOwnProperty.call(ctx.unconfirmedDebris, item.id); });
     var w = fresh(got.walkList);
     var g = fresh(got.integralList);
     var l = fresh(got.lotteryList);
     var elapsed = Date.now() - startedAt;
 
-    var wTry = bump(w),
+    var wSel = w;
+    if (threshold && w.length) {
+      if (carbonState === null) {
+        try { carbonState = zeekrCarbonTaskState(await zeekrGetTasks(ctx)); }
+        catch (err) { carbonState = "unknown"; }
+      }
+      var remaining = Math.max(0, threshold - (ctx.carbonClaimedThisRun || 0));
+      var selected = carbonState === "pending" && remaining > 0 ? zeekrSelectWalkBalls(w, remaining) : [];
+      var sum = 0;
+      for (var wi = 0; wi < w.length; wi++) sum += Number(w[wi].val) || 0;
+      if (selected === null) { selected = []; deferredNote = "能量球数据异常，暂不领取"; }
+      else if (carbonState === "unknown") deferredNote = "减碳任务状态未确认，能量球暂不领取";
+      else if (carbonState === "done" || !remaining) deferredNote = "今日减碳任务已完成或本次已达门槛，保留 " + w.length + " 个能量球";
+      else if (!selected.length) deferredNote = "能量球 " + w.length + " 个共 " + sum + "g，未达 " + threshold + "g，继续积攒";
+      else deferredNote = selected.length < w.length ? "其余 " + (w.length - selected.length) + " 个能量球保留" : "";
+      wSel = selected;
+    }
+    var wTry = bump(wSel),
       gTry = bump(g),
       dTry = bump(d),
       lTry = bump(l);
 
     if (!wTry.length && !gTry.length && !dTry.length && !lTry.length) {
-      if (d.length || w.length || g.length || l.length) {
-        /* 列表里还有东西，但都重试到上限了 —— 绝不能报「已领完」 */
-        var left = d.concat(w).concat(g).concat(l);
+      if (d.length || wSel.length || g.length || l.length) {
+        /* 延后保留的能量不属于领取失败。 */
+        var left = d.concat(wSel).concat(g).concat(l);
         for (var a1 = 0; a1 < left.length; a1++) {
           if (!failedMap[left[a1].id]) {
             failedMap[left[a1].id] = {
@@ -1043,7 +1318,7 @@ async function zeekrClaimAll(ctx, cfg) {
           conclusion =
             "⚠️ 复查结束，但仍有 " + flist.length + " 项领取失败：" + fparts.join("、");
         } else {
-          conclusion = cfg.poll
+          conclusion = deferredNote ? "ℹ️ 能量球暂不领取" : cfg.poll
             ? "✅ 复查确认：可取皆已领完（共 " +
               round +
               " 轮 / " +
@@ -1065,7 +1340,8 @@ async function zeekrClaimAll(ctx, cfg) {
       /* ⚠️ 2026-09-21 修：旧版在**领取之前**就把 id 记进 claimed，一次失败就永不重试，
          列表还会被过滤成空 → 打出「✅ 可取皆已领完」而东西仍在。 */
       var rw = await zeekrClaimWalk(ctx, wTry);
-      walkVal += rw.val || 0;
+      walkVal += Number(rw.val) || 0;
+      ctx.carbonClaimedThisRun = (ctx.carbonClaimedThisRun || 0) + (Number(rw.val) || 0);
       settle(wTry, rw.failed);
       zeekrMergeFailed(failedMap, rw.failed);
 
@@ -1106,7 +1382,9 @@ async function zeekrClaimAll(ctx, cfg) {
   }
 
   if (conclusion) ctx.out(conclusion);
+  if (deferredNote) ctx.out("⏳ " + deferredNote);
   return {
+    deferredEnergy: deferredNote,
     debrisCount: debrisCount,
     lotteryCount: lotteryCount,
     walkVal: walkVal,
@@ -1162,7 +1440,22 @@ async function zeekrMain(RT) {
   var info = zeekrParseToken(cfg.token);
   ctx.accountId = info.accountId;
   ctx.loginDeviceId = info.deviceId;
+  ctx.sourcePlatform = info.sourcePlatform; // JWT issuer platform, not RT.platform (client runtime).
   ctx.deviceId = cfg.deviceId;
+  ctx.nativeDeviceId = info.deviceId;
+  // APP_SECRET alone never changes identity (particularly for WEB_PC JWTs).
+  ctx.nativeEnabled = !!(cfg.native && cfg.appSecret && info.sourcePlatform !== "WEB_PC" && info.deviceId && info.deviceId !== "0");
+  ctx.nativeRequests = ctx.nativeEnabled && cfg.nativeRequests;
+  ctx.appSecret = cfg.appSecret;
+  ctx.phoneModel = cfg.phoneModel;
+  ctx.iosVersion = cfg.iosVersion;
+  ctx.ua = cfg.ua;
+  ctx.pageContext = cfg.pageContext;
+  ctx.readWait = cfg.readWait;
+  // Shared ceiling for added page-context HTTP and READWAIT/DELAY only.
+  // Existing core requests/polling retain their explicit user-controlled limits.
+  ctx.optionalRemainingMs = RT.platform === "Quantumult X" ? 5000 :
+    /^(Node|青龙|Qinglong)$/i.test(RT.platform) ? 120000 : 15000;
 
   if (cfg.tokens.length > 1) {
     ctx.out("⚠️ 检测到 " + cfg.tokens.length + " 个 Token，本脚本只用第 1 个（多账号请用青龙版）");
@@ -1182,6 +1475,8 @@ async function zeekrMain(RT) {
       " | 客户端: " +
       RT.platform
   );
+  ctx.out("Token 来源: " + (RT.tokenSource || "env") +
+    " | 签发平台: " + (["WEB_PC", "IOS", "ANDROID"].indexOf(info.sourcePlatform) >= 0 ? info.sourcePlatform : "未知"));
   ctx.out(
     "Token 过期: " +
       (info.exp ? zeekrCSTDate(info.exp) : "未知") +
@@ -1189,7 +1484,7 @@ async function zeekrMain(RT) {
       info.daysLeft +
       " 天)"
   );
-  if (info.daysLeft <= 0) {
+  if (info.exp && info.exp <= Date.now()) {
     ctx.ok = false;
     title = "❌ 极氪签到失败（Token 过期）" + (cfg.tag ? "（" + cfg.tag + "）" : "");
     ctx.out("❌ Token 已过期，请重新抓包更新");
@@ -1217,6 +1512,8 @@ async function zeekrMain(RT) {
   }
   ctx.vlog("App 版本: v" + ctx.appVersion);
 
+  try {
+  await zeekrOptionalPause(ctx, cfg.delay);
   if (cfg.mode === "all" || cfg.mode === "sign") {
     var signOk = await zeekrSignIn(ctx);
     if (!signOk) {
@@ -1225,7 +1522,7 @@ async function zeekrMain(RT) {
       send();
       return { ok: false, lines: lines };
     }
-    var steps = zeekrResolveStepCounts(cfg.stepsRaw);
+    var steps = zeekrResolveStepCounts(cfg.stepsRaw, cfg.dailySteps ? zeekrDailyRng(ctx.accountId) : undefined);
     var stepOff = steps === 0;
     var pushSteps = async function () {
       await zeekrSleep(zeekrRand(1200, 2200));
@@ -1259,8 +1556,10 @@ async function zeekrMain(RT) {
         waits: cfg.waits,
         settle: Math.min(cfg.settle, 120),
         max: cfg.max,
+        walkThreshold: cfg.walkThreshold,
       });
       res = {
+        deferredEnergy: again.deferredEnergy || res.deferredEnergy || "",
         debrisCount: res.debrisCount + again.debrisCount,
         lotteryCount: (res.lotteryCount || 0) + (again.lotteryCount || 0),
         walkVal: res.walkVal + again.walkVal,
@@ -1291,11 +1590,25 @@ async function zeekrMain(RT) {
       "⚠️ 未领净 " + failures.length + " 项（稍后的补领任务会再试）：" + fmsg.join("；")
     );
     if (ctx.ok) title = "⚠️ 极氪签到（未领净）" + (cfg.tag ? "（" + cfg.tag + "）" : "");
+  } else if (res.deferredEnergy) {
+    ctx.out("✅ 其他任务处理完毕，能量球按积攒策略保留");
   } else {
     ctx.out("🎉 全部完成！");
   }
+  if (typeof RT.monthlyOfficial === "function" && !ctx.authDead) {
+    try { await RT.monthlyOfficial(ctx); }
+    catch (e) { RT.log("[极氪签到] ⚠️ 官方月度明细查询失败，图片显示未获取"); }
+  }
   send();
   return { ok: ctx.ok, lines: lines, result: res };
+  } catch (err) {
+    ctx.ok = false;
+    title = err && err.zeekrAuth ? "❌ 极氪签到失败（认证失败）" : "❌ 极氪签到失败";
+    if (cfg.tag) title += "（" + cfg.tag + "）";
+    ctx.out("⛔ " + ((err && err.message) || "执行异常"));
+    send();
+    return { ok: false, lines: lines, authDead: !!ctx.authDead };
+  }
 }
 
 /* ================= 运行时适配（QX / Loon / Stash / Surge / Node） ============ */
@@ -1552,12 +1865,15 @@ async function zeekrMain(RT) {
     if (s === "fail" && /过期|重新登录|未登录|请登录|登录失效|token\s*(失效|过期|无效)|缺少\s*Token/i.test(msg))
       s = "cookie";
     try {
-      $persistentStore.write(JSON.stringify({ s: s, msg: msg, t: Date.now() }), ZEEKR_STATUS_KEY);
+      var rec = JSON.stringify({ s: s, msg: msg, t: Date.now() });
+      if (typeof $persistentStore !== "undefined" && $persistentStore && $persistentStore.write)
+        $persistentStore.write(rec, ZEEKR_STATUS_KEY);
+      else if (typeof $prefs !== "undefined" && $prefs && $prefs.setValueForKey)
+        $prefs.setValueForKey(rec, ZEEKR_STATUS_KEY); // Quantumult X 无 $persistentStore
     } catch (e) {}
   }
 
   function notify(title, body) {
-    // 统一通知模式：只登记结果，不弹通知
     if (zeekrMergeEnabled()) {
       zeekrRecordStatus(title, body);
       log("[极氪签到] 统一通知模式：结果已登记，等待汇总");
@@ -1628,13 +1944,6 @@ async function zeekrMain(RT) {
     } catch (e2) {}
     return false;
   }
-  function hasTokenInEnv() {
-    for (var k in env) {
-      if (!Object.prototype.hasOwnProperty.call(env, k)) continue;
-      if (zeekrNormKey(k) === "TOKEN" && String(env[k]).trim()) return true;
-    }
-    return false;
-  }
   /** 读一个布尔型参数（大小写不敏感、前缀 ZEEKR_ 可有可无） */
   function envFlag(name, def) {
     for (var k in env) {
@@ -1659,6 +1968,12 @@ async function zeekrMain(RT) {
     : !scriptType && typeof $request !== "undefined" && !!$request && !!$request.headers;
 
   if (inRewrite) {
+    // Capture control only: never erase saved credentials or gate scheduled tasks.
+    if (!envFlag("CAPTURE", true)) {
+      log("[极氪签到] 抓取 Token：关（v3.3.1）；保留已保存凭据与签到定时");
+      finish();
+      return;
+    }
     var rawHeaders = ($request && $request.headers) || {};
     var lower = {};
     for (var hk in rawHeaders) {
@@ -1683,11 +1998,13 @@ async function zeekrMain(RT) {
     if (auth && /^Bearer\s/i.test(String(auth))) {
       var prev = zeekrTokenFromStore(storeRead());
       var back = prev;
-      if (prev !== auth) {
+      var capturedDevice = lower["device_id"] == null ? "" : String(lower["device_id"]);
+      var oldDevice = zeekrDeviceIdFromStore(storeRead());
+      if (prev !== auth || (capturedDevice && capturedDevice !== oldDevice)) {
         storeWrite(
           JSON.stringify({
             authorization: auth,
-            device_id: lower["device_id"] || "",
+            device_id: capturedDevice || (prev === auth ? oldDevice : ""),
             ts: Date.now(),
           })
         );
@@ -1714,7 +2031,23 @@ async function zeekrMain(RT) {
           (stored ? "（已存 ✓）" : "（⚠️ 存储写入失败）") +
           (ruleName ? " 规则:" + ruleName : "")
       );
-      if (prev !== auth || capDebug) {
+      var captureNotice = prev !== auth || capDebug;
+      // Loon's capture switch must also confirm an already-saved Token.
+      // Batch repeated API hits without changing other clients' notification policy.
+      var captureNoticeAt = Date.now();
+      if (platform === "Loon" && !captureNotice) {
+        var previousNoticeAt = 0;
+        try {
+          previousNoticeAt = Number($persistentStore.read("zeekr_loon_cap_notice_at")) || 0;
+        } catch (e) {}
+        captureNotice = !previousNoticeAt || captureNoticeAt - previousNoticeAt >= 60000 || captureNoticeAt < previousNoticeAt;
+      }
+      if (captureNotice) {
+        if (platform === "Loon") {
+          try {
+            $persistentStore.write(String(captureNoticeAt), "zeekr_loon_cap_notice_at");
+          } catch (e) {}
+        }
         var body =
           tip +
           "\n" +
@@ -1723,7 +2056,7 @@ async function zeekrMain(RT) {
         if (showTokFlag) {
           body +=
             "\n\n青龙等无法自动抓取的平台，把这行复制过去当 Token：\n" + auth;
-          log("[极氪签到] 🔐 可复制给青龙的 Token: " + auth);
+          // Full credentials stay in configured capture notifications only, never logs.
         }
         notify("✅ 极氪 Token 已自动保存", body);
       }
@@ -1734,23 +2067,14 @@ async function zeekrMain(RT) {
     return;
   }
 
-  if (!hasTokenInEnv()) {
-    var stored = zeekrTokenFromStore(storeRead());
-    if (stored) {
-      env.ZEEKR_TOKEN = stored;
-      env.ZEEKR_DEVICE_ID = zeekrDeviceIdFromStore(storeRead());
-      log("[极氪签到] 🔐 使用持久化存储里的 Token（抓取时间见通知/日志）");
-    } else {
-      log(
-        "[极氪签到] ⚠️ 既没有配置 Token，也没有抓取过；请先按 README 配好抓取规则（打开极氪 App 点一下即可）"
-      );
-    }
-  }
+  var tokenSource = zeekrSelectStoredConfig(env, storeRead());
+  if (tokenSource === "missing") log("[极氪签到] ⚠️ 缺少 Token：请显式配置 TOKEN/ZEEKR_TOKEN，或打开极氪 App 抓取");
 
   var RT = {
     platform: platform,
     tokenHint:
       "❌ 缺少 Token：请在客户端参数的 TOKEN/ZEEKR_TOKEN 里填 Bearer Token（或先打开极氪 App 抓一次）",
+    tokenSource: tokenSource,
     env: env,
     http: http,
     notify: notify,

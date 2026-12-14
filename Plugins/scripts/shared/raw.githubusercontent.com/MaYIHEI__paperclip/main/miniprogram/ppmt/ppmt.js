@@ -301,7 +301,7 @@ async function loadCryptoJS() {
     console.log(`[INFO] 开始下载CryptoJS代码\n`)
     return new Promise(async (resolve) => {
         $.getScript(
-            'https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/scripts/shared/Sliverkiss/CryptoJS.min.js'
+            'https://cdn.jsdelivr.net/gh/Sliverkiss/QuantumultX@main/Utils/CryptoJS.min.js'
         ).then((fn) => {
             $.setdata(fn, 'CryptoJS_code')
             eval(fn)

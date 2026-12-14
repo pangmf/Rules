@@ -45,6 +45,11 @@ DOMAIN-SUFFIX,adkwai.com,REJECT
 AND,((DOMAIN-SUFFIX,adkwai.com),(PROTOCOL,QUIC)),REJECT
 DOMAIN,ad.toutiao.com,REJECT
 AND,((DOMAIN,ad.toutiao.com),(PROTOCOL,QUIC)),REJECT
+# 京东联盟开屏（2026-12-15 早抓包：dg.k.jd.com 拉广告、dgstatic.jd.com 素材）
+DOMAIN,dg.k.jd.com,REJECT
+AND,((DOMAIN,dg.k.jd.com),(PROTOCOL,QUIC)),REJECT
+DOMAIN,dgstatic.jd.com,REJECT
+AND,((DOMAIN,dgstatic.jd.com),(PROTOCOL,QUIC)),REJECT
 
 [Rewrite]
 request if ${url} ~= /^https:\/\/api\.coolapk\.com\/v6\/search\?.*type=hotSearch/i then reject_dict(200)

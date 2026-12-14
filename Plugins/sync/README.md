@@ -22,6 +22,9 @@ python3 Plugins/sync/rewrite.py
 # Quantumult X 上游
 python3 Plugins/sync/sync_qx.py --check
 python3 Plugins/sync/sync_qx.py
+
+# 插件列表排序（新增插件后运行，规则见脚本头注释）
+python3 Plugins/sync/sort_readme.py
 ```
 
 ## 路径约定

@@ -1,0 +1,114 @@
+#!/usr/bin/env python3
+"""推送前静态校验：拦住 2026-12-14 下午在设备端才暴露的几类解析错误。
+
+用法: python3 validate_plugins.py <仓库根目录>
+退出码: 0 无 error（warning 不拦），1 有 error。
+
+检查项（每项对应一次真实故障）:
+  E1 QX 转写规则漏 `url` 关键字（淘宝杏九版、V2EX，QX 整份解析失败）
+  E2 QX 远程重写文件含 [rewrite_local]/[filter_local]/[mitm] 分区头（网易云/芒果）
+  E3 QX 重写文件只有 host 拒绝规则、无 url 规则（QQ音乐，QX 判内容无效）
+  E4 Loon/Egern jq 过滤器为空 response.json.jq("")（爱奇艺，Loon 拒绝整行）
+  E5 QX gallery 一键导入链接 content 不是 URL 编码的 JSON 数组（根 README 签到合集）
+  W1 jq 里对可能为 null 的字段直接 test()、无 // "" 守卫（酷安，Egern 跳过整条）
+  W2 QX url-and-header 旧格式（amap/goofish/taobao 上游原版，QX 是否还认未定）
+  W3 裸 raw URL 后紧跟右括号，自动链接可能吞括号（README 导入链接）
+"""
+import json
+import re
+import sys
+import urllib.parse
+from pathlib import Path
+
+QX_ACTIONS = ("reject", "reject-200", "reject-img", "reject-dict",
+              "reject-array", "request-header", "response-header",
+              "request-body", "response-body", "echo-response", "302", "307")
+SECTION_RE = re.compile(r"^\[(rewrite_local|filter_local|mitm|task_local)\]\s*$", re.I)
+EMPTY_JQ_RE = re.compile(r'response\.json\.jq\(\s*""\s*\)')
+NULL_TEST_RE = re.compile(r'\.(\w+)\s*\|\s*test\(')
+GALLERY_RE = re.compile(r'quantumult\.app/x/open-app/ui\?[^)\s\"\']*')
+BARE_RAW_RE = re.compile(r'(?<![(<=>])https://raw\.githubusercontent\.com/[^\s|)]+\)')
+
+
+def check_qx_conf(path: Path, rel: str, out: list) -> None:
+    has_url_rule = has_host_rule = False
+    for n, raw in enumerate(path.read_text(errors="replace").splitlines(), 1):
+        line = raw.strip()
+        if not line or line.startswith(("#", ";", "//")):
+            continue
+        if SECTION_RE.match(line):
+            out.append(("E2", rel, n, f"远程重写文件含分区头 {line}，QX 无法解析"))
+            continue
+        if line.startswith("hostname"):
+            continue
+        if re.match(r"^host(-suffix|-keyword)?[\s,]", line):
+            has_host_rule = True
+            continue
+        if " url script-" in line or " url jsonjq-" in line:
+            has_url_rule = True
+            continue
+        if not line.startswith("^"):
+            continue
+        parts = line.rsplit(None, 2)
+        # 形如: 正则 reject-dict  /  正则 url reject-dict
+        if len(parts) >= 2 and parts[-1] in QX_ACTIONS:
+            if parts[-2] == "url":
+                has_url_rule = True
+            elif parts[-2] == "url-and-header":
+                has_url_rule = True
+                out.append(("W2", rel, n, "url-and-header 旧格式，QX 是否还认未定"))
+            else:
+                out.append(("E1", rel, n, f"规则漏 url 关键字: ...{line[-60:]}"))
+    if has_host_rule and not has_url_rule:
+        out.append(("E3", rel, 0, "只有 host 拒绝规则、无 url 规则，QX 远程重写判内容无效"))
+
+
+def check_lpx(path: Path, rel: str, out: list) -> None:
+    for n, raw in enumerate(path.read_text(errors="replace").splitlines(), 1):
+        if EMPTY_JQ_RE.search(raw):
+            out.append(("E4", rel, n, 'response.json.jq("") 空过滤器，Loon 拒绝整行'))
+        m = NULL_TEST_RE.search(raw)
+        if m and '// ""' not in raw and "// ''" not in raw:
+            out.append(("W1", rel, n,
+                        f"jq .{m.group(1)} | test(...) 无 null 守卫，字段为 null 时 Egern 跳过整条"))
+
+
+def check_readme(path: Path, rel: str, out: list) -> None:
+    for n, raw in enumerate(path.read_text(errors="replace").splitlines(), 1):
+        for link in GALLERY_RE.findall(raw):
+            qs = urllib.parse.parse_qs(urllib.parse.urlparse(link).query)
+            content = qs.get("content", [""])[0]
+            try:
+                parsed = json.loads(content)
+                ok = isinstance(parsed, list) and all(
+                    isinstance(x, str) and x.startswith("http") for x in parsed)
+            except (ValueError, TypeError):
+                ok = False
+            if not ok:
+                out.append(("E5", rel, n,
+                            "gallery 导入链接 content 不是 URL 编码的 JSON 数组，QX 解析不了"))
+        if BARE_RAW_RE.search(raw):
+            out.append(("W3", rel, n, "裸 raw URL 后紧跟右括号，可能被自动链接吞入，建议尖括号包裹"))
+
+
+def main(root: Path) -> int:
+    findings: list = []
+    for p in sorted(root.rglob("*")):
+        if p.is_dir() or ".git" in p.parts:
+            continue
+        rel = str(p.relative_to(root))
+        if p.suffix == ".conf" and "qx" in rel.lower():
+            check_qx_conf(p, rel, findings)
+        elif p.suffix in (".lpx", ".conf"):
+            check_lpx(p, rel, findings)
+        if p.name == "README.md":
+            check_readme(p, rel, findings)
+    errors = [f for f in findings if f[0].startswith("E")]
+    for code, rel, n, msg in findings:
+        print(f"{code} {rel}:{n} {msg}")
+    print(f"\n{len(errors)} error, {len(findings) - len(errors)} warning")
+    return 1 if errors else 0
+
+
+if __name__ == "__main__":
+    sys.exit(main(Path(sys.argv[1] if len(sys.argv) > 1 else ".")))

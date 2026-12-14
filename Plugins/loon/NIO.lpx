@@ -1,0 +1,13 @@
+#!name = 蔚来签到与惊喜商城
+#!desc = 蔚来签到与惊喜商城（转自 ZenmoFeiShi/Qx NIO.js 2026.12.14，Loon 兼容垫片版）
+#!author = ZenmoFeiShi
+#!homepage = https://github.com/ZenmoFeiShi/Qx
+#!tag = 签到
+
+[Script]
+http-request ^https:\/\/gateway-front-external\.nio\.com\/moat\/2001244\/n\/c\/csd-config\/config script-path=https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/scripts/loon/NIO.loon.js, tag=蔚来抓包, enable=true
+http-request ^https:\/\/app\.nio\.com\/n\/c\/award\/v2\/checkin script-path=https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/scripts/loon/NIO.loon.js, tag=蔚来抓包2, enable=true
+cron "40 8 * * *" script-path=https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/scripts/loon/NIO.loon.js, tag=蔚来签到与惊喜商城, enable=true, timeout=120
+
+[MitM]
+hostname = app.nio.com, gateway-front-external.nio.com

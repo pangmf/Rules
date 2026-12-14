@@ -52,6 +52,7 @@ SUFFIXES = ["助手功能增强", "会员解锁", "去广告", "功能增强", "
 # 汉字 -> 拼音（无声调）。覆盖当前全部 App 名用字 + 常见 App 用字；
 # 多音字按 App 名语境取音（如 银行/航旅 的 行=hang）。
 _PINYIN_RAW = """
+蔚wei 来lai 与yu 惊jing 城cheng
 一yi 上shang 东dong 中zhong 丰feng 么me 之zhi 乎hu 乐le 九jiu 书shu 买mai
 了le 云yun 享xiang 京jing 什shen 今jin 件jian 众zhong 优you 体ti 信xin
 值zhi 克ke 全quan 具ju 出chu 到dao 加jia 务wu 动dong 卖mai 博bo 印yin

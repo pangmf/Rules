@@ -2713,6 +2713,37 @@
    "scripts": [],
    "script_records": [],
    "notes": "QX 独有保留组脚本"
+  },
+  {
+   "id": "nio",
+   "name": "NIO 蔚来签到",
+   "author": "ZenmoFeiShi",
+   "type": "manual",
+   "source_url": "https://raw.githubusercontent.com/ZenmoFeiShi/Qx/refs/heads/main/NIO.js",
+   "source_format": "js",
+   "resolved_url": "https://raw.githubusercontent.com/ZenmoFeiShi/Qx/refs/heads/main/NIO.js",
+   "local_path": "Plugins/qx/NIO.conf",
+   "egern_module": false,
+   "enabled_in_conf": false,
+   "conf_section": "rewrite_remote",
+   "conf_tag": "蔚来签到与惊喜商城",
+   "update_interval": 2592000,
+   "fetch_ua": null,
+   "script_subdir": null,
+   "upstream_sha256": "5fc4d6c670e20c1b073c5e94c0c7771aba7dec432374601686a19cd63a138040",
+   "local_sha256": "1a76da497810364561fee78540b93e71d29fc40b6df5471a58065a466a908a0e",
+   "bytes": 521,
+   "fetched_at": "2026-12-15T00:25:00+08:00",
+   "notes": "脚本源做漂移检测，QX 版手工维护",
+   "script_records": [
+    {
+     "source_url": "https://raw.githubusercontent.com/ZenmoFeiShi/Qx/refs/heads/main/NIO.js",
+     "local_path": "Plugins/scripts/shared/ZenmoFeiShi/NIO.js",
+     "author": "ZenmoFeiShi",
+     "sha256": "5fc4d6c670e20c1b073c5e94c0c7771aba7dec432374601686a19cd63a138040",
+     "bytes": 6274
+    }
+   ]
   }
  ]
 }

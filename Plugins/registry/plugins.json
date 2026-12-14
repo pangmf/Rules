@@ -4248,6 +4248,32 @@
     "note": "手工转写自 Egern module；QX 无 jq，12 条 response_jq 用 JS 逐条实现，参数取默认值 false；未承载 2 条 REJECT 分流规则；默认不进主配置"
    },
    "exclusive": null
+  },
+  {
+   "id": "nio",
+   "name": "蔚来签到与惊喜商城",
+   "author": "ZenmoFeiShi",
+   "category": [
+    "签到"
+   ],
+   "loon": {
+    "kind": "converted",
+    "path": "Plugins/loon/NIO.lpx",
+    "source_url": "https://raw.githubusercontent.com/ZenmoFeiShi/Qx/refs/heads/main/NIO.js",
+    "upstream_sha256": "5fc4d6c670e20c1b073c5e94c0c7771aba7dec432374601686a19cd63a138040",
+    "note": "QX 脚本加 Loon 兼容垫片转写"
+   },
+   "egern": {
+    "kind": "reference",
+    "note": "引用 Loon .lpx"
+   },
+   "qx": {
+    "kind": "native",
+    "path": "Plugins/qx/NIO.conf",
+    "source_url": "https://raw.githubusercontent.com/ZenmoFeiShi/Qx/refs/heads/main/NIO.js",
+    "upstream_sha256": "5fc4d6c670e20c1b073c5e94c0c7771aba7dec432374601686a19cd63a138040"
+   },
+   "exclusive": null
   }
  ]
 }

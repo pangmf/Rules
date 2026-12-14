@@ -12,6 +12,7 @@
   E5 QX gallery 一键导入链接 content 不是 URL 编码的 JSON 数组（根 README 签到合集）
   W1 jq 里对可能为 null 的字段直接 test()、无 // "" 守卫（酷安，Egern 跳过整条）
   W2 QX url-and-header 旧格式（amap/goofish/taobao 上游原版，QX 是否还认未定）
+  E6 本地化修改被同步覆盖（zeekr merge 登记、pingme merge、paperclip 汇总注入）
   W3 裸 raw URL 后紧跟右括号，自动链接可能吞括号（README 导入链接）
 """
 import json
@@ -91,6 +92,25 @@ def check_readme(path: Path, rel: str, out: list) -> None:
             out.append(("W3", rel, n, "裸 raw URL 后紧跟右括号，可能被自动链接吞入，建议尖括号包裹"))
 
 
+def check_localization(root: Path, out: list) -> None:
+    """E6: 自动同步覆盖本地化修改时拦下提交。"""
+    required = [
+        ("Plugins/scripts/shared/zeekr.js", "zeekrMergeEnabled"),
+        ("Plugins/scripts/shared/pangmf/zeekr.js", "zeekrMergeEnabled"),
+        ("Plugins/scripts/shared/pingme.js", "checkin_registry"),
+        ("Plugins/scripts/shared/pangmf/pingme.js", "checkin_registry"),
+        ("Plugins/qx/Checkin.json", "summary.js"),
+    ]
+    for rel, marker in required:
+        f = root / rel
+        if f.exists() and marker not in f.read_text(errors="replace"):
+            out.append(("E6", rel, 0, f"本地化标记 {marker} 丢失，疑被上游同步覆盖"))
+    f = root / "Plugins/qx/paperclip-checkin.json"
+    if f.exists() and f.read_text(errors="replace").count("#merge=true") < 40:
+        out.append(("E6", "Plugins/qx/paperclip-checkin.json", 0,
+                    "paperclip merge 汇总注入丢失，疑被上游同步覆盖"))
+
+
 def main(root: Path) -> int:
     findings: list = []
     for p in sorted(root.rglob("*")):
@@ -103,6 +123,7 @@ def main(root: Path) -> int:
             check_lpx(p, rel, findings)
         if p.name == "README.md":
             check_readme(p, rel, findings)
+    check_localization(root, findings)
     errors = [f for f in findings if f[0].startswith("E")]
     for code, rel, n, msg in findings:
         print(f"{code} {rel}:{n} {msg}")

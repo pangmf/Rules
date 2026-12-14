@@ -97,8 +97,8 @@ def check_localization(root: Path, out: list) -> None:
     required = [
         ("Plugins/scripts/shared/zeekr.js", "zeekrMergeEnabled"),
         ("Plugins/scripts/shared/pangmf/zeekr.js", "zeekrMergeEnabled"),
-        ("Plugins/scripts/shared/pingme.js", "checkin_registry"),
-        ("Plugins/scripts/shared/pangmf/pingme.js", "checkin_registry"),
+        ("Plugins/scripts/shared/pingme.js", "pingme_status"),
+        ("Plugins/scripts/shared/pangmf/pingme.js", "pingme_status"),
         ("Plugins/qx/Checkin.json", "summary.js"),
     ]
     for rel, marker in required:

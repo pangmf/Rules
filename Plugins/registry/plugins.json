@@ -4,9 +4,23 @@
  "note": "阶段1注册表：三端对照，kind 判定见 README",
  "counts": {
   "entries": 175,
-  "loon": {"native": 168, "converted": 1, "none": 6},
-  "qx": {"native": 54, "converted": 113, "exclusive": 2, "none": 6},
-  "egern": {"reference": 168, "native": 1, "exclusive": 3, "none": 3}
+  "loon": {
+   "native": 168,
+   "converted": 1,
+   "none": 6
+  },
+  "qx": {
+   "native": 54,
+   "converted": 113,
+   "exclusive": 2,
+   "none": 6
+  },
+  "egern": {
+   "reference": 168,
+   "native": 1,
+   "exclusive": 3,
+   "none": 3
+  }
  },
  "plugins": [
   {
@@ -124,9 +138,10 @@
    "qx": {
     "kind": "native",
     "path": "Plugins/qx/amap.conf",
-    "source_url": "https://raw.githubusercontent.com/ishowshu/qx/main/rewrite/amap.snippet",
-    "upstream_sha256": "f16ff0ee3054f6fcc296a59fe00dbc5c5f4dd4b053e63711cec32502271b7025",
-    "manifest_type": "native"
+    "source_url": "https://raw.githubusercontent.com/ishowshu/qx/main/rewrite/amap-new.snippet",
+    "upstream_sha256": "46501be7318c8593c1ca06078f1fac06cafdec14dbb818662a62a397838a440f",
+    "manifest_type": "native",
+    "note": "上游停维旧地址已切 amap-new.snippet（2026-12-14）"
    },
    "exclusive": null
   },

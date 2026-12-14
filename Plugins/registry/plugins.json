@@ -3692,11 +3692,11 @@
     "note": "引用 Loon .lpx"
    },
    "qx": {
-    "kind": "native",
+    "kind": "converted",
     "path": "Plugins/qx/mgtv.conf",
-    "source_url": "https://raw.githubusercontent.com/Yu9191/MgtvAd/main/mgtv.quanx.conf",
-    "upstream_sha256": "2a7568fdc2b7135e1bf8abe08c604a83d32437417937370c51e9a47c5b7ff03e",
-    "manifest_type": "native"
+    "source_url": null,
+    "upstream_sha256": "c1aa125066728c3105d1de2b04af7b1b3e6cad58189fcd0fa713ebdc9cf6206f",
+    "note": "手工转写自 Loon 版 mgtv.lpx（2026-12-14 清理误登记：原 qx/mgtv.conf 实为 Yu9191 去广告原版，已改指 MgtvAd.conf 并在此补会员转写版）；1 条规则，未承载 0 条；默认不进主配置"
    },
    "exclusive": null
   },

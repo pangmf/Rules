@@ -1361,12 +1361,12 @@
   },
   {
    "id": "mt",
-   "name": "MT 美团",
-   "author": "ZenmoFeiShi",
-   "type": "native",
-   "source_url": "https://raw.githubusercontent.com/ZenmoFeiShi/Qx/main/MT.snippet",
+   "name": "MT 美团去广告",
+   "author": "ZenmoFeiShi, nono, aoomee",
+   "type": "manual",
+   "source_url": "https://raw.githubusercontent.com/aoomee/Loon-Adblock/main/plugins/Meituan.lpx",
    "source_format": "snippet",
-   "resolved_url": "https://raw.githubusercontent.com/ZenmoFeiShi/Qx/main/MT.snippet",
+   "resolved_url": "https://raw.githubusercontent.com/aoomee/Loon-Adblock/main/plugins/Meituan.lpx",
    "local_path": "Plugins/qx/MT.conf",
    "egern_module": true,
    "enabled_in_conf": true,
@@ -1375,23 +1375,12 @@
    "update_interval": 2592000,
    "fetch_ua": null,
    "script_subdir": null,
-   "upstream_sha256": "e2c72b6676ad026b4f3c67f70614d7c2c7dafe0343c2dae4bb80b2762bf4e07a",
-   "local_sha256": "739f765a19b4f70e6378a555dd0cb4a2e848b5d08337eee15cfb9cf9f8ba53ac",
-   "bytes": 3814,
+   "upstream_sha256": "9217983c61d70caeed14b876e1d289d2ff2c1a3be1824e42bc121205527458cb",
+   "local_sha256": "e5f9d580c83a607793dd23ab7b0bb719c571b7564dd6b754cd52bdc6e3d89418",
+   "bytes": 8330,
    "fetched_at": "2026-12-11T05:13:34.996673+00:00",
-   "scripts": [
-    "https://raw.githubusercontent.com/ZenmoFeiShi/Qx/refs/heads/main/MT.js"
-   ],
    "notes": null,
-   "script_records": [
-    {
-     "source_url": "https://raw.githubusercontent.com/ZenmoFeiShi/Qx/refs/heads/main/MT.js",
-     "local_path": "Plugins/scripts/shared/ZenmoFeiShi/MT.js",
-     "author": "ZenmoFeiShi",
-     "sha256": "9a48981f5d1cdac2d7c72c8f1164752ce712113eaf687aeeba2829e78c66308a",
-     "bytes": 4652
-    }
-   ]
+   "script_records": []
   },
   {
    "id": "colorfulclouds",

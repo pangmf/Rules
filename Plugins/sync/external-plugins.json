@@ -189,18 +189,16 @@
    ]
   },
   {
-   "name": "美团App 12.67.403",
-   "source_url": "https://raw.githubusercontent.com/MaYIHEI/paperclip/refs/heads/main/loon/meituan/MT.lpx",
-   "resolved_url": "https://raw.githubusercontent.com/MaYIHEI/paperclip/refs/heads/main/loon/meituan/MT.lpx",
+   "name": "美团去广告",
+   "source_url": "https://raw.githubusercontent.com/aoomee/Loon-Adblock/main/plugins/Meituan.lpx",
+   "resolved_url": "https://raw.githubusercontent.com/aoomee/Loon-Adblock/main/plugins/Meituan.lpx",
    "version": null,
    "local_path": "Plugins/loon/MT.lpx",
-   "upstream_sha256": "876655354c821daf702014908893a26aad4bf7de9c8a5e5c89784dfd8856f3cc",
-   "bytes": 4546,
+   "upstream_sha256": "9217983c61d70caeed14b876e1d289d2ff2c1a3be1824e42bc121205527458cb",
+   "bytes": 12854,
    "fetched_at": "2026-12-11T03:05:29+00:00",
    "enabled_in_conf": true,
-   "refs": [
-    "https://raw.githubusercontent.com/ZenmoFeiShi/Qx/refs/heads/main/MT.js"
-   ]
+   "refs": []
   },
   {
    "name": "网易云音乐去广告",

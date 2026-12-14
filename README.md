@@ -30,8 +30,8 @@
 
 Quantumult X 签到任务仓库一键导入：
 
-- 自用签到合集：[导入 gallery](https://quantumult.app/x/open-app/ui?module=gallery&type=task&action=add&content=%5B%22https%3A%2F%2Fraw.githubusercontent.com%2Fpangmf%2FRules%2Fmaster%2FPlugins%2Fqx%2FCheckin.json%22%5D)（raw：https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/qx/Checkin.json）
-- Paperclip 签到合集：[导入 gallery](https://quantumult.app/x/open-app/ui?module=gallery&type=task&action=add&content=%5B%22https%3A%2F%2Fraw.githubusercontent.com%2Fpangmf%2FRules%2Fmaster%2FPlugins%2Fqx%2Fpaperclip-checkin.json%22%5D)（raw：https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/qx/paperclip-checkin.json）
+- 自用签到合集：[导入 gallery](https://quantumult.app/x/open-app/ui?module=gallery&type=task&action=add&content=%5B%22https%3A%2F%2Fraw.githubusercontent.com%2Fpangmf%2FRules%2Fmaster%2FPlugins%2Fqx%2FCheckin.json%22%5D)（raw：<https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/qx/Checkin.json>）
+- Paperclip 签到合集：[导入 gallery](https://quantumult.app/x/open-app/ui?module=gallery&type=task&action=add&content=%5B%22https%3A%2F%2Fraw.githubusercontent.com%2Fpangmf%2FRules%2Fmaster%2FPlugins%2Fqx%2Fpaperclip-checkin.json%22%5D)（raw：<https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/qx/paperclip-checkin.json>）
 
 ## 仓库现状
 

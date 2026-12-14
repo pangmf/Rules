@@ -14,6 +14,7 @@
   W2 QX url-and-header 旧格式（amap/goofish/taobao 上游原版，QX 是否还认未定）
   E6 本地化修改被同步覆盖（zeekr merge 登记、pingme merge、paperclip 汇总注入）
   E7 Loon 新 Rewrite 裸 then reject 无括号参数（美团 aoomee 版，Loon 拒绝整行）
+  E8 #!loon_version 高于 3.5.3（Pan 主力 Loon 3.5.3 保回环，淘宝杏九版标 3.5.4 致插件受限）
   W3 裸 raw URL 后紧跟右括号，自动链接可能吞括号（README 导入链接）
 """
 import json
@@ -26,6 +27,7 @@ QX_ACTIONS = ("reject", "reject-200", "reject-img", "reject-dict",
               "reject-array", "request-header", "response-header",
               "request-body", "response-body", "echo-response", "302", "307")
 SECTION_RE = re.compile(r"^\[(rewrite_local|filter_local|mitm|task_local)\]\s*$", re.I)
+LOON_VER_RE = re.compile(r"#!loon_version\s*=\s*(\d+)\.(\d+)\.(\d+)")
 BARE_REJECT_RE = re.compile(r"\bthen\s+reject\s*$")
 EMPTY_JQ_RE = re.compile(r'response\.json\.jq\(\s*""\s*\)')
 NULL_TEST_RE = re.compile(r'\.(\w+)\s*\|\s*test\(')
@@ -68,6 +70,9 @@ def check_qx_conf(path: Path, rel: str, out: list) -> None:
 
 def check_lpx(path: Path, rel: str, out: list) -> None:
     for n, raw in enumerate(path.read_text(errors="replace").splitlines(), 1):
+        m = LOON_VER_RE.search(raw)
+        if m and tuple(map(int, m.groups())) > (3, 5, 3):
+            out.append(("E8", rel, n, f"loon_version {'.'.join(m.groups())} 高于主力 3.5.3，插件在设备端受限"))
         if BARE_REJECT_RE.search(raw.strip()):
             out.append(("E7", rel, n, "裸 then reject 无括号参数，Loon 拒绝整行，应写 reject(404)"))
         if EMPTY_JQ_RE.search(raw):

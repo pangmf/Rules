@@ -3,20 +3,20 @@
  "generated_from": "master a986e0b",
  "note": "阶段1注册表：三端对照，kind 判定见 README",
  "counts": {
-  "entries": 175,
+  "entries": 176,
   "loon": {
    "native": 168,
-   "converted": 1,
+   "converted": 2,
    "none": 6
   },
   "qx": {
    "native": 54,
-   "converted": 113,
+   "converted": 114,
    "exclusive": 2,
    "none": 6
   },
   "egern": {
-   "reference": 168,
+   "reference": 169,
    "native": 1,
    "exclusive": 3,
    "none": 3

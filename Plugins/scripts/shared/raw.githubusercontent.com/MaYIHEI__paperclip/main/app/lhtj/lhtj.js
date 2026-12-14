@@ -1,248 +1,176 @@
 /**
- * 龙湖天街 App · 龙珠 H5「日日签」每日签到 + 幸运抽奖,签到得成长值/珑珠,抽奖随机珑珠(含大奖)
+ * 龙湖天街 · 微信小程序「龙湖天街」每日签到「日日签 日日赚」,签到得成长值 + 珑珠
  *
- * 抓取:龙湖天街 App →「会员 / 日日签」点签到一次,抓 Cookie
- * 签到:cron 定时自动签到,并自动抽奖到次数耗尽;支持随机时间(细节见 README)
+ * 抓取:打开「龙湖天街」小程序 →「会员」→「日日签」点签到一次,抓鉴权 headers
+ * 签到:cron 定时自动签到
  *
  * @Author: MaYIHEI <https://github.com/MaYIHEI/paperclip>
  * @Channel: Telegram 频道 https://t.me/mayihei
- * @Updated: 2026-10-28
+ * @Updated: 2026-12-11
  *
  * ===== Loon =====
  * [MITM]
  * hostname = gw2c-hw-open.longfor.com
  * [Script]
- * request if ${url} ~= /^https:\/\/gw2c-hw-open\.longfor\.com\/lmarketing-task-api-mvc-prod\/openapi\/task\/v1\/signature\/clock$/i && ${request.header['x-lf-channel']} == "L0" then script("https://raw.githubusercontent.com/MaYIHEI/paperclip/refs/heads/main/app/lhtj/lhtj.js") with tag="龙湖App Cookie", img_url="https://raw.githubusercontent.com/MaYIHEI/pin/refs/heads/main/app/lhtj.png"
- * cron "0-59/19 8-10 * * *" then script("https://raw.githubusercontent.com/MaYIHEI/paperclip/refs/heads/main/app/lhtj/lhtj.js") with tag="龙湖App签到", img_url="https://raw.githubusercontent.com/MaYIHEI/pin/refs/heads/main/app/lhtj.png"
+ * request if ${url} ~= /^https:\/\/gw2c-hw-open\.longfor\.com\/lmarketing-task-api-mvc-prod\/openapi\/task\/v1\/signature\/clock$/i && ${request.header['x-lf-channel']} == "C2" then script("https://raw.githubusercontent.com/MaYIHEI/paperclip/refs/heads/main/miniprogram/lhtj/lhtj.js") with tag="龙湖天街 Cookie", img_url="https://raw.githubusercontent.com/MaYIHEI/pin/refs/heads/main/app/lhtj.png"
+ * cron "0 9 * * *" then script("https://raw.githubusercontent.com/MaYIHEI/paperclip/refs/heads/main/miniprogram/lhtj/lhtj.js") with tag="龙湖天街签到", img_url="https://raw.githubusercontent.com/MaYIHEI/pin/refs/heads/main/app/lhtj.png"
  *
  * ===== Surge =====
  * [MITM]
  * hostname = gw2c-hw-open.longfor.com
  * [Script]
- * 龙湖App Cookie = type=http-request,pattern=^https:\/\/gw2c-hw-open\.longfor\.com\/lmarketing-task-api-mvc-prod\/openapi\/task\/v1\/signature\/clock$,requires-body=false,max-size=0,script-path=https://raw.githubusercontent.com/MaYIHEI/paperclip/refs/heads/main/app/lhtj/lhtj.js,img-url=https://raw.githubusercontent.com/MaYIHEI/pin/refs/heads/main/app/lhtj.png
- * 龙湖App签到 = type=cron,cronexp=0-59/19 8-10 * * *,timeout=60,script-path=https://raw.githubusercontent.com/MaYIHEI/paperclip/refs/heads/main/app/lhtj/lhtj.js,img-url=https://raw.githubusercontent.com/MaYIHEI/pin/refs/heads/main/app/lhtj.png
+ * 龙湖天街 Cookie = type=http-request,pattern=^https:\/\/gw2c-hw-open\.longfor\.com\/lmarketing-task-api-mvc-prod\/openapi\/task\/v1\/signature\/clock$,requires-body=false,max-size=0,script-path=https://raw.githubusercontent.com/MaYIHEI/paperclip/refs/heads/main/miniprogram/lhtj/lhtj.js,img-url=https://raw.githubusercontent.com/MaYIHEI/pin/refs/heads/main/app/lhtj.png
+ * 龙湖天街签到 = type=cron,cronexp=0 9 * * *,timeout=60,script-path=https://raw.githubusercontent.com/MaYIHEI/paperclip/refs/heads/main/miniprogram/lhtj/lhtj.js,img-url=https://raw.githubusercontent.com/MaYIHEI/pin/refs/heads/main/app/lhtj.png
  *
  * ===== Quantumult X =====
  * [MITM]
  * hostname = gw2c-hw-open.longfor.com
  * [rewrite_local]
- * ^https:\/\/gw2c-hw-open\.longfor\.com\/lmarketing-task-api-mvc-prod\/openapi\/task\/v1\/signature\/clock$ url script-request-header https://raw.githubusercontent.com/MaYIHEI/paperclip/refs/heads/main/app/lhtj/lhtj.js
+ * ^https:\/\/gw2c-hw-open\.longfor\.com\/lmarketing-task-api-mvc-prod\/openapi\/task\/v1\/signature\/clock$ url script-request-header https://raw.githubusercontent.com/MaYIHEI/paperclip/refs/heads/main/miniprogram/lhtj/lhtj.js
  * [task_local]
- * 0-59/19 8-10 * * * https://raw.githubusercontent.com/MaYIHEI/paperclip/refs/heads/main/app/lhtj/lhtj.js, tag=龙湖App签到, img-url=https://raw.githubusercontent.com/MaYIHEI/pin/refs/heads/main/app/lhtj.png, enabled=true
+ * 0 9 * * * https://raw.githubusercontent.com/MaYIHEI/paperclip/refs/heads/main/miniprogram/lhtj/lhtj.js, tag=龙湖天街签到, img-url=https://raw.githubusercontent.com/MaYIHEI/pin/refs/heads/main/app/lhtj.png, enabled=true
  *
  * ===== Stash =====
  * cron:
  *   script:
- *     - name: 龙湖App签到
- *       cron: '0-59/19 8-10 * * *'
+ *     - name: 龙湖天街签到
+ *       cron: '0 9 * * *'
  *       timeout: 60
  * http:
  *   mitm:
  *     - "gw2c-hw-open.longfor.com"
  *   script:
  *     - match: ^https:\/\/gw2c-hw-open\.longfor\.com\/lmarketing-task-api-mvc-prod\/openapi\/task\/v1\/signature\/clock$
- *       name: 龙湖App Cookie
+ *       name: 龙湖天街 Cookie
  *       type: request
  *       require-body: false
  * script-providers:
- *   龙湖App签到:
- *     url: https://raw.githubusercontent.com/MaYIHEI/paperclip/refs/heads/main/app/lhtj/lhtj.js
+ *   龙湖天街签到:
+ *     url: https://raw.githubusercontent.com/MaYIHEI/paperclip/refs/heads/main/miniprogram/lhtj/lhtj.js
  *     interval: 86400
  */
 
-const $ = new Env('龙湖天街 App');
+const $ = new Env('龙湖天街');
 
 // 签到合集开启「统一通知」时不单独弹通知,结果由签到汇总统一发送
-$.merge = typeof $argument === "object" && !!$argument && $argument.merge === true;
-if ($.merge) $.msg = (...a) => console.log(a.filter((x) => typeof x === "string" && x).join("\n"));
+$.merge = typeof $argument === "string" ? /(^|&)merge=true(&|$)/.test($argument) : typeof $argument === "object" && !!$argument && $argument.merge === true; // Surge 传字符串,Loon 传对象
+// 签到明细:签到时把要弹的通知原文存进 lhtj_detail(一次运行弹多条就拼在一起),签到战报点开时显示;抓 Cookie 时不存;再跑只得到「今日已签」时战报仍显示上次的明细
+{
+    const post = $.msg.bind($), sent = [], run = Date.now(), capture = typeof $request !== "undefined" && !/^http:\/\/1\.1\.1\.1\/checkin\//.test($request.url);
+    $.msg = (t = "", s = "", b = "", ...o) => {
+        if (!capture) {
+            sent.push([s, b].filter(Boolean).join("\n"));
+            const get = (k) => { try { return JSON.parse($.getdata(k) || "null"); } catch (e) { return null; } };
+            const old = get("lhtj_detail"), st = get("lhtj_status");
+            // 上一次运行的明细留作 prev:再跑一次只得到「今日已签」、状态保留了上次的奖励时,战报显示 prev
+            const prev = old && old.r !== run ? (st && st.t >= (old.r || 0) ? { t: old.t, r: old.r, text: old.text } : old.prev) : old && old.prev;
+            $.setdata(JSON.stringify({ t: Date.now(), r: run, text: sent.join("\n\n").slice(0, 4000), prev }), "lhtj_detail");
+        }
+        return $.merge ? console.log([t, s, b].filter((x) => typeof x === "string" && x).join("\n")) : post(t, s, b, ...o);
+    };
+}
 
-const SCRIPT_VERSION = "2026-10-28.r3"; // 改一次 +1,确认拉到最新版
+// 补签入口:请求 http://1.1.1.1/checkin/lhtj 时现跑一次签到,跑完把本脚本的签到状态作为响应返回
+const CHECKIN_RUN = typeof $request !== 'undefined' && /^http:\/\/1\.1\.1\.1\/checkin\//.test($request.url);
+if (CHECKIN_RUN) { const end = $.done.bind($); $.done = () => end({ response: { status: 200, headers: { 'Content-Type': 'application/json; charset=utf-8' }, body: $.getdata('lhtj_status') || '{}' } }); }
+
+const SCRIPT_VERSION = "2026-12-11.r2"; // 改一次 +1,确认拉到最新版
 $.log(`[INFO] 脚本版本 ${SCRIPT_VERSION}`);
-
-// ── 持久化 key ──
-const CK_KEY = 'lhtj_app_data';          // 抓取的鉴权对象
-const CLEAR_KEY = 'lhtj_app_clear';      // BoxJS 清除开关
-const DONE_KEY = 'lhtj_app_done';        // 今日已完成日期(yyyy-MM-dd),幂等
-const TARGET_KEY = 'lhtj_app_target';    // 今日随机目标({date, minute})
-const RANDOM_KEY = 'lhtj_app_random';    // 随机时间开关(默认 true)
-const WINDOW_KEY = 'lhtj_app_window';    // 随机时段(小时),默认 "8-10"
-const LOTTERY_KEY = 'lhtj_app_lottery';  // 抽奖开关(默认 true)
-const DEBUG_KEY = 'lhtj_app_debug';      // 调试开关
-
-// ── 业务常量(APP 公开常量,非隐私) ──
-const HOST = 'https://gw2c-hw-open.longfor.com';
-const CLOCK_URL = `${HOST}/lmarketing-task-api-mvc-prod/openapi/task/v1/signature/clock`;
-const LOTTERY_BASE = `${HOST}/llt-gateway-prod/api/v1/activity`;
-const SIGN_ACTIVITY_NO = '11111111111736501868255956070000'; // APP 通道签到活动号(与小程序版不同)
-const LOTTERY_ACTIVITY_NO = 'AP26A052Q8CDQZMJ';
-const LOTTERY_COMPONENT_NO = 'C311908N01I94VR9';
-const SIGN_GAIA = 'c06753f1-3e68-437d-b592-b94656ea5517';     // 签到网关 key(固定)
-const LOTTERY_GAIA = '2f9e3889-91d9-4684-8ff5-24d881438eaf';  // 抽奖网关 key(固定)
-const UA_FALLBACK = 'Mozilla/5.0 (iPhone; CPU iPhone OS 18_7 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Mobile/15E148';
-const MAX_DRAW = 10; // 抽奖循环上限,防御性
-const REQ_TIMEOUT = 10000; // 请求超时(ms),避免 cron 卡死占用代理
-
-const DEBUG = ($.getdata(DEBUG_KEY) || 'false') === 'true';
-function dlog(...a) { if (DEBUG) $.log('[DEBUG]', ...a); }
+const CK_KEY = 'lhtj_headers';
+const ACTIVITY_NO = '11111111111686241863606037740000';
+const SIGN_URL = 'https://gw2c-hw-open.longfor.com/lmarketing-task-api-mvc-prod/openapi/task/v1/signature/clock';
 
 // ────────────────────────────────────────────────────────────────────
-// 入口:$request 存在 = 抓取钩子;否则 cron 签到 + 抽奖
+// 重写脚本分支:抓 headers
 // ────────────────────────────────────────────────────────────────────
-if (typeof $request !== "undefined" && $request.url && $request.url.includes('/signature/clock')) {
+if (typeof $request !== "undefined" && !CHECKIN_RUN && $request.url && $request.url.includes('/signature/clock')) {
   getCookie();
 } else {
+  // ──────────────────────────────────────────────────────────────────
+  // Cron 分支:执行签到
+  // ──────────────────────────────────────────────────────────────────
   (async () => {
-    // BoxJS 一键清除
-    if (JSON.parse($.getdata(CLEAR_KEY) || "false")) {
+    if (JSON.parse($.getdata("lhtj_clear") || "false")) {
       $.setdata("", CK_KEY);
-      $.setdata("", DONE_KEY);
-      $.setdata("", TARGET_KEY);
-      $.setdata("false", CLEAR_KEY);
-      $.msg($.name, "", "✅ Cookie 已清除,请重新抓取");
+      $.setdata("false", "lhtj_clear");
+      $.msg($.name, "", "✅ Cookie 已清除，请重新抓取");
       return $.done();
     }
-
     const raw = $.getdata(CK_KEY);
     if (!raw) {
       saveStatus('none', '未抓取 Cookie');
-      $.msg($.name, '', '❌ 未抓取到鉴权,请按 README 重写规则在 App 内点一次签到');
+      $.msg($.name, '', '❌ 未抓取到 token,请按 README 重写规则抓取');
       return $.done();
     }
-    let auth;
+    let headers;
     try {
-      auth = JSON.parse(raw);
+      headers = JSON.parse(raw);
     } catch (e) {
       saveStatus('cookie', 'Cookie 解析失败');
-      $.msg($.name, '', '❌ 鉴权数据格式异常,请重新抓取');
+      $.msg($.name, '', '❌ token 数据格式异常,请重新抓取');
       return $.done();
     }
-    if (!auth.usertoken) {
-      saveStatus('cookie', 'Cookie 缺失 usertoken');
-      $.msg($.name, '', '❌ 鉴权缺失 usertoken,请重新抓取');
+    if (!headers['x-lf-usertoken']) {
+      saveStatus('cookie', 'Cookie 缺失 x-lf-usertoken');
+      $.msg($.name, '', '❌ token 缺失 x-lf-usertoken,请重新抓取');
       return $.done();
     }
-
-    // 随机时间窗口:开启时需配密集 cron(见 README);未到目标时间静默退出
-    if (!shouldRunNow()) {
-      return $.done();
-    }
-
-    await sign(auth);
-
-    if (($.getdata(LOTTERY_KEY) || 'true') === 'true') {
-      await lottery(auth);
-    }
-
+    await sign(headers);
     $.done();
   })();
 }
 
-// ────────────────────────────────────────────────────────────────────
-// 抓取钩子:从 clock 请求头提取 L0 通道鉴权
-// ────────────────────────────────────────────────────────────────────
 function getCookie() {
   const h = $request.headers;
+  // 取关键鉴权头(大小写不敏感)
   const pick = (k) => {
     const key = Object.keys(h).find(x => x.toLowerCase() === k.toLowerCase());
     return key ? h[key] : '';
   };
   const usertoken = pick('x-lf-usertoken');
-  const channel = pick('x-lf-channel');
-  $.log(`[抓取] channel=${channel} usertoken=${usertoken ? usertoken.slice(0, 8) + '…' : '(空)'}`);
-
   if (!usertoken) {
-    $.msg($.name, '⚠️ 抓取失败', '没拿到 x-lf-usertoken,请在 App 内重新点一次签到');
     return $done({});
   }
-  // 本脚本是 APP 通道(L0);小程序通道(C2)请用 miniprogram/lhtj
-  if (channel !== 'L0') {
-    $.msg($.name, '⚠️ 通道不匹配', `当前为 ${channel || '未知'} 通道,本脚本仅支持 App(L0);小程序(C2)请用小程序版`);
-    return $done({});
-  }
-
   const data = {
-    usertoken,
-    dxrisk_token: pick('x-lf-dxrisk-token'),
-    dxrisk_source: pick('x-lf-dxrisk-source') || '2',
-    dxrisk_captcha_token: pick('x-lf-dxrisk-captcha-token') || 'undefined',
-    user_agent: pick('user-agent') || UA_FALLBACK,
+    'x-lf-usertoken': usertoken,
+    'token': pick('token') || usertoken,
+    'x-gaia-api-key': pick('x-gaia-api-key'),
+    'x-lf-bu-code': pick('x-lf-bu-code'),
+    'x-lf-channel': pick('x-lf-channel'),
+    'x-lf-dxrisk-source': pick('x-lf-dxrisk-source'),
+    'x-lf-dxrisk-token': pick('x-lf-dxrisk-token'),
+    'x-lf-dxrisk-captcha-token': pick('x-lf-dxrisk-captcha-token') || 'undefined',
+    'user-agent': pick('user-agent'),
+    'referer': pick('referer') || 'https://longzhu.longfor.com/',
+    'origin': pick('origin') || 'https://longzhu.longfor.com',
   };
+  // 校验通道是不是小程序通道,APP 通道直接拒绝避免误抓
+  if (data['x-lf-channel'] !== 'C2') {
+    $.msg($.name, '⚠️ 通道不匹配', `当前为 ${data['x-lf-channel']} 通道,本脚本仅支持小程序(C2)`);
+    return $done({});
+  }
+  const ckChanged = (($.getjson(CK_KEY, {}) || {})['x-lf-usertoken']) !== usertoken;
   $.setdata(JSON.stringify(data), CK_KEY);
-  $.setdata("", DONE_KEY); // 重新抓取 → 清今日完成标记,允许当天再签
-  $.setdata('', 'lhtj_app_status'); // 新 Cookie 待签到验证,先撤掉旧的体检结果
-  $.msg($.name, '', '✅ 龙湖天街 App Cookie 获取成功');
+  if (ckChanged) $.setdata(String(Date.now()), 'lhtj_ck'); // Cookie 抓取时间(变了才记),签到战报显示 Cookie 已用几天
+  $.setdata('', 'lhtj_status'); // 新 Cookie 待签到验证,先撤掉旧的体检结果
+  $.msg($.name, '✅ 龙湖天街 Cookie 获取成功', '可关闭重写规则');
   $done({});
 }
 
-// ────────────────────────────────────────────────────────────────────
-// 随机时间窗口:摇当天目标分钟,未到点静默退出(依赖密集 cron)
-// ────────────────────────────────────────────────────────────────────
-function shouldRunNow() {
-  const today = $.time('yyyy-MM-dd');
-
-  // 今日已完成 → 静默跳过(避免密集 cron 重复弹通知)
-  if ($.getdata(DONE_KEY) === today) {
-    dlog('今日已完成,跳过');
-    return false;
-  }
-
-  // 随机开关关闭 → cron 命中即执行(配单点 cron)
-  if (($.getdata(RANDOM_KEY) || 'true') !== 'true') {
-    return true;
-  }
-
-  // 取/生成今日随机目标分钟
-  let target = $.getjson(TARGET_KEY, null);
-  if (!target || target.date !== today) {
-    const win = ($.getdata(WINDOW_KEY) || '8-10').split('-').map(n => parseInt(n, 10));
-    const startH = isNaN(win[0]) ? 8 : win[0];
-    const endH = isNaN(win[1]) ? 10 : win[1];
-    const startMin = startH * 60;
-    const endMin = Math.max(endH * 60, startMin + 1);
-    const minute = startMin + Math.floor(Math.random() * (endMin - startMin));
-    target = { date: today, minute };
-    $.setjson(target, TARGET_KEY);
-    $.log(`[随机] 今日目标签到时间 ${String(Math.floor(minute / 60)).padStart(2, '0')}:${String(minute % 60).padStart(2, '0')}`);
-  }
-
-  const now = new Date();
-  const nowMin = now.getHours() * 60 + now.getMinutes();
-  if (nowMin < target.minute) {
-    dlog(`未到目标时间(now ${nowMin} < target ${target.minute}),等待下次 cron`);
-    return false;
-  }
-  return true;
-}
-
-// ────────────────────────────────────────────────────────────────────
-// 签到(lmarketing clock)
-// ────────────────────────────────────────────────────────────────────
-function signHeaders(auth) {
-  return {
-    'x-lf-usertoken': auth.usertoken,
-    'token': auth.usertoken,
-    'x-gaia-api-key': SIGN_GAIA,
-    'x-lf-channel': 'L0',
-    'x-lf-bu-code': 'L00602',
-    'x-lf-dxrisk-source': auth.dxrisk_source || '2',
-    'x-lf-dxrisk-token': auth.dxrisk_token || '',
-    'x-lf-dxrisk-captcha-token': auth.dxrisk_captcha_token || 'undefined',
-    'content-type': 'application/json;charset=UTF-8',
-    'accept': 'application/json, text/plain, */*',
-    'accept-language': 'zh-CN,zh-Hans;q=0.9',
-    'origin': 'https://longzhu.longfor.com',
-    'referer': 'https://longzhu.longfor.com/',
-    'user-agent': auth.user_agent || UA_FALLBACK,
-  };
-}
-
-function sign(auth) {
+function sign(headers) {
   return new Promise((resolve) => {
     const opts = {
-      url: CLOCK_URL,
-      headers: signHeaders(auth),
-      body: JSON.stringify({ activity_no: SIGN_ACTIVITY_NO }),
-      timeout: REQ_TIMEOUT,
+      url: SIGN_URL,
+      headers: {
+        ...headers,
+        'accept': 'application/json, text/plain, */*',
+        'content-type': 'application/json;charset=UTF-8',
+        'accept-language': 'zh-CN,zh-Hans;q=0.9',
+        'sec-fetch-dest': 'empty',
+        'sec-fetch-mode': 'cors',
+        'sec-fetch-site': 'same-site',
+      },
+      body: JSON.stringify({ activity_no: ACTIVITY_NO }),
     };
     $.post(opts, (err, resp, body) => {
       try {
@@ -251,8 +179,8 @@ function sign(auth) {
           $.msg($.name, '签到失败', `网络错误: ${err}`);
           return resolve();
         }
-        dlog('clock 响应', truncate(body, 300));
         const data = typeof body === 'string' ? JSON.parse(body) : body;
+        // 0000 = 成功;签过的有专门错误码,实际抓包未覆盖,按 code 非 0000 走失败分支
         if (data.code === '0000') {
           const reward = (data.data && data.data.reward_info) || [];
           const desc = reward.map(r => {
@@ -262,22 +190,20 @@ function sign(auth) {
           }).join(' / ') || '已签到';
           saveStatus('ok', `签到成功 ${desc}`);
           $.msg($.name, '✅ 签到成功', desc);
-          markDone();
         } else if (data.code === '8040012' || data.code === '8040013') {
-          // 顶象风控拦截:账号已被标记,只能停脚本手动养号
-          saveStatus('fail', `账号已被风控 [${data.code}]`);
-          $.msg($.name, '⚠️ 账号已被风控', `建议暂停脚本、改用 App 手动签到养号一段时间再恢复 [${data.code}] ${truncate(body, 120)}`);
+          // 风控被拒(目前小程序通道未观察到,APP 通道才会)
+          saveStatus('fail', `风控拦截 [${data.code}]`);
+          $.msg($.name, '❌ 风控拦截', `[${data.code}] ${data.message || '请重新抓取 token'} | 响应: ${truncate(body, 200)}`);
         } else if (data.message && /已签|不能重复|今日已/.test(data.message)) {
           saveStatus('ok', '今日已签');
           $.msg($.name, '✅ 今日已签', data.message);
-          markDone();
         } else {
           saveStatus('fail', `[${data.code}] ${data.message || ''}`);
-          $.msg($.name, '❌ 签到失败', `[${data.code}] ${data.message || ''} | ${truncate(body, 200)}`);
+          $.msg($.name, '❌ 签到失败', `[${data.code}] ${data.message || ''} | 响应: ${truncate(body, 200)}`);
         }
       } catch (e) {
-        saveStatus('fail', `签到解析异常 ${e.message}`);
-        $.msg($.name, '❌ 签到解析异常', `${e.message} | ${truncate(body, 300)}`);
+        saveStatus('fail', `解析异常 ${e.message}`);
+        $.msg($.name, '❌ 解析异常', `${e.message} | 响应: ${truncate(body, 300)}`);
       } finally {
         resolve();
       }
@@ -295,125 +221,10 @@ function saveStatus(s, msg) {
   if (s === 'ok' && /^今日已/.test(msg)) {
     const day = (t) => new Date(t + 8 * 3600 * 1000).toISOString().slice(0, 10);
     let old = null;
-    try { old = JSON.parse($.getdata('lhtj_app_status') || 'null'); } catch (e) {}
+    try { old = JSON.parse($.getdata('lhtj_status') || 'null'); } catch (e) {}
     if (old && old.s === 'ok' && !/^今日已/.test(old.msg) && day(old.t) === day(Date.now())) keep = old;
   }
-  checkinReport('lhtj_app_status', keep ? keepReward(keep, { s, msg }) : { s, msg }, { name: '龙湖天街 App', author: 'MaYIHEI', open: 'https://apps.apple.com/app/id6636468806' });
-}
-
-function markDone() {
-  $.setdata($.time('yyyy-MM-dd'), DONE_KEY);
-}
-
-// ────────────────────────────────────────────────────────────────────
-// 抽奖(llt-gateway):领次数(sign) → 查 chance → 循环 click
-// ────────────────────────────────────────────────────────────────────
-function lotteryHeaders(auth, withRisk) {
-  const h = {
-    'authtoken': auth.usertoken,
-    'x-gaia-api-key': LOTTERY_GAIA,
-    'channel': 'L0',
-    'bucode': 'L00602',
-    'content-type': 'application/json',
-    'accept': 'application/json, text/plain, */*',
-    'accept-language': 'zh-CN,zh-Hans;q=0.9',
-    'origin': 'https://llt.longfor.com',
-    'referer': 'https://llt.longfor.com/',
-    'user-agent': auth.user_agent || UA_FALLBACK,
-  };
-  if (withRisk) {
-    h['x-lf-dxrisk-source'] = auth.dxrisk_source || '2';
-    h['x-lf-dxrisk-token'] = auth.dxrisk_token || '';
-  }
-  return h;
-}
-
-function lotteryPost(auth, path, payload) {
-  return new Promise((resolve) => {
-    $.post({
-      url: `${LOTTERY_BASE}${path}`,
-      headers: lotteryHeaders(auth, true),
-      body: JSON.stringify(payload),
-      timeout: REQ_TIMEOUT,
-    }, (err, resp, body) => {
-      if (err) return resolve({ err });
-      try { resolve({ data: typeof body === 'string' ? JSON.parse(body) : body, raw: body }); }
-      catch (e) { resolve({ err: e.message, raw: body }); }
-    });
-  });
-}
-
-function getChance(auth) {
-  return new Promise((resolve) => {
-    const q = `?component_no=${LOTTERY_COMPONENT_NO}&activity_no=${LOTTERY_ACTIVITY_NO}`;
-    $.get({
-      url: `${LOTTERY_BASE}/auth/lottery/chance${q}`,
-      headers: lotteryHeaders(auth, false),
-      timeout: REQ_TIMEOUT,
-    }, (err, resp, body) => {
-      if (err) return resolve(0);
-      try {
-        const d = typeof body === 'string' ? JSON.parse(body) : body;
-        resolve((d && d.data && Number(d.data.chance)) || 0);
-      } catch (e) { resolve(0); }
-    });
-  });
-}
-
-async function lottery(auth) {
-  const payload = { component_no: LOTTERY_COMPONENT_NO, activity_no: LOTTERY_ACTIVITY_NO };
-
-  // 1. 领取当日抽奖次数(完成签到任务换次数)
-  const signRes = await lotteryPost(auth, '/auth/lottery/sign', payload);
-  if (signRes.err) {
-    $.msg($.name, '🎰 抽奖跳过', `领次数网络错误: ${signRes.err}`);
-    return;
-  }
-  dlog('lottery/sign 响应', truncate(signRes.raw, 200));
-  if (signRes.data && signRes.data.code !== '0000') {
-    // 已领过 / 风控,签到已成功就不打扰,debug 才提示
-    dlog('lottery/sign 非 0000', signRes.data.code, signRes.data.message);
-  }
-
-  // 2. 查剩余次数
-  let chance = await getChance(auth);
-  $.log(`[抽奖] 剩余次数 ${chance}`);
-  if (chance <= 0) {
-    dlog('无抽奖次数,结束');
-    return;
-  }
-
-  // 3. 循环抽奖到次数耗尽
-  const prizes = [];
-  let loop = 0;
-  while (chance > 0 && loop < MAX_DRAW) {
-    loop++;
-    const clickRes = await lotteryPost(auth, '/auth/lottery/click', { ...payload, batch_no: '' });
-    if (clickRes.err) {
-      $.log(`[抽奖] click 网络错误: ${clickRes.err}`);
-      break;
-    }
-    dlog('lottery/click 响应', truncate(clickRes.raw, 200));
-    const d = clickRes.data;
-    if (d && d.code === '0000' && d.data) {
-      const name = d.data.prize_name || '未知奖品';
-      const num = d.data.reward_num != null ? d.data.reward_num : '';
-      const type = d.data.reward_type === 30 ? '珑珠' : '';
-      prizes.push(num !== '' ? `${name} +${num}${type}` : name);
-    } else if (d && (d.code === '8040012' || d.code === '8040013')) {
-      $.msg($.name, '⚠️ 账号已被风控', `抽奖触发风控,建议暂停脚本、改用 App 手动操作养号一段时间再恢复 [${d.code}]`);
-      break;
-    } else {
-      $.log(`[抽奖] click 非预期: ${truncate(clickRes.raw, 200)}`);
-      break;
-    }
-    await $.wait(1200); // 间隔,避免过快触发风控
-    chance = await getChance(auth);
-  }
-
-  if (prizes.length) {
-    $.msg($.name, `🎁 抽奖 ${prizes.length} 次`, prizes.join('\n'));
-  }
+  checkinReport('lhtj_status', keep ? keepReward(keep, { s, msg }) : { s, msg }, { name: '龙湖天街', author: 'MaYIHEI', run: 'http://1.1.1.1/checkin/lhtj', open: 'weixin://' });
 }
 
 function truncate(s, n) {

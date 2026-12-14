@@ -76,128 +76,128 @@
  },
  "https://raw.githubusercontent.com/MaYIHEI/paperclip/refs/heads/main/app/agentrouter/agentrouter.js": {
   "path": "Plugins/scripts/shared/raw.githubusercontent.com/MaYIHEI__paperclip/main/app/agentrouter/agentrouter.js",
-  "bytes": 19678,
-  "sha256": "ee2d2335cbffcb9b2a0a8852e4984b91a2e3e25ab8abdcf0ba614f64e5638fc7"
+  "bytes": 20977,
+  "sha256": "bca413bd00f30ae6ee65b91eb697552d8908cb2eff0d62d2bf60cf5e9c2e127b"
  },
  "https://raw.githubusercontent.com/MaYIHEI/paperclip/refs/heads/main/app/baidunetdisk/baidunetdisk.js": {
   "path": "Plugins/scripts/shared/raw.githubusercontent.com/MaYIHEI__paperclip/main/app/baidunetdisk/baidunetdisk.js",
-  "bytes": 17319,
-  "sha256": "b373fdb5213c04cb9a58465e91dc1c6fa9784d1925d19c172aa386447984d778"
+  "bytes": 18897,
+  "sha256": "82646c692929c5ee5197443cd94faadcaa7c68077b5addd2b26975051028caee"
  },
  "https://raw.githubusercontent.com/MaYIHEI/paperclip/refs/heads/main/app/camscanner/camscanner.cookie.js": {
   "path": "Plugins/scripts/shared/raw.githubusercontent.com/MaYIHEI__paperclip/main/app/camscanner/camscanner.cookie.js",
-  "bytes": 3615,
-  "sha256": "b7a2067ea99d4393707349da6087c722fae75a8ca327542655fca3f746d991f1"
+  "bytes": 3778,
+  "sha256": "76db980fdf5315b5a4af9def23c1347e6c2116831bbcd19d0730f2d3671e18bc"
  },
  "https://raw.githubusercontent.com/MaYIHEI/paperclip/refs/heads/main/app/camscanner/camscanner.js": {
   "path": "Plugins/scripts/shared/raw.githubusercontent.com/MaYIHEI__paperclip/main/app/camscanner/camscanner.js",
-  "bytes": 21912,
-  "sha256": "4453f04cf525026829d2be139c54a68d0da5c789c1b5ddaa71b5ab813c92e93c"
+  "bytes": 23268,
+  "sha256": "ed06ba009aec511fb4e38fe457727d15246bb4acf7ab36ba1f84f477f7bce5b7"
  },
  "https://raw.githubusercontent.com/MaYIHEI/paperclip/refs/heads/main/app/cmcc/cmcc.js": {
   "path": "Plugins/scripts/shared/raw.githubusercontent.com/MaYIHEI__paperclip/main/app/cmcc/cmcc.js",
-  "bytes": 518981,
-  "sha256": "ddd89f01e092544912b72a9a61dd0e6c0b3ae52b328e1d38196d75f5ec616bcc"
+  "bytes": 499380,
+  "sha256": "aeb78684c9e9e7ddd46e01272be3bdd9fed966fe83b1bf25bd9874be4ee9e020"
  },
  "https://raw.githubusercontent.com/MaYIHEI/paperclip/refs/heads/main/app/dreame/dreame.js": {
   "path": "Plugins/scripts/shared/raw.githubusercontent.com/MaYIHEI__paperclip/main/app/dreame/dreame.js",
-  "bytes": 26681,
-  "sha256": "e2c23bd39b68a4ed76bf7b03ea192ef06526c080bb687c82257d14bd9c1802d7"
+  "bytes": 28219,
+  "sha256": "9fc216f3077e71d6ff5567293b4714751c0360dd3e494e3e19a1fe1097260d43"
  },
  "https://raw.githubusercontent.com/MaYIHEI/paperclip/refs/heads/main/app/heybox/heybox.js": {
   "path": "Plugins/scripts/shared/raw.githubusercontent.com/MaYIHEI__paperclip/main/app/heybox/heybox.js",
-  "bytes": 370911,
-  "sha256": "5b93e1df8b18d46e1d0bbf1e62a11748adcee2b1b0fca240d43a3fd6fe3a32b7"
+  "bytes": 392581,
+  "sha256": "a5b46033960336c188d52180b305ed54dd2f1a739d51bb2ebbb1a53b345bc4db"
  },
  "https://raw.githubusercontent.com/MaYIHEI/paperclip/refs/heads/main/app/laifen/laifen.js": {
   "path": "Plugins/scripts/shared/raw.githubusercontent.com/MaYIHEI__paperclip/main/app/laifen/laifen.js",
-  "bytes": 14813,
-  "sha256": "70ade7182082020de059b8927bda6c5ea4b2d4d456122e8ac9d901991affc244"
+  "bytes": 16216,
+  "sha256": "3da3f4fd5375244722f19895631cbd76e07af69154bd501e7b766d1460c48df3"
  },
  "https://raw.githubusercontent.com/MaYIHEI/paperclip/refs/heads/main/app/lhtj/lhtj.js": {
   "path": "Plugins/scripts/shared/raw.githubusercontent.com/MaYIHEI__paperclip/main/app/lhtj/lhtj.js",
-  "bytes": 30494,
-  "sha256": "c145ed65eb5a67dcc6e12293703af4d0abbe9e2a7f956f2aef8f6b4379394dcc"
+  "bytes": 23642,
+  "sha256": "1c218e9afadd3d0c8257b23fdb3771bdaa5861012da41fe2b1d2320d12f1f635"
  },
  "https://raw.githubusercontent.com/MaYIHEI/paperclip/refs/heads/main/app/linghu/linghu.js": {
   "path": "Plugins/scripts/shared/raw.githubusercontent.com/MaYIHEI__paperclip/main/app/linghu/linghu.js",
-  "bytes": 26256,
-  "sha256": "ff05c393715d2e0acdbe065dbbd1a0b2cf3dfe5def6030e477ccf9dae9d327e7"
+  "bytes": 27794,
+  "sha256": "e1c69f30e3144d1070b74dbca3819cc0448690d97eebd416f9877e6f7def2753"
  },
  "https://raw.githubusercontent.com/MaYIHEI/paperclip/refs/heads/main/app/mihoyo/mihoyo.cookie.js": {
   "path": "Plugins/scripts/shared/raw.githubusercontent.com/MaYIHEI__paperclip/main/app/mihoyo/mihoyo.cookie.js",
-  "bytes": 5944,
-  "sha256": "0c32a0ed21f3b2a3d94b849d338e0880fc81df142d40e9659dd84b5de3712216"
+  "bytes": 6267,
+  "sha256": "22b8156594368baf4749246d137fde6048e304d398620b764284ec5c6ad7470b"
  },
  "https://raw.githubusercontent.com/MaYIHEI/paperclip/refs/heads/main/app/mihoyo/mihoyo.js": {
   "path": "Plugins/scripts/shared/raw.githubusercontent.com/MaYIHEI__paperclip/main/app/mihoyo/mihoyo.js",
-  "bytes": 18063,
-  "sha256": "38c56ce5109e6fcfdeecc69ab61f4f4c92afe2b91e0f2e83aa6f66744e1f3ce0"
+  "bytes": 19799,
+  "sha256": "5137be92c3aae81d69dc42be2c644922101084606378bf7054741d1fddd113e5"
  },
  "https://raw.githubusercontent.com/MaYIHEI/paperclip/refs/heads/main/app/milottery/milottery.js": {
   "path": "Plugins/scripts/shared/raw.githubusercontent.com/MaYIHEI__paperclip/main/app/milottery/milottery.js",
-  "bytes": 24213,
-  "sha256": "ee37cb815fcf34f601801bac739d22e5e7309c391834fdc5be326c910077d6c0"
+  "bytes": 25635,
+  "sha256": "dfe53b19e3091df17b9e213f74eaf36e3d456b2a4187f58cbdce7c5f2c4e7ea1"
  },
  "https://raw.githubusercontent.com/MaYIHEI/paperclip/refs/heads/main/app/mishop/mishop.cookie.js": {
   "path": "Plugins/scripts/shared/raw.githubusercontent.com/MaYIHEI__paperclip/main/app/mishop/mishop.cookie.js",
-  "bytes": 5169,
-  "sha256": "775b971b2e49d84b32f26ca60743826973b322ed21ab162a12e4c4f5b127ff06"
+  "bytes": 5301,
+  "sha256": "f58fbdbac4afba87e8ae443bf60403be1216455a29742680721b4c22319ac1fa"
  },
  "https://raw.githubusercontent.com/MaYIHEI/paperclip/refs/heads/main/app/mishop/mishop.js": {
   "path": "Plugins/scripts/shared/raw.githubusercontent.com/MaYIHEI__paperclip/main/app/mishop/mishop.js",
-  "bytes": 13649,
-  "sha256": "15fb157455c499f225c2ec442b63a8d40bfa637ba7e910f8c8f739631a2b274f"
+  "bytes": 14898,
+  "sha256": "96192d4aace501684e31d7dab2ba6b1c3a3158b38b6448b5db6d05932a99a59d"
  },
  "https://raw.githubusercontent.com/MaYIHEI/paperclip/refs/heads/main/app/newmixc/newmixc.cookie.js": {
   "path": "Plugins/scripts/shared/raw.githubusercontent.com/MaYIHEI__paperclip/main/app/newmixc/newmixc.cookie.js",
-  "bytes": 4046,
-  "sha256": "7bb0684d6a8ddb3e543745bd3ed253165f039065559ec3fe6d1263bd651a7ad1"
+  "bytes": 4690,
+  "sha256": "40e62aefec20f06e906f466677307f8b802c81aaf51ccc8866f4d39a4151a787"
  },
  "https://raw.githubusercontent.com/MaYIHEI/paperclip/refs/heads/main/app/newmixc/newmixc.js": {
   "path": "Plugins/scripts/shared/raw.githubusercontent.com/MaYIHEI__paperclip/main/app/newmixc/newmixc.js",
-  "bytes": 25317,
-  "sha256": "c50f6af9ccddae6e80c9290fedf9a71167b4ff871dafde234d36ffc538f4334e"
+  "bytes": 28454,
+  "sha256": "02655176b1270be0cd80c9e970c9230a16561d46d806c296a70eb74a2601a1d2"
  },
  "https://raw.githubusercontent.com/MaYIHEI/paperclip/refs/heads/main/app/nodeseek/nodeseek.cookie.js": {
   "path": "Plugins/scripts/shared/raw.githubusercontent.com/MaYIHEI__paperclip/main/app/nodeseek/nodeseek.cookie.js",
-  "bytes": 2340,
-  "sha256": "70073ef8175531b2c5a94f525eab9de10a7fa92ba6ad21faed381e8361e84074"
+  "bytes": 2466,
+  "sha256": "072a8094b00fd953b77868fd7be2551f81ff34e270b4f6ce291ac41c1f61e1ef"
  },
  "https://raw.githubusercontent.com/MaYIHEI/paperclip/refs/heads/main/app/nodeseek/nodeseek.js": {
   "path": "Plugins/scripts/shared/raw.githubusercontent.com/MaYIHEI__paperclip/main/app/nodeseek/nodeseek.js",
-  "bytes": 10421,
-  "sha256": "5cb61107e7fcab64f733c726630c20f6e2981b278d016cbf23a91c16e79706a6"
+  "bytes": 11708,
+  "sha256": "dc67c9a0ed20a8a763e49a52474fc18593a8150357ed3506fd9eaf932300ced5"
  },
  "https://raw.githubusercontent.com/MaYIHEI/paperclip/refs/heads/main/app/pan1/pan1.js": {
   "path": "Plugins/scripts/shared/raw.githubusercontent.com/MaYIHEI__paperclip/main/app/pan1/pan1.js",
-  "bytes": 14650,
-  "sha256": "b3693b7de86a29091246b2ef0a7c9c4cd685f568afa5cd08078a9b660373d958"
+  "bytes": 16047,
+  "sha256": "e320341c255428689b3ccd8fb2b33eacabf14449ae3dbb4c6e02c88cc7015335"
  },
  "https://raw.githubusercontent.com/MaYIHEI/paperclip/refs/heads/main/app/qqmusic/qqmusic.js": {
   "path": "Plugins/scripts/shared/raw.githubusercontent.com/MaYIHEI__paperclip/main/app/qqmusic/qqmusic.js",
-  "bytes": 78105,
-  "sha256": "37950b79d985b0c8588cb9c52de3f15c9870a42fe1dfb77f1428a9bf739c1424"
+  "bytes": 80161,
+  "sha256": "d2d0c248fb1987a108c7358a7de3a09b7e41b3a18ca7e1aef4f49fc64f8207ec"
  },
  "https://raw.githubusercontent.com/MaYIHEI/paperclip/refs/heads/main/app/sgcc/sgcc.js": {
   "path": "Plugins/scripts/shared/raw.githubusercontent.com/MaYIHEI__paperclip/main/app/sgcc/sgcc.js",
-  "bytes": 60631,
-  "sha256": "f39fdd2ff8b8fd086948c8cf9cd486eb3837bf2c61ad1058e3edc3cf50ecf674"
+  "bytes": 61902,
+  "sha256": "060f6a87de65b309df39826581d413d27996c59c114b52957c4f17ed7fbd0f59"
  },
  "https://raw.githubusercontent.com/MaYIHEI/paperclip/refs/heads/main/app/summary/summary.js": {
   "path": "Plugins/scripts/shared/raw.githubusercontent.com/MaYIHEI__paperclip/main/app/summary/summary.js",
-  "bytes": 13223,
-  "sha256": "75fccac50e45091e7f11b6c9247db27d8bcf176591c981ec5fdf1bf1207a3bbb"
+  "bytes": 30668,
+  "sha256": "ec6fdd564a490681f08757951bd46bbb469d1c3744c092029ad9da04cc2dea7a"
  },
  "https://raw.githubusercontent.com/MaYIHEI/paperclip/refs/heads/main/app/tenvideo/tenvideo.js": {
   "path": "Plugins/scripts/shared/raw.githubusercontent.com/MaYIHEI__paperclip/main/app/tenvideo/tenvideo.js",
-  "bytes": 23440,
-  "sha256": "e84d77749e8304528f2ca64b9a5bec91047a3754cc994fde6d4dad7b18b1eb5a"
+  "bytes": 25300,
+  "sha256": "ff4366f5e64ebb0d5f36412ddd510f50ecb405859b0973e13498c0a35dc516a5"
  },
  "https://raw.githubusercontent.com/MaYIHEI/paperclip/refs/heads/main/app/tingtingfm/tingtingfm.js": {
   "path": "Plugins/scripts/shared/raw.githubusercontent.com/MaYIHEI__paperclip/main/app/tingtingfm/tingtingfm.js",
-  "bytes": 15009,
-  "sha256": "7362f6df0dcf583e4d254d919a5b449e3a7507445b71b215ef9c4558c18dadb1"
+  "bytes": 16540,
+  "sha256": "7d9ec79bc1be291b2d99a50e426410b44ab5e1dbd9db133dcb25321862de64db"
  },
  "https://raw.githubusercontent.com/MaYIHEI/paperclip/refs/heads/main/app/wanda/wanda.cookie.js": {
   "path": "Plugins/scripts/shared/MaYIHEI/wanda.cookie.js",
@@ -206,48 +206,48 @@
  },
  "https://raw.githubusercontent.com/MaYIHEI/paperclip/refs/heads/main/app/wanda/wanda.js": {
   "path": "Plugins/scripts/shared/raw.githubusercontent.com/MaYIHEI__paperclip/main/app/wanda/wanda.js",
-  "bytes": 166757,
-  "sha256": "bc980e44c9d59c48cc8e45a89fcab8412ba1d62c7cb463fc23483cb385dc320b"
+  "bytes": 172918,
+  "sha256": "0d3ae745d4751c7b53a9f7abcdaaaeeec74f09b05745af68b0d677e9913ecaa0"
  },
  "https://raw.githubusercontent.com/MaYIHEI/paperclip/refs/heads/main/app/weibotalk/weibotalk.cookie.js": {
   "path": "Plugins/scripts/shared/raw.githubusercontent.com/MaYIHEI__paperclip/main/app/weibotalk/weibotalk.cookie.js",
-  "bytes": 4780,
-  "sha256": "14d41e8d817842e853f4e09f4665ffd6b9a1233970de8e6756b83acf94848d0f"
+  "bytes": 5100,
+  "sha256": "cb4e01175daaf00459963f8d6c9d14db9f28ea8cf59628438f6d9e43a8ddb6d7"
  },
  "https://raw.githubusercontent.com/MaYIHEI/paperclip/refs/heads/main/app/weibotalk/weibotalk.js": {
   "path": "Plugins/scripts/shared/raw.githubusercontent.com/MaYIHEI__paperclip/main/app/weibotalk/weibotalk.js",
-  "bytes": 19248,
-  "sha256": "505d9d8e20bfb36a20bc44ca576672e7aa82908c435a36c48073223f4b02edf6"
+  "bytes": 20879,
+  "sha256": "c68ff1f1f1e69d6fd203065ba8c89eb89b8a938569e9e4b68cdda9e2f198b7ff"
  },
  "https://raw.githubusercontent.com/MaYIHEI/paperclip/refs/heads/main/app/wps/wps.cookie.js": {
   "path": "Plugins/scripts/shared/raw.githubusercontent.com/MaYIHEI__paperclip/main/app/wps/wps.cookie.js",
-  "bytes": 2906,
-  "sha256": "d1aecf7936714237f15f4d63ae6bd786908ee400936a3630b0e74e23150abb2b"
+  "bytes": 4765,
+  "sha256": "e51fcc7088848dc49dce3fa1ebcbf4f4d464dd391ecedc3b39c88611c48b54b5"
  },
  "https://raw.githubusercontent.com/MaYIHEI/paperclip/refs/heads/main/app/wps/wps.js": {
   "path": "Plugins/scripts/shared/raw.githubusercontent.com/MaYIHEI__paperclip/main/app/wps/wps.js",
-  "bytes": 56608,
-  "sha256": "5196260f9e944f4be189307a3ab85efbde9640e8fcf6d651b5795632f94768b1"
+  "bytes": 62724,
+  "sha256": "c446f1592b2ccc32ca67376ad5b310e04986e2231cf3645e2462523716963a87"
  },
  "https://raw.githubusercontent.com/MaYIHEI/paperclip/refs/heads/main/app/youpin/youpin.js": {
   "path": "Plugins/scripts/shared/raw.githubusercontent.com/MaYIHEI__paperclip/main/app/youpin/youpin.js",
-  "bytes": 16872,
-  "sha256": "0ed31f782558e8a13c45fad0ad8bfc28077543b711377fc8a291d4bd80538ac4"
+  "bytes": 18422,
+  "sha256": "8f91f08ff7a7a5c334e55c362bbd0f8cb8ccd0ec31067339aef5c0cee4978374"
  },
  "https://raw.githubusercontent.com/MaYIHEI/paperclip/refs/heads/main/miniprogram/bhg/bhg.js": {
   "path": "Plugins/scripts/shared/raw.githubusercontent.com/MaYIHEI__paperclip/main/miniprogram/bhg/bhg.js",
-  "bytes": 30817,
-  "sha256": "8f78a6bf01b9aaddb0ab4c96a8693f29bc3af3f39254359c1cc3df059ca0811f"
+  "bytes": 32209,
+  "sha256": "eaedfa44312381a15aabfcf96627a1e6571746df596ad1bde9682b041e62577c"
  },
  "https://raw.githubusercontent.com/MaYIHEI/paperclip/refs/heads/main/miniprogram/haidilao/haidilao.js": {
   "path": "Plugins/scripts/shared/raw.githubusercontent.com/MaYIHEI__paperclip/main/miniprogram/haidilao/haidilao.js",
-  "bytes": 28294,
-  "sha256": "02768cefc6fc524c2baf3aafab5d55a2ffcd6caaf822cfb28a0bdf8e11825195"
+  "bytes": 29715,
+  "sha256": "d31535c20df54fe8008dc7b2d8a13a8465ae363a4a2480419cca74969f38d2a6"
  },
  "https://raw.githubusercontent.com/MaYIHEI/paperclip/refs/heads/main/miniprogram/huisheng/huisheng.cookie.js": {
   "path": "Plugins/scripts/shared/raw.githubusercontent.com/MaYIHEI__paperclip/main/miniprogram/huisheng/huisheng.cookie.js",
-  "bytes": 3377,
-  "sha256": "3a9921002d567e77ce6a4f888a7105244a8f8eb46acee1284056e82c88783c20"
+  "bytes": 4427,
+  "sha256": "484f91bbb4347b13bee6e0ad13089aa34d53c56a1869417537958e7a53bdbb6a"
  },
  "https://raw.githubusercontent.com/MaYIHEI/paperclip/refs/heads/main/miniprogram/huisheng/huisheng.js": {
   "path": "Plugins/scripts/shared/raw.githubusercontent.com/MaYIHEI__paperclip/main/miniprogram/huisheng/huisheng.js",
@@ -256,38 +256,38 @@
  },
  "https://raw.githubusercontent.com/MaYIHEI/paperclip/refs/heads/main/miniprogram/lhtj/lhtj.js": {
   "path": "Plugins/scripts/shared/raw.githubusercontent.com/MaYIHEI__paperclip/main/miniprogram/lhtj/lhtj.js",
-  "bytes": 22151,
-  "sha256": "a219dd8a6738bd3839d611dd529fda1031d509ae507cac24b9bf1188d131c9fe"
+  "bytes": 23642,
+  "sha256": "1c218e9afadd3d0c8257b23fdb3771bdaa5861012da41fe2b1d2320d12f1f635"
  },
  "https://raw.githubusercontent.com/MaYIHEI/paperclip/refs/heads/main/miniprogram/linli/linli.js": {
   "path": "Plugins/scripts/shared/raw.githubusercontent.com/MaYIHEI__paperclip/main/miniprogram/linli/linli.js",
-  "bytes": 22973,
-  "sha256": "bec8c253c881b1abc467f19f03de9fe2218fac34e845901b60806f08c4fdcea9"
+  "bytes": 24399,
+  "sha256": "563030926744eec3f3d9a27bddcb6e4e18e734ab3283039e2903d3fc14e58c44"
  },
  "https://raw.githubusercontent.com/MaYIHEI/paperclip/refs/heads/main/miniprogram/longde/longde.js": {
   "path": "Plugins/scripts/shared/raw.githubusercontent.com/MaYIHEI__paperclip/main/miniprogram/longde/longde.js",
-  "bytes": 27681,
-  "sha256": "7d3a82b3e1169d4e0eafa80b5aed560e7991026416c1f8cf7ea45318b8e5ecd5"
+  "bytes": 29088,
+  "sha256": "7c5ac1199f816416aa932184f72dde5364189599b87f991cde9f33379e5dcf14"
  },
  "https://raw.githubusercontent.com/MaYIHEI/paperclip/refs/heads/main/miniprogram/miniso/miniso.js": {
   "path": "Plugins/scripts/shared/raw.githubusercontent.com/MaYIHEI__paperclip/main/miniprogram/miniso/miniso.js",
-  "bytes": 36449,
-  "sha256": "05a1019f1ce6914c8ced6bb62dc3d1666b5b4e54d53229594e229fb3ef3741e5"
+  "bytes": 37945,
+  "sha256": "c59fce9b27f99b10c50c193e2b0106a71971de7c8e2e7a5dbeb24c1de777f2bb"
  },
  "https://raw.githubusercontent.com/MaYIHEI/paperclip/refs/heads/main/miniprogram/ppmt/ppmt.js": {
   "path": "Plugins/scripts/shared/raw.githubusercontent.com/MaYIHEI__paperclip/main/miniprogram/ppmt/ppmt.js",
-  "bytes": 32148,
-  "sha256": "5fef9256011d63886878d8c34ad146dafead9f6c45e749862978d7c6ae1852ec"
+  "bytes": 33664,
+  "sha256": "30f9bee249642e4f6b8f034f80e437b9450e1d406718db0650cac58ab82353af"
  },
  "https://raw.githubusercontent.com/MaYIHEI/paperclip/refs/heads/main/miniprogram/tuhu/tuhu.js": {
   "path": "Plugins/scripts/shared/raw.githubusercontent.com/MaYIHEI__paperclip/main/miniprogram/tuhu/tuhu.js",
-  "bytes": 29299,
-  "sha256": "f6aae7c244af4d5eca810ed4a7305fbd4a23b5d1cea875d26d20b7d17f8bf70d"
+  "bytes": 30700,
+  "sha256": "f3062e10ffe92e13702b0cc0079360353b80d4fcfe228b7d7f3f3e180074f3f2"
  },
  "https://raw.githubusercontent.com/MaYIHEI/paperclip/refs/heads/main/miniprogram/wedome/wedome.js": {
   "path": "Plugins/scripts/shared/raw.githubusercontent.com/MaYIHEI__paperclip/main/miniprogram/wedome/wedome.js",
-  "bytes": 24745,
-  "sha256": "af6b4da9c6874b74b672a87a7c9c8d4f4979097eba75b77ccce57224128afd54"
+  "bytes": 26152,
+  "sha256": "9f22eb7dd2d2895f7eeb12f14e8d9580d9007314079be27d4caab4bd1e7ff44b"
  },
  "https://raw.githubusercontent.com/Script-Hub-Org/Script-Hub/main/Rewrite-Parser.js": {
   "path": "Plugins/scripts/shared/Script-Hub-Org/Rewrite-Parser.js",
@@ -343,8 +343,8 @@
  },
  "https://raw.githubusercontent.com/m20104600/zeekr-checkin/main/dist/zeekr.js": {
   "path": "Plugins/scripts/shared/m20104600/zeekr.js",
-  "bytes": 76130,
-  "sha256": "7f001f19af4dd2ef3cb0df1fc3511d2cc5197516a262f8977b6adff5743f16de"
+  "bytes": 76924,
+  "sha256": "7b95c159d466efa1c6dc92de881e30d901034eb5ef0fc3a374ae20a68be2649d"
  },
  "https://raw.githubusercontent.com/MaYIHEI/paperclip/refs/heads/main/app/amap/amap.js": {
   "path": "Plugins/scripts/shared/MaYIHEI/amap.js",

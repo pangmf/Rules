@@ -23,7 +23,7 @@ python3 Plugins/sync/rewrite.py
 python3 Plugins/sync/sync_qx.py --check
 python3 Plugins/sync/sync_qx.py
 
-# 插件列表排序（新增插件后运行，规则见脚本头注释）
+# 插件列表排序（新增插件后运行：tag 分组内按 App 首字母 A-Z 混排、同 App 按上游时间新到老，规则见脚本头注释）
 python3 Plugins/sync/sort_readme.py
 ```
 

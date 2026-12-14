@@ -4227,6 +4227,36 @@
     "upstream_sha256": "a10447b616f7f6f360a5a90fb8eb158bfb6857d63e823a86cd8a4dc78e584767"
    },
    "exclusive": null
+  },
+  {
+   "id": "tieba_nekosayax",
+   "name": "百度贴吧去广告",
+   "author": "nekosayax, app2smile, ZenmoFeiShi",
+   "category": [
+    "去广告"
+   ],
+   "loon": {
+    "kind": "converted",
+    "path": "Plugins/loon/Tieba_nekosayax.lpx",
+    "source_url": "https://codeberg.org/nekosayax/neko.hub/raw/branch/modules/Egern/Tieba.AdBlock.yaml",
+    "upstream_sha256": "153ab8f041e006296c17b645dee2471da3e8cfc53bf1fa35db50a0e498ccd351",
+    "note": "手工转写自 Egern module；11 条 response_jq 用 response.json.jq 承载，个人页 1 条走脚本（带参数），Protobuf 脚本包装适配；默认不进主配置，与 BaiduTieba 两版并存二选一"
+   },
+   "egern": {
+    "kind": "native",
+    "path": "Plugins/egern/module/Tieba_nekosayax.yaml",
+    "source_url": "https://codeberg.org/nekosayax/neko.hub/raw/branch/modules/Egern/Tieba.AdBlock.yaml",
+    "upstream_sha256": "153ab8f041e006296c17b645dee2471da3e8cfc53bf1fa35db50a0e498ccd351",
+    "note": "Egern 原生 module 同步镜像，脚本镜像至 Plugins/scripts/shared/nekosayax/tieba-proto-egern.js，图标换 App Store 144px"
+   },
+   "qx": {
+    "kind": "converted",
+    "path": "Plugins/qx/Tieba_nekosayax.conf",
+    "source_url": "https://codeberg.org/nekosayax/neko.hub/raw/branch/modules/Egern/Tieba.AdBlock.yaml",
+    "upstream_sha256": "153ab8f041e006296c17b645dee2471da3e8cfc53bf1fa35db50a0e498ccd351",
+    "note": "手工转写自 Egern module；QX 无 jq，12 条 response_jq 用 JS 逐条实现，参数取默认值 false；未承载 2 条 REJECT 分流规则；默认不进主配置"
+   },
+   "exclusive": null
   }
  ]
 }

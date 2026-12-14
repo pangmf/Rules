@@ -14,11 +14,11 @@
 
 ## 总览
 
-共 175 条。QX：native 55 / converted 112 / exclusive 2 / none 6（其中 Loopback、dev-loopback、DNS防污染、SkipProxy 无法转换，Almanac/ChinaMobile/Oil_Widget 为 Egern 独占）。Egern 以引用 Loon .lpx（reference）为主，原生 module/widget 见独占项。
+共 176 条。QX：native 55 / converted 113 / exclusive 2 / none 6（其中 Loopback、dev-loopback、DNS防污染、SkipProxy 无法转换，Almanac/ChinaMobile/Oil_Widget 为 Egern 独占）。Egern 以引用 Loon .lpx（reference）为主，原生 module/widget 见独占项。
 
 ## 插件列表
 
-### 去广告（115）
+### 去广告（116）
 
 | 名称 | 用途简述 | Loon | QX | Egern | 源地址 |
 |---|---|---|---|---|---|
@@ -97,6 +97,7 @@
 | 百度地图 | 过滤百度地图广告 | [导入](https://www.nsloon.com/openloon/import?plugin=https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/loon/BaiduMap.lpx) | [导入](https://quantumult.app/x/open-app/add-resource?remote-resource=%7B%22rewrite_remote%22%3A%20%5B%22https%3A%2F%2Fraw.githubusercontent.com%2Fpangmf%2FRules%2Fmaster%2FPlugins%2Fqx%2FBaiduMap.conf%2C%20tag%3D%E7%99%BE%E5%BA%A6%E5%9C%B0%E5%9B%BE%2C%20enabled%3Dfalse%22%5D%7D) (converted) | [导入](https://egernapp.com/modules/new?name=%E7%99%BE%E5%BA%A6%E5%9C%B0%E5%9B%BE&url=https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/loon/BaiduMap.lpx) (reference) | https://loon.103516.xyz/Plugin/BaiduMap.lpx |
 | 百度文库 | 过滤百度文库广告 | [导入](https://www.nsloon.com/openloon/import?plugin=https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/loon/BaiduWenku.lpx) | [导入](https://quantumult.app/x/open-app/add-resource?remote-resource=%7B%22rewrite_remote%22%3A%20%5B%22https%3A%2F%2Fraw.githubusercontent.com%2Fpangmf%2FRules%2Fmaster%2FPlugins%2Fqx%2FBaiduWenku.conf%2C%20tag%3D%E7%99%BE%E5%BA%A6%E6%96%87%E5%BA%93%2C%20enabled%3Dfalse%22%5D%7D) (converted) | [导入](https://egernapp.com/modules/new?name=%E7%99%BE%E5%BA%A6%E6%96%87%E5%BA%93&url=https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/loon/BaiduWenku.lpx) (reference) | https://loon.103516.xyz/Plugin/BaiduWenku.lpx |
 | 百度网盘 | 过滤百度网盘广告，解锁部分SVIP功能。 | [导入](https://www.nsloon.com/openloon/import?plugin=https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/loon/BaiduNetDisk.lpx) | [导入](https://quantumult.app/x/open-app/add-resource?remote-resource=%7B%22rewrite_remote%22%3A%20%5B%22https%3A%2F%2Fraw.githubusercontent.com%2Fpangmf%2FRules%2Fmaster%2FPlugins%2Fqx%2FBaiduNetdisk.conf%2C%20tag%3D%E7%99%BE%E5%BA%A6%E7%BD%91%E7%9B%98%2C%20enabled%3Dfalse%22%5D%7D) (native) | [导入](https://egernapp.com/modules/new?name=%E7%99%BE%E5%BA%A6%E7%BD%91%E7%9B%98&url=https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/loon/BaiduNetDisk.lpx) (reference) | https://loon.103516.xyz/Plugin/BaiduNetDisk.lpx / https://raw.githubusercontent.com/fmz200/wool_scripts/main/QuantumultX/rewrite/split/partB/BaiduNetdisk.snippet |
+| 百度贴吧去广告 | 移除开屏、信息流与帖内广告，精简个人页、侧边栏与进吧页，去除顶栏活动入口，屏蔽推荐页视频帖（nekosayax 版，与百度贴吧两版并存二选一） | [导入](https://www.nsloon.com/openloon/import?plugin=https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/loon/Tieba_nekosayax.lpx) (converted) | [导入](https://quantumult.app/x/open-app/add-resource?remote-resource=%7B%22rewrite_remote%22%3A%20%5B%22https%3A%2F%2Fraw.githubusercontent.com%2Fpangmf%2FRules%2Fmaster%2FPlugins%2Fqx%2FTieba_nekosayax.conf%2C%20tag%3D%E7%99%BE%E5%BA%A6%E8%B4%B4%E5%90%A7%E5%8E%BB%E5%B9%BF%E5%91%8A%2C%20enabled%3Dfalse%22%5D%7D) (converted) | [导入](https://egernapp.com/modules/new?name=%E7%99%BE%E5%BA%A6%E8%B4%B4%E5%90%A7%E5%8E%BB%E5%B9%BF%E5%91%8A&url=https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/egern/module/Tieba_nekosayax.yaml) (native) | https://codeberg.org/nekosayax/neko.hub/raw/branch/modules/Egern/Tieba.AdBlock.yaml |
 | 百度贴吧 | 过滤百度贴吧广告 | [导入](https://www.nsloon.com/openloon/import?plugin=https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/loon/BaiduTieba.lpx) | [导入](https://quantumult.app/x/open-app/add-resource?remote-resource=%7B%22rewrite_remote%22%3A%20%5B%22https%3A%2F%2Fraw.githubusercontent.com%2Fpangmf%2FRules%2Fmaster%2FPlugins%2Fqx%2Ftieba-qx.conf%2C%20tag%3D%E7%99%BE%E5%BA%A6%E8%B4%B4%E5%90%A7%2C%20enabled%3Dfalse%22%5D%7D) (native) | [导入](https://egernapp.com/modules/new?name=%E7%99%BE%E5%BA%A6%E8%B4%B4%E5%90%A7&url=https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/loon/BaiduTieba.lpx) (reference) | https://loon.103516.xyz/Plugin/BaiduTieba.lpx / https://raw.githubusercontent.com/app2smile/rules/master/module/tieba-qx.conf |
 | 盒马 | 过滤盒马广告 | [导入](https://www.nsloon.com/openloon/import?plugin=https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/loon/Freshippo.lpx) | [导入](https://quantumult.app/x/open-app/add-resource?remote-resource=%7B%22rewrite_remote%22%3A%20%5B%22https%3A%2F%2Fraw.githubusercontent.com%2Fpangmf%2FRules%2Fmaster%2FPlugins%2Fqx%2FFreshippo.conf%2C%20tag%3D%E7%9B%92%E9%A9%AC%2C%20enabled%3Dfalse%22%5D%7D) (converted) | [导入](https://egernapp.com/modules/new?name=%E7%9B%92%E9%A9%AC&url=https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/loon/Freshippo.lpx) (reference) | https://loon.103516.xyz/Plugin/Freshippo.lpx |
 | 看理想 | 过滤看理想部分广告，解锁会员广告及无限畅听，暂不支持数字图书馆。 视频解析：进入视频课程详情页，点击右上角分享并复制链接… | [导入](https://www.nsloon.com/openloon/import?plugin=https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/loon/Vistopia.lpx) | [导入](https://quantumult.app/x/open-app/add-resource?remote-resource=%7B%22rewrite_remote%22%3A%20%5B%22https%3A%2F%2Fraw.githubusercontent.com%2Fpangmf%2FRules%2Fmaster%2FPlugins%2Fqx%2FVistopia.conf%2C%20tag%3D%E7%9C%8B%E7%90%86%E6%83%B3%2C%20enabled%3Dfalse%22%5D%7D) (converted) | [导入](https://egernapp.com/modules/new?name=%E7%9C%8B%E7%90%86%E6%83%B3&url=https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/loon/Vistopia.lpx) (reference) | https://loon.103516.xyz/Plugin/Vistopia.lpx |
@@ -230,7 +231,7 @@
 
 ## 独占项
 
-- Egern 原生 module：`Plugins/egern/module/`（Almanac、ChinaMobile、Oil_Widget）；widget：`Plugins/egern/widget/`（Almanac、ChinaMobile、NetWork、Oil_Widget）
+- Egern 原生 module：`Plugins/egern/module/`（Almanac、ChinaMobile、Oil_Widget、Tieba_nekosayax）；widget：`Plugins/egern/widget/`（Almanac、ChinaMobile、NetWork、Oil_Widget）
 - QX gallery：自用签到合集、Paperclip 签到合集及各定时任务 gallery（见 `Plugins/qx/*.json`）
 - Loon 参数面板（Argument 开关）为 Loon 独占，QX 转写版默认全开
 

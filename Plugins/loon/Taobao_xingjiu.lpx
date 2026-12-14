@@ -3,7 +3,7 @@
 #!author = 杏九
 #!tag = 去广告
 #!icon = https://raw.githubusercontent.com/xingjiu29/Taobao/refs/heads/main/IMG_1502.png
-#!loon_version = 3.5.3(1014)
+#!loon_version = 3.5.4(1028)
 
 [Argument]
 hide_home_icon_bar = switch,true,tag=首页隐藏金刚区图标栏,desc=开启后移除首页「新人特惠 / 淘宝秒杀 / 领淘金币 / 阿里拍卖」图标栏

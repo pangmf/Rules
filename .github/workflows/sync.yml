@@ -1,5 +1,10 @@
 name: auto-sync
 on:
+on:
+  # 自动同步（去掉下面两行注释即启用）：每天北京时间 09:17
+  # schedule:
+  #   - cron: '17 1 * * *'
+  workflow_dispatch:
   workflow_dispatch:
 permissions:
   contents: write

@@ -9,12 +9,10 @@
 - 下表每行三列分别为 Loon / Quantumult X / Egern 一键导入链接（在 iOS 设备上点开）
 - QX 重写导入后默认禁用，按需启用；gallery 为任务仓库订阅
 - 补齐的 QX 版默认不进主配置、只入库；同 App 多版本二选一，不要同时开启
-- QX 自用签到合集：[导入 gallery](https://quantumult.app/x/open-app/ui?module=gallery&type=task&action=add&content=https%3A%2F%2Fraw.githubusercontent.com%2Fpangmf%2FRules%2Fmaster%2FPlugins%2Fqx%2FCheckin.json)
-- QX Paperclip 签到合集：[导入 gallery](https://quantumult.app/x/open-app/ui?module=gallery&type=task&action=add&content=https%3A%2F%2Fraw.githubusercontent.com%2Fpangmf%2FRules%2Fmaster%2FPlugins%2Fqx%2Fpaperclip-checkin.json)
 
 ## 总览
 
-共 175 条。QX：native 54 / converted 113 / exclusive 2 / none 6（其中 Loopback、dev-loopback、DNS防污染、SkipProxy 无法转换，Almanac/ChinaMobile/Oil_Widget 为 Egern 独占）。Egern 以引用 Loon .lpx（reference）为主，原生 module/widget 见独占项。
+共 175 条。QX：native 54 / converted 113 / exclusive 2 / none 6（其中 dev-loopback、DNS防污染、SkipProxy 无法转换，Almanac/ChinaMobile/Oil_Widget 为 Egern 独占）。Egern 以引用 Loon .lpx（reference）为主，原生 module/widget 见独占项。
 
 ## 插件列表
 
@@ -230,7 +228,7 @@
 
 ## 独占项
 
-- Egern 原生 module：`Plugins/egern/module/`（Almanac、ChinaMobile、Oil_Widget、Tieba_nekosayax）；widget：`Plugins/egern/widget/`（Almanac、ChinaMobile、NetWork、Oil_Widget）
+- Egern 原生 module：`Plugins/egern/module/`（Almanac、ChinaMobile、Oil_Widget；Tieba_nekosayax 为 Egern 原生版，但三端均有、非独占）；widget：`Plugins/egern/widget/`（Almanac、ChinaMobile、NetWork、Oil_Widget）
 - QX gallery：自用签到合集、Paperclip 签到合集及各定时任务 gallery（见 `Plugins/qx/*.json`）
 - Loon 参数面板（Argument 开关）为 Loon 独占，QX 转写版默认全开
 
@@ -239,4 +237,4 @@
 - 新增上游先登记 `registry/sync-queue.md`，审计后同步/转换入库，默认不进主配置
 - 同步纯手动，命令见 `sync/README.md`；手工转写版上游变化时按漂移检测人工重转
 - 同 App 多版本以作者名后缀区分（如 Damai_xingjiu、Taobao_xingjiu），两版并存
-- 插件列表排序：保留 tag 分组，组内按 App 首字母顺序排列（中文 App 按拼音首字母、英文按字母，A-Z 混排，数字开头在最前；首字母相同按 App 名全称拼音/字母序细排）；同一 App 的多个插件相邻，按上游更新时间（插件头 `#!date`）从新到老，无日期的排同 App 末尾。新增插件先把行加进对应分组任意位置，再运行 `python3 Plugins/sync/sort_readme.py` 自动排序（App 名称归一、拼音表与别名表见该脚本）
+- 插件列表排序：tag 分组内按 App 首字母 A–Z 混排、同 App 按上游时间新到老，新增插件后运行 `python3 Plugins/sync/sort_readme.py` 自动排序（细则见该脚本与 `sync/README.md`）

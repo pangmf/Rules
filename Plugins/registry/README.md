@@ -1,18 +1,8 @@
-# Plugins 注册表与维护说明
+# Plugins 注册表
 
 > 仅个人自用，禁止一切网络分发。
 
-本目录是插件三端对照的唯一事实源。方案见仓库重组方案 v3（阶段 1 已落地新目录，
-原目录保留、主配置引用未切换；全量审计确认后再切换并删除原目录插件）。
-
-## 结构
-
-- `../loon/` Loon 插件（161 个）
-- `../qx/` Quantumult X 重写与任务仓库
-- `../egern/module/`、`../egern/widget/` Egern 原生模块与小组件（独占）
-- `../scripts/shared/` 三端通用脚本（只存一份）；`../scripts/loon|qx|egern/` 端专用/适配版
-- `../sync/` 同步工具与各端清单（手动同步）
-- `plugins.json` 三端注册表；`sync-queue.md` 新上游入队清单
+`plugins.json` 是插件三端对照的唯一事实源（`sync-queue.md` 为新上游入队清单）；计数总览见 [../README.md](../README.md)，同步命令与流程见 [../sync/README.md](../sync/README.md)。
 
 ## kind 判定
 
@@ -24,18 +14,4 @@
 
 ## 脚本存放
 
-默认 shared；用了端专有 API（Loon $persistentStore/$httpClient/$notification、
-QX $prefs/$task/$notify）或需兼容垫片且会污染其他端的，按端单独存放。
-同源分叉在注册表记录共同上游分别同步。生效脚本引用一律指向本仓库；
-外链仅图标（144px 不透明 PNG）、主页、业务 API。
-
-## 同步（纯手动）
-
-Pan 说同步时执行：探活（区分不可达/删除）→ 拉取比对 sha → 生成/报漂移 →
-注册表对账 → 清单报 Pan 确认 → 分开提交推送 → 远程复核。
-上游删库时注册表加 `upstream_gone`，主配置引用切回本仓库镜像即可。
-
-## 独占清单
-
-Egern 小组件、Egern 原生 Module、QX 任务仓库 gallery、QX 独有保留组、
-Loon 参数面板、Loon 签到战报页。注册表 `exclusive` 字段标记。
+默认 `../scripts/shared/`（三端通用，只存一份）；用了端专有 API（Loon $persistentStore/$httpClient/$notification、QX $prefs/$task/$notify）或需兼容垫片且会污染其他端的，按端存 `../scripts/loon/`、`../scripts/qx/`。同源分叉在注册表记录共同上游分别同步。生效脚本引用一律指向本仓库；外链仅图标（144px 不透明 PNG）、主页、业务 API。

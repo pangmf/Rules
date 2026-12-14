@@ -1,6 +1,6 @@
 # Clash 使用手册
 
-本目录是 pangmf/Rules 的 Clash（Mihomo 内核）配置：主配置文件 `Clash.yaml` 为通用分流配置，适用于 iOS（Clash / ClashX Pro / Stash 的 Mihomo 模式）、Android（Clash Meta for Android / FlClash）与 Windows（Clash Verge / Clash Verge Rev / Mihomo Party / FlClash）等 Mihomo 内核客户端。
+`Clash.yaml` 为 Mihomo 通用分流配置，适用于 iOS / Android / Windows 的 Mihomo 内核客户端。
 
 ## 快速导入
 
@@ -20,28 +20,26 @@ https://raw.githubusercontent.com/pangmf/Rules/master/Clash/Clash.yaml
 
 ## GeoIP 与 ASN 数据源
 
-配置文件未指定自定义 GeoIP 数据库地址，使用客户端（Mihomo 内核）默认的 GeoIP 数据；分流规则中的 `GEOIP,CN` 判断依赖该数据，客户端一般会自动下载与更新。
-
-ASN 方面不使用 ASN 数据库文件，而是通过远程规则集 `chinaasn`（中国 ASN 规则，见配置 `rule-providers`）做国内 ASN 兜底直连。如需自定义 GeoIP 数据库，可在客户端的 GeoData 设置中自行指定，配置文件本身不做规定。
+未指定自定义 GeoIP 数据库，使用 Mihomo 默认数据（`GEOIP,CN` 依赖它，客户端自动下载更新；如需自定义在客户端 GeoData 设置指定）。ASN 不用数据库文件，靠远程规则集 `chinaasn`（见 `rule-providers`）兜底直连。
 
 ## 目录结构
 
 ```
 Clash/
 ├── Clash.yaml   # Clash（Mihomo）参考配置文件（通用分流配置）
+├── README.md    # 本手册
 └── ysyjd.yaml   # 自用节点文件（仅个人自用，禁止一切网络分发）
 ```
 
 ## 引用说明
 
-分流规则以远程 `rule-providers` 形式引用外部规则集（主要来自 Valiumlove/MultiClientProxyCore 等第三方仓库，含中国 ASN 规则），策略组图标引用外部图标库；仅 AI 规则引用本仓库 `Loon/rules/AI.list`。因此本配置并非完全自给自足：外部规则集更新或失效会影响对应分流，客户端会按配置中的 `interval` 周期自动更新规则集。
+分流规则以远程 `rule-providers` 引用外部规则集（主要来自 Valiumlove/MultiClientProxyCore，含中国 ASN），图标引用外部图标库；仅 AI 规则引用本仓库 `Loon/rules/AI.list`。并非完全自给自足，客户端按 `interval` 自动更新规则集。
 
 ## 同步维护
 
-本目录无同步脚本，为手动维护：直接编辑 `Clash.yaml` 后提交推送即可；引用方通过订阅地址获取更新。
+无同步脚本，手动编辑 `Clash.yaml` 后提交；引用方经订阅地址更新。
 
 ## 说明
 
 - 本仓库仅个人自用，禁止一切网络分发。
 - 规则集与节点订阅的更新周期已在配置中设定（`interval`），一般无需手动更新；如需立即生效，在客户端中手动更新订阅/规则集即可。
-- 本手册只说明配置的导入与维护方式，不展开规则与策略组的逐项内容，细节见配置文件内注释。

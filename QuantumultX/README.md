@@ -1,6 +1,6 @@
 # Quantumult X 使用手册
 
-本目录是 pangmf/Rules 的 Quantumult X 配置：主配置文件 `QuantumultX.conf` 包含分流规则、策略组与重写引用，适用于 Quantumult X 客户端（iOS）。
+`QuantumultX.conf` 含分流规则、策略组与重写引用，适用于 Quantumult X（iOS）。
 
 ## 快速导入
 
@@ -44,14 +44,12 @@ QuantumultX/
 
 ## 引用说明
 
-重写插件统一镜像到本仓库 `Plugins/qx/`，引用脚本镜像到 `Plugins/scripts/shared/`；配置中 `[rewrite_remote]` 有上游源地址且可达的直接引用源地址，手工转写/抽取的引用本仓库镜像。分流规则仍以 `[filter_remote]` 远程规则集形式引用外部规则，图标等也引用外部资源；因此分流部分并非完全自给自足，外部规则集更新或失效会影响对应分流。
+重写插件镜像在 `Plugins/qx/`，引用脚本在 `Plugins/scripts/shared/`（另有 QX 专属 4 个在 `Plugins/scripts/qx/`）；`[rewrite_remote]` 47 条中外部源地址 30 条、本仓库镜像 17 条。分流规则（`[filter_remote]`）与图标引用外部资源，并非完全自给自足。
 
 ## 同步维护
 
-手动同步，不启用自动同步：`python3 Plugins/sync/sync_qx.py` 同步重写插件与引用脚本（`--check` 只检查），清单见 `Plugins/sync/qx-plugins.json`，说明见 `Plugins/sync/README.md`。同步不自动修改 `QuantumultX.conf`。
+同步命令见 [Plugins/sync/README.md](../Plugins/sync/README.md)；同步不自动修改 `QuantumultX.conf`。
 
 ## 说明
 
 - 本仓库仅个人自用，禁止一切网络分发。
-- 节点可通过手动添加、订阅链接批量添加，或按地区/类型订阅后在资源列表处创建策略组；策略组编辑在主页长按策略组进入编辑模式。
-- 本手册只说明配置的导入与维护方式，不展开规则与重写的逐项内容，细节见配置文件内注释。

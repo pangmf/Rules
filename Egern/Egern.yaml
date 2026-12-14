@@ -817,7 +817,7 @@ modules:
   - url: https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/loon/WeiboEnhanced.lpx
     update_interval: 0
     enabled: true
-  - url: https://raw.githubusercontent.com/MaYIHEI/paperclip/refs/heads/main/loon/meituan/MT.lpx
+  - url: https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/loon/MT.lpx
     update_interval: 0
     enabled: true
   - url: https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/loon/ColorfulCloudsWeatherPro.lpx

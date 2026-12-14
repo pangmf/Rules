@@ -1722,29 +1722,6 @@
    "exclusive": null
   },
   {
-   "id": "loopback",
-   "name": "本机开发服务回环",
-   "author": "sooyaaabo[https://github.com/sooyaaabo]",
-   "category": [
-    "开发工具"
-   ],
-   "loon": {
-    "kind": "native",
-    "path": "Plugins/loon/Loopback.lpx",
-    "source_url": "https://loon.103516.xyz/Plugin/Loopback.lpx",
-    "upstream_sha256": null
-   },
-   "egern": {
-    "kind": "reference",
-    "note": "引用 Loon .lpx"
-   },
-   "qx": {
-    "kind": "none",
-    "note": "无法转换：靠 Loon IP Rewrite/include-tun 实现本机回环，QX 无对应机制"
-   },
-   "exclusive": null
-  },
-  {
    "id": "luckincoffee",
    "name": "瑞幸咖啡",
    "author": "Sliverkiss[https://github.com/Sliverkiss], 可莉🅥[https://github.com/luestr/ProxyResource/blob/main/README.md]",

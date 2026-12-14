@@ -14,7 +14,7 @@
 
 ## 总览
 
-共 176 条。QX：native 55 / converted 112 / exclusive 2 / none 7（其中 Loopback、dev-loopback、DNS防污染、SkipProxy 无法转换，Almanac/ChinaMobile/Oil_Widget 为 Egern 独占）。Egern 以引用 Loon .lpx（reference）为主，原生 module/widget 见独占项。
+共 175 条。QX：native 55 / converted 112 / exclusive 2 / none 6（其中 Loopback、dev-loopback、DNS防污染、SkipProxy 无法转换，Almanac/ChinaMobile/Oil_Widget 为 Egern 独占）。Egern 以引用 Loon .lpx（reference）为主，原生 module/widget 见独占项。
 
 ## 插件列表
 
@@ -216,12 +216,11 @@
 | NodeSeek & DeepFlood | NodeSeek、DeepFlood每日签到。 登录账号进入个人页面以获取Cookie，成功后关闭Cookie脚本。 支… | [导入](https://www.nsloon.com/openloon/import?plugin=https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/loon/NodeSeek.lpx) | [导入](https://quantumult.app/x/open-app/add-resource?remote-resource=%7B%22rewrite_remote%22%3A%20%5B%22https%3A%2F%2Fraw.githubusercontent.com%2Fpangmf%2FRules%2Fmaster%2FPlugins%2Fqx%2FNodeSeek.conf%2C%20tag%3DNodeSeek%20%26%20DeepFlood%2C%20enabled%3Dfalse%22%5D%7D) (converted) | [导入](https://egernapp.com/modules/new?name=NodeSeek%20%26%20DeepFlood&url=https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/loon/NodeSeek.lpx) (reference) | https://loon.103516.xyz/Plugin/NodeSeek.lpx |
 | UAPI热榜聚合 | 基于UAPI热榜接口定时推送多平台热榜数据。 可选填UAPI Token，使用个人密钥将消耗积分。 可设置热榜平台，建议… | [导入](https://www.nsloon.com/openloon/import?plugin=https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/loon/UAPI_HotBoard.lpx) | [导入](https://quantumult.app/x/open-app/ui?module=gallery&type=task&action=add&content=https%3A%2F%2Fraw.githubusercontent.com%2Fpangmf%2FRules%2Fmaster%2FPlugins%2Fqx%2FUAPI_HotBoard.json) (converted) | [导入](https://egernapp.com/modules/new?name=UAPI%E7%83%AD%E6%A6%9C%E8%81%9A%E5%90%88&url=https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/loon/UAPI_HotBoard.lpx) (reference) | https://loon.103516.xyz/Plugin/UAPI_HotBoard.lpx |
 
-### 开发工具（2）
+### 开发工具（1）
 
 | 名称 | 用途简述 | Loon | QX | Egern | 源地址 |
 |---|---|---|---|---|---|
-| 本机开发服务回环（Loopback.lpx） | 将发往目标IP的流量导入TUN并重定向回本机，用于本地开发调试。目标服务需已在本机监听。 | [导入](https://www.nsloon.com/openloon/import?plugin=https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/loon/Loopback.lpx) | none | [导入](https://egernapp.com/modules/new?name=%E6%9C%AC%E6%9C%BA%E5%BC%80%E5%8F%91%E6%9C%8D%E5%8A%A1%E5%9B%9E%E7%8E%AF%EF%BC%88Loopback.lpx%EF%BC%89&url=https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/loon/Loopback.lpx) (reference) | https://loon.103516.xyz/Plugin/Loopback.lpx |
-| 本机开发服务回环（dev-loopback.lpx） | 配置[General]中添加参数 include-tun，与 bypass-tun 作用相反：让指定 IPv4 网段进入… | [导入](https://www.nsloon.com/openloon/import?plugin=https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/loon/dev-loopback.lpx) | none | [导入](https://egernapp.com/modules/new?name=%E6%9C%AC%E6%9C%BA%E5%BC%80%E5%8F%91%E6%9C%8D%E5%8A%A1%E5%9B%9E%E7%8E%AF%EF%BC%88dev-loopback.lpx%EF%BC%89&url=https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/loon/dev-loopback.lpx) (reference) | https://raw.githubusercontent.com/ios151/Rewrite/refs/heads/main/dev-loopback/modules/dev-loopback.lpx |
+| 本机开发服务回环 | 配置[General]中添加参数 include-tun，与 bypass-tun 作用相反：让指定 IPv4 网段进入… | [导入](https://www.nsloon.com/openloon/import?plugin=https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/loon/dev-loopback.lpx) | none | [导入](https://egernapp.com/modules/new?name=%E6%9C%AC%E6%9C%BA%E5%BC%80%E5%8F%91%E6%9C%8D%E5%8A%A1%E5%9B%9E%E7%8E%AF&url=https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/loon/dev-loopback.lpx) (reference) | https://raw.githubusercontent.com/ios151/Rewrite/refs/heads/main/dev-loopback/modules/dev-loopback.lpx |
 
 ### 工具（1）
 

@@ -2221,7 +2221,7 @@
     "note": "引用 Loon .lpx"
    },
    "qx": {
-    "kind": "converted",
+    "kind": "native",
     "path": "Plugins/qx/QQMusic_remove_ads.conf",
     "source_url": "https://kelee.one/Tool/Loon/Lpx/QQMusic_remove_ads.lpx",
     "upstream_sha256": "cdf745f6baa1872216ca1a1b1146d97c5f1ee38fd7ce493729dc1fe3c412f80e",
@@ -3909,7 +3909,7 @@
     "note": "引用 Loon .lpx"
    },
    "qx": {
-    "kind": "exclusive",
+    "kind": "native",
     "path": "Plugins/qx/CaiYunAds.conf",
     "source_url": "https://raw.githubusercontent.com/ddgksf2013/Rewrite/master/AdBlock/CaiYunAds.conf",
     "manifest_type": "unique"
@@ -3935,7 +3935,7 @@
     "note": "引用 Loon .lpx"
    },
    "qx": {
-    "kind": "exclusive",
+    "kind": "native",
     "path": "Plugins/qx/FanQieNovel.conf",
     "source_url": "https://raw.githubusercontent.com/fmz200/wool_scripts/main/QuantumultX/rewrite/split/partF/FanQieNovel.snippet",
     "manifest_type": "unique"
@@ -3960,7 +3960,8 @@
     "kind": "exclusive",
     "path": "Plugins/qx/Fimo.conf",
     "source_url": "https://ddgksf2013.top/scripts/fimo.vip.js",
-    "manifest_type": "extracted"
+    "manifest_type": "extracted",
+    "note": " source_url 为脚本源非重写文件源"
    },
    "exclusive": "qx"
   },
@@ -3983,7 +3984,7 @@
     "note": "引用 Loon .lpx"
    },
    "qx": {
-    "kind": "exclusive",
+    "kind": "native",
     "path": "Plugins/qx/KuAn.conf",
     "source_url": "https://raw.githubusercontent.com/ZenmoFeiShi/Qx/main/KuAn.snippet",
     "manifest_type": "native"
@@ -4009,7 +4010,7 @@
     "note": "引用 Loon .lpx"
    },
    "qx": {
-    "kind": "exclusive",
+    "kind": "native",
     "path": "Plugins/qx/MeiYouAds.conf",
     "source_url": "https://ddgksf2013.top/rewrite/MeiYouAds.conf",
     "manifest_type": "native"
@@ -4034,7 +4035,8 @@
     "kind": "exclusive",
     "path": "Plugins/qx/PornHub.conf",
     "source_url": "https://raw.githubusercontent.com/yqc007/QuantumultX/master/PornHubPremiumCrack.js",
-    "manifest_type": "extracted"
+    "manifest_type": "extracted",
+    "note": " source_url 为脚本源非重写文件源"
    },
    "exclusive": "qx"
   },
@@ -4057,7 +4059,7 @@
     "note": "引用 Loon .lpx"
    },
    "qx": {
-    "kind": "exclusive",
+    "kind": "native",
     "path": "Plugins/qx/UnblockURLinWeChat.conf",
     "source_url": "https://raw.githubusercontent.com/ddgksf2013/Rewrite/master/Function/UnblockURLinWeChat.conf",
     "manifest_type": "same"

@@ -30,8 +30,8 @@ https://raw.githubusercontent.com/pangmf/Rules/master/Egern/Egern.yaml
 ```
 Egern/
 ├── Egern.yaml   # Egern 参考配置文件（分流规则、策略组与模块引用）
-├── Module/      # 本仓库维护的 Egern 模块
-└── Widget/      # 模块配套的小组件脚本
+└── README.md    # 本手册
+# Egern 原生模块与小组件统一存放在 Plugins/egern/module/ 与 Plugins/egern/widget/
 ```
 
 ## 引用说明
@@ -40,7 +40,7 @@ Egern/
 
 ## 同步维护
 
-本目录无同步脚本，为手动维护：直接编辑 `Egern.yaml` 或 `Module/` 下的模块后提交推送即可；其中引用的 Loon 插件由 `Loon/` 目录的同步机制维护（见 [Loon 使用手册](../Loon/README.md)）。
+本目录无同步脚本，为手动维护：直接编辑 `Egern.yaml` 或 `Plugins/egern/module/` 下的模块后提交推送即可；其中引用的 Loon 插件由 `Plugins/sync/` 的同步机制维护（见 [Loon 使用手册](../Loon/README.md)）。
 
 ## 说明
 

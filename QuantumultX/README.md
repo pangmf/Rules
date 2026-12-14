@@ -37,19 +37,18 @@ ASN 方面不使用 ASN 数据库文件，而是通过远程规则集 `ChinaASN`
 ```
 QuantumultX/
 ├── QuantumultX.conf # Quantumult X 参考配置文件
-├── Rewrite/ # 与 Egern 对齐的重写插件镜像（源 QX 版复制/手工转写，脚本按作者分类，见该目录内 README）
-├── qx-plugins.json # QX 插件同步清单
-├── sync_qx.py # 手动同步脚本（不启用自动同步）
+├── README.md # 本手册
 └── rules/ # 本仓库维护的规则文件
+# QX 重写插件统一存放在 Plugins/qx/，同步工具与清单在 Plugins/sync/
 ```
 
 ## 引用说明
 
-重写插件已与 Egern modules 对齐并镜像到本仓库 `Rewrite/`（顺序与启用状态一致，Almanac/Oil_Widget 小组件 QX 不支持未迁移），引用脚本按作者分类镜像；配置中 `[rewrite_remote]` 有上游源地址且可达的直接引用源地址，手工转写/抽取的引用本仓库镜像。分流规则仍以 `[filter_remote]` 远程规则集形式引用外部规则，图标等也引用外部资源；因此分流部分并非完全自给自足，外部规则集更新或失效会影响对应分流。
+重写插件统一镜像到本仓库 `Plugins/qx/`，引用脚本镜像到 `Plugins/scripts/shared/`；配置中 `[rewrite_remote]` 有上游源地址且可达的直接引用源地址，手工转写/抽取的引用本仓库镜像。分流规则仍以 `[filter_remote]` 远程规则集形式引用外部规则，图标等也引用外部资源；因此分流部分并非完全自给自足，外部规则集更新或失效会影响对应分流。
 
 ## 同步维护
 
-手动同步，不启用自动同步：`python3 Plugins/sync/sync_qx.py` 同步重写插件与引用脚本（`--check` 只检查），清单见 `qx-plugins.json`，说明见 `Rewrite/README.md`。同步不自动修改 `QuantumultX.conf`。
+手动同步，不启用自动同步：`python3 Plugins/sync/sync_qx.py` 同步重写插件与引用脚本（`--check` 只检查），清单见 `Plugins/sync/qx-plugins.json`，说明见 `Plugins/sync/README.md`。同步不自动修改 `QuantumultX.conf`。
 
 ## 说明
 

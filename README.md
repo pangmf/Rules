@@ -8,15 +8,15 @@
 
 | 软件 | 主配置文件 | 使用手册 | 说明 |
 |---|---|---|---|
-| Loon | [`Loon/Loon.conf`](Loon/Loon.conf) | [Loon 使用手册](Loon/README.md) | 参考配置 + 161 个镜像插件及引用脚本，全部插件列表与源地址见 [插件列表](Plugins/README.md) |
+| Loon | [`Loon/Loon.conf`](Loon/Loon.conf) | [Loon 使用手册](Loon/README.md) | 参考配置 + 170 个镜像插件及引用脚本，全部插件列表与源地址见 [插件列表](Plugins/README.md) |
 | Egern | [`Egern/Egern.yaml`](Egern/Egern.yaml) | [Egern 使用手册](Egern/README.md) | 参考配置，模块以本仓库 `Plugins/egern/module/` 与 `Plugins/loon/` 为主 |
 | Clash | [`Clash/Clash.yaml`](Clash/Clash.yaml) | [Clash 使用手册](Clash/README.md) | Mihomo 通用参考配置 |
-| Quantumult X | [`QuantumultX/QuantumultX.conf`](QuantumultX/QuantumultX.conf) | [Quantumult X 使用手册](QuantumultX/README.md) | 参考配置 + 173 个 QX 重写/gallery 文件（161 个 Loon 插件已补齐 QX 版，4 个无法转换），含规则文件与两个签到任务仓库 |
+| Quantumult X | [`QuantumultX/QuantumultX.conf`](QuantumultX/QuantumultX.conf) | [Quantumult X 使用手册](QuantumultX/README.md) | 参考配置 + 177 个 QX 重写/gallery 文件（注册表 176 条，QX 原版 55 + 转写 112，4 个无法转换），含规则文件与两个签到任务仓库 |
 | Shadowrocket | [`Shadowrocket/Shadowrocket.conf`](Shadowrocket/Shadowrocket.conf) | [Shadowrocket 使用手册](Shadowrocket/README.md) | 参考配置，含模块与任务文件 |
 
 ## 快速入口
 
-三端主配置一键导入（在 iOS 设备上点开）：
+主配置导入（Loon/Egern 一键，其余手动，在 iOS 设备上点开）：
 
 | 端 | 一键导入 | raw 地址 |
 |---|---|---|
@@ -30,13 +30,13 @@
 
 Quantumult X 签到任务仓库一键导入：
 
-- 自用签到合集：[导入 gallery](quantumult-x:///ui?module=gallery&type=task&action=add&content=https%3A%2F%2Fraw.githubusercontent.com%2Fpangmf%2FRules%2Fmaster%2FPlugins%2Fqx%2FCheckin.json)（raw：https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/qx/Checkin.json）
-- Paperclip 签到合集：[导入 gallery](quantumult-x:///ui?module=gallery&type=task&action=add&content=https%3A%2F%2Fraw.githubusercontent.com%2Fpangmf%2FRules%2Fmaster%2FPlugins%2Fqx%2Fpaperclip-checkin.json)（raw：https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/qx/paperclip-checkin.json）
+- 自用签到合集：[导入 gallery](https://quantumult.app/x/open-app/ui?module=gallery&type=task&action=add&content=https%3A%2F%2Fraw.githubusercontent.com%2Fpangmf%2FRules%2Fmaster%2FPlugins%2Fqx%2FCheckin.json)（raw：https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/qx/Checkin.json）
+- Paperclip 签到合集：[导入 gallery](https://quantumult.app/x/open-app/ui?module=gallery&type=task&action=add&content=https%3A%2F%2Fraw.githubusercontent.com%2Fpangmf%2FRules%2Fmaster%2FPlugins%2Fqx%2Fpaperclip-checkin.json)（raw：https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/qx/paperclip-checkin.json）
 
 ## 仓库现状
 
-- **Loon 插件自给自足**：`Plugins/loon/` 共 161 个插件（138 个 LoonLab 镜像 + 13 个本仓库原有 + 10 个外部插件），插件内生效的脚本与功能依赖已全部镜像到 `Plugins/scripts/`（428 个文件，三端通用 shared 369 + Loon 专属 55 + QX 专属 4）并改写为本仓库地址，上游删库或关站不影响插件运行。每个插件的原始来源见 [插件列表](Plugins/README.md) 的「源插件地址」列。
-- **Quantumult X 重写自给自足**：`Plugins/qx/` 共 173 个文件：161 个 Loon 插件中 157 个已有 QX 版（上游原版 26 + 手工转写 128 + QX 独有等），4 个无法转换（Loopback、dev-loopback、Anti-DNS-Leaks、SkipProxy，注册表标 none+原因）；补齐版默认不进主配置、只入库；`QuantumultX.conf` 的 `[rewrite_remote]` 45 条中，有上游源地址且可达的 32 条直接引用源地址，手工转写/抽取及上游格式非远程重写片段的 13 条引用本仓库镜像；`[task_local]` 只保留流媒体解锁查询 1 条，签到任务改走两个任务仓库订阅（见快速入口）。分流规则仍引用外部规则集，见 QX 手册「引用说明」。
+- **Loon 插件自给自足**：`Plugins/loon/` 共 170 个插件，插件内生效的脚本与功能依赖已全部镜像到 `Plugins/scripts/`（449 个文件，三端通用 shared 390 + Loon 专属 55 + QX 专属 4）并改写为本仓库地址，上游删库或关站不影响插件运行。每个插件的原始来源见 [插件列表](Plugins/README.md) 的「源地址」列。
+- **Quantumult X 重写自给自足**：`Plugins/qx/` 共 177 个文件：注册表 176 条中 QX 原版 55 + 手工转写 112，4 个无法转换（Loopback、dev-loopback、Anti-DNS-Leaks、SkipProxy，注册表标 none+原因）；补齐版默认不进主配置、只入库；`QuantumultX.conf` 的 `[rewrite_remote]` 45 条中，有上游源地址且可达的 32 条直接引用源地址，手工转写/抽取及上游格式非远程重写片段的 13 条引用本仓库镜像；`[task_local]` 只保留流媒体解锁查询 1 条，签到任务改走两个任务仓库订阅（见快速入口）。分流规则仍引用外部规则集，见 QX 手册「引用说明」。
 - **Quantumult X 签到任务仓库**：自用签到合集 `Checkin.json`（6 条任务：极氪 / PingMe / WeTalk 签到 + 自用签到汇总/晚间/手动运行，手工转写自 Loon 版 `Checkin.lpx`）与 Paperclip 签到合集 `paperclip-checkin.json`（46 条任务：43 条签到带统一通知参数 + Paperclip签到汇总/晚间/手动运行，全部默认禁用；QX 原版无通知汇总，本镜像按 Loon 原版补齐）。两个仓库全部任务均带图标；启用 Paperclip 签到任务时须同时启用 Paperclip签到汇总。细节见 [插件列表](Plugins/README.md) 说明。
 - **loonlab 源站无法访问**：2026-12-11 核查，loonlab 源站（loon.103516.xyz / loonlab.103516.xyz）普通请求与 Loon 客户端 UA 均为空响应，无法区分删库与源站故障；本仓库镜像不受影响。
 - **同步为手动执行**：同步工具与清单统一在 `Plugins/sync/`（`sync.py`、`sync_external.py`、`localize.py`、`rewrite.py`、`sync_qx.py`），均未启用自动同步 workflow；同步命令与维护细节见 [Loon 使用手册](Loon/README.md) 与 [Quantumult X 使用手册](QuantumultX/README.md) 的「同步维护」章节。

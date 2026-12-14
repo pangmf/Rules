@@ -27,7 +27,7 @@ python3 Plugins/sync/sync_qx.py
 ## 路径约定
 
 - Loon 插件：`Plugins/loon/`；QX 重写/gallery：`Plugins/qx/`；Egern：`Plugins/egern/`
-- 脚本：三端通用放 `Plugins/scripts/shared/`，分端适配放 `loon/`、`qx/`、`egern/`
+- 脚本：三端通用放 `Plugins/scripts/shared/`，分端适配放 `loon/`、`qx/`（暂无 egern 分端目录）
 - 新镜像脚本默认进 `shared/`；发现 Loon/QX 专有 API 再分端
 - 注册表：`Plugins/registry/plugins.json`，同步后与清单对账（条目、路径、sha256）
 

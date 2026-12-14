@@ -37,6 +37,8 @@ INDEX_URLS = {
     "plugins.json": "https://loonlab.103516.xyz/Plugin/plugins.json",
 }
 PLUGIN_URL = "https://loon.103516.xyz/Plugin/{}"
+# 已删除插件墓碑：上游索引仍含时也不复活（Pan 已决定删除）
+DELETED = {"Loopback.lpx", "WeiBo_ddgksf2013.lpx"}
 REFERER = "https://loonlab.103516.xyz/Plugin/"
 UA = "Loon/3.5.2(1005) CFNetwork/3826 Darwin/24.0.0"
 
@@ -105,6 +107,9 @@ def main():
     added, updated, same, baseline, failed, manifest = [], [], [], [], [], []
     for i, p in enumerate(plugins, 1):
         fn = p.get("filename") or os.path.basename(p["url"])
+        if fn in DELETED:
+            print("  跳过已删除插件（墓碑）: %s" % fn)
+            continue
         dest = os.path.join(PLUGIN_DIR, fn)
         entry = dict(p)
         entry["local_path"] = "Plugins/loon/" + fn

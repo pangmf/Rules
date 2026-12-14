@@ -70,7 +70,7 @@ def main():
     nested_changed = 0
     for u, v in mapping.items():
         for rel in v.get("rewrite_in", []):
-            path = os.path.join(os.path.dirname(HERE), rel)
+            path = os.path.join(os.path.dirname(os.path.dirname(HERE)), rel) if rel.startswith("Plugins/") else os.path.join(os.path.dirname(HERE), rel)
             if not os.path.exists(path):
                 continue
             original = open(path, encoding="utf-8", errors="surrogateescape").read()

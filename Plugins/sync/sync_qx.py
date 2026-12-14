@@ -257,7 +257,8 @@ def main():
     for e in entries:
         for s in e.get("script_records", []):
             records[s["source_url"]] = s
-            _used_paths[s["local_path"].split("Rewrite/", 1)[1]] = s["source_url"]
+            _parts = s["local_path"].split("/")
+            _used_paths["/".join(_parts[-2:]) if len(_parts) >= 2 else _parts[-1]] = s["source_url"]
     changed, unchanged, drift = [], [], []
     for entry in entries:
         etype = entry["type"]

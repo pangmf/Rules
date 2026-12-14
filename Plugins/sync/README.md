@@ -23,6 +23,9 @@ python3 Plugins/sync/rewrite.py
 python3 Plugins/sync/sync_qx.py --check
 python3 Plugins/sync/sync_qx.py
 
+# 已本地化脚本漂移检查（只读，带 App UA 探测）
+python3 Plugins/sync/check_scripts.py
+
 # 插件列表排序（新增插件后运行，细则见脚本头注释）
 python3 Plugins/sync/sort_readme.py
 ```
@@ -38,4 +41,6 @@ python3 Plugins/sync/sort_readme.py
 - QX 同步覆盖脚本后，检查 pingme.js 兼容垫片与 zeekr.js 的 $prefs 回退是否还在，丢了要补回
 - paperclip gallery 的 merge 汇总注入由清单 `merge_summary` 标记自动保留
 - 手工转写 QX 版（kind=converted）只做漂移检测，上游变化需人工重转、不自动覆盖
+- ddgksf2013.top、kelee.one 按 UA 放行，探测须带 Quantumult X/Loon UA，普通 UA 返回首页不等于失效
+- 已删除插件（Loopback、WeiBo_ddgksf2013）在 sync.py 墓碑名单内，同步不复活
 - 同步与配置切换分开提交；推送后远程复核文件数与关键计数

@@ -9,3 +9,4 @@ Pan 新发的上游登记于此：日期、地址、说明。审计报告确认�
 | 2026-12-14 | Hey-sayiwanna/JDPure.qx.conf；ZenmoFeiShi TxvideoAD/MT/xhey-ad-clean | 京东去广告 QX 原版；后三者仓库已有同版 | JDPure 已入库（QX native+Loon 转写+Egern reference）；后三者核对已存在未重复添加 |
 | 2026-12-14 | fmz200 待判断 5 条（瑞幸/芒果TV/咪咕视频/微博/大众点评） | QX 原版替换与否 | Pan 决定不替换，维持现有转写版/杏九版 |
 | 2026-12-14 | nekosayax/neko.hub Egern/Tieba.AdBlock.yaml | 百度贴吧去广告（nekosayax，Egern 原生） | 已入库：Egern 原版镜像+脚本镜像，Loon/QX 手工转写，注册表 176 条 |
+| 2026-12-14 | Yu9191/MgtvAd（mgtv.lpx / mgtv.quanx.conf / mgtv.sgmodule / mgtv.stoverride） | 芒果TV去广告上游更新（Pan 指定） | 已更新：Loon 与脚本核对与上游一致仅改源登记，QX 转写版换原版（去分区头+脚本镜像引用）；Surge/Stash 地址登记备查不入库 |

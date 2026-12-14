@@ -1898,19 +1898,20 @@
    "loon": {
     "kind": "native",
     "path": "Plugins/loon/MgtvAd.lpx",
-    "source_url": "https://loon.103516.xyz/Plugin/MgtvAd.lpx",
-    "upstream_sha256": null
+    "source_url": "https://raw.githubusercontent.com/Yu9191/MgtvAd/main/mgtv.lpx",
+    "upstream_sha256": "e08549d5f15a2e4f038ff504593c9b71eba1805a1c5dd0fb5a784a8d9f7f3ae0",
+    "note": "Yu9191 原版（2026-12-14 Pan 指定新上游核对：与仓库版仅脚本引用改本仓库镜像，内容一致）；Surge 模块 https://raw.githubusercontent.com/Yu9191/MgtvAd/main/mgtv.sgmodule 与 Stash https://raw.githubusercontent.com/Yu9191/MgtvAd/main/mgtv.stoverride 仅登记备查，不入库"
    },
    "egern": {
     "kind": "reference",
     "ref": "loon"
    },
    "qx": {
-    "kind": "converted",
+    "kind": "native",
     "path": "Plugins/qx/MgtvAd.conf",
-    "source_url": null,
-    "upstream_sha256": "3e7cdc21ac1a6dfd79b499deec55120d2815324aefee7e2391a97b18a092616d",
-    "note": "手工转写自 Loon 版；30 条规则，未转换 0 条，未承载 16 条；默认不进主配置"
+    "source_url": "https://raw.githubusercontent.com/Yu9191/MgtvAd/main/mgtv.quanx.conf",
+    "upstream_sha256": "2a7568fdc2b7135e1bf8abe08c604a83d32437417937370c51e9a47c5b7ff03e",
+    "note": "Yu9191 QX 原版（2026-12-14 替换手工转写版）；上游含 [rewrite_local]/[filter_local]/[mitm] 分区头，镜像时去除分区头、脚本引用改本仓库；14 条重写+16 条 host 拒绝+hostname 15 个"
    },
    "exclusive": null
   },

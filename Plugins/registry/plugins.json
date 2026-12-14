@@ -3195,30 +3195,6 @@
    "exclusive": null
   },
   {
-   "id": "weiboddgksf2013",
-   "name": "微博",
-   "author": "ddgksf2013[https://github.com/ddgksf2013]",
-   "category": [],
-   "loon": {
-    "kind": "native",
-    "path": "Plugins/loon/WeiBo_ddgksf2013.lpx",
-    "source_url": "https://loon.103516.xyz/Plugin/WeiBo_ddgksf2013.lpx",
-    "upstream_sha256": null
-   },
-   "egern": {
-    "kind": "reference",
-    "note": "引用 Loon .lpx"
-   },
-   "qx": {
-    "kind": "native",
-    "path": "Plugins/qx/WeiBo_ddgksf2013.conf",
-    "source_url": "https://raw.githubusercontent.com/ddgksf2013/Rewrite/master/AdBlock/WeiboAds.conf",
-    "upstream_sha256": "9cc47e68231ae05324f50eea108e0f1e5175fa2cfeeb6c8bae241db1556b038a",
-    "note": "上游 QX 原版（2026-12-14 多端原版同步替换转写版）"
-   },
-   "exclusive": null
-  },
-  {
    "id": "weidian",
    "name": "微店",
    "author": "可莉🅥[https://github.com/luestr/ProxyResource/blob/main/README.md]",
@@ -3250,8 +3226,9 @@
    "loon": {
     "kind": "native",
     "path": "Plugins/loon/WeiboEnhanced.lpx",
-    "source_url": "https://loon.103516.xyz/Plugin/WeiboEnhanced.lpx",
-    "upstream_sha256": null
+    "source_url": "https://ddgksf2013.top/rewrite/WeiboEnhanced.conf",
+    "upstream_sha256": "04292535a10e6589371709a77480831fc42bc3ef6d4b212e4942050440953ac6",
+    "note": "ddgksf2013 上游 WeiboEnhanced 转 Loon 版；源站按 UA 放行，探测/同步须带 Quantumult X/Loon UA"
    },
    "egern": {
     "kind": "reference",
@@ -3262,7 +3239,8 @@
     "path": "Plugins/qx/WeiboEnhanced.conf",
     "source_url": "https://ddgksf2013.top/rewrite/WeiboEnhanced.conf",
     "upstream_sha256": "04292535a10e6589371709a77480831fc42bc3ef6d4b212e4942050440953ac6",
-    "manifest_type": "native"
+    "manifest_type": "native",
+    "note": "ddgksf2013 上游原版；源站按 UA 放行，探测/同步须带 Quantumult X/Loon UA；脚本镜像 Plugins/scripts/shared/ddgksf2013.top/scripts/weibo_json.js（2026-12-14 核正错配旧脚本）"
    },
    "exclusive": null
   },

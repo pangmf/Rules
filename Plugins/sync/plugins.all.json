@@ -2610,24 +2610,6 @@
       "filename": "WeiBo_Intl.lpx"
     },
     {
-      "name": "微博",
-      "desc": "微博增强",
-      "icon": "https://raw.githubusercontent.com/sooyaaabo/IconLibrary/main/App/WeiBo.png",
-      "date": "2026-11-02 21:00",
-      "tags": [
-        "去广告"
-      ],
-      "authors": [
-        {
-          "name": "ddgksf2013",
-          "url": "https://github.com/ddgksf2013",
-          "avatar": "https://github.com/ddgksf2013.png"
-        }
-      ],
-      "url": "https://loon.103516.xyz/Plugin/WeiBo_ddgksf2013.lpx",
-      "filename": "WeiBo_ddgksf2013.lpx"
-    },
-    {
       "name": "微店",
       "desc": "过滤微店广告",
       "icon": "https://raw.githubusercontent.com/sooyaaabo/IconLibrary/main/App/WeiDian.png",

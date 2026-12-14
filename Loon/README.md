@@ -1,6 +1,6 @@
 # Loon 使用手册
 
-本目录是 pangmf/Rules 的 Loon 配置目录：配置文件 `Loon.conf` 与规则文件。170 个插件与 452 个镜像脚本统一存放在仓库根目录 `Plugins/`（loon/qx/egern/scripts/registry/sync），与主配置隔离。插件内生效的脚本引用已全部改指向本仓库；`Loon.conf` 中除 QQMusic 外的外部插件仍引用原始源地址（本仓库保留镜像副本），上游源站删库或关站不影响插件本体使用。
+本目录是 pangmf/Rules 的 Loon 配置目录：配置文件 `Loon.conf` 与规则文件。169 个插件与 451 个镜像脚本统一存放在仓库根目录 `Plugins/`（loon/qx/egern/scripts/registry/sync），与主配置隔离。插件内生效的脚本引用已全部改指向本仓库；`Loon.conf` 中除 QQMusic 外的外部插件仍引用原始源地址（本仓库保留镜像副本），上游源站删库或关站不影响插件本体使用。
 
 ## 快速导入
 
@@ -36,8 +36,8 @@ Loon/
 └── rules/                 # 规则文件
 
 Plugins/                   # 三端插件统一存放（见 Plugins/README.md）
-├── loon/                  # 170 个 .lpx 插件
-├── qx/                    # 178 个 QX 重写/gallery
+├── loon/                  # 169 个 .lpx 插件
+├── qx/                    # 177 个 QX 重写/gallery
 ├── egern/                 # module 3 + widget 4
 ├── scripts/               # 452 个镜像脚本（shared/loon/qx）
 ├── registry/              # 注册表 plugins.json

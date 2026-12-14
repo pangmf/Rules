@@ -1342,17 +1342,17 @@
    "fetch_ua": "qx",
    "script_subdir": null,
    "upstream_sha256": "04292535a10e6589371709a77480831fc42bc3ef6d4b212e4942050440953ac6",
-   "local_sha256": "1fc2dc6ffcc992d69d267e8f53418a9613a37aaaaf90b280146a08aafb4ec952",
-   "bytes": 2806,
+   "local_sha256": "082434374739cf7902a0d1e0040bf2c437f592f1a11bba9ed3bbf3cd90c20bd5",
+   "bytes": 2800,
    "fetched_at": "2026-12-11T06:03:34.428829+00:00",
    "scripts": [
     "https://ddgksf2013.top/scripts/weibo_json.js"
    ],
-   "notes": null,
+   "notes": "源站按 UA 放行，探测/同步须带 Quantumult X/Loon UA；2026-12-14 核正脚本镜像路径（旧记录指向旧版脚本）",
    "script_records": [
     {
      "source_url": "https://ddgksf2013.top/scripts/weibo_json.js",
-     "local_path": "Plugins/scripts/shared/ddgksf2013/weibo_json.js",
+     "local_path": "Plugins/scripts/shared/ddgksf2013.top/scripts/weibo_json.js",
      "author": "ddgksf2013",
      "sha256": "08d0bbc6a2e1dfbab50a5e45a86c65598c32a7658a6f756a6b20ab8b3cb274f5",
      "bytes": 223069

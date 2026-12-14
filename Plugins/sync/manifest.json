@@ -2,7 +2,7 @@
   "source": "https://loonlab.103516.xyz/Plugin/",
   "last_updated": "2026-12-02 21:07",
   "synced_at": "2026-12-02 15:52:49",
-  "count": 137,
+  "count": 136,
   "plugins": [
     {
       "name": "1.1.1.1 with WARP",
@@ -3067,27 +3067,6 @@
       "local_path": "Plugins/loon/WeiBo.lpx",
       "bytes": 11964,
       "sha256": "62f9591d43c9e2ed0a62f9f77d5acd9fb6c7d98dd1238006f162baf9ae41f47f"
-    },
-    {
-      "name": "微博",
-      "desc": "微博增强",
-      "icon": "https://raw.githubusercontent.com/sooyaaabo/IconLibrary/main/App/WeiBo.png",
-      "date": "2026-11-02 21:00",
-      "tags": [
-        "去广告"
-      ],
-      "authors": [
-        {
-          "name": "ddgksf2013",
-          "url": "https://github.com/ddgksf2013",
-          "avatar": "https://github.com/ddgksf2013.png"
-        }
-      ],
-      "url": "https://loon.103516.xyz/Plugin/WeiBo_ddgksf2013.lpx",
-      "filename": "WeiBo_ddgksf2013.lpx",
-      "local_path": "Plugins/loon/WeiBo_ddgksf2013.lpx",
-      "bytes": 2661,
-      "sha256": "6ace6290f1f75c6db3a40807860b2cb08de560dac4d7463285b58919f61c18dd"
     },
     {
       "name": "微博轻享版",

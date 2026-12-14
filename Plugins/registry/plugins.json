@@ -3597,7 +3597,7 @@
    "exclusive": null
   },
   {
-   "id": "iringoweatherkit",
+   "id": "iringoweatherkit-loonlab",
    "name": "iRingo:WeatherKit",
    "author": "VirgilClyne[https://github.com/VirgilClyne], WordlessEcho[https://github.com/WordlessEcho], 001ProMax[https://github.com/001ProMax]",
    "category": [],
@@ -4080,7 +4080,7 @@
    "exclusive": "egern"
   },
   {
-   "id": "chinamobile",
+   "id": "chinamobile-egern-widget",
    "name": "ChinaMobile.yaml",
    "author": null,
    "category": [

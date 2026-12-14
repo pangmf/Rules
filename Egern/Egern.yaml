@@ -878,7 +878,13 @@ modules:
   - url: https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/loon/HUPU.lpx
     update_interval: 0
     enabled: true
-  - url: https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/loon/BaiduTieba.lpx
+  - url: https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/egern/module/Tieba_nekosayax.yaml
+    update_interval: 0
+    enabled: true
+  - url: https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/loon/Damai_xingjiu.lpx
+    update_interval: 0
+    enabled: true
+  - url: https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/loon/Dianping.lpx
     update_interval: 0
     enabled: true
   - url: https://raw.githubusercontent.com/Yu9191/NeteasemusicAd/main/wyy.lpx
@@ -890,10 +896,10 @@ modules:
   - url: https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/loon/PinDuoDuo.lpx
     update_interval: 0
     enabled: true
-  - url: https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/loon/JingDong.lpx
+  - url: https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/loon/JDPure.lpx
     update_interval: 0
     enabled: true
-  - url: https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/loon/TaoBao.lpx
+  - url: https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/loon/Taobao_xingjiu.lpx
     update_interval: 0
     enabled: true
   - url: https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/loon/Goofish.lpx

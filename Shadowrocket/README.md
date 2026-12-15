@@ -37,7 +37,7 @@ Shadowrocket/
 
 ## 引用说明
 
-分流规则与重写引用外部资源（主要来自 Valiumlove/MultiClientProxyCore）；仅 AI 规则引用本仓库 `Loon/rules/AI.list`。并非完全自给自足。
+分流规则与重写引用外部资源（主要来自 Valiumlove/MultiClientProxyCore）；AI 规则引用 Valiumlove GlobalAI（位于 China 直连之后，讯飞星火 xf-yun.com 本地直连）。并非完全自给自足。
 
 ## 同步维护
 

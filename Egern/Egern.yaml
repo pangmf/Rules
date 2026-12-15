@@ -229,6 +229,9 @@ rules:
       policy: Apple
       update_interval: 2592000
   # ---------- 4. AI ----------
+  - domain_suffix:
+      match: xf-yun.com
+      policy: DIRECT
   - rule_set:
       name: AI
       match: https://raw.githubusercontent.com/Valiumlove/MultiClientProxyCore/refs/heads/main/rules/Egern/GlobalAI.yaml

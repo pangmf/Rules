@@ -1,0 +1,1067 @@
+{
+ "upstream": "Valiumlove/MultiClientProxyCore",
+ "rules": [
+  {
+   "source_url": "https://raw.githubusercontent.com/Valiumlove/MultiClientProxyCore/refs/heads/main/rules/Egern/AdvertisingLite.yaml",
+   "local_path": "Rules/rules/Egern/AdvertisingLite.yaml",
+   "sha256": "e307f4fda57ea922c85a121b954dc64c3725e569b4c164ac1086f94f5ba767f2",
+   "bytes": 3756342
+  },
+  {
+   "source_url": "https://raw.githubusercontent.com/Valiumlove/MultiClientProxyCore/refs/heads/main/rules/Egern/AmazonCloud.yaml",
+   "local_path": "Rules/rules/Egern/AmazonCloud.yaml",
+   "sha256": "a980a539bb14010f12704f9f8e0ac259bbeafcfa3c44325c992b4c569b13c98d",
+   "bytes": 107187
+  },
+  {
+   "source_url": "https://raw.githubusercontent.com/Valiumlove/MultiClientProxyCore/refs/heads/main/rules/Egern/AmazonPrimeVideo.yaml",
+   "local_path": "Rules/rules/Egern/AmazonPrimeVideo.yaml",
+   "sha256": "2bc18ee0584d7be0925796f223d5949893161fdfeec1a87a4309f0c84378eb0d",
+   "bytes": 871
+  },
+  {
+   "source_url": "https://raw.githubusercontent.com/Valiumlove/MultiClientProxyCore/refs/heads/main/rules/Egern/Apple.yaml",
+   "local_path": "Rules/rules/Egern/Apple.yaml",
+   "sha256": "665ca07a10732d98567bf70727f605aac56077f08d84613d06540c82ed883b7a",
+   "bytes": 32877
+  },
+  {
+   "source_url": "https://raw.githubusercontent.com/Valiumlove/MultiClientProxyCore/refs/heads/main/rules/Egern/AppleDirect.yaml",
+   "local_path": "Rules/rules/Egern/AppleDirect.yaml",
+   "sha256": "0d6db9548deeed9ceae9dcf31e245b03fd050b2c6f9a9653c60e01da1fb49367",
+   "bytes": 1005
+  },
+  {
+   "source_url": "https://raw.githubusercontent.com/Valiumlove/MultiClientProxyCore/refs/heads/main/rules/Egern/AppleIntelligence.yaml",
+   "local_path": "Rules/rules/Egern/AppleIntelligence.yaml",
+   "sha256": "f8e049a04646c64fe095a8360c05f93d1dc76e72b07a15694abc1216e2c187c0",
+   "bytes": 348
+  },
+  {
+   "source_url": "https://raw.githubusercontent.com/Valiumlove/MultiClientProxyCore/refs/heads/main/rules/Egern/AsianMedia.yaml",
+   "local_path": "Rules/rules/Egern/AsianMedia.yaml",
+   "sha256": "e3b125bd0d007cef6ed1a7c076be3b1b6478a1d12d5b160d22bcedf2d1708b3a",
+   "bytes": 711
+  },
+  {
+   "source_url": "https://raw.githubusercontent.com/Valiumlove/MultiClientProxyCore/refs/heads/main/rules/Egern/China.yaml",
+   "local_path": "Rules/rules/Egern/China.yaml",
+   "sha256": "cfbb8ca99d34ad528a6406af4b10787ea3fab2ae65a9041afc093439aa0dc430",
+   "bytes": 188201
+  },
+  {
+   "source_url": "https://raw.githubusercontent.com/Valiumlove/MultiClientProxyCore/refs/heads/main/rules/Egern/ChinaASN.yaml",
+   "local_path": "Rules/rules/Egern/ChinaASN.yaml",
+   "sha256": "a8acf70eca8db091f82b7549fa72a864ea6660f3389ccb6b98fbb373de4a80b2",
+   "bytes": 65829
+  },
+  {
+   "source_url": "https://raw.githubusercontent.com/Valiumlove/MultiClientProxyCore/refs/heads/main/rules/Egern/ChinaIPs.yaml",
+   "local_path": "Rules/rules/Egern/ChinaIPs.yaml",
+   "sha256": "d52a0c193162775f16e0ec0dc905891188955159980e61651e754c089059daa4",
+   "bytes": 366610
+  },
+  {
+   "source_url": "https://raw.githubusercontent.com/Valiumlove/MultiClientProxyCore/refs/heads/main/rules/Egern/ChinaMedia.yaml",
+   "local_path": "Rules/rules/Egern/ChinaMedia.yaml",
+   "sha256": "28e9f0a89ae23b858ccea1fb647c6cd370d78430b804e89ac274d5f59fc1aca9",
+   "bytes": 5045
+  },
+  {
+   "source_url": "https://raw.githubusercontent.com/Valiumlove/MultiClientProxyCore/refs/heads/main/rules/Egern/Cloudflare.yaml",
+   "local_path": "Rules/rules/Egern/Cloudflare.yaml",
+   "sha256": "d042514509ef0de1b902c5e54b22037dce2b57d402278e4dd0cab5dba5b8051e",
+   "bytes": 2699
+  },
+  {
+   "source_url": "https://raw.githubusercontent.com/Valiumlove/MultiClientProxyCore/refs/heads/main/rules/Egern/Direct.yaml",
+   "local_path": "Rules/rules/Egern/Direct.yaml",
+   "sha256": "c0f5b8da668e4fb38a518f7a7254a422a080165e731958479428f845c1faf3fc",
+   "bytes": 6471
+  },
+  {
+   "source_url": "https://raw.githubusercontent.com/Valiumlove/MultiClientProxyCore/refs/heads/main/rules/Egern/Disney.yaml",
+   "local_path": "Rules/rules/Egern/Disney.yaml",
+   "sha256": "20a2dd75ad32b5e380174a578f7d2440de005454e7dafee71613f57ce8611711",
+   "bytes": 5152
+  },
+  {
+   "source_url": "https://raw.githubusercontent.com/Valiumlove/MultiClientProxyCore/refs/heads/main/rules/Egern/Facebook.yaml",
+   "local_path": "Rules/rules/Egern/Facebook.yaml",
+   "sha256": "ffab35ec7f253fbd915222514e4a1a5d23b86d3be2fd291e0d478ce9144ad8bd",
+   "bytes": 12470
+  },
+  {
+   "source_url": "https://raw.githubusercontent.com/Valiumlove/MultiClientProxyCore/refs/heads/main/rules/Egern/GitHub.yaml",
+   "local_path": "Rules/rules/Egern/GitHub.yaml",
+   "sha256": "58f595a52ed86c3ef7daef57b3ee5feeb655c6b0be16649ec3f928c20d95634b",
+   "bytes": 2709
+  },
+  {
+   "source_url": "https://raw.githubusercontent.com/Valiumlove/MultiClientProxyCore/refs/heads/main/rules/Egern/Global.yaml",
+   "local_path": "Rules/rules/Egern/Global.yaml",
+   "sha256": "1cfc0c357f95f8a065ffdc70cdcc8c3f083777e4a4a37e6f034d29aabc267748",
+   "bytes": 468866
+  },
+  {
+   "source_url": "https://raw.githubusercontent.com/Valiumlove/MultiClientProxyCore/refs/heads/main/rules/Egern/GlobalGame.yaml",
+   "local_path": "Rules/rules/Egern/GlobalGame.yaml",
+   "sha256": "aacab2d20b490483a5cc16c195832099e290372307ec582156a3cd971e42538b",
+   "bytes": 18780
+  },
+  {
+   "source_url": "https://raw.githubusercontent.com/Valiumlove/MultiClientProxyCore/refs/heads/main/rules/Egern/GlobalMedia.yaml",
+   "local_path": "Rules/rules/Egern/GlobalMedia.yaml",
+   "sha256": "9e9d8f81c8fc93e0fcb5f1193f61dd8d32d56f95f0bc4fd511a26d4417bbac1b",
+   "bytes": 33705
+  },
+  {
+   "source_url": "https://raw.githubusercontent.com/Valiumlove/MultiClientProxyCore/refs/heads/main/rules/Egern/Google.yaml",
+   "local_path": "Rules/rules/Egern/Google.yaml",
+   "sha256": "64c3f26786316fbaf3ad1665d31e835b6f7c720518fe219a8e90c23455d46ff8",
+   "bytes": 15352
+  },
+  {
+   "source_url": "https://raw.githubusercontent.com/Valiumlove/MultiClientProxyCore/refs/heads/main/rules/Egern/GoogleVoice.yaml",
+   "local_path": "Rules/rules/Egern/GoogleVoice.yaml",
+   "sha256": "d2c51e422f38be58ae5350ddbead643c6bec2389cc0dd8a1e5690bd87639365e",
+   "bytes": 213
+  },
+  {
+   "source_url": "https://raw.githubusercontent.com/Valiumlove/MultiClientProxyCore/refs/heads/main/rules/Egern/HBO.yaml",
+   "local_path": "Rules/rules/Egern/HBO.yaml",
+   "sha256": "1147eb154dc51eeb58aa7c46b3a1031d22f1ad59fcb7f70e94cded4d56cbd6e0",
+   "bytes": 2352
+  },
+  {
+   "source_url": "https://raw.githubusercontent.com/Valiumlove/MultiClientProxyCore/refs/heads/main/rules/Egern/Lan.yaml",
+   "local_path": "Rules/rules/Egern/Lan.yaml",
+   "sha256": "9fcfd140b88d6e668d1cf695ea53fa81469eabc80334c1b08617cf72a171b5b3",
+   "bytes": 4814
+  },
+  {
+   "source_url": "https://raw.githubusercontent.com/Valiumlove/MultiClientProxyCore/refs/heads/main/rules/Egern/Line.yaml",
+   "local_path": "Rules/rules/Egern/Line.yaml",
+   "sha256": "5417bba7fdab08aba60126717a45925d16f2017cba2a1fc3d0bf29b461f214c7",
+   "bytes": 1243
+  },
+  {
+   "source_url": "https://raw.githubusercontent.com/Valiumlove/MultiClientProxyCore/refs/heads/main/rules/Egern/Microsoft.yaml",
+   "local_path": "Rules/rules/Egern/Microsoft.yaml",
+   "sha256": "ec65b728ccc99be9c921e589caf8bca3a89038402ad325a703bc3d62555b296e",
+   "bytes": 17176
+  },
+  {
+   "source_url": "https://raw.githubusercontent.com/Valiumlove/MultiClientProxyCore/refs/heads/main/rules/Egern/Naver.yaml",
+   "local_path": "Rules/rules/Egern/Naver.yaml",
+   "sha256": "e5d2b2dd88670b9e5e27cbb3a0c3b004d33181d461c100b7fd20c4ee2fd87961",
+   "bytes": 5734
+  },
+  {
+   "source_url": "https://raw.githubusercontent.com/Valiumlove/MultiClientProxyCore/refs/heads/main/rules/Egern/Netflix.yaml",
+   "local_path": "Rules/rules/Egern/Netflix.yaml",
+   "sha256": "0a737638e74ce003c2bfb42751448f9f64d86f1af311c1a57fa6e80f3aa5d809",
+   "bytes": 34037
+  },
+  {
+   "source_url": "https://raw.githubusercontent.com/Valiumlove/MultiClientProxyCore/refs/heads/main/rules/Egern/PayPal.yaml",
+   "local_path": "Rules/rules/Egern/PayPal.yaml",
+   "sha256": "107471f0e8fce92b7312bb8f52deb18f199ea5c254f521feb5e7755461669da7",
+   "bytes": 5955
+  },
+  {
+   "source_url": "https://raw.githubusercontent.com/Valiumlove/MultiClientProxyCore/refs/heads/main/rules/Egern/Spotify.yaml",
+   "local_path": "Rules/rules/Egern/Spotify.yaml",
+   "sha256": "6967385b4a4fec3046ad462291f3fad2a5bdc420d3451365f620f2a6288f42d9",
+   "bytes": 1523
+  },
+  {
+   "source_url": "https://raw.githubusercontent.com/Valiumlove/MultiClientProxyCore/refs/heads/main/rules/Egern/Steam.yaml",
+   "local_path": "Rules/rules/Egern/Steam.yaml",
+   "sha256": "649c6be2b568e531ffbca7f0f18d0bef3581b712da433083483e22573a362e73",
+   "bytes": 2615
+  },
+  {
+   "source_url": "https://raw.githubusercontent.com/Valiumlove/MultiClientProxyCore/refs/heads/main/rules/Egern/Telegram.yaml",
+   "local_path": "Rules/rules/Egern/Telegram.yaml",
+   "sha256": "9b1ee773cf8e9b60cabf40ecee3d9c55e8d7dfd61b4f5ab7676133bb7e4d11d4",
+   "bytes": 2803
+  },
+  {
+   "source_url": "https://raw.githubusercontent.com/Valiumlove/MultiClientProxyCore/refs/heads/main/rules/Egern/TikTok.yaml",
+   "local_path": "Rules/rules/Egern/TikTok.yaml",
+   "sha256": "0bfe57698761e07611395789fd78d8ee4d00c842a21122118fccb78735a4d30e",
+   "bytes": 1946
+  },
+  {
+   "source_url": "https://raw.githubusercontent.com/Valiumlove/MultiClientProxyCore/refs/heads/main/rules/Egern/Twitter.yaml",
+   "local_path": "Rules/rules/Egern/Twitter.yaml",
+   "sha256": "82416458e1058b78de1299e61fec32f84082679caaec4a295e6f5b2adb52b16b",
+   "bytes": 1347
+  },
+  {
+   "source_url": "https://raw.githubusercontent.com/Valiumlove/MultiClientProxyCore/refs/heads/main/rules/Egern/WeChat.yaml",
+   "local_path": "Rules/rules/Egern/WeChat.yaml",
+   "sha256": "8bd8fb1bb9ca26a5d107cc2946b6f62b8b679f386a7500c118d9da4f79908c2b",
+   "bytes": 620
+  },
+  {
+   "source_url": "https://raw.githubusercontent.com/Valiumlove/MultiClientProxyCore/refs/heads/main/rules/Egern/Whatsapp.yaml",
+   "local_path": "Rules/rules/Egern/Whatsapp.yaml",
+   "sha256": "fe8dc67bacde896b1bd81f847f5c65a03c539b3714589479306e77e3538651d9",
+   "bytes": 1148
+  },
+  {
+   "source_url": "https://raw.githubusercontent.com/Valiumlove/MultiClientProxyCore/refs/heads/main/rules/Egern/YouTube.yaml",
+   "local_path": "Rules/rules/Egern/YouTube.yaml",
+   "sha256": "69dd8ebf6dce48e4c56f2e66f2ca3c482701fc0a808510f6fd9a5e80a660b150",
+   "bytes": 4064
+  },
+  {
+   "source_url": "https://raw.githubusercontent.com/Valiumlove/MultiClientProxyCore/refs/heads/main/rules/Egern/YouTubeMusic.yaml",
+   "local_path": "Rules/rules/Egern/YouTubeMusic.yaml",
+   "sha256": "eca4d91e9f906c9e77eaf219534ef19a279106cadd24b0daa2fd4698333c1779",
+   "bytes": 214
+  },
+  {
+   "source_url": "https://raw.githubusercontent.com/Valiumlove/MultiClientProxyCore/refs/heads/main/rules/Loon/AdvertisingLite.list",
+   "local_path": "Rules/rules/Loon/AdvertisingLite.list",
+   "sha256": "dfff60788f30fd9f50db8a6d494c906cc17f8ce2fee16b0e1a66a3377165e57a",
+   "bytes": 5220384
+  },
+  {
+   "source_url": "https://raw.githubusercontent.com/Valiumlove/MultiClientProxyCore/refs/heads/main/rules/Loon/AmazonCloud.list",
+   "local_path": "Rules/rules/Loon/AmazonCloud.list",
+   "sha256": "90f6b5c63d78a898185bd9f1bc70cd3778eda2bc6819f01f7422a7ece8cb998a",
+   "bytes": 183267
+  },
+  {
+   "source_url": "https://raw.githubusercontent.com/Valiumlove/MultiClientProxyCore/refs/heads/main/rules/Loon/AmazonPrimeVideo.list",
+   "local_path": "Rules/rules/Loon/AmazonPrimeVideo.list",
+   "sha256": "35589d728d1d1ceab739ec5718d00812c706b0a2e9d5e20b0b0c736334d7c489",
+   "bytes": 1163
+  },
+  {
+   "source_url": "https://raw.githubusercontent.com/Valiumlove/MultiClientProxyCore/refs/heads/main/rules/Loon/Apple.list",
+   "local_path": "Rules/rules/Loon/Apple.list",
+   "sha256": "af204488674c717ac18a7a27779192ef4236cfb1eaac0165e73169af5a7584d8",
+   "bytes": 47651
+  },
+  {
+   "source_url": "https://raw.githubusercontent.com/Valiumlove/MultiClientProxyCore/refs/heads/main/rules/Loon/AppleDirect.list",
+   "local_path": "Rules/rules/Loon/AppleDirect.list",
+   "sha256": "96150bcf0b7c0eb579c6bac428b2ca6ebd64c99aa82c3b6f3de016c5a2fb81ad",
+   "bytes": 1330
+  },
+  {
+   "source_url": "https://raw.githubusercontent.com/Valiumlove/MultiClientProxyCore/refs/heads/main/rules/Loon/AppleIntelligence.list",
+   "local_path": "Rules/rules/Loon/AppleIntelligence.list",
+   "sha256": "56d0339dda1bbfb8c87353d815ab7b9158534d70b2a3a12cb74092017b8cdf98",
+   "bytes": 364
+  },
+  {
+   "source_url": "https://raw.githubusercontent.com/Valiumlove/MultiClientProxyCore/refs/heads/main/rules/Loon/AsianMedia.list",
+   "local_path": "Rules/rules/Loon/AsianMedia.list",
+   "sha256": "590cb84043afd5064a657eb14ff7cc6c19f0cc5a2c263f91034ef9d595c64d5f",
+   "bytes": 852
+  },
+  {
+   "source_url": "https://raw.githubusercontent.com/Valiumlove/MultiClientProxyCore/refs/heads/main/rules/Loon/China.list",
+   "local_path": "Rules/rules/Loon/China.list",
+   "sha256": "1efc7f7272af6f632cceb0e51817f399a5988bcda5d51d01638309017d462d3f",
+   "bytes": 312271
+  },
+  {
+   "source_url": "https://raw.githubusercontent.com/Valiumlove/MultiClientProxyCore/refs/heads/main/rules/Loon/ChinaASN.list",
+   "local_path": "Rules/rules/Loon/ChinaASN.list",
+   "sha256": "020eb79aca405868e334afcc944c05e668fe5fbad8792dc694783dc91af09f87",
+   "bytes": 126631
+  },
+  {
+   "source_url": "https://raw.githubusercontent.com/Valiumlove/MultiClientProxyCore/refs/heads/main/rules/Loon/ChinaIPs.list",
+   "local_path": "Rules/rules/Loon/ChinaIPs.list",
+   "sha256": "94ac009e1b4bb457b111651004c952d340aa0dac8459c50b1cd6dd8722897f8e",
+   "bytes": 620804
+  },
+  {
+   "source_url": "https://raw.githubusercontent.com/Valiumlove/MultiClientProxyCore/refs/heads/main/rules/Loon/ChinaMedia.list",
+   "local_path": "Rules/rules/Loon/ChinaMedia.list",
+   "sha256": "dae0a66ea3273c2a54232494c8469787bda2db7c8ce39490ed4fb376bad1fb1e",
+   "bytes": 7464
+  },
+  {
+   "source_url": "https://raw.githubusercontent.com/Valiumlove/MultiClientProxyCore/refs/heads/main/rules/Loon/Direct.list",
+   "local_path": "Rules/rules/Loon/Direct.list",
+   "sha256": "a8ac356a6e16452989639d4f2a8fffff00c246d8eb52ebf3aac1bb016192dba4",
+   "bytes": 9861
+  },
+  {
+   "source_url": "https://raw.githubusercontent.com/Valiumlove/MultiClientProxyCore/refs/heads/main/rules/Loon/Disney.list",
+   "local_path": "Rules/rules/Loon/Disney.list",
+   "sha256": "65fbb972be560e99e46daf32008fcd041b10f1fe112fc78aca9e0af13af1bde5",
+   "bytes": 7604
+  },
+  {
+   "source_url": "https://raw.githubusercontent.com/Valiumlove/MultiClientProxyCore/refs/heads/main/rules/Loon/Facebook.list",
+   "local_path": "Rules/rules/Loon/Facebook.list",
+   "sha256": "505c35d19ce30e45f6a45c1e0503bff7018e44276bad2958f3ffb86813f6e3fb",
+   "bytes": 18514
+  },
+  {
+   "source_url": "https://raw.githubusercontent.com/Valiumlove/MultiClientProxyCore/refs/heads/main/rules/Loon/GitHub.list",
+   "local_path": "Rules/rules/Loon/GitHub.list",
+   "sha256": "107124059bf5d11b94fb83c370ac419692aed913d29dfff49abac07c1819a226",
+   "bytes": 3167
+  },
+  {
+   "source_url": "https://raw.githubusercontent.com/Valiumlove/MultiClientProxyCore/refs/heads/main/rules/Loon/Global.list",
+   "local_path": "Rules/rules/Loon/Global.list",
+   "sha256": "17e406511ae75b2bfe856c5d54f2accfb4dc08686580c3930ee2305fd5c384a7",
+   "bytes": 700539
+  },
+  {
+   "source_url": "https://raw.githubusercontent.com/Valiumlove/MultiClientProxyCore/refs/heads/main/rules/Loon/GlobalGame.list",
+   "local_path": "Rules/rules/Loon/GlobalGame.list",
+   "sha256": "18905f425abbd944b7dfcfcca095fb707c389bccde02e618b3127a81a5eace86",
+   "bytes": 26916
+  },
+  {
+   "source_url": "https://raw.githubusercontent.com/Valiumlove/MultiClientProxyCore/refs/heads/main/rules/Loon/Google.list",
+   "local_path": "Rules/rules/Loon/Google.list",
+   "sha256": "8a1254b3d410f6a95a391a271f439d9a7bb3cafcf3780235bf0448f65f27b8b9",
+   "bytes": 24029
+  },
+  {
+   "source_url": "https://raw.githubusercontent.com/Valiumlove/MultiClientProxyCore/refs/heads/main/rules/Loon/GoogleVoice.list",
+   "local_path": "Rules/rules/Loon/GoogleVoice.list",
+   "sha256": "412155b767cec91488a0c265f198a5d40f79eb49fc176f61c03ace8ec68c6e32",
+   "bytes": 217
+  },
+  {
+   "source_url": "https://raw.githubusercontent.com/Valiumlove/MultiClientProxyCore/refs/heads/main/rules/Loon/HBO.list",
+   "local_path": "Rules/rules/Loon/HBO.list",
+   "sha256": "8f18b21f9cccc05b8d246f9a369ffa0afa8c0f3263656fe1da5be406ae4e362b",
+   "bytes": 3310
+  },
+  {
+   "source_url": "https://raw.githubusercontent.com/Valiumlove/MultiClientProxyCore/refs/heads/main/rules/Loon/Lan.list",
+   "local_path": "Rules/rules/Loon/Lan.list",
+   "sha256": "e94da2a12d666e18ec866ad8b9d51ee6193f829720057b94d145d46fbce59528",
+   "bytes": 6672
+  },
+  {
+   "source_url": "https://raw.githubusercontent.com/Valiumlove/MultiClientProxyCore/refs/heads/main/rules/Loon/Line.list",
+   "local_path": "Rules/rules/Loon/Line.list",
+   "sha256": "6b875675fe488425246c9fb5d7e449be8d954e0a447a0f09ee4612bd0ad32a53",
+   "bytes": 1729
+  },
+  {
+   "source_url": "https://raw.githubusercontent.com/Valiumlove/MultiClientProxyCore/refs/heads/main/rules/Loon/Microsoft.list",
+   "local_path": "Rules/rules/Loon/Microsoft.list",
+   "sha256": "dc2388958c909aeac23a0e27e5b637fdbfc1efc1f5efac05de59e105238750ea",
+   "bytes": 25291
+  },
+  {
+   "source_url": "https://raw.githubusercontent.com/Valiumlove/MultiClientProxyCore/refs/heads/main/rules/Loon/Naver.list",
+   "local_path": "Rules/rules/Loon/Naver.list",
+   "sha256": "1fa8dc42813a169ca0af02bf205b3728316199f00f9183c6071da1935288f5ce",
+   "bytes": 9154
+  },
+  {
+   "source_url": "https://raw.githubusercontent.com/Valiumlove/MultiClientProxyCore/refs/heads/main/rules/Loon/Netflix.list",
+   "local_path": "Rules/rules/Loon/Netflix.list",
+   "sha256": "c8260a4cbff26978a04aa4a5a26804dde8adf8d44d357bb298047c867e6a130c",
+   "bytes": 57997
+  },
+  {
+   "source_url": "https://raw.githubusercontent.com/Valiumlove/MultiClientProxyCore/refs/heads/main/rules/Loon/PayPal.list",
+   "local_path": "Rules/rules/Loon/PayPal.list",
+   "sha256": "5e4b963ea944739efbb2df507dc190175679c8add29dea4362a63d93e8fe9058",
+   "bytes": 8434
+  },
+  {
+   "source_url": "https://raw.githubusercontent.com/Valiumlove/MultiClientProxyCore/refs/heads/main/rules/Loon/Spotify.list",
+   "local_path": "Rules/rules/Loon/Spotify.list",
+   "sha256": "bdcce9538571f9a11737b6faf908157e1b91f73f864979ad1371522f9547d61c",
+   "bytes": 1862
+  },
+  {
+   "source_url": "https://raw.githubusercontent.com/Valiumlove/MultiClientProxyCore/refs/heads/main/rules/Loon/Steam.list",
+   "local_path": "Rules/rules/Loon/Steam.list",
+   "sha256": "b824e202e6ae330b06cf11236fb8d280a6dc6315c8639d9c193859748764a9e9",
+   "bytes": 3432
+  },
+  {
+   "source_url": "https://raw.githubusercontent.com/Valiumlove/MultiClientProxyCore/refs/heads/main/rules/Loon/Telegram.list",
+   "local_path": "Rules/rules/Loon/Telegram.list",
+   "sha256": "86ccad42bb4bd994cfa021e9d028b09a53ccf6edb97fc18f915c9406f925f56f",
+   "bytes": 3786
+  },
+  {
+   "source_url": "https://raw.githubusercontent.com/Valiumlove/MultiClientProxyCore/refs/heads/main/rules/Loon/TikTok.list",
+   "local_path": "Rules/rules/Loon/TikTok.list",
+   "sha256": "3c148753c4f8f8d65b4d56ff6b92f5e90b4c23ff178e061b42db026f3e69f66b",
+   "bytes": 2585
+  },
+  {
+   "source_url": "https://raw.githubusercontent.com/Valiumlove/MultiClientProxyCore/refs/heads/main/rules/Loon/Twitter.list",
+   "local_path": "Rules/rules/Loon/Twitter.list",
+   "sha256": "02d39ec8ba3ddf66940271f3cdef519d659720ab13cc641f001b101c1223453a",
+   "bytes": 1733
+  },
+  {
+   "source_url": "https://raw.githubusercontent.com/Valiumlove/MultiClientProxyCore/refs/heads/main/rules/Loon/WeChat.list",
+   "local_path": "Rules/rules/Loon/WeChat.list",
+   "sha256": "f1f7eb61bb4fb8627c3e807bf19cc95c41ca30dfc19c48132e1f1914874e1503",
+   "bytes": 860
+  },
+  {
+   "source_url": "https://raw.githubusercontent.com/Valiumlove/MultiClientProxyCore/refs/heads/main/rules/Loon/Whatsapp.list",
+   "local_path": "Rules/rules/Loon/Whatsapp.list",
+   "sha256": "2c2d88ec99c966adcaad12529b8e6577e27291eef8522ed90685f29ce649e3e8",
+   "bytes": 1503
+  },
+  {
+   "source_url": "https://raw.githubusercontent.com/Valiumlove/MultiClientProxyCore/refs/heads/main/rules/Loon/YouTube.list",
+   "local_path": "Rules/rules/Loon/YouTube.list",
+   "sha256": "2c70e6a58a34500bc3cc078d71a377a0b2e83ec1cd0260fdcfc10ad500892573",
+   "bytes": 5938
+  },
+  {
+   "source_url": "https://raw.githubusercontent.com/Valiumlove/MultiClientProxyCore/refs/heads/main/rules/Loon/YouTubeMusic.list",
+   "local_path": "Rules/rules/Loon/YouTubeMusic.list",
+   "sha256": "40b08303e3c788fe0b4a490fe97f46f40d44248066e952548b47fb01037c3878",
+   "bytes": 218
+  },
+  {
+   "source_url": "https://raw.githubusercontent.com/Valiumlove/MultiClientProxyCore/refs/heads/main/rules/Mihomo/AdvertisingLite.yaml",
+   "local_path": "Rules/rules/Mihomo/AdvertisingLite.yaml",
+   "sha256": "7b9d40c3762a4f7721908150dcbd6e8678f7f18cf109c86624e4605bc383f820",
+   "bytes": 5808950
+  },
+  {
+   "source_url": "https://raw.githubusercontent.com/Valiumlove/MultiClientProxyCore/refs/heads/main/rules/Mihomo/AmazonCloud.yaml",
+   "local_path": "Rules/rules/Mihomo/AmazonCloud.yaml",
+   "sha256": "95805f934d637b5f6f98ed63a1fe4021fa8be89454caa13ed0b11fe5d1be96b9",
+   "bytes": 203926
+  },
+  {
+   "source_url": "https://raw.githubusercontent.com/Valiumlove/MultiClientProxyCore/refs/heads/main/rules/Mihomo/AmazonPrimeVideo.yaml",
+   "local_path": "Rules/rules/Mihomo/AmazonPrimeVideo.yaml",
+   "sha256": "1a6ba996d7260127e26da2f3006ad646d8ef51b0283059516faa7571d1f14ff7",
+   "bytes": 1160
+  },
+  {
+   "source_url": "https://raw.githubusercontent.com/Valiumlove/MultiClientProxyCore/refs/heads/main/rules/Mihomo/Apple.yaml",
+   "local_path": "Rules/rules/Mihomo/Apple.yaml",
+   "sha256": "d6094fa047ffdc04662ed3599673474d416a4c808d4ddeb6194254318872933d",
+   "bytes": 53270
+  },
+  {
+   "source_url": "https://raw.githubusercontent.com/Valiumlove/MultiClientProxyCore/refs/heads/main/rules/Mihomo/AppleDirect.yaml",
+   "local_path": "Rules/rules/Mihomo/AppleDirect.yaml",
+   "sha256": "c8938127db68f365abcbcbbb65cd2d70e8f02bcc8442cf2896ea9c3fe81aca68",
+   "bytes": 1485
+  },
+  {
+   "source_url": "https://raw.githubusercontent.com/Valiumlove/MultiClientProxyCore/refs/heads/main/rules/Mihomo/AppleIntelligence.yaml",
+   "local_path": "Rules/rules/Mihomo/AppleIntelligence.yaml",
+   "sha256": "20ceaf053d4bf93b8589c2671c5bc622fb4f9df890dc7b4eb0f9490b0ae4efbc",
+   "bytes": 415
+  },
+  {
+   "source_url": "https://raw.githubusercontent.com/Valiumlove/MultiClientProxyCore/refs/heads/main/rules/Mihomo/AsianMedia.yaml",
+   "local_path": "Rules/rules/Mihomo/AsianMedia.yaml",
+   "sha256": "2c29e6c5bfb50d44db24d1864188e118d9f8217db9c79de3308557d7bb805132",
+   "bytes": 959
+  },
+  {
+   "source_url": "https://raw.githubusercontent.com/Valiumlove/MultiClientProxyCore/refs/heads/main/rules/Mihomo/China.yaml",
+   "local_path": "Rules/rules/Mihomo/China.yaml",
+   "sha256": "4a63565a7c779b767a1019c5703b6fb515047c6613dd733a5f1373de297f04f4",
+   "bytes": 353480
+  },
+  {
+   "source_url": "https://raw.githubusercontent.com/Valiumlove/MultiClientProxyCore/refs/heads/main/rules/Mihomo/ChinaASN.yaml",
+   "local_path": "Rules/rules/Mihomo/ChinaASN.yaml",
+   "sha256": "630f2558463fae2dfdf23e80f2a6832ffd83863cfead646e08ca962aefabf0f8",
+   "bytes": 146966
+  },
+  {
+   "source_url": "https://raw.githubusercontent.com/Valiumlove/MultiClientProxyCore/refs/heads/main/rules/Mihomo/ChinaIPs.yaml",
+   "local_path": "Rules/rules/Mihomo/ChinaIPs.yaml",
+   "sha256": "17476b5828b8634fcb0acb2ed5dc4b2b163d632b17d3076c7257fe5167a4c035",
+   "bytes": 689947
+  },
+  {
+   "source_url": "https://raw.githubusercontent.com/Valiumlove/MultiClientProxyCore/refs/heads/main/rules/Mihomo/ChinaMedia.yaml",
+   "local_path": "Rules/rules/Mihomo/ChinaMedia.yaml",
+   "sha256": "b9226edd0bd5967c1c10ef1a94bb3897d2264ac5b2b656e8eff2c21169a169cd",
+   "bytes": 8062
+  },
+  {
+   "source_url": "https://raw.githubusercontent.com/Valiumlove/MultiClientProxyCore/refs/heads/main/rules/Mihomo/Direct.yaml",
+   "local_path": "Rules/rules/Mihomo/Direct.yaml",
+   "sha256": "502e5dbf16a7202ff0327c88b22aa61eb1a393f3df5e52c7018422af9a0c70d1",
+   "bytes": 9846
+  },
+  {
+   "source_url": "https://raw.githubusercontent.com/Valiumlove/MultiClientProxyCore/refs/heads/main/rules/Mihomo/Disney.yaml",
+   "local_path": "Rules/rules/Mihomo/Disney.yaml",
+   "sha256": "93a254985d7ead33ccfae33220e73223c67e747d30c966041ad2599732c12ae3",
+   "bytes": 8526
+  },
+  {
+   "source_url": "https://raw.githubusercontent.com/Valiumlove/MultiClientProxyCore/refs/heads/main/rules/Mihomo/Facebook.yaml",
+   "local_path": "Rules/rules/Mihomo/Facebook.yaml",
+   "sha256": "c26599b4f652a8c71b3c0bc8f625fa2fc4c7d80283e2c13f45e5d418e9634eff",
+   "bytes": 20893
+  },
+  {
+   "source_url": "https://raw.githubusercontent.com/Valiumlove/MultiClientProxyCore/refs/heads/main/rules/Mihomo/GitHub.yaml",
+   "local_path": "Rules/rules/Mihomo/GitHub.yaml",
+   "sha256": "d9328b4d6746fb11b9de49d563f2813bde0e622fd752a060811ecf6e24ebca6d",
+   "bytes": 3458
+  },
+  {
+   "source_url": "https://raw.githubusercontent.com/Valiumlove/MultiClientProxyCore/refs/heads/main/rules/Mihomo/Global.yaml",
+   "local_path": "Rules/rules/Mihomo/Global.yaml",
+   "sha256": "160275871685d37e7eefbca463ef446913a149cc275188cf4a0ddd27ef6e8884",
+   "bytes": 797941
+  },
+  {
+   "source_url": "https://raw.githubusercontent.com/Valiumlove/MultiClientProxyCore/refs/heads/main/rules/Mihomo/GlobalGame.yaml",
+   "local_path": "Rules/rules/Mihomo/GlobalGame.yaml",
+   "sha256": "3bcb5bdd469b44914da742a14eb395e14eb9862330718d45e99b1fed7702ec4c",
+   "bytes": 30662
+  },
+  {
+   "source_url": "https://raw.githubusercontent.com/Valiumlove/MultiClientProxyCore/refs/heads/main/rules/Mihomo/Google.yaml",
+   "local_path": "Rules/rules/Mihomo/Google.yaml",
+   "sha256": "e022d88d0305abc9724b4aff7721e90ec8b52b51ff454814c31ea9449eaec6e3",
+   "bytes": 27296
+  },
+  {
+   "source_url": "https://raw.githubusercontent.com/Valiumlove/MultiClientProxyCore/refs/heads/main/rules/Mihomo/GoogleVoice.yaml",
+   "local_path": "Rules/rules/Mihomo/GoogleVoice.yaml",
+   "sha256": "b56e609addee6d4babb80f112882d71125c81af3945db5376dc2b4562015c34d",
+   "bytes": 252
+  },
+  {
+   "source_url": "https://raw.githubusercontent.com/Valiumlove/MultiClientProxyCore/refs/heads/main/rules/Mihomo/HBO.yaml",
+   "local_path": "Rules/rules/Mihomo/HBO.yaml",
+   "sha256": "481a4ed61fbcadfd5becdaf1751cb089e0ef57e6fb0d943e364413fd721be7fc",
+   "bytes": 3598
+  },
+  {
+   "source_url": "https://raw.githubusercontent.com/Valiumlove/MultiClientProxyCore/refs/heads/main/rules/Mihomo/Lan.yaml",
+   "local_path": "Rules/rules/Mihomo/Lan.yaml",
+   "sha256": "bc374844d6e853eabf61f0e841fe8ab1af38f191f05d2bf3d55387e9e3b47c3f",
+   "bytes": 7435
+  },
+  {
+   "source_url": "https://raw.githubusercontent.com/Valiumlove/MultiClientProxyCore/refs/heads/main/rules/Mihomo/Line.yaml",
+   "local_path": "Rules/rules/Mihomo/Line.yaml",
+   "sha256": "d38adffa6617bccfdd0611b253fb347119fc6030f79d8f794721dad92fe148bb",
+   "bytes": 1920
+  },
+  {
+   "source_url": "https://raw.githubusercontent.com/Valiumlove/MultiClientProxyCore/refs/heads/main/rules/Mihomo/Microsoft.yaml",
+   "local_path": "Rules/rules/Mihomo/Microsoft.yaml",
+   "sha256": "49acbf9f21d1e69396816d5df0039d665220d61068de8a8bb9f037465ab3bc9f",
+   "bytes": 28480
+  },
+  {
+   "source_url": "https://raw.githubusercontent.com/Valiumlove/MultiClientProxyCore/refs/heads/main/rules/Mihomo/Naver.yaml",
+   "local_path": "Rules/rules/Mihomo/Naver.yaml",
+   "sha256": "b1ef81aa7b6c40924b998a0d4eb546d493988ebf2bdfab9af92055fb5b9124a5",
+   "bytes": 10084
+  },
+  {
+   "source_url": "https://raw.githubusercontent.com/Valiumlove/MultiClientProxyCore/refs/heads/main/rules/Mihomo/Netflix.yaml",
+   "local_path": "Rules/rules/Mihomo/Netflix.yaml",
+   "sha256": "b9b6d93fc8b8beedb1bf4bf37149bb07beb1fb9a96afbc34a7ddf8e4638a0750",
+   "bytes": 64696
+  },
+  {
+   "source_url": "https://raw.githubusercontent.com/Valiumlove/MultiClientProxyCore/refs/heads/main/rules/Mihomo/PayPal.yaml",
+   "local_path": "Rules/rules/Mihomo/PayPal.yaml",
+   "sha256": "10483c9da603f15708c59b68554be425bd92acb76af47479b77d883466eef031",
+   "bytes": 9418
+  },
+  {
+   "source_url": "https://raw.githubusercontent.com/Valiumlove/MultiClientProxyCore/refs/heads/main/rules/Mihomo/Spotify.yaml",
+   "local_path": "Rules/rules/Mihomo/Spotify.yaml",
+   "sha256": "02c4a4b971e0af243b2893271d9d9b233544939d8427ebdc8464723302c194cd",
+   "bytes": 1940
+  },
+  {
+   "source_url": "https://raw.githubusercontent.com/Valiumlove/MultiClientProxyCore/refs/heads/main/rules/Mihomo/Steam.yaml",
+   "local_path": "Rules/rules/Mihomo/Steam.yaml",
+   "sha256": "d016668b5c07c2001f4b59fae7b5aa8cd4dda0570d50f1b849b17f8962987308",
+   "bytes": 3787
+  },
+  {
+   "source_url": "https://raw.githubusercontent.com/Valiumlove/MultiClientProxyCore/refs/heads/main/rules/Mihomo/Telegram.yaml",
+   "local_path": "Rules/rules/Mihomo/Telegram.yaml",
+   "sha256": "85f3ef710e6b84c6241f6e7709549d5398d29d58ed52298613a3813cfc1d33ef",
+   "bytes": 3862
+  },
+  {
+   "source_url": "https://raw.githubusercontent.com/Valiumlove/MultiClientProxyCore/refs/heads/main/rules/Mihomo/TikTok.yaml",
+   "local_path": "Rules/rules/Mihomo/TikTok.yaml",
+   "sha256": "0505048de523d8bd48e58f7f96d389e051c78a9cd1d6922064f59a234cba98d9",
+   "bytes": 2777
+  },
+  {
+   "source_url": "https://raw.githubusercontent.com/Valiumlove/MultiClientProxyCore/refs/heads/main/rules/Mihomo/Twitter.yaml",
+   "local_path": "Rules/rules/Mihomo/Twitter.yaml",
+   "sha256": "e47772393672d3ba0304d3b7c683359f94233d6b8600084be4a3eb8f86ac3ef7",
+   "bytes": 1908
+  },
+  {
+   "source_url": "https://raw.githubusercontent.com/Valiumlove/MultiClientProxyCore/refs/heads/main/rules/Mihomo/WeChat.yaml",
+   "local_path": "Rules/rules/Mihomo/WeChat.yaml",
+   "sha256": "3005b21330f3a1be6fd022ef85b23333ac4978551f31c405b395e4177a8206d2",
+   "bytes": 975
+  },
+  {
+   "source_url": "https://raw.githubusercontent.com/Valiumlove/MultiClientProxyCore/refs/heads/main/rules/Mihomo/Whatsapp.yaml",
+   "local_path": "Rules/rules/Mihomo/Whatsapp.yaml",
+   "sha256": "5e11f3e2c1ebd0196139464a535f3b1ebe47a376c15575da245e774f326c6454",
+   "bytes": 1654
+  },
+  {
+   "source_url": "https://raw.githubusercontent.com/Valiumlove/MultiClientProxyCore/refs/heads/main/rules/Mihomo/YouTube.yaml",
+   "local_path": "Rules/rules/Mihomo/YouTube.yaml",
+   "sha256": "96e6a17d7c6b9ed311142ca44197d30ff562e35bdc97263e78c78da110ff79e1",
+   "bytes": 6660
+  },
+  {
+   "source_url": "https://raw.githubusercontent.com/Valiumlove/MultiClientProxyCore/refs/heads/main/rules/Mihomo/YouTubeMusic.yaml",
+   "local_path": "Rules/rules/Mihomo/YouTubeMusic.yaml",
+   "sha256": "9b0fc1f60fce97ec84f47803bf93bf60d862f83c0ebe1e1f99149ed165dc9732",
+   "bytes": 253
+  },
+  {
+   "source_url": "https://raw.githubusercontent.com/Valiumlove/MultiClientProxyCore/refs/heads/main/rules/QuantumultX/AdvertisingLite.list",
+   "local_path": "Rules/rules/QuantumultX/AdvertisingLite.list",
+   "sha256": "5ca3e1390cc0e0eb3ef04b84fd41394591e22bad2ec2069caa53fbf39fbb7484",
+   "bytes": 7280142
+  },
+  {
+   "source_url": "https://raw.githubusercontent.com/Valiumlove/MultiClientProxyCore/refs/heads/main/rules/QuantumultX/AmazonCloud.list",
+   "local_path": "Rules/rules/QuantumultX/AmazonCloud.list",
+   "sha256": "d393f872965585791fce1bb143bac9070f3cf057dc367e6d0c3f7c8f2479c1b3",
+   "bytes": 188424
+  },
+  {
+   "source_url": "https://raw.githubusercontent.com/Valiumlove/MultiClientProxyCore/refs/heads/main/rules/QuantumultX/AmazonPrimeVideo.list",
+   "local_path": "Rules/rules/QuantumultX/AmazonPrimeVideo.list",
+   "sha256": "d3dfdbeec57d1557c2750fbeca511d072c5e8a40802fbbd2724ec9d03daca68e",
+   "bytes": 1502
+  },
+  {
+   "source_url": "https://raw.githubusercontent.com/Valiumlove/MultiClientProxyCore/refs/heads/main/rules/QuantumultX/Apple.list",
+   "local_path": "Rules/rules/QuantumultX/Apple.list",
+   "sha256": "ea13389d73c74ac71605065a1d6fe3be9948108d6da3d4ee64ce51e2ce250f49",
+   "bytes": 53114
+  },
+  {
+   "source_url": "https://raw.githubusercontent.com/Valiumlove/MultiClientProxyCore/refs/heads/main/rules/QuantumultX/AppleDirect.list",
+   "local_path": "Rules/rules/QuantumultX/AppleDirect.list",
+   "sha256": "33d72d14dbdbbfaef66616c93edfab4ea8e7d94453f2efcdea75434e62444b8e",
+   "bytes": 1546
+  },
+  {
+   "source_url": "https://raw.githubusercontent.com/Valiumlove/MultiClientProxyCore/refs/heads/main/rules/QuantumultX/AppleIntelligence.list",
+   "local_path": "Rules/rules/QuantumultX/AppleIntelligence.list",
+   "sha256": "fd70c8540d35b831cd61f02cfe0226439331bb6de6f312d4feddb47fd5b94239",
+   "bytes": 442
+  },
+  {
+   "source_url": "https://raw.githubusercontent.com/Valiumlove/MultiClientProxyCore/refs/heads/main/rules/QuantumultX/AsianMedia.list",
+   "local_path": "Rules/rules/QuantumultX/AsianMedia.list",
+   "sha256": "451eff737776b51e3cb11818f2bc0b7dd6fc53b52f724bdd6df2fef2299831c9",
+   "bytes": 965
+  },
+  {
+   "source_url": "https://raw.githubusercontent.com/Valiumlove/MultiClientProxyCore/refs/heads/main/rules/QuantumultX/China.list",
+   "local_path": "Rules/rules/QuantumultX/China.list",
+   "sha256": "a2602e462ea57f00c03b527e9a1bf5dcd8204652474a57176380a755cf7867f9",
+   "bytes": 319446
+  },
+  {
+   "source_url": "https://raw.githubusercontent.com/Valiumlove/MultiClientProxyCore/refs/heads/main/rules/QuantumultX/ChinaASN.list",
+   "local_path": "Rules/rules/QuantumultX/ChinaASN.list",
+   "sha256": "4cf7b439f004f9258eda8e68f74d7c1be9df9e836a741a833390442eea84519a",
+   "bytes": 116479
+  },
+  {
+   "source_url": "https://raw.githubusercontent.com/Valiumlove/MultiClientProxyCore/refs/heads/main/rules/QuantumultX/ChinaIPs.list",
+   "local_path": "Rules/rules/QuantumultX/ChinaIPs.list",
+   "sha256": "35ec82d165a1e75ef0cb123264d3d691617c77dd3e2fd9667e564508cd790d34",
+   "bytes": 586248
+  },
+  {
+   "source_url": "https://raw.githubusercontent.com/Valiumlove/MultiClientProxyCore/refs/heads/main/rules/QuantumultX/ChinaMedia.list",
+   "local_path": "Rules/rules/QuantumultX/ChinaMedia.list",
+   "sha256": "25281af21940b1d40664196619e5b132cdaa637298894a427eded4d3382bf613",
+   "bytes": 8924
+  },
+  {
+   "source_url": "https://raw.githubusercontent.com/Valiumlove/MultiClientProxyCore/refs/heads/main/rules/QuantumultX/Direct.list",
+   "local_path": "Rules/rules/QuantumultX/Direct.list",
+   "sha256": "3401786d3a50cbb1b016864258a43acf37b4f735e927eefe911feb815f46d08a",
+   "bytes": 10128
+  },
+  {
+   "source_url": "https://raw.githubusercontent.com/Valiumlove/MultiClientProxyCore/refs/heads/main/rules/QuantumultX/Disney.list",
+   "local_path": "Rules/rules/QuantumultX/Disney.list",
+   "sha256": "878bd07f1f1a953ef3467b602901f05bd949a8f63ee960f2f09d3134a0dd3eee",
+   "bytes": 8663
+  },
+  {
+   "source_url": "https://raw.githubusercontent.com/Valiumlove/MultiClientProxyCore/refs/heads/main/rules/QuantumultX/Facebook.list",
+   "local_path": "Rules/rules/QuantumultX/Facebook.list",
+   "sha256": "dd92f4d5fe9f9a1a9efe14920bebae52200366150e9bf737d8e1b46d5f166835",
+   "bytes": 22286
+  },
+  {
+   "source_url": "https://raw.githubusercontent.com/Valiumlove/MultiClientProxyCore/refs/heads/main/rules/QuantumultX/GitHub.list",
+   "local_path": "Rules/rules/QuantumultX/GitHub.list",
+   "sha256": "6fb8b99f7cebdd645fc44569b3e82d833e94d580fd4256e40e2b02fbb99e0677",
+   "bytes": 3486
+  },
+  {
+   "source_url": "https://raw.githubusercontent.com/Valiumlove/MultiClientProxyCore/refs/heads/main/rules/QuantumultX/Global.list",
+   "local_path": "Rules/rules/QuantumultX/Global.list",
+   "sha256": "11594ccc315a1e2c1163f899451143e2b3e3c48ef0164b59bc77a65eab543dad",
+   "bytes": 822373
+  },
+  {
+   "source_url": "https://raw.githubusercontent.com/Valiumlove/MultiClientProxyCore/refs/heads/main/rules/QuantumultX/GlobalGame.list",
+   "local_path": "Rules/rules/QuantumultX/GlobalGame.list",
+   "sha256": "5aef90eaba7e73d3b030735e534fbbeec8c9c504b4a9b632c66a8986a265f554",
+   "bytes": 34823
+  },
+  {
+   "source_url": "https://raw.githubusercontent.com/Valiumlove/MultiClientProxyCore/refs/heads/main/rules/QuantumultX/Google.list",
+   "local_path": "Rules/rules/QuantumultX/Google.list",
+   "sha256": "4c6501419bc3530500400f87f9971136155ffbfb1ef2f182e8a8a2efad6f8cc7",
+   "bytes": 27880
+  },
+  {
+   "source_url": "https://raw.githubusercontent.com/Valiumlove/MultiClientProxyCore/refs/heads/main/rules/QuantumultX/GoogleVoice.list",
+   "local_path": "Rules/rules/QuantumultX/GoogleVoice.list",
+   "sha256": "03a05b13abf72f1d6444a7b3da6b49fc747e66cbbeff3ad74105e45e75cfc529",
+   "bytes": 225
+  },
+  {
+   "source_url": "https://raw.githubusercontent.com/Valiumlove/MultiClientProxyCore/refs/heads/main/rules/QuantumultX/HBO.list",
+   "local_path": "Rules/rules/QuantumultX/HBO.list",
+   "sha256": "d2dcc65a71356c39e5dfd4ec35f2893e2f00df36027cad8ac4e65dc71cf8cc16",
+   "bytes": 3450
+  },
+  {
+   "source_url": "https://raw.githubusercontent.com/Valiumlove/MultiClientProxyCore/refs/heads/main/rules/QuantumultX/Lan.list",
+   "local_path": "Rules/rules/QuantumultX/Lan.list",
+   "sha256": "9295deccd61d2d0868fbc25cd413e07b2b2f254b48cfe5c35ae4f26611968fcd",
+   "bytes": 6737
+  },
+  {
+   "source_url": "https://raw.githubusercontent.com/Valiumlove/MultiClientProxyCore/refs/heads/main/rules/QuantumultX/Line.list",
+   "local_path": "Rules/rules/QuantumultX/Line.list",
+   "sha256": "7c801b20c2b54b3edbe9917c15344bd412aac64051273f1b04d92c94667116af",
+   "bytes": 1667
+  },
+  {
+   "source_url": "https://raw.githubusercontent.com/Valiumlove/MultiClientProxyCore/refs/heads/main/rules/QuantumultX/Microsoft.list",
+   "local_path": "Rules/rules/QuantumultX/Microsoft.list",
+   "sha256": "8f2ac8dc22107adc5f5c35e17c52b18323f05cfca84c4afc7046f2a006a7307c",
+   "bytes": 31801
+  },
+  {
+   "source_url": "https://raw.githubusercontent.com/Valiumlove/MultiClientProxyCore/refs/heads/main/rules/QuantumultX/Naver.list",
+   "local_path": "Rules/rules/QuantumultX/Naver.list",
+   "sha256": "e3bda1c331a75894204e0e2e62a2954c4a76ce03dbaf4116dacb4b402d2538b1",
+   "bytes": 8347
+  },
+  {
+   "source_url": "https://raw.githubusercontent.com/Valiumlove/MultiClientProxyCore/refs/heads/main/rules/QuantumultX/Netflix.list",
+   "local_path": "Rules/rules/QuantumultX/Netflix.list",
+   "sha256": "dfe09f8cbf95caf2577853935e722677481a3e2c29db241e95acf23a9302f078",
+   "bytes": 53387
+  },
+  {
+   "source_url": "https://raw.githubusercontent.com/Valiumlove/MultiClientProxyCore/refs/heads/main/rules/QuantumultX/PayPal.list",
+   "local_path": "Rules/rules/QuantumultX/PayPal.list",
+   "sha256": "e3219118831353d0900dd3c92c57795282c77c678d9349744678e42d043b1a01",
+   "bytes": 9672
+  },
+  {
+   "source_url": "https://raw.githubusercontent.com/Valiumlove/MultiClientProxyCore/refs/heads/main/rules/QuantumultX/Spotify.list",
+   "local_path": "Rules/rules/QuantumultX/Spotify.list",
+   "sha256": "264d09e8a6c00c5775530e53d0f743d7161e6b3cb793a4874a3b99cc21cbaf6a",
+   "bytes": 2004
+  },
+  {
+   "source_url": "https://raw.githubusercontent.com/Valiumlove/MultiClientProxyCore/refs/heads/main/rules/QuantumultX/Steam.list",
+   "local_path": "Rules/rules/QuantumultX/Steam.list",
+   "sha256": "4333619fc26b353b2fa67ba97cfbbaf1ee666ef2d42a579ef94f25c5e831fa01",
+   "bytes": 3642
+  },
+  {
+   "source_url": "https://raw.githubusercontent.com/Valiumlove/MultiClientProxyCore/refs/heads/main/rules/QuantumultX/Telegram.list",
+   "local_path": "Rules/rules/QuantumultX/Telegram.list",
+   "sha256": "405c9217696665e0f2397492a499551693af600157b14c27a791dc9cb17d6f8a",
+   "bytes": 3681
+  },
+  {
+   "source_url": "https://raw.githubusercontent.com/Valiumlove/MultiClientProxyCore/refs/heads/main/rules/QuantumultX/TikTok.list",
+   "local_path": "Rules/rules/QuantumultX/TikTok.list",
+   "sha256": "e48349a50f80f9ee0b28be10c48e20093ce0b004fda654a2bdd02c845130f0d8",
+   "bytes": 2845
+  },
+  {
+   "source_url": "https://raw.githubusercontent.com/Valiumlove/MultiClientProxyCore/refs/heads/main/rules/QuantumultX/Twitter.list",
+   "local_path": "Rules/rules/QuantumultX/Twitter.list",
+   "sha256": "8aa7d0a1652d41846f3f548d94ae0d6ab3c7ea7deb92451033740d9adbe65cc5",
+   "bytes": 1873
+  },
+  {
+   "source_url": "https://raw.githubusercontent.com/Valiumlove/MultiClientProxyCore/refs/heads/main/rules/QuantumultX/WeChat.list",
+   "local_path": "Rules/rules/QuantumultX/WeChat.list",
+   "sha256": "0c8e3923604ccce0e380b85b1ec64c4e3782a38f69e54f89190f742620a73d9c",
+   "bytes": 882
+  },
+  {
+   "source_url": "https://raw.githubusercontent.com/Valiumlove/MultiClientProxyCore/refs/heads/main/rules/QuantumultX/Whatsapp.list",
+   "local_path": "Rules/rules/QuantumultX/Whatsapp.list",
+   "sha256": "e75d42337d32a0db9b1abb6c634407d2e0ede3d5ac07c1797ada53f3e2078a50",
+   "bytes": 1572
+  },
+  {
+   "source_url": "https://raw.githubusercontent.com/Valiumlove/MultiClientProxyCore/refs/heads/main/rules/QuantumultX/YouTube.list",
+   "local_path": "Rules/rules/QuantumultX/YouTube.list",
+   "sha256": "879aba992f60f2d09d433c52c515a83731034546173ec1838b53ce813eaf9ec5",
+   "bytes": 7041
+  },
+  {
+   "source_url": "https://raw.githubusercontent.com/Valiumlove/MultiClientProxyCore/refs/heads/main/rules/QuantumultX/YouTubeMusic.list",
+   "local_path": "Rules/rules/QuantumultX/YouTubeMusic.list",
+   "sha256": "56e183e789ab0870887bf397978e4fea8a981e12a9a14cc8dbd7ba46a431c74d",
+   "bytes": 227
+  },
+  {
+   "source_url": "https://raw.githubusercontent.com/Valiumlove/MultiClientProxyCore/refs/heads/main/rules/Shadowrocket/AdvertisingLite.list",
+   "local_path": "Rules/rules/Shadowrocket/AdvertisingLite.list",
+   "sha256": "1dc2aee3ce6dabd10eda2d8e922a91e8e052899e04654f22d65fd4a391d7284f",
+   "bytes": 5220384
+  },
+  {
+   "source_url": "https://raw.githubusercontent.com/Valiumlove/MultiClientProxyCore/refs/heads/main/rules/Shadowrocket/AmazonCloud.list",
+   "local_path": "Rules/rules/Shadowrocket/AmazonCloud.list",
+   "sha256": "90f6b5c63d78a898185bd9f1bc70cd3778eda2bc6819f01f7422a7ece8cb998a",
+   "bytes": 183267
+  },
+  {
+   "source_url": "https://raw.githubusercontent.com/Valiumlove/MultiClientProxyCore/refs/heads/main/rules/Shadowrocket/AmazonPrimeVideo.list",
+   "local_path": "Rules/rules/Shadowrocket/AmazonPrimeVideo.list",
+   "sha256": "35589d728d1d1ceab739ec5718d00812c706b0a2e9d5e20b0b0c736334d7c489",
+   "bytes": 1163
+  },
+  {
+   "source_url": "https://raw.githubusercontent.com/Valiumlove/MultiClientProxyCore/refs/heads/main/rules/Shadowrocket/Apple.list",
+   "local_path": "Rules/rules/Shadowrocket/Apple.list",
+   "sha256": "1462e367ef89541ff89afdca28a4426a431ca83aed132d8fe95a053243375f85",
+   "bytes": 47651
+  },
+  {
+   "source_url": "https://raw.githubusercontent.com/Valiumlove/MultiClientProxyCore/refs/heads/main/rules/Shadowrocket/AppleDirect.list",
+   "local_path": "Rules/rules/Shadowrocket/AppleDirect.list",
+   "sha256": "7baa57f2795a4472e26ceb0ad019600efe635ad38c19054196795aa90ed3538b",
+   "bytes": 1330
+  },
+  {
+   "source_url": "https://raw.githubusercontent.com/Valiumlove/MultiClientProxyCore/refs/heads/main/rules/Shadowrocket/AppleIntelligence.list",
+   "local_path": "Rules/rules/Shadowrocket/AppleIntelligence.list",
+   "sha256": "b277e037944f2c01560a1d06feeba5e0e6b7653695ec22bd18b7a92ba6a639ea",
+   "bytes": 364
+  },
+  {
+   "source_url": "https://raw.githubusercontent.com/Valiumlove/MultiClientProxyCore/refs/heads/main/rules/Shadowrocket/AsianMedia.list",
+   "local_path": "Rules/rules/Shadowrocket/AsianMedia.list",
+   "sha256": "590cb84043afd5064a657eb14ff7cc6c19f0cc5a2c263f91034ef9d595c64d5f",
+   "bytes": 852
+  },
+  {
+   "source_url": "https://raw.githubusercontent.com/Valiumlove/MultiClientProxyCore/refs/heads/main/rules/Shadowrocket/China.list",
+   "local_path": "Rules/rules/Shadowrocket/China.list",
+   "sha256": "d4b2445801c8e5deb36a0d7646a5426886c208cd968afe4827a17eb4bed5a2e8",
+   "bytes": 312271
+  },
+  {
+   "source_url": "https://raw.githubusercontent.com/Valiumlove/MultiClientProxyCore/refs/heads/main/rules/Shadowrocket/ChinaASN.list",
+   "local_path": "Rules/rules/Shadowrocket/ChinaASN.list",
+   "sha256": "96669217c18adb62424c6e79e6b94a14b1584c72ec81b2e220882fbf18b3677a",
+   "bytes": 126631
+  },
+  {
+   "source_url": "https://raw.githubusercontent.com/Valiumlove/MultiClientProxyCore/refs/heads/main/rules/Shadowrocket/ChinaIPs.list",
+   "local_path": "Rules/rules/Shadowrocket/ChinaIPs.list",
+   "sha256": "5f8f68b7215e0d8a9f4a23bf37bab109d9917c5adb294e4cdb780aff329abebc",
+   "bytes": 620804
+  },
+  {
+   "source_url": "https://raw.githubusercontent.com/Valiumlove/MultiClientProxyCore/refs/heads/main/rules/Shadowrocket/ChinaMedia.list",
+   "local_path": "Rules/rules/Shadowrocket/ChinaMedia.list",
+   "sha256": "4da4e14bfb0d744ce34f2b7f5c2eb75c7896dd772ba5bdc888c6cab49120ac15",
+   "bytes": 7464
+  },
+  {
+   "source_url": "https://raw.githubusercontent.com/Valiumlove/MultiClientProxyCore/refs/heads/main/rules/Shadowrocket/Direct.list",
+   "local_path": "Rules/rules/Shadowrocket/Direct.list",
+   "sha256": "a28bbc9390f660ee061e1a54cf26be80f74ae2e03763ca71f283be9aa587b329",
+   "bytes": 9861
+  },
+  {
+   "source_url": "https://raw.githubusercontent.com/Valiumlove/MultiClientProxyCore/refs/heads/main/rules/Shadowrocket/Disney.list",
+   "local_path": "Rules/rules/Shadowrocket/Disney.list",
+   "sha256": "c3afb98e638a37292d2cb5170406dc1bb2b6360346b67ad885fafc721284a7ac",
+   "bytes": 7604
+  },
+  {
+   "source_url": "https://raw.githubusercontent.com/Valiumlove/MultiClientProxyCore/refs/heads/main/rules/Shadowrocket/Facebook.list",
+   "local_path": "Rules/rules/Shadowrocket/Facebook.list",
+   "sha256": "96db56b8d4572109f8fb206eb87718e5266aeee141c303fb797634000f504cf1",
+   "bytes": 18514
+  },
+  {
+   "source_url": "https://raw.githubusercontent.com/Valiumlove/MultiClientProxyCore/refs/heads/main/rules/Shadowrocket/GitHub.list",
+   "local_path": "Rules/rules/Shadowrocket/GitHub.list",
+   "sha256": "7d3e283c671c199e9a46063c203b6f06885724ca631fd002b5e68a86f04182b4",
+   "bytes": 3167
+  },
+  {
+   "source_url": "https://raw.githubusercontent.com/Valiumlove/MultiClientProxyCore/refs/heads/main/rules/Shadowrocket/Global.list",
+   "local_path": "Rules/rules/Shadowrocket/Global.list",
+   "sha256": "8a59e36e5bdf3f749a7c08240a18a67b98e8261ec207843a4d94f03d1ea9b0ef",
+   "bytes": 700539
+  },
+  {
+   "source_url": "https://raw.githubusercontent.com/Valiumlove/MultiClientProxyCore/refs/heads/main/rules/Shadowrocket/GlobalGame.list",
+   "local_path": "Rules/rules/Shadowrocket/GlobalGame.list",
+   "sha256": "80c56ca970e82ded5ced7b976e38522de0a3e448d1e0e44f1d2e290e0017e42a",
+   "bytes": 26916
+  },
+  {
+   "source_url": "https://raw.githubusercontent.com/Valiumlove/MultiClientProxyCore/refs/heads/main/rules/Shadowrocket/Google.list",
+   "local_path": "Rules/rules/Shadowrocket/Google.list",
+   "sha256": "b394da0280ac00f85deb800acaea7a31cf32c94b9e6896e8d0c15a6f84075ee3",
+   "bytes": 24029
+  },
+  {
+   "source_url": "https://raw.githubusercontent.com/Valiumlove/MultiClientProxyCore/refs/heads/main/rules/Shadowrocket/GoogleVoice.list",
+   "local_path": "Rules/rules/Shadowrocket/GoogleVoice.list",
+   "sha256": "412155b767cec91488a0c265f198a5d40f79eb49fc176f61c03ace8ec68c6e32",
+   "bytes": 217
+  },
+  {
+   "source_url": "https://raw.githubusercontent.com/Valiumlove/MultiClientProxyCore/refs/heads/main/rules/Shadowrocket/HBO.list",
+   "local_path": "Rules/rules/Shadowrocket/HBO.list",
+   "sha256": "697224fe23b41f40d7df5e04bb32b459d7c62a69799ce09227a9858fe5f7ecd7",
+   "bytes": 3310
+  },
+  {
+   "source_url": "https://raw.githubusercontent.com/Valiumlove/MultiClientProxyCore/refs/heads/main/rules/Shadowrocket/Lan.list",
+   "local_path": "Rules/rules/Shadowrocket/Lan.list",
+   "sha256": "362a8292d790be95bcd5e78832ba3d8f6931885e8580993b7b2f7f2ead6314b2",
+   "bytes": 6672
+  },
+  {
+   "source_url": "https://raw.githubusercontent.com/Valiumlove/MultiClientProxyCore/refs/heads/main/rules/Shadowrocket/Line.list",
+   "local_path": "Rules/rules/Shadowrocket/Line.list",
+   "sha256": "e8e9a9f32602d75fb56dedf134391e5202a924cc5d72f899b726108c3e05f02c",
+   "bytes": 1729
+  },
+  {
+   "source_url": "https://raw.githubusercontent.com/Valiumlove/MultiClientProxyCore/refs/heads/main/rules/Shadowrocket/Microsoft.list",
+   "local_path": "Rules/rules/Shadowrocket/Microsoft.list",
+   "sha256": "818b7ee2e970ef76ccb9bf25557cc3585b401847d4ee00b4fbed770cd6e0456f",
+   "bytes": 25291
+  },
+  {
+   "source_url": "https://raw.githubusercontent.com/Valiumlove/MultiClientProxyCore/refs/heads/main/rules/Shadowrocket/Naver.list",
+   "local_path": "Rules/rules/Shadowrocket/Naver.list",
+   "sha256": "cd39df67fe05087216ccf01544e94c37a6c3eb2be3c12ff6a0fb40e17c25faee",
+   "bytes": 9154
+  },
+  {
+   "source_url": "https://raw.githubusercontent.com/Valiumlove/MultiClientProxyCore/refs/heads/main/rules/Shadowrocket/Netflix.list",
+   "local_path": "Rules/rules/Shadowrocket/Netflix.list",
+   "sha256": "17b3ad59857802ed23d13cefe7345dd7ccccb1fc5cc9218a3774095cdd61a91f",
+   "bytes": 57997
+  },
+  {
+   "source_url": "https://raw.githubusercontent.com/Valiumlove/MultiClientProxyCore/refs/heads/main/rules/Shadowrocket/PayPal.list",
+   "local_path": "Rules/rules/Shadowrocket/PayPal.list",
+   "sha256": "724b76100d98284a5810e8ac0b53dea7c3854d4fd04321d88c5493114556b437",
+   "bytes": 8434
+  },
+  {
+   "source_url": "https://raw.githubusercontent.com/Valiumlove/MultiClientProxyCore/refs/heads/main/rules/Shadowrocket/Spotify.list",
+   "local_path": "Rules/rules/Shadowrocket/Spotify.list",
+   "sha256": "505c43c58cd392f8c7b23f0e43e1f5f2a2e5540aa69b6e805b2fa6dc210f3eee",
+   "bytes": 1862
+  },
+  {
+   "source_url": "https://raw.githubusercontent.com/Valiumlove/MultiClientProxyCore/refs/heads/main/rules/Shadowrocket/Steam.list",
+   "local_path": "Rules/rules/Shadowrocket/Steam.list",
+   "sha256": "af6c6437b208036d4b02a8d0aebb84c6a2d5d6a74841e91fc3ab3f2a5a131f72",
+   "bytes": 3432
+  },
+  {
+   "source_url": "https://raw.githubusercontent.com/Valiumlove/MultiClientProxyCore/refs/heads/main/rules/Shadowrocket/Telegram.list",
+   "local_path": "Rules/rules/Shadowrocket/Telegram.list",
+   "sha256": "7b510a58625f75f825b81a0b86563192ad5eb061c4a569754b3007ab49499d4d",
+   "bytes": 3786
+  },
+  {
+   "source_url": "https://raw.githubusercontent.com/Valiumlove/MultiClientProxyCore/refs/heads/main/rules/Shadowrocket/TikTok.list",
+   "local_path": "Rules/rules/Shadowrocket/TikTok.list",
+   "sha256": "e53499c6b8ad43c5726f0dd318c8f989f7961d3d106981a56b6b7f35fc9c6601",
+   "bytes": 2585
+  },
+  {
+   "source_url": "https://raw.githubusercontent.com/Valiumlove/MultiClientProxyCore/refs/heads/main/rules/Shadowrocket/Twitter.list",
+   "local_path": "Rules/rules/Shadowrocket/Twitter.list",
+   "sha256": "fb0a56726b3b2590868df344f6a7ae66e14f159dcb69fe286bdbf447abad00a4",
+   "bytes": 1733
+  },
+  {
+   "source_url": "https://raw.githubusercontent.com/Valiumlove/MultiClientProxyCore/refs/heads/main/rules/Shadowrocket/WeChat.list",
+   "local_path": "Rules/rules/Shadowrocket/WeChat.list",
+   "sha256": "f1f7eb61bb4fb8627c3e807bf19cc95c41ca30dfc19c48132e1f1914874e1503",
+   "bytes": 860
+  },
+  {
+   "source_url": "https://raw.githubusercontent.com/Valiumlove/MultiClientProxyCore/refs/heads/main/rules/Shadowrocket/Whatsapp.list",
+   "local_path": "Rules/rules/Shadowrocket/Whatsapp.list",
+   "sha256": "7112afd371898a20c420340cbbced6fad64dab99b88f409d7b5893012c8ba25c",
+   "bytes": 1503
+  },
+  {
+   "source_url": "https://raw.githubusercontent.com/Valiumlove/MultiClientProxyCore/refs/heads/main/rules/Shadowrocket/YouTube.list",
+   "local_path": "Rules/rules/Shadowrocket/YouTube.list",
+   "sha256": "a5c787bccd63921c3a0fa7be5f2bbbf9f517a456e6197b116254739f72da0e02",
+   "bytes": 5938
+  },
+  {
+   "source_url": "https://raw.githubusercontent.com/Valiumlove/MultiClientProxyCore/refs/heads/main/rules/Shadowrocket/YouTubeMusic.list",
+   "local_path": "Rules/rules/Shadowrocket/YouTubeMusic.list",
+   "sha256": "7eea801238dc4a612087cf2bcca497c7d807ee317baf69d34e91d8bc624be0fc",
+   "bytes": 218
+  }
+ ]
+}

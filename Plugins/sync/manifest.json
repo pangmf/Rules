@@ -1231,37 +1231,6 @@
    "sha256": "4dfa923b1ce1218d1d55af58a309995c96cc31f124de94e29cd8834b544d89fe"
   },
   {
-   "name": "iRingo:WeatherKit",
-   "desc": "1.解锁全部天气功能；2.修改空气质量数据；3.修改下一小时降水数据；4.修改天气数据；5.修改天气预警数据。\\n仅支持iOS 18 & macOS 15 & watchOS 11及以上版本。",
-   "icon": "https://raw.githubusercontent.com/sooyaaabo/IconLibrary/main/App/AppleWeather.png",
-   "date": "2026-11-16 18:00",
-   "tags": [
-    "功能增强"
-   ],
-   "authors": [
-    {
-     "name": "VirgilClyne",
-     "url": "https://github.com/VirgilClyne",
-     "avatar": "https://github.com/VirgilClyne.png"
-    },
-    {
-     "name": "WordlessEcho",
-     "url": "https://github.com/WordlessEcho",
-     "avatar": "https://github.com/WordlessEcho.png"
-    },
-    {
-     "name": "001ProMax",
-     "url": "https://github.com/001ProMax",
-     "avatar": "https://github.com/001ProMax.png"
-    }
-   ],
-   "url": "https://loon.103516.xyz/Plugin/iRingo_WeatherKit.lpx",
-   "filename": "iRingo_WeatherKit.lpx",
-   "local_path": "Plugins/loon/iRingo_WeatherKit.lpx",
-   "bytes": 6386,
-   "sha256": "42cef0ee53b13ac7c66b6407ed14c46ccf76691b7fbdb1dea09a118ab7c24627"
-  },
-  {
    "name": "IT之家",
    "desc": "过滤IT之家广告，自定义移除置顶和轮播图，自定义移除项需在插件配置。",
    "icon": "https://raw.githubusercontent.com/sooyaaabo/IconLibrary/main/App/IThome.png",
@@ -1281,37 +1250,6 @@
    "local_path": "Plugins/loon/IThome.lpx",
    "bytes": 1354,
    "sha256": "e296e97db1a98d9a2e7342c697b8e482455805fc5c876a9ab23d6161c6a8b640"
-  },
-  {
-   "name": "iTunes",
-   "desc": "iTunes系列解锁合集，在设置中选择需要使用的原作者脚本以使用此插件。",
-   "icon": "https://raw.githubusercontent.com/sooyaaabo/IconLibrary/main/App/iTunes.png",
-   "date": "2026-11-02 21:00",
-   "tags": [
-    "解锁会员"
-   ],
-   "authors": [
-    {
-     "name": "chxm1023",
-     "url": "https://github.com/chxm1023",
-     "avatar": "https://github.com/chxm1023.png"
-    },
-    {
-     "name": "ddgksf2013",
-     "url": "https://github.com/ddgksf2013",
-     "avatar": "https://github.com/ddgksf2013.png"
-    },
-    {
-     "name": "Guding88",
-     "url": "https://github.com/Guding88",
-     "avatar": "https://github.com/Guding88.png"
-    }
-   ],
-   "url": "https://loon.103516.xyz/Plugin/iTunes.lpx",
-   "filename": "iTunes.lpx",
-   "local_path": "Plugins/loon/iTunes.lpx",
-   "bytes": 2191,
-   "sha256": "b5ac464f1bedf867b389a5180d3b9ba6ae1c4d93a028cb1cb0ebacbab0e76755"
   },
   {
    "name": "iTunes",
@@ -2034,37 +1972,6 @@
    "local_path": "Plugins/loon/RedNote.lpx",
    "bytes": 8093,
    "sha256": "aafb06fab3d2ead03419f4e6cb06f1ff8248d824621fc5861b2635f6d84f7080"
-  },
-  {
-   "name": "RevenueCat",
-   "desc": "RevenueCat系列解锁合集，在设置中选择需要使用的原作者脚本以使用此插件。",
-   "icon": "https://raw.githubusercontent.com/sooyaaabo/IconLibrary/main/App/RevenueCat.png",
-   "date": "2026-11-02 21:00",
-   "tags": [
-    "解锁会员"
-   ],
-   "authors": [
-    {
-     "name": "chxm1023",
-     "url": "https://github.com/chxm1023",
-     "avatar": "https://github.com/chxm1023.png"
-    },
-    {
-     "name": "ddgksf2013",
-     "url": "https://github.com/ddgksf2013",
-     "avatar": "https://github.com/ddgksf2013.png"
-    },
-    {
-     "name": "Guding88",
-     "url": "https://github.com/Guding88",
-     "avatar": "https://github.com/Guding88.png"
-    }
-   ],
-   "url": "https://loon.103516.xyz/Plugin/RevenueCat.lpx",
-   "filename": "RevenueCat.lpx",
-   "local_path": "Plugins/loon/RevenueCat.lpx",
-   "bytes": 3594,
-   "sha256": "31100ed474d022a29edc1677cb1e54f63e7b2c2d2f908623b8fb7b49bbb39b47"
   },
   {
    "name": "RevenueCat",

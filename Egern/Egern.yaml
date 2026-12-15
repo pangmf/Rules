@@ -1,6 +1,6 @@
 # @ConfigName      pangmf 的 Egern 配置文件
 # @Author          pangmf
-# @UpdateTime      2026/12/16 07:22UTC/GMT +8
+# @UpdateTime      2026/12/16 07:25UTC/GMT +8
 # @ConfigURL       https://raw.githubusercontent.com/pangmf/Rules/refs/heads/master/Egern/Egern.yaml
 # @Function        去开屏广告、应用净化、超级VIP、智能分流、自动优选
 # @Tips            请参考对应的注释或Tag，注释行默认不生效，去掉开头注释符后生效
@@ -707,18 +707,10 @@ modules:
   - url: https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/loon/iRingo.WeatherKit.lpx
     update_interval: 0
     enabled: true
-  - url: https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/loon/iTunes.lpx
-    compat_arguments:
-      iTunes-chxm1023: 'true'
-      iTunes-ddgksf2013: 'false'
-      iTunes-Guding88: 'false'
+  - url: https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/loon/iTunes_baby.lpx
     update_interval: 0
     enabled: true
-  - url: https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/loon/RevenueCat.lpx
-    compat_arguments:
-      RevenueCat-chxm1023: 'true'
-      RevenueCat-Guding88: 'false'
-      RevenueCat-ddgksf2013: 'false'
+  - url: https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/loon/RevenueCat_baby.lpx
     update_interval: 0
     enabled: true
   - url: https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/loon/Spotify_CN.lpx

@@ -3,20 +3,20 @@
  "generated_from": "master a986e0b",
  "note": "阶段1注册表：三端对照，kind 判定见 README",
  "counts": {
-  "entries": 160,
+  "entries": 157,
   "loon": {
-   "native": 153,
+   "native": 150,
    "converted": 2,
    "none": 5
   },
   "qx": {
-   "native": 45,
-   "converted": 107,
+   "native": 44,
+   "converted": 105,
    "exclusive": 2,
    "none": 6
   },
   "egern": {
-   "reference": 154,
+   "reference": 151,
    "native": 1,
    "exclusive": 3,
    "none": 2
@@ -2197,30 +2197,6 @@
    "exclusive": null
   },
   {
-   "id": "revenuecat",
-   "name": "RevenueCat",
-   "author": "chxm1023[https://github.com/chxm1023], ddgksf2013[https://github.com/ddgksf2013], Guding88[https://github.com/Guding88]",
-   "category": [],
-   "loon": {
-    "kind": "native",
-    "path": "Plugins/loon/RevenueCat.lpx",
-    "source_url": "https://loon.103516.xyz/Plugin/RevenueCat.lpx",
-    "upstream_sha256": null
-   },
-   "egern": {
-    "kind": "reference",
-    "ref": "loon"
-   },
-   "qx": {
-    "kind": "converted",
-    "path": "Plugins/qx/RevenueCat.conf",
-    "source_url": "https://raw.githubusercontent.com/chxm1023/Script_X/main/Collections.conf",
-    "upstream_sha256": "e44e392d97acdc2e0ff868c91f53b5a9d649396ba726e9fff69ba815908d74b6",
-    "manifest_type": "extracted"
-   },
-   "exclusive": null
-  },
-  {
    "id": "revenuecatbaby",
    "name": "RevenueCat",
    "author": "ios151[https://github.com/ios151]",
@@ -3256,54 +3232,6 @@
     "source_url": "https://github.com/NSRingo/WeatherKit/releases/latest/download/iRingo.WeatherKit.snippet",
     "upstream_sha256": "9a153d575761dda3b25116c751085ec56ad9c312991892cc6d18de58bae89256",
     "manifest_type": "native"
-   },
-   "exclusive": null
-  },
-  {
-   "id": "iringoweatherkit-loonlab",
-   "name": "iRingo:WeatherKit",
-   "author": "VirgilClyne[https://github.com/VirgilClyne], WordlessEcho[https://github.com/WordlessEcho], 001ProMax[https://github.com/001ProMax]",
-   "category": [],
-   "loon": {
-    "kind": "native",
-    "path": "Plugins/loon/iRingo_WeatherKit.lpx",
-    "source_url": "https://loon.103516.xyz/Plugin/iRingo_WeatherKit.lpx",
-    "upstream_sha256": null
-   },
-   "egern": {
-    "kind": "reference",
-    "note": "引用 Loon .lpx"
-   },
-   "qx": {
-    "kind": "native",
-    "path": "Plugins/qx/iRingo.WeatherKit.conf",
-    "source_url": "https://github.com/NSRingo/WeatherKit/releases/latest/download/iRingo.WeatherKit.snippet",
-    "upstream_sha256": "9a153d575761dda3b25116c751085ec56ad9c312991892cc6d18de58bae89256",
-    "manifest_type": "native"
-   },
-   "exclusive": null
-  },
-  {
-   "id": "itunes",
-   "name": "iTunes",
-   "author": "chxm1023[https://github.com/chxm1023], ddgksf2013[https://github.com/ddgksf2013], Guding88[https://github.com/Guding88]",
-   "category": [],
-   "loon": {
-    "kind": "native",
-    "path": "Plugins/loon/iTunes.lpx",
-    "source_url": "https://loon.103516.xyz/Plugin/iTunes.lpx",
-    "upstream_sha256": null
-   },
-   "egern": {
-    "kind": "reference",
-    "ref": "loon"
-   },
-   "qx": {
-    "kind": "converted",
-    "path": "Plugins/qx/iTunes.conf",
-    "source_url": "https://raw.githubusercontent.com/chxm1023/Script_X/main/Collections.conf",
-    "upstream_sha256": "e44e392d97acdc2e0ff868c91f53b5a9d649396ba726e9fff69ba815908d74b6",
-    "manifest_type": "extracted"
    },
    "exclusive": null
   },

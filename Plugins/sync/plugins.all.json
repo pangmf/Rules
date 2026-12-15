@@ -1693,34 +1693,6 @@
   },
   {
    "name": "RevenueCat",
-   "desc": "RevenueCat系列解锁合集，在设置中选择需要使用的原作者脚本以使用此插件。",
-   "icon": "https://raw.githubusercontent.com/sooyaaabo/IconLibrary/main/App/RevenueCat.png",
-   "date": "2026-11-02 21:00",
-   "tags": [
-    "解锁会员"
-   ],
-   "authors": [
-    {
-     "name": "chxm1023",
-     "url": "https://github.com/chxm1023",
-     "avatar": "https://github.com/chxm1023.png"
-    },
-    {
-     "name": "ddgksf2013",
-     "url": "https://github.com/ddgksf2013",
-     "avatar": "https://github.com/ddgksf2013.png"
-    },
-    {
-     "name": "Guding88",
-     "url": "https://github.com/Guding88",
-     "avatar": "https://github.com/Guding88.png"
-    }
-   ],
-   "url": "https://loon.103516.xyz/Plugin/RevenueCat.lpx",
-   "filename": "RevenueCat.lpx"
-  },
-  {
-   "name": "RevenueCat",
    "desc": "支持解锁RevenueCat、Superwall和Adapty（Adapty需卸载重装后生效）。\\n遇到解锁后报错或闪退的 App，可在插件设置中填入名称跳过；默认「-」表示全部 App 解锁。",
    "icon": "https://raw.githubusercontent.com/sooyaaabo/IconLibrary/main/App/RevenueCat.png",
    "date": "2026-11-02 21:00",
@@ -2519,62 +2491,6 @@
    ],
    "url": "https://loon.103516.xyz/Plugin/ZhuanZhuan.lpx",
    "filename": "ZhuanZhuan.lpx"
-  },
-  {
-   "name": "iRingo:WeatherKit",
-   "desc": "1.解锁全部天气功能；2.修改空气质量数据；3.修改下一小时降水数据；4.修改天气数据；5.修改天气预警数据。\\n仅支持iOS 18 & macOS 15 & watchOS 11及以上版本。",
-   "icon": "https://raw.githubusercontent.com/sooyaaabo/IconLibrary/main/App/AppleWeather.png",
-   "date": "2026-11-16 18:00",
-   "tags": [
-    "功能增强"
-   ],
-   "authors": [
-    {
-     "name": "VirgilClyne",
-     "url": "https://github.com/VirgilClyne",
-     "avatar": "https://github.com/VirgilClyne.png"
-    },
-    {
-     "name": "WordlessEcho",
-     "url": "https://github.com/WordlessEcho",
-     "avatar": "https://github.com/WordlessEcho.png"
-    },
-    {
-     "name": "001ProMax",
-     "url": "https://github.com/001ProMax",
-     "avatar": "https://github.com/001ProMax.png"
-    }
-   ],
-   "url": "https://loon.103516.xyz/Plugin/iRingo_WeatherKit.lpx",
-   "filename": "iRingo_WeatherKit.lpx"
-  },
-  {
-   "name": "iTunes",
-   "desc": "iTunes系列解锁合集，在设置中选择需要使用的原作者脚本以使用此插件。",
-   "icon": "https://raw.githubusercontent.com/sooyaaabo/IconLibrary/main/App/iTunes.png",
-   "date": "2026-11-02 21:00",
-   "tags": [
-    "解锁会员"
-   ],
-   "authors": [
-    {
-     "name": "chxm1023",
-     "url": "https://github.com/chxm1023",
-     "avatar": "https://github.com/chxm1023.png"
-    },
-    {
-     "name": "ddgksf2013",
-     "url": "https://github.com/ddgksf2013",
-     "avatar": "https://github.com/ddgksf2013.png"
-    },
-    {
-     "name": "Guding88",
-     "url": "https://github.com/Guding88",
-     "avatar": "https://github.com/Guding88.png"
-    }
-   ],
-   "url": "https://loon.103516.xyz/Plugin/iTunes.lpx",
-   "filename": "iTunes.lpx"
   },
   {
    "name": "iTunes",

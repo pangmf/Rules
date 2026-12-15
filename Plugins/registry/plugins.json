@@ -3,20 +3,20 @@
  "generated_from": "master a986e0b",
  "note": "阶段1注册表：三端对照，kind 判定见 README",
  "counts": {
-  "entries": 176,
+  "entries": 164,
   "loon": {
-   "native": 168,
+   "native": 156,
    "converted": 2,
    "none": 6
   },
   "qx": {
-   "native": 54,
-   "converted": 114,
+   "native": 48,
+   "converted": 108,
    "exclusive": 2,
    "none": 6
   },
   "egern": {
-   "reference": 169,
+   "reference": 157,
    "native": 1,
    "exclusive": 3,
    "none": 3
@@ -313,30 +313,6 @@
    "exclusive": null
   },
   {
-   "id": "baidutieba",
-   "name": "百度贴吧",
-   "author": "app2smile[https://github.com/app2smile], 可莉🅥[https://github.com/luestr/ProxyResource/blob/main/README.md]",
-   "category": [],
-   "loon": {
-    "kind": "native",
-    "path": "Plugins/loon/BaiduTieba.lpx",
-    "source_url": "https://loon.103516.xyz/Plugin/BaiduTieba.lpx",
-    "upstream_sha256": null
-   },
-   "egern": {
-    "kind": "reference",
-    "ref": "loon"
-   },
-   "qx": {
-    "kind": "native",
-    "path": "Plugins/qx/tieba-qx.conf",
-    "source_url": "https://raw.githubusercontent.com/app2smile/rules/master/module/tieba-qx.conf",
-    "upstream_sha256": "4b8070ddc17a013d7cd38ac92550b3d9eade6660129fc27f01f06e3f260fb6f1",
-    "manifest_type": "native"
-   },
-   "exclusive": null
-  },
-  {
    "id": "baiduwenku",
    "name": "百度文库",
    "author": "可莉🅥[https://github.com/luestr/ProxyResource/blob/main/README.md]",
@@ -405,30 +381,6 @@
     "source_url": "https://github.com/Biliverse/ADBlock/releases/latest/download/BiliBili.ADBlock.snippet",
     "upstream_sha256": "0f3c76f7fbae9438942df186dfb142bb8f9d3ad6ac3a5fe17ed330de92b7ebe0",
     "manifest_type": "native"
-   },
-   "exclusive": null
-  },
-  {
-   "id": "bilibili",
-   "name": "哔哩哔哩",
-   "author": "RuCu6[https://github.com/RuCu6], kokoryh[https://github.com/kokoryh], 可莉🅥[https://github.com/luestr/ProxyResource/blob/main/README.md]",
-   "category": [],
-   "loon": {
-    "kind": "native",
-    "path": "Plugins/loon/Bilibili.lpx",
-    "source_url": "https://loon.103516.xyz/Plugin/Bilibili.lpx",
-    "upstream_sha256": null
-   },
-   "egern": {
-    "kind": "reference",
-    "note": "引用 Loon .lpx"
-   },
-   "qx": {
-    "kind": "converted",
-    "path": "Plugins/qx/Bilibili.conf",
-    "source_url": null,
-    "upstream_sha256": "51d962be949a6fffc95a9e9e019c0d88e4a925414ef314871663070f154e2cb4",
-    "note": "手工转写自 Loon 版；24 条规则，未转换 5 条，未承载 12 条；默认不进主配置"
    },
    "exclusive": null
   },
@@ -819,30 +771,6 @@
    "exclusive": null
   },
   {
-   "id": "colorfulcloudsweatherpro",
-   "name": "彩云天气Pro",
-   "author": "RuCu6[https://github.com/RuCu6], 可莉🅥[https://github.com/luestr/ProxyResource/blob/main/README.md]",
-   "category": [],
-   "loon": {
-    "kind": "native",
-    "path": "Plugins/loon/ColorfulCloudsWeatherPro.lpx",
-    "source_url": "https://loon.103516.xyz/Plugin/ColorfulCloudsWeatherPro.lpx",
-    "upstream_sha256": null
-   },
-   "egern": {
-    "kind": "reference",
-    "ref": "loon"
-   },
-   "qx": {
-    "kind": "native",
-    "path": "Plugins/qx/ColorfulClouds.conf",
-    "source_url": "https://raw.githubusercontent.com/ishowshu/qx/main/rewrite/caiyun.snippet",
-    "upstream_sha256": "f82e697ee0436738949c813eed61eccd71178d6f7e1c9316dcc929a5836de54c",
-    "manifest_type": "same"
-   },
-   "exclusive": null
-  },
-  {
    "id": "cookie",
    "name": "自用 · Cookie 获取合集",
    "author": "pangmf",
@@ -936,30 +864,6 @@
     "source_url": null,
     "upstream_sha256": "e09278723d1a1ae52934ccc06a59234b8925f62bff855c3eb18262f09284a2c8",
     "note": "手工转写自 Loon 版；7 条规则，未转换 0 条，未承载 0 条；默认不进主配置"
-   },
-   "exclusive": null
-  },
-  {
-   "id": "damai",
-   "name": "大麦",
-   "author": "可莉🅥[https://github.com/luestr/ProxyResource/blob/main/README.md]",
-   "category": [],
-   "loon": {
-    "kind": "native",
-    "path": "Plugins/loon/DaMai.lpx",
-    "source_url": "https://loon.103516.xyz/Plugin/DaMai.lpx",
-    "upstream_sha256": null
-   },
-   "egern": {
-    "kind": "reference",
-    "note": "引用 Loon .lpx"
-   },
-   "qx": {
-    "kind": "converted",
-    "path": "Plugins/qx/DaMai.conf",
-    "source_url": null,
-    "upstream_sha256": "3d8802d7e68a5d9578c2fd4166831d01fa5b3cfcf07e709814e9132bc665306f",
-    "note": "手工转写自 Loon 版；5 条规则，未转换 0 条，未承载 1 条；默认不进主配置"
    },
    "exclusive": null
   },
@@ -1520,30 +1424,6 @@
    "exclusive": null
   },
   {
-   "id": "jingdong",
-   "name": "京东",
-   "author": "RuCu6[https://github.com/RuCu6], Maasea[https://github.com/Maasea], MuTu[https://github.com/githubdulong], 苍井灰灰[https://github.com/wf021325], mw418[https://github.com/mw418], 可莉🅥[https://github.com/luestr/ProxyResource/blob/main/README.md]",
-   "category": [],
-   "loon": {
-    "kind": "native",
-    "path": "Plugins/loon/JingDong.lpx",
-    "source_url": "https://loon.103516.xyz/Plugin/JingDong.lpx",
-    "upstream_sha256": null
-   },
-   "egern": {
-    "kind": "reference",
-    "ref": "loon"
-   },
-   "qx": {
-    "kind": "native",
-    "path": "Plugins/qx/JD.conf",
-    "source_url": "https://raw.githubusercontent.com/fmz200/wool_scripts/main/QuantumultX/rewrite/split/partJ/JD.com.snippet",
-    "upstream_sha256": "b44bf86a5af9c0482cf9778c0a4c9023774dfcf8a0c588e5e2a531c58c3a3cb7",
-    "manifest_type": "same"
-   },
-   "exclusive": null
-  },
-  {
    "id": "jingdongwaimai",
    "name": "京东外卖",
    "author": "可莉🅥[https://github.com/luestr/ProxyResource/blob/main/README.md]",
@@ -1831,30 +1711,6 @@
    "exclusive": null
   },
   {
-   "id": "mangotv",
-   "name": "芒果TV",
-   "author": "RuCu6[https://github.com/RuCu6], WeiGiegie[https://github.com/WeiGiegie], 可莉🅥[https://github.com/luestr/ProxyResource/blob/main/README.md]",
-   "category": [],
-   "loon": {
-    "kind": "native",
-    "path": "Plugins/loon/MangoTV.lpx",
-    "source_url": "https://loon.103516.xyz/Plugin/MangoTV.lpx",
-    "upstream_sha256": null
-   },
-   "egern": {
-    "kind": "reference",
-    "note": "引用 Loon .lpx"
-   },
-   "qx": {
-    "kind": "converted",
-    "path": "Plugins/qx/MangoTV.conf",
-    "source_url": null,
-    "upstream_sha256": "077f5cf1570553bc54c5066bc24b26786eda3674d336f87bfc5e6dfc3b699f90",
-    "note": "手工转写自 Loon 版；30 条规则，未转换 0 条，未承载 0 条；默认不进主配置"
-   },
-   "exclusive": null
-  },
-  {
    "id": "meetyou",
    "name": "美柚",
    "author": "ddgksf2013[https://github.com/ddgksf2013], 可莉🅥[https://github.com/luestr/ProxyResource/blob/main/README.md]",
@@ -1875,30 +1731,6 @@
     "source_url": null,
     "upstream_sha256": "e5fa4c3b78014b62afe3c9695608a1d4085078732adf74907aad868a1d57d8f7",
     "note": "手工转写自 Loon 版；12 条规则，未转换 0 条，未承载 0 条；默认不进主配置"
-   },
-   "exclusive": null
-  },
-  {
-   "id": "meituan",
-   "name": "美团",
-   "author": "ZenmoFeiShi[https://github.com/ZenmoFeiShi]",
-   "category": [],
-   "loon": {
-    "kind": "native",
-    "path": "Plugins/loon/MeiTuan.lpx",
-    "source_url": "https://loon.103516.xyz/Plugin/MeiTuan.lpx",
-    "upstream_sha256": null
-   },
-   "egern": {
-    "kind": "reference",
-    "note": "引用 Loon .lpx"
-   },
-   "qx": {
-    "kind": "converted",
-    "path": "Plugins/qx/MeiTuan.conf",
-    "source_url": null,
-    "upstream_sha256": "8cd5419ef539e398257349cfea6ea964c1d717d030495dbc38729eecfbb1ef2e",
-    "note": "手工转写自 Loon 版；21 条规则，未转换 0 条，未承载 35 条；默认不进主配置"
    },
    "exclusive": null
   },
@@ -1972,30 +1804,6 @@
     "source_url": null,
     "upstream_sha256": "0f150bf1b061f3cb093bbcdc2c9122623a0b0975c4b23220c278c8c5ccf6c68b",
     "note": "手工转写自 Loon 版；290 条规则，未转换 0 条，未承载 20 条；默认不进主配置"
-   },
-   "exclusive": null
-  },
-  {
-   "id": "neteasemusic",
-   "name": "网易云音乐",
-   "author": "RuCu6[https://github.com/RuCu6], Keywos[https://github.com/Keywos], 可莉🅥[https://github.com/luestr/ProxyResource/blob/main/README.md]",
-   "category": [],
-   "loon": {
-    "kind": "native",
-    "path": "Plugins/loon/NeteaseMusic.lpx",
-    "source_url": "https://loon.103516.xyz/Plugin/NeteaseMusic.lpx",
-    "upstream_sha256": null
-   },
-   "egern": {
-    "kind": "reference",
-    "note": "引用 Loon .lpx"
-   },
-   "qx": {
-    "kind": "native",
-    "path": "Plugins/qx/NeteaseMusic.conf",
-    "source_url": "https://raw.githubusercontent.com/ddgksf2013/Rewrite/master/AdBlock/NeteaseAds.conf",
-    "upstream_sha256": "3d09d41ed78536e091612afd10fc471455ae82b274bbbf2f0b37399078e1677b",
-    "note": "上游 QX 原版（2026-12-14 多端原版同步替换转写版）"
    },
    "exclusive": null
   },
@@ -2192,30 +2000,6 @@
     "source_url": null,
     "upstream_sha256": "83089925351904683f171249882b221983918ef1b621802070d4e80e8bc9f735",
     "note": "手工转写自 Loon 版；8 条规则，未转换 0 条，未承载 0 条；默认不进主配置"
-   },
-   "exclusive": null
-  },
-  {
-   "id": "qqmusic",
-   "name": "QQ音乐",
-   "author": "可莉🅥[https://github.com/luestr/ProxyResource/blob/main/README.md]",
-   "category": [],
-   "loon": {
-    "kind": "native",
-    "path": "Plugins/loon/QQMusic.lpx",
-    "source_url": "https://loon.103516.xyz/Plugin/QQMusic.lpx",
-    "upstream_sha256": null
-   },
-   "egern": {
-    "kind": "reference",
-    "note": "引用 Loon .lpx"
-   },
-   "qx": {
-    "kind": "native",
-    "path": "Plugins/qx/QQMusic_remove_ads.conf",
-    "source_url": "https://kelee.one/Tool/Loon/Lpx/QQMusic_remove_ads.lpx",
-    "upstream_sha256": "cdf745f6baa1872216ca1a1b1146d97c5f1ee38fd7ce493729dc1fe3c412f80e",
-    "manifest_type": "manual"
    },
    "exclusive": null
   },
@@ -2747,30 +2531,6 @@
    "exclusive": null
   },
   {
-   "id": "taobao",
-   "name": "淘宝",
-   "author": "RuCu6[https://github.com/RuCu6], ishowshu[https://github.com/ishowshu], 可莉🅥[https://github.com/luestr/ProxyResource/blob/main/README.md]",
-   "category": [],
-   "loon": {
-    "kind": "native",
-    "path": "Plugins/loon/TaoBao.lpx",
-    "source_url": "https://loon.103516.xyz/Plugin/TaoBao.lpx",
-    "upstream_sha256": null
-   },
-   "egern": {
-    "kind": "reference",
-    "ref": "loon"
-   },
-   "qx": {
-    "kind": "native",
-    "path": "Plugins/qx/taobao.conf",
-    "source_url": "https://raw.githubusercontent.com/ishowshu/qx/main/rewrite/taobao.snippet",
-    "upstream_sha256": "c6989320173a48fa169a6de54e025df7c9be5dba9e7ec0dd2d6c54c5b390b9ac",
-    "manifest_type": "native"
-   },
-   "exclusive": null
-  },
-  {
    "id": "taopiaopiao",
    "name": "淘票票",
    "author": "可莉🅥[https://github.com/luestr/ProxyResource/blob/main/README.md]",
@@ -2863,30 +2623,6 @@
     "source_url": null,
     "upstream_sha256": "4815a7eacfd87e4e473237fc9a7a1e12830829f489f339cfad44c49f643ac691",
     "note": "手工转写自 Loon 版；2 条规则，未转换 0 条，未承载 0 条；默认不进主配置"
-   },
-   "exclusive": null
-  },
-  {
-   "id": "tencentvideo",
-   "name": "腾讯视频",
-   "author": "ZenmoFeiShi[https://github.com/ZenmoFeiShi]",
-   "category": [],
-   "loon": {
-    "kind": "native",
-    "path": "Plugins/loon/TencentVideo.lpx",
-    "source_url": "https://loon.103516.xyz/Plugin/TencentVideo.lpx",
-    "upstream_sha256": null
-   },
-   "egern": {
-    "kind": "reference",
-    "note": "引用 Loon .lpx"
-   },
-   "qx": {
-    "kind": "converted",
-    "path": "Plugins/qx/TencentVideo.conf",
-    "source_url": null,
-    "upstream_sha256": "3b730c8a31eb45b480e4a63b78516c7a884355825417f152b0076a800bc629cc",
-    "note": "手工转写自 Loon 版；7 条规则，未转换 0 条，未承载 0 条；默认不进主配置"
    },
    "exclusive": null
   },
@@ -3155,30 +2891,6 @@
     "source_url": null,
     "upstream_sha256": "c759332434c8f96177956389821670a7e59c4939aa16f7e65099759b65efb6d2",
     "note": "手工转写自 Loon 版；28 条规则，未转换 0 条，未承载 3 条；默认不进主配置"
-   },
-   "exclusive": null
-  },
-  {
-   "id": "weibo",
-   "name": "微博",
-   "author": "RuCu6[https://github.com/RuCu6], fmz200[https://github.com/fmz200], zmqcherish[https://github.com/zmqcherish], 可莉🅥[https://github.com/luestr/ProxyResource/blob/main/README.md]",
-   "category": [],
-   "loon": {
-    "kind": "native",
-    "path": "Plugins/loon/WeiBo.lpx",
-    "source_url": "https://loon.103516.xyz/Plugin/WeiBo.lpx",
-    "upstream_sha256": null
-   },
-   "egern": {
-    "kind": "reference",
-    "note": "引用 Loon .lpx"
-   },
-   "qx": {
-    "kind": "converted",
-    "path": "Plugins/qx/WeiBo.conf",
-    "source_url": null,
-    "upstream_sha256": "ac6245f83544a57d072f081bf4c3844aab47274e27af672093dcbba49175d7cd",
-    "note": "手工转写自 Loon 版；78 条规则，未转换 0 条，未承载 3 条；默认不进主配置"
    },
    "exclusive": null
   },

@@ -1383,40 +1383,6 @@
    "script_records": []
   },
   {
-   "id": "colorfulclouds",
-   "name": "ColorfulCloudsWeatherPro",
-   "author": "ishowshu",
-   "type": "same",
-   "source_url": "https://raw.githubusercontent.com/ishowshu/qx/main/rewrite/caiyun.snippet",
-   "source_format": "snippet",
-   "resolved_url": "https://raw.githubusercontent.com/ishowshu/qx/main/rewrite/caiyun.snippet",
-   "local_path": "Plugins/qx/ColorfulClouds.conf",
-   "egern_module": true,
-   "enabled_in_conf": true,
-   "conf_section": "rewrite_remote",
-   "conf_tag": "彩云天气@ishowshu",
-   "update_interval": 2592000,
-   "fetch_ua": null,
-   "script_subdir": null,
-   "upstream_sha256": "f82e697ee0436738949c813eed61eccd71178d6f7e1c9316dcc929a5836de54c",
-   "local_sha256": "954c6f47615838dd1f81a7c689f99cc1c2356d15c43e930aff490d565e1cef2e",
-   "bytes": 1026,
-   "fetched_at": "2026-12-11T05:13:35.312007+00:00",
-   "scripts": [
-    "https://github.com/ishowshu/qx/raw/refs/heads/main/script/caiyun.js"
-   ],
-   "notes": "同功能版，无 SVIP 解锁",
-   "script_records": [
-    {
-     "source_url": "https://github.com/ishowshu/qx/raw/refs/heads/main/script/caiyun.js",
-     "local_path": "Plugins/scripts/shared/ishowshu/caiyun.js",
-     "author": "ishowshu",
-     "sha256": "ba4fcf0b0b4efd9562f315466ea00a47f9f072cfd26a656b54e4aca536e35517",
-     "bytes": 2185
-    }
-   ]
-  },
-  {
    "id": "coolapk",
    "name": "CoolApk",
    "author": "ZenmoFeiShi",
@@ -1756,48 +1722,6 @@
    "script_records": []
   },
   {
-   "id": "baidutieba",
-   "name": "BaiduTieba",
-   "author": "app2smile",
-   "type": "native",
-   "source_url": "https://raw.githubusercontent.com/app2smile/rules/master/module/tieba-qx.conf",
-   "source_format": "conf",
-   "resolved_url": "https://raw.githubusercontent.com/app2smile/rules/master/module/tieba-qx.conf",
-   "local_path": "Plugins/qx/tieba-qx.conf",
-   "egern_module": true,
-   "enabled_in_conf": true,
-   "conf_section": "rewrite_remote",
-   "conf_tag": "百度贴吧@app2smile",
-   "update_interval": 2592000,
-   "fetch_ua": null,
-   "script_subdir": null,
-   "upstream_sha256": "4b8070ddc17a013d7cd38ac92550b3d9eade6660129fc27f01f06e3f260fb6f1",
-   "local_sha256": "f2236413a7ef4c04d147924c0002d56e887a475ea7f579594141e3ae96bf0269",
-   "bytes": 1031,
-   "fetched_at": "2026-12-11T05:13:41.186629+00:00",
-   "scripts": [
-    "https://raw.githubusercontent.com/app2smile/rules/master/js/tieba-json.js",
-    "https://raw.githubusercontent.com/app2smile/rules/master/js/tieba-proto.js"
-   ],
-   "notes": null,
-   "script_records": [
-    {
-     "source_url": "https://raw.githubusercontent.com/app2smile/rules/master/js/tieba-json.js",
-     "local_path": "Plugins/scripts/shared/app2smile/tieba-json.js",
-     "author": "app2smile",
-     "sha256": "91040c0d5bf906357829d8df344a3bdce00b59e6c24f255e54a2ef7a46d04c69",
-     "bytes": 9971
-    },
-    {
-     "source_url": "https://raw.githubusercontent.com/app2smile/rules/master/js/tieba-proto.js",
-     "local_path": "Plugins/scripts/shared/app2smile/tieba-proto.js",
-     "author": "app2smile",
-     "sha256": "6015d737870b6d89c38a0181479ed715e07d11b5a2c3746f96f95e25835e8610",
-     "bytes": 97069
-    }
-   ]
-  },
-  {
    "id": "wyy",
    "name": "wyy 网易云",
    "author": "Yu9191",
@@ -1888,64 +1812,6 @@
      "bytes": 2848
     }
    ]
-  },
-  {
-   "id": "jingdong",
-   "name": "JingDong",
-   "author": "fmz200",
-   "type": "same",
-   "source_url": "https://raw.githubusercontent.com/fmz200/wool_scripts/main/QuantumultX/rewrite/split/partJ/JD.com.snippet",
-   "source_format": "snippet",
-   "resolved_url": "https://raw.githubusercontent.com/fmz200/wool_scripts/main/QuantumultX/rewrite/split/partJ/JD.com.snippet",
-   "local_path": "Plugins/qx/JD.conf",
-   "egern_module": true,
-   "enabled_in_conf": true,
-   "conf_section": "rewrite_remote",
-   "conf_tag": "京东去广告@fmz200",
-   "update_interval": 2592000,
-   "fetch_ua": null,
-   "script_subdir": null,
-   "upstream_sha256": "b44bf86a5af9c0482cf9778c0a4c9023774dfcf8a0c588e5e2a531c58c3a3cb7",
-   "local_sha256": "08131d52be2d0c0a0e58a819c6ef67d2169c2c248662e2a545d5e0fa24b14375",
-   "bytes": 1450,
-   "fetched_at": "2026-12-11T05:13:43.072643+00:00",
-   "scripts": [
-    "https://raw.githubusercontent.com/fmz200/wool_scripts/main/Scripts/jingdong/jingdong.js"
-   ],
-   "notes": "同功能版，无比价",
-   "script_records": [
-    {
-     "source_url": "https://raw.githubusercontent.com/fmz200/wool_scripts/main/Scripts/jingdong/jingdong.js",
-     "local_path": "Plugins/scripts/shared/fmz200/jingdong.js",
-     "author": "fmz200",
-     "sha256": "3e7cc975f8985a4d2dbdbdefc405d0e3e6c9c07bf3c5361da1ecae206b6c04a1",
-     "bytes": 10303
-    }
-   ]
-  },
-  {
-   "id": "taobao",
-   "name": "TaoBao",
-   "author": "ishowshu",
-   "type": "native",
-   "source_url": "https://raw.githubusercontent.com/ishowshu/qx/main/rewrite/taobao.snippet",
-   "source_format": "snippet",
-   "resolved_url": "https://raw.githubusercontent.com/ishowshu/qx/main/rewrite/taobao.snippet",
-   "local_path": "Plugins/qx/taobao.conf",
-   "egern_module": true,
-   "enabled_in_conf": true,
-   "conf_section": "rewrite_remote",
-   "conf_tag": "淘宝去开屏@ishowshu",
-   "update_interval": 2592000,
-   "fetch_ua": null,
-   "script_subdir": null,
-   "upstream_sha256": "c6989320173a48fa169a6de54e025df7c9be5dba9e7ec0dd2d6c54c5b390b9ac",
-   "local_sha256": "c6989320173a48fa169a6de54e025df7c9be5dba9e7ec0dd2d6c54c5b390b9ac",
-   "bytes": 928,
-   "fetched_at": "2026-12-11T05:13:43.376964+00:00",
-   "scripts": [],
-   "notes": "子集，仅去开屏",
-   "script_records": []
   },
   {
    "id": "goofish",

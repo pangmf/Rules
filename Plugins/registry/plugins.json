@@ -3,15 +3,15 @@
  "generated_from": "master a986e0b",
  "note": "阶段1注册表：三端对照，kind 判定见 README",
  "counts": {
-  "entries": 164,
+  "entries": 163,
   "loon": {
    "native": 156,
    "converted": 2,
-   "none": 6
+   "none": 5
   },
   "qx": {
    "native": 48,
-   "converted": 108,
+   "converted": 107,
    "exclusive": 2,
    "none": 6
   },
@@ -19,7 +19,7 @@
    "reference": 157,
    "native": 1,
    "exclusive": 3,
-   "none": 3
+   "none": 2
   }
  },
  "plugins": [
@@ -2986,11 +2986,12 @@
     "ref": "loon"
    },
    "qx": {
-    "kind": "converted",
-    "path": "Plugins/qx/XCameraAD.conf",
-    "source_url": null,
-    "upstream_sha256": "79a496e6916a24667fc26ef7ba1a08f2480c49622a61a450bd06fb7c3800e558",
-    "note": "手工转写自 Loon 版；0 条规则，未转换 2 条，未承载 15 条；默认不进主配置"
+    "kind": "native",
+    "path": "Plugins/qx/xhey-ad-clean.conf",
+    "source_url": "https://raw.githubusercontent.com/ZenmoFeiShi/Qx/main/xhey-ad-clean.snippet",
+    "manifest_type": "native",
+    "upstream_sha256": "2c8f3bea0d896165531a8581ffedb264248668acde87671bd9db4dd07778bdd1",
+    "note": "ZenmoFeiShi QX 原版；Loon 版转自同一作者"
    },
    "exclusive": null
   },
@@ -3743,30 +3744,6 @@
     "path": "Plugins/qx/UnblockURLinWeChat.conf",
     "source_url": "https://raw.githubusercontent.com/ddgksf2013/Rewrite/master/Function/UnblockURLinWeChat.conf",
     "manifest_type": "same"
-   },
-   "exclusive": "qx"
-  },
-  {
-   "id": "xheyadclean",
-   "name": "XCameraAD",
-   "author": "ZenmoFeiShi",
-   "category": [
-    "去广告"
-   ],
-   "loon": {
-    "kind": "none",
-    "note": "QX 独有/保留"
-   },
-   "egern": {
-    "kind": "none"
-   },
-   "qx": {
-    "kind": "native",
-    "path": "Plugins/qx/xhey-ad-clean.conf",
-    "source_url": "https://raw.githubusercontent.com/ZenmoFeiShi/Qx/main/xhey-ad-clean.snippet",
-    "manifest_type": "native",
-    "upstream_sha256": "2c8f3bea0d896165531a8581ffedb264248668acde87671bd9db4dd07778bdd1",
-    "note": "上游以 Pan 2026-12-14 指定链接为准，覆盖仓库版"
    },
    "exclusive": "qx"
   },

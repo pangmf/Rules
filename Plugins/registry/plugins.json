@@ -3,20 +3,20 @@
  "generated_from": "master a986e0b",
  "note": "阶段1注册表：三端对照，kind 判定见 README",
  "counts": {
-  "entries": 163,
+  "entries": 162,
   "loon": {
-   "native": 156,
+   "native": 155,
    "converted": 2,
    "none": 5
   },
   "qx": {
-   "native": 48,
+   "native": 47,
    "converted": 107,
    "exclusive": 2,
    "none": 6
   },
   "egern": {
-   "reference": 157,
+   "reference": 156,
    "native": 1,
    "exclusive": 3,
    "none": 2
@@ -3643,32 +3643,6 @@
     "source_url": "https://ddgksf2013.top/scripts/fimo.vip.js",
     "manifest_type": "extracted",
     "note": " source_url 为脚本源非重写文件源"
-   },
-   "exclusive": "qx"
-  },
-  {
-   "id": "kuan",
-   "name": "CoolApk",
-   "author": "ZenmoFeiShi",
-   "category": [
-    "去广告"
-   ],
-   "loon": {
-    "kind": "native",
-    "path": "Plugins/loon/Coolapk.lpx",
-    "source_url": "https://raw.githubusercontent.com/fmz200/wool_scripts/main/Loon/plugin/split/partK/Coolapk.lpx",
-    "upstream_sha256": "5b2b1e14543eba6916a7f90ab9ff2c5a14354bf2609e22c1ecf10df023bcfc49",
-    "note": "fmz200 Loon 原版（2026-12-14 补齐）"
-   },
-   "egern": {
-    "kind": "reference",
-    "note": "引用 Loon .lpx"
-   },
-   "qx": {
-    "kind": "native",
-    "path": "Plugins/qx/KuAn.conf",
-    "source_url": "https://raw.githubusercontent.com/ZenmoFeiShi/Qx/main/KuAn.snippet",
-    "manifest_type": "native"
    },
    "exclusive": "qx"
   },

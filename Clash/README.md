@@ -33,7 +33,7 @@ Clash/
 
 ## 引用说明
 
-分流规则以远程 `rule-providers` 引用外部规则集（主要来自 Valiumlove/MultiClientProxyCore，含中国 ASN），图标引用外部图标库；AI 规则引用 Valiumlove GlobalAI（位于 China 直连之后，讯飞星火 xf-yun.com 本地直连）。并非完全自给自足，客户端按 `interval` 自动更新规则集。
+分流规则以远程 `rule-providers` 引用外部规则集（主要来自 Valiumlove/MultiClientProxyCore，含中国 ASN），图标引用外部图标库；AI 规则引用 Valiumlove GlobalAI（位于 China 直连之后）。并非完全自给自足，客户端按 `interval` 自动更新规则集。
 
 ## 同步维护
 

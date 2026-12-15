@@ -701,7 +701,6 @@ rules:
   - RULE-SET,appleintelligence,AppleAI,no-resolve
   - RULE-SET,appledirect,DIRECT,no-resolve
   - RULE-SET,apple,Apple,no-resolve
-  - DOMAIN-SUFFIX,xf-yun.com,DIRECT
   - RULE-SET,ai,AI,no-resolve
   - RULE-SET,paypal,PayPal,no-resolve
   - RULE-SET,youtube,YouTube,no-resolve

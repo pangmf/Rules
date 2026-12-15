@@ -231,7 +231,7 @@ rules:
   # ---------- 4. AI ----------
   - rule_set:
       name: AI
-      match: https://raw.githubusercontent.com/pangmf/Rules/refs/heads/master/Loon/rules/AI.list
+      match: https://raw.githubusercontent.com/Valiumlove/MultiClientProxyCore/refs/heads/main/rules/Egern/GlobalAI.yaml
       policy: AI
       update_interval: 2592000
   # ---------- 5. 支付 / 流媒体 ----------

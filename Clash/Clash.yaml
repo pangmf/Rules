@@ -502,9 +502,9 @@ rule-providers:
   ai:
     type: http
     behavior: classical
-    format: text
-    url: "https://raw.githubusercontent.com/pangmf/Rules/refs/heads/master/Loon/rules/AI.list"
-    path: ./ruleset/ai.list
+    format: yaml
+    url: "https://raw.githubusercontent.com/Valiumlove/MultiClientProxyCore/refs/heads/main/rules/Mihomo/GlobalAI.yaml"
+    path: ./ruleset/ai.yaml
     interval: 2592000
   paypal:
     type: http

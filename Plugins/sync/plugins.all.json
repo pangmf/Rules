@@ -1877,29 +1877,6 @@
   },
   {
    "name": "Spotify",
-   "desc": "过滤Spotify广告，修改插件自定义配置项需要重新登陆方可生效。适用于9.1.14及以下版本。",
-   "icon": "https://raw.githubusercontent.com/sooyaaabo/IconLibrary/main/App/Spotify.png",
-   "date": "2026-11-02 21:00",
-   "tags": [
-    "去广告"
-   ],
-   "authors": [
-    {
-     "name": "001ProMax",
-     "url": "https://github.com/001ProMax",
-     "avatar": "https://github.com/001ProMax.png"
-    },
-    {
-     "name": "可莉🅥",
-     "url": "https://github.com/luestr/ProxyResource/blob/main/README.md",
-     "avatar": "https://github.com/luestr.png"
-    }
-   ],
-   "url": "https://loon.103516.xyz/Plugin/Spotify.lpx",
-   "filename": "Spotify.lpx"
-  },
-  {
-   "name": "Spotify",
    "desc": "移除Spotify广告并解锁部分高级功能。音质无法设置为“极高（Very High）”。可选功能：隐藏正在播放页面的发现推荐信息流、设置页面的会员信息及AI DJ入口。启用插件后，请重新登录以应用完整配置。\\n该插件基于devchristian1337的Spotify插件汉化。",
    "icon": "https://raw.githubusercontent.com/sooyaaabo/IconLibrary/main/App/Spotify.png",
    "date": "2026-11-10 23:00",
@@ -2454,30 +2431,6 @@
    ],
    "url": "https://loon.103516.xyz/Plugin/XueQiu.lpx",
    "filename": "XueQiu.lpx"
-  },
-  {
-   "name": "YouTube (Music)",
-   "desc": "过滤YouTube (Music)广告，增加画中画、字幕翻译、歌词翻译功能，支持后台播放。需要启用QUIC回退保护。不支持tvOS设备。",
-   "icon": "https://raw.githubusercontent.com/sooyaaabo/IconLibrary/main/App/YouTube.png",
-   "date": "2026-11-02 21:00",
-   "tags": [
-    "去广告",
-    "功能增强"
-   ],
-   "authors": [
-    {
-     "name": "Maasea",
-     "url": "https://github.com/Maasea",
-     "avatar": "https://github.com/Maasea.png"
-    },
-    {
-     "name": "RuCu6",
-     "url": "https://github.com/RuCu6",
-     "avatar": "https://github.com/RuCu6.png"
-    }
-   ],
-   "url": "https://loon.103516.xyz/Plugin/YouTube.lpx",
-   "filename": "YouTube.lpx"
   },
   {
    "name": "YouTube",

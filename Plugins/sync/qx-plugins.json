@@ -1055,56 +1055,6 @@
    ]
   },
   {
-   "id": "spotify",
-   "name": "Spotify_CN",
-   "author": "app2smile",
-   "type": "same",
-   "source_url": "https://raw.githubusercontent.com/app2smile/rules/master/module/spotify.conf",
-   "source_format": "conf",
-   "resolved_url": "https://raw.githubusercontent.com/app2smile/rules/master/module/spotify.conf",
-   "local_path": "Plugins/qx/Spotify.conf",
-   "egern_module": true,
-   "enabled_in_conf": true,
-   "conf_section": "rewrite_remote",
-   "conf_tag": "Spotify@app2smile",
-   "update_interval": 2592000,
-   "fetch_ua": null,
-   "script_subdir": null,
-   "upstream_sha256": "eec2c8e4004dd0b0b4753369a5bd108f02519e0597bdea64962ccc0d38cc612e",
-   "local_sha256": "b3c7cb0a3c268f092bf52edbb857088c7b334ab75c277d5a54c473e84f2e9be6",
-   "bytes": 1112,
-   "fetched_at": "2026-12-11T05:13:19.539439+00:00",
-   "scripts": [
-    "https://raw.githubusercontent.com/app2smile/rules/master/js/spotify-json.js",
-    "https://raw.githubusercontent.com/app2smile/rules/master/js/spotify-proto.js",
-    "https://raw.githubusercontent.com/app2smile/rules/master/js/spotify-qx-header.js"
-   ],
-   "notes": "同功能版，功能窄于 Loon 版",
-   "script_records": [
-    {
-     "source_url": "https://raw.githubusercontent.com/app2smile/rules/master/js/spotify-json.js",
-     "local_path": "Plugins/scripts/shared/app2smile/spotify-json.js",
-     "author": "app2smile",
-     "sha256": "41cf1074770cdef3948baa12ff4a8db9045d1cac888714c8b7e69909eb531bc9",
-     "bytes": 381
-    },
-    {
-     "source_url": "https://raw.githubusercontent.com/app2smile/rules/master/js/spotify-proto.js",
-     "local_path": "Plugins/scripts/shared/app2smile/spotify-proto.js",
-     "author": "app2smile",
-     "sha256": "2e6850e888d092905c766f0bbedc4b4afb9a712330970cc1265105d7fb4995d0",
-     "bytes": 71920
-    },
-    {
-     "source_url": "https://raw.githubusercontent.com/app2smile/rules/master/js/spotify-qx-header.js",
-     "local_path": "Plugins/scripts/shared/app2smile/spotify-qx-header.js",
-     "author": "app2smile",
-     "sha256": "77267bc9bdcc8a2bc8eb1e70fffaeee0fb0c097a076bc9040b6c430acf051f3c",
-     "bytes": 135
-    }
-   ]
-  },
-  {
    "id": "camscanner",
    "name": "CamScanner",
    "author": "pangmf",
@@ -1544,40 +1494,6 @@
      "author": "ishowshu",
      "sha256": "9755019569d8cdbf3050b5b90e16e71cf6f6c957713dbe964ba544fe84dab6a0",
      "bytes": 22191
-    }
-   ]
-  },
-  {
-   "id": "youtube",
-   "name": "YouTube",
-   "author": "ishowshu",
-   "type": "native",
-   "source_url": "https://raw.githubusercontent.com/ishowshu/qx/main/rewrite/youtube.snippet",
-   "source_format": "snippet",
-   "resolved_url": "https://raw.githubusercontent.com/ishowshu/qx/main/rewrite/youtube.snippet",
-   "local_path": "Plugins/qx/youtube.conf",
-   "egern_module": true,
-   "enabled_in_conf": true,
-   "conf_section": "rewrite_remote",
-   "conf_tag": "YouTube去广告@ishowshu",
-   "update_interval": 2592000,
-   "fetch_ua": null,
-   "script_subdir": null,
-   "upstream_sha256": "fee091c80c3fdc6bf1e12a9b05c21aa15503a5a5211d2b8187c111bbbccb52c1",
-   "local_sha256": "800227f47a7bcefef546fa254d1f6ba5a15c09a41789eab6d25124acd82fc171",
-   "bytes": 2277,
-   "fetched_at": "2026-12-11T05:13:38.680186+00:00",
-   "scripts": [
-    "https://github.com/Maasea/sgmodule/raw/refs/heads/master/Script/Youtube/youtube.response.js"
-   ],
-   "notes": null,
-   "script_records": [
-    {
-     "source_url": "https://github.com/Maasea/sgmodule/raw/refs/heads/master/Script/Youtube/youtube.response.js",
-     "local_path": "Plugins/scripts/shared/Maasea/youtube.response.js",
-     "author": "Maasea",
-     "sha256": "f98483d5f5017514f82502253c0db5ce2d4ffb7839887aa2cadc22666f5a7f12",
-     "bytes": 132973
     }
    ]
   },

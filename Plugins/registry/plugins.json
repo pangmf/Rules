@@ -3,20 +3,20 @@
  "generated_from": "master a986e0b",
  "note": "阶段1注册表：三端对照，kind 判定见 README",
  "counts": {
-  "entries": 162,
+  "entries": 160,
   "loon": {
-   "native": 155,
+   "native": 153,
    "converted": 2,
    "none": 5
   },
   "qx": {
-   "native": 47,
+   "native": 45,
    "converted": 107,
    "exclusive": 2,
    "none": 6
   },
   "egern": {
-   "reference": 156,
+   "reference": 154,
    "native": 1,
    "exclusive": 3,
    "none": 2
@@ -2410,30 +2410,6 @@
    "exclusive": null
   },
   {
-   "id": "spotify",
-   "name": "Spotify",
-   "author": "001ProMax[https://github.com/001ProMax], 可莉🅥[https://github.com/luestr/ProxyResource/blob/main/README.md]",
-   "category": [],
-   "loon": {
-    "kind": "native",
-    "path": "Plugins/loon/Spotify.lpx",
-    "source_url": "https://loon.103516.xyz/Plugin/Spotify.lpx",
-    "upstream_sha256": null
-   },
-   "egern": {
-    "kind": "reference",
-    "note": "引用 Loon .lpx"
-   },
-   "qx": {
-    "kind": "native",
-    "path": "Plugins/qx/Spotify.conf",
-    "source_url": "https://raw.githubusercontent.com/app2smile/rules/master/module/spotify.conf",
-    "upstream_sha256": "eec2c8e4004dd0b0b4753369a5bd108f02519e0597bdea64962ccc0d38cc612e",
-    "manifest_type": "same"
-   },
-   "exclusive": null
-  },
-  {
    "id": "spotifycn",
    "name": "Spotify",
    "author": "devchristian1337[https://github.com/devchristian1337]",
@@ -3136,30 +3112,6 @@
     "source_url": null,
     "upstream_sha256": "7942625ef551fd2525b9d069f3e24ee10c16af5c775c851766f449b111296761",
     "note": "手工转写自 Loon 版；23 条规则，未转换 0 条，未承载 0 条；默认不进主配置"
-   },
-   "exclusive": null
-  },
-  {
-   "id": "youtube",
-   "name": "YouTube (Music)",
-   "author": "Maasea[https://github.com/Maasea], RuCu6[https://github.com/RuCu6]",
-   "category": [],
-   "loon": {
-    "kind": "native",
-    "path": "Plugins/loon/YouTube.lpx",
-    "source_url": "https://loon.103516.xyz/Plugin/YouTube.lpx",
-    "upstream_sha256": null
-   },
-   "egern": {
-    "kind": "reference",
-    "ref": "loon"
-   },
-   "qx": {
-    "kind": "native",
-    "path": "Plugins/qx/youtube.conf",
-    "source_url": "https://raw.githubusercontent.com/ishowshu/qx/main/rewrite/youtube.snippet",
-    "upstream_sha256": "fee091c80c3fdc6bf1e12a9b05c21aa15503a5a5211d2b8187c111bbbccb52c1",
-    "manifest_type": "native"
    },
    "exclusive": null
   },

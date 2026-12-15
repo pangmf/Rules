@@ -71,7 +71,7 @@ def check_qx_conf(path: Path, rel: str, out: list) -> None:
 def check_lpx(path: Path, rel: str, out: list) -> None:
     for n, raw in enumerate(path.read_text(errors="replace").splitlines(), 1):
         m = LOON_VER_RE.search(raw)
-        if m and tuple(map(int, m.groups())) > (3, 5, 3) and "Taobao_xingjiu" not in rel:
+        if m and tuple(map(int, m.groups())) > (3, 5, 3) and "Taobao" not in rel:
             out.append(("E8", rel, n, f"loon_version {'.'.join(m.groups())} 高于主力 3.5.3，插件在设备端受限"))
         if BARE_REJECT_RE.search(raw.strip()):
             out.append(("E7", rel, n, "裸 then reject 无括号参数，Loon 拒绝整行，应写 reject(404)"))

@@ -21,6 +21,8 @@ import sys
 import time
 import urllib.request
 from urllib.parse import urlparse
+sys.path.insert(0, HERE)
+import common
 
 HERE = os.path.dirname(os.path.abspath(__file__))          # .../Loon
 ROOT = os.path.dirname(os.path.dirname(HERE))                               # 仓库根目录
@@ -64,30 +66,7 @@ def is_mirrorable(u):
 
 
 def local_name(u):
-    """上游 URL -> Plugins/scripts/shared/<作者>/<文件名>（2026-12-16 统一标准）。"""
-    p = urlparse(u)
-    host = p.netloc
-    parts = [x for x in p.path.strip("/").split("/") if x]
-    name = parts[-1] if parts else "index"
-    if host in ("raw.githubusercontent.com", "github.com") and parts:
-        author = parts[0]
-    elif host == "ddgksf2013.top":
-        author = "ddgksf2013"
-    elif host == "kelee.one":
-        author = "kelee"
-    elif host == "loon.103516.xyz":
-        author = "loonlab"
-    elif host == "rucu6.pages.dev":
-        author = "RuCu6"
-    elif "jsforbaby" in host:
-        author = "jsforbaby"
-    else:
-        author = host.split(".")[0]
-    rel = f"{author}/{name}"
-    rel = re.sub(r"[^\w./\-@]", "_", rel)
-    if not os.path.splitext(rel)[1]:
-        rel += ".js"
-    return "Plugins/scripts/shared/" + rel
+    return common.local_script_path(u)
 
 
 def scan_refs():

@@ -688,6 +688,9 @@ modules:
   - url: https://raw.githubusercontent.com/pangmf/Rules/refs/heads/master/Plugins/egern/module/Oil_Widget.yaml
     update_interval: 0
     enabled: true
+  - url: https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/loon/Cookie.lpx
+    update_interval: 0
+    enabled: false
   - url: https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/loon/Checkin.lpx
     update_interval: 0
     enabled: false

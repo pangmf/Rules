@@ -11,12 +11,12 @@ scriptings:
       script_url: https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/scripts/egern/pangmf/mysummary.js
       timeout: 10
   - http_request:
-      name: 小组件 · 数据
+      name: 自用小组件 · 数据
       match: '^http://1\.1\.1\.1/checkin/my-all(\?|$)'
       script_url: https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/scripts/egern/pangmf/mysummary.js
       timeout: 10
   - schedule:
-      name: 签到汇总
+      name: 自用签到汇总
       cron: '30 11 * * *'
       script_url: https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/scripts/egern/pangmf/mysummary.js
       timeout: 60

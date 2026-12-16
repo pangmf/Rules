@@ -46,7 +46,7 @@ for (const [name, key] of SCRIPTS) {
 
 
 // 自用签到战报：访问 http://1.1.1.1/checkin/my-report 查看今日结果页（参考 Paperclip）
-if (typeof $request !== "undefined" && $request && /\/checkin\/report/.test($request.url || "")) {
+if (typeof $request !== "undefined" && $request && /\/checkin\/my-report/.test($request.url || "")) {
     const rows = [];
     for (const [name, key] of SCRIPTS) {
         let r; try { r = JSON.parse($.getdata(key) || "null"); } catch (e) { r = null; }

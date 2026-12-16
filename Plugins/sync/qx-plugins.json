@@ -171,7 +171,7 @@
    "scripts": [
     "https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/scripts/shared/ZenmoFeiShi/pingme.shared.js",
     "https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/scripts/shared/ZenmoFeiShi/wetalk.shared.js",
-    "https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/scripts/shared/pangmf/zeekr.js",
+    "https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/scripts/shared/m20104600/zeekr.shared.js",
     "https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/scripts/shared/pangmf/summary.js"
    ],
    "notes": "手工转写为 QX task gallery（Checkin.json，6 条任务含手动汇总），conf [task_local] 同名任务已于 2026-12-11 删除，只保留本订阅；type 保持 task 做漂移检测，勿改 gallery（源为 Loon .lpx，sync 会误当 JSON 覆盖）。QX 脚本适配：Scripts/pangmf/pingme.js 加 QX 兼容垫片、zeekr.js 状态登记补 $prefs 回退，sync 覆盖脚本后需重新加回",
@@ -193,7 +193,7 @@
     },
     {
      "source_url": "Plugins/scripts/shared/m20104600/zeekr.shared.js",
-     "local_path": "Plugins/scripts/shared/pangmf/zeekr.js",
+     "local_path": "Plugins/scripts/shared/m20104600/zeekr.shared.js",
      "author": "pangmf",
      "sha256": "9c16ed644850d2c78782d3f132e2082bdc800ad435b4624ab37ed544ef271567",
      "bytes": 61507

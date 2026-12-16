@@ -60,7 +60,7 @@ const keys = [...new Set([...own.keys(), ...Object.keys(registry).filter((k) => 
 const ARG = typeof $argument === "string" ? surgeArg($argument) : typeof $argument === "object" && $argument ? $argument : null;
 
 // 数据地址:请求 http://1.1.1.1/checkin/my-all 时返回索引和全部签到状态,只读,不受开关影响,不发通知
-if (typeof $request !== "undefined" && /\/checkin\/report(\?|$)/.test($request.url)) {
+if (typeof $request !== "undefined" && /\/checkin\/my-report(\?|$)/.test($request.url)) {
     // 页面出错时把错误显示出来;不接住的话 Loon 会把请求原样放给真的 1.1.1.1,只看到 Not Found
     try { reportPage(/[?&]clear=1(&|$)/.test($request.url)); }
     catch (e) { $.done({ response: { status: 500, headers: { "Content-Type": "text/plain; charset=utf-8" }, body: `签到战报出错(签到汇总 ${SCRIPT_VERSION}):\n${e}\n${(e && e.stack) || ""}` } }); }

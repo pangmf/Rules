@@ -41,6 +41,7 @@ http_captures:
 
 mitm:
   hostnames:
+    - 1.1.1.1
     - api-gw-toc.zeekrlife.com
     - api.pingmeapp.net
     - api.wetalkapp.com

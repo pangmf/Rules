@@ -41,6 +41,8 @@ def rewrite_text(text, stats):
     out = []
     for line in text.splitlines(keepends=True):
         if not line.lstrip().startswith("#"):
+            # Loon 新语法脚本行不支持 img_url，同步时剥掉避免警告
+            line = re.sub(r',\s*img_url="[^"]*"', "", line)
             for u, new in url_map.items():
                 if new in line:
                     line = line.replace(new, u)

@@ -169,8 +169,8 @@
    "bytes": 2654,
    "fetched_at": "2026-12-11T05:12:53.921371+00:00",
    "scripts": [
-    "https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/scripts/shared/pangmf/pingme.js",
-    "https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/scripts/shared/pangmf/wetalk.js",
+    "https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/scripts/shared/ZenmoFeiShi/pingme.shared.js",
+    "https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/scripts/shared/ZenmoFeiShi/wetalk.shared.js",
     "https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/scripts/shared/pangmf/zeekr.js",
     "https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/scripts/shared/pangmf/summary.js"
    ],
@@ -179,14 +179,14 @@
    "script_records": [
     {
      "source_url": "Plugins/scripts/shared/ZenmoFeiShi/pingme.js",
-     "local_path": "Plugins/scripts/shared/pangmf/pingme.js",
+     "local_path": "Plugins/scripts/shared/ZenmoFeiShi/pingme.shared.js",
      "author": "pangmf",
      "sha256": "7d8f332947e62055cd5872651d2d35cbe4d2554cc730a56a9b9ff7c032fd187a",
      "bytes": 27947
     },
     {
-     "source_url": "Plugins/scripts/shared/pangmf/wetalk.js",
-     "local_path": "Plugins/scripts/shared/pangmf/wetalk.js",
+     "source_url": "Plugins/scripts/shared/ZenmoFeiShi/wetalk.shared.js",
+     "local_path": "Plugins/scripts/shared/ZenmoFeiShi/wetalk.shared.js",
      "author": "pangmf",
      "sha256": "a2b0f87ee486f388f6d4a7808eb80c2d892df60f336f55a76f6b07686589f821",
      "bytes": 35310

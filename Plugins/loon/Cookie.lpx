@@ -25,8 +25,8 @@ request if ${url} ~= /^https:\/\/u6\.y\.qq\.com\/cgi-bin\/musics\.fcg\?.*(EveryD
 request if ${url} ~= /^https:\/\/personal-act\.wps\.cn\/activity-rubik\/activity\/page_info/i then script("https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/scripts/shared/MaYIHEI/wps.cookie.2.js") with tag="WPS Cookie", timeout=60, enable=${wps}
 request if ${url} ~= /^https:\/\/api-cs\.intsig\.net\/user\/cs\/get_user_attribute/i then script("https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/scripts/shared/MaYIHEI/camscanner.cookie.2.js") with tag="扫描全能王 Cookie", timeout=60, enable=${camscanner}
 request if ${url} ~= /^https:\/\/cn-wxmall\.dreame\.tech\/main\/my\/info/i then script("https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/scripts/shared/MaYIHEI/dreame.2.js") with tag="追觅 Cookie", timeout=60, requires_body=true, enable=${dreame}
-request if ${url} ~= /^https:\/\/api\.wetalkapp\.com\/app\/(?:queryBalanceAndBonus|checkIn|videoBonus)/i then script("https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/scripts/shared/pangmf/wetalk.js") with tag="WeTalk Cookie", timeout=60, enable=${wetalk}
-request if ${url} ~= /^https:\/\/api\.pingmeapp\.net\/app\/queryBalanceAndBonus(?:\?.*)?$/i then script("https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/scripts/shared/pangmf/pingme.js") with tag="PingMe Cookie", timeout=60, enable=${pingme}
+request if ${url} ~= /^https:\/\/api\.wetalkapp\.com\/app\/(?:queryBalanceAndBonus|checkIn|videoBonus)/i then script("https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/scripts/shared/ZenmoFeiShi/wetalk.shared.js") with tag="WeTalk Cookie", timeout=60, enable=${wetalk}
+request if ${url} ~= /^https:\/\/api\.pingmeapp\.net\/app\/queryBalanceAndBonus(?:\?.*)?$/i then script("https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/scripts/shared/ZenmoFeiShi/pingme.shared.js") with tag="PingMe Cookie", timeout=60, enable=${pingme}
 
 [MITM]
 hostname = api-gw-toc.zeekrlife.com, app.mixcapp.com, shop-api.retail.mi.com, personal-act.wps.cn, api-cs.intsig.net, cn-wxmall.dreame.tech, cn-yx-wxmall.dreame.tech, api.wetalkapp.com, api.pingmeapp.net

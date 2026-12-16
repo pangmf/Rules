@@ -37,7 +37,7 @@ generic then script("https://raw.githubusercontent.com/pangmf/Rules/master/Plugi
 
 # ② 三个签到任务
 cron "40 10,20 * * *" then script("https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/scripts/shared/m20104600/zeekr.shared.js", {${merge}}) with tag="极氪签到", timeout=600, enable=${zeekr}
-cron "30 8,20 * * *" then script("https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/scripts/shared/ZenmoFeiShi/pingme.js", {${merge}}) with tag="PingMe签到", timeout=600, enable=${pingme}
+cron "30 8,20 * * *" then script("https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/scripts/shared/pangmf/pingme.js", {${merge}}) with tag="PingMe签到", timeout=600, enable=${pingme}
 cron "20 8,20 * * *" then script("https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/scripts/shared/pangmf/wetalk.js", {${merge}}) with tag="WeTalk签到", timeout=600, enable=${wetalk}
 
 

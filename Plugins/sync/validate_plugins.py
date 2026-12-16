@@ -109,6 +109,8 @@ def check_localization(root: Path, out: list) -> None:
         ("Plugins/scripts/shared/pingme.js", "pingme_status"),
         ("Plugins/scripts/shared/pangmf/pingme.js", "pingme_status"),
         ("Plugins/qx/Checkin.json", "summary.js"),
+        ("Plugins/loon/paperclip-checkin.lpx", "agentrouter_username"),
+        ("Plugins/loon/paperclip-checkin.lpx", "sgcc_phone"),
     ]
     for rel, marker in required:
         f = root / rel

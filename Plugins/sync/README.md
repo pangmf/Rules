@@ -40,6 +40,7 @@ python3 Plugins/sync/sort_readme.py
 
 - QX 同步覆盖脚本后，检查 pingme.js 兼容垫片与 zeekr.js 的 $prefs 回退是否还在，丢了要补回
 - paperclip gallery 的 merge 汇总注入由清单 `merge_summary` 标记自动保留
+- paperclip-checkin.lpx 本地化：AgentRouter/网上国网账号密码填入项（agentrouter_username/password/accounts、sgcc_phone/password/sms 参数及 cron 传参），同步覆盖后须补回，校验器 E6 守卫
 - 手工转写 QX 版（kind=converted）只做漂移检测，上游变化需人工重转、不自动覆盖
 - ddgksf2013.top、kelee.one 按 UA 放行，探测须带 Quantumult X/Loon UA，普通 UA 返回首页不等于失效
 - 已删除插件（Loopback、WeiBo_ddgksf2013）在 sync.py 墓碑名单内，同步不复活

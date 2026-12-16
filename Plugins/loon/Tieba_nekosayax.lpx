@@ -1,5 +1,4 @@
 #!name = 百度贴吧去广告
-#!desc = 移除开屏、信息流与帖内广告，精简个人页、侧边栏与进吧页，去除顶栏活动入口，屏蔽推荐页视频帖（nekosayax 版，手工转写自 Egern module，与 BaiduTieba.lpx 两版并存二选一）
 #!openUrl = https://apps.apple.com/app/id477927812
 #!author = nekosayax, app2smile, ZenmoFeiShi
 #!tag = 去广告

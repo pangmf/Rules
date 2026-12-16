@@ -1702,11 +1702,9 @@
     "ref": "loon"
    },
    "qx": {
-    "kind": "converted",
-    "path": "Plugins/qx/MeetYou.conf",
-    "source_url": null,
-    "upstream_sha256": "e5fa4c3b78014b62afe3c9695608a1d4085078732adf74907aad868a1d57d8f7",
-    "note": "手工转写自 Loon 版；12 条规则，未转换 0 条，未承载 0 条；默认不进主配置"
+    "kind": "native",
+    "path": "Plugins/qx/MeiYouAds.conf",
+    "note": "ddgksf2013 原版（2026-12-16 美柚合并）"
    },
    "exclusive": null
   },
@@ -3424,32 +3422,6 @@
     "path": "Plugins/qx/ColorfulClouds.conf",
     "note": "ishowshu 版（2026-12-16 回退 A 版）"
    }
-  },
-  {
-   "id": "meiyouads",
-   "name": "MeetYou",
-   "author": "ddgksf2013",
-   "category": [
-    "去广告"
-   ],
-   "loon": {
-    "kind": "native",
-    "path": "Plugins/loon/Meiyou.lpx",
-    "source_url": "https://raw.githubusercontent.com/fmz200/wool_scripts/main/Loon/plugin/split/partM/Meiyou.lpx",
-    "upstream_sha256": "fc05ea43a5b285b9c5d25f6fadc6fc9e1ae755b432b70c0b1f3bbe004bcbac10",
-    "note": "fmz200 Loon 原版（2026-12-14 补齐）"
-   },
-   "egern": {
-    "kind": "reference",
-    "note": "引用 Loon .lpx"
-   },
-   "qx": {
-    "kind": "native",
-    "path": "Plugins/qx/MeiYouAds.conf",
-    "source_url": "https://ddgksf2013.top/rewrite/MeiYouAds.conf",
-    "manifest_type": "native"
-   },
-   "exclusive": "qx"
   },
   {
    "id": "unblockurlinwechat",

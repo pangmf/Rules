@@ -453,27 +453,6 @@
    "sha256": "38120292b32934a936fe9876282fecd13ec5ab8a3694fb750c69d84c1756e13b"
   },
   {
-   "name": "菜鸟",
-   "desc": "过滤菜鸟广告",
-   "icon": "https://raw.githubusercontent.com/sooyaaabo/IconLibrary/main/App/CaiNiao.png",
-   "date": "2026-11-02 21:00",
-   "tags": [
-    "去广告"
-   ],
-   "authors": [
-    {
-     "name": "githubdulong",
-     "url": "https://github.com/githubdulong",
-     "avatar": "https://github.com/githubdulong.png"
-    }
-   ],
-   "url": "https://loon.103516.xyz/Plugin/CaiNiao.lpx",
-   "filename": "CaiNiao.lpx",
-   "local_path": "Plugins/loon/CaiNiao.lpx",
-   "bytes": 2277,
-   "sha256": "d0faad03e6fce9e83ee438eea4c00ac5ffa904f3c627447fcf91ea25fecaea51"
-  },
-  {
    "name": "财新",
    "desc": "过滤财新广告",
    "icon": "https://raw.githubusercontent.com/sooyaaabo/IconLibrary/main/App/CaiXin.png",
@@ -1436,27 +1415,6 @@
    "sha256": "23a68ec2eaa8c74b51de9f822d03d20111158896334d2641bb79922efa5f12b0"
   },
   {
-   "name": "本机开发服务回环",
-   "desc": "将发往目标IP的流量导入TUN并重定向回本机，用于本地开发调试。目标服务需已在本机监听。",
-   "icon": "https://raw.githubusercontent.com/sooyaaabo/IconLibrary/main/Other/Loon-Loopback.png",
-   "date": "2026-11-02 21:00",
-   "tags": [
-    "开发工具"
-   ],
-   "authors": [
-    {
-     "name": "sooyaaabo",
-     "url": "https://github.com/sooyaaabo",
-     "avatar": "https://github.com/sooyaaabo.png"
-    }
-   ],
-   "url": "https://loon.103516.xyz/Plugin/Loopback.lpx",
-   "filename": "Loopback.lpx",
-   "local_path": "Plugins/loon/Loopback.lpx",
-   "bytes": 947,
-   "sha256": "c563fcb933a8749572126043a63f709e4932dea79a418ae6ccae36120b5430b0"
-  },
-  {
    "name": "瑞幸咖啡",
    "desc": "过滤瑞幸咖啡广告",
    "icon": "https://raw.githubusercontent.com/sooyaaabo/IconLibrary/main/App/LuckinCoffee.png",
@@ -2071,32 +2029,6 @@
    "local_path": "Plugins/loon/SkipProxy.lpx",
    "bytes": 1561,
    "sha256": "abc8a9131cc109afa8dd169e765e903ccea142016bbfd5f431afc41b8ad6e774"
-  },
-  {
-   "name": "什么值得买",
-   "desc": "过滤什么值得买广告",
-   "icon": "https://raw.githubusercontent.com/sooyaaabo/IconLibrary/main/App/ZhiDeMai.png",
-   "date": "2026-11-02 21:00",
-   "tags": [
-    "去广告"
-   ],
-   "authors": [
-    {
-     "name": "ZenmoFeiShi",
-     "url": "https://github.com/ZenmoFeiShi",
-     "avatar": "https://github.com/ZenmoFeiShi.png"
-    },
-    {
-     "name": "可莉🅥",
-     "url": "https://github.com/luestr/ProxyResource/blob/main/README.md",
-     "avatar": "https://github.com/luestr.png"
-    }
-   ],
-   "url": "https://loon.103516.xyz/Plugin/smzdm.lpx",
-   "filename": "smzdm.lpx",
-   "local_path": "Plugins/loon/smzdm.lpx",
-   "bytes": 8782,
-   "sha256": "8aed090fdc0c3c2057dd910bb1248863c1d99ada6f14e8730912ab7b48496f3c"
   },
   {
    "name": "汽水音乐",

@@ -1,6 +1,6 @@
 # Loon 使用手册
 
-`Loon.conf` 与规则文件在本目录；152 个插件与 454 个镜像脚本统一存放在 `Plugins/`，与主配置隔离。插件内生效脚本引用已全部改指本仓库；`Loon.conf` 的 .lpx 引用 41 处中本仓库 36 处、外部 5 处（paperclip-cookie、paperclip-checkin、dev-loopback、WeatherKit、wyy，均保留镜像副本），上游删库不影响插件本体。
+`Loon.conf` 与规则文件在本目录；148 个插件与 454 个镜像脚本统一存放在 `Plugins/`，与主配置隔离。插件内生效脚本引用已全部改指本仓库；`Loon.conf` 的 .lpx 引用 41 处中本仓库 36 处、外部 5 处（paperclip-cookie、paperclip-checkin、dev-loopback、WeatherKit、wyy，均保留镜像副本），上游删库不影响插件本体。
 
 ## 快速导入
 

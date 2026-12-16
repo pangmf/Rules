@@ -411,13 +411,6 @@
      "bytes": 28935
     },
     {
-     "source_url": "https://raw.githubusercontent.com/MaYIHEI/paperclip/refs/heads/main/app/smzdm/smzdm.js",
-     "local_path": "Plugins/scripts/shared/MaYIHEI/smzdm.js",
-     "author": "MaYIHEI",
-     "sha256": "0cd4863e677afa165f51ce337578e0aa5e0d368db355345035bb985ad09a57b0",
-     "bytes": 22555
-    },
-    {
      "source_url": "https://raw.githubusercontent.com/MaYIHEI/paperclip/refs/heads/main/app/tenvideo/tenvideo.js",
      "local_path": "Plugins/scripts/shared/MaYIHEI/tenvideo.js",
      "author": "MaYIHEI",
@@ -764,13 +757,6 @@
      "author": "MaYIHEI",
      "sha256": "060f6a87de65b309df39826581d413d27996c59c114b52957c4f17ed7fbd0f59",
      "bytes": 61902
-    },
-    {
-     "source_url": "https://raw.githubusercontent.com/MaYIHEI/paperclip/refs/heads/main/app/smzdm/smzdm.js",
-     "local_path": "Plugins/scripts/shared/MaYIHEI/smzdm.js",
-     "author": "MaYIHEI",
-     "sha256": "0cd4863e677afa165f51ce337578e0aa5e0d368db355345035bb985ad09a57b0",
-     "bytes": 22555
     },
     {
      "source_url": "https://raw.githubusercontent.com/MaYIHEI/paperclip/refs/heads/main/app/summary/summary.js",
@@ -2024,13 +2010,6 @@
      "bytes": 614
     },
     {
-     "source_url": "https://raw.githubusercontent.com/ddgksf2013/Scripts/refs/heads/master/smzdm_json.js",
-     "local_path": "Plugins/scripts/shared/ddgksf2013/smzdm_json.js",
-     "author": "ddgksf2013",
-     "sha256": "cbcabf770447117a66358314950a4233448eeb86274ccfb96d148294d327eece",
-     "bytes": 2631
-    },
-    {
      "source_url": "https://raw.githubusercontent.com/ddgksf2013/Scripts/refs/heads/master/startup.js",
      "local_path": "Plugins/scripts/shared/ddgksf2013/startup.js",
      "author": "ddgksf2013",
@@ -2094,218 +2073,6 @@
      "bytes": 25016
     }
    ]
-  },
-  {
-   "id": "fimo",
-   "name": "Fimo会员解锁",
-   "author": "ddgksf2013",
-   "type": "extracted",
-   "source_url": "https://ddgksf2013.top/scripts/fimo.vip.js",
-   "source_format": "conf",
-   "resolved_url": "https://ddgksf2013.top/scripts/fimo.vip.js",
-   "local_path": "Plugins/qx/Fimo.conf",
-   "egern_module": false,
-   "enabled_in_conf": true,
-   "conf_section": "rewrite_remote",
-   "conf_tag": "Fimo会员解锁@ddgksf2013",
-   "update_interval": 2592000,
-   "fetch_ua": "qx",
-   "script_subdir": null,
-   "upstream_sha256": "f070f757821c5656a813780b6a9e5168825341b67d592f22b7a8daeb98f234ac",
-   "local_sha256": "61fe642b2032ff9987e5a7d9d7bef5c9f0f0f74779a8765151fef347e831dc8a",
-   "bytes": 332,
-   "fetched_at": "2026-12-11T05:13:56.734057+00:00",
-   "scripts": [
-    "https://ddgksf2013.top/scripts/fimo.vip.js"
-   ],
-   "notes": null,
-   "extract": {
-    "start": "rewrite_local",
-    "end": "mitm",
-    "header": "#!name=Fimo会员解锁\n#!author=@ddgksf2013\n"
-   },
-   "script_records": [
-    {
-     "source_url": "https://ddgksf2013.top/scripts/fimo.vip.js",
-     "local_path": "Plugins/scripts/shared/ddgksf2013/fimo.vip.js",
-     "author": "ddgksf2013",
-     "sha256": "f070f757821c5656a813780b6a9e5168825341b67d592f22b7a8daeb98f234ac",
-     "bytes": 408
-    }
-   ]
-  },
-  {
-   "id": "pornhub",
-   "name": "P站会员",
-   "author": "yqc007",
-   "type": "extracted",
-   "source_url": "https://raw.githubusercontent.com/yqc007/QuantumultX/master/PornHubPremiumCrack.js",
-   "source_format": "conf",
-   "resolved_url": "https://raw.githubusercontent.com/yqc007/QuantumultX/master/PornHubPremiumCrack.js",
-   "local_path": "Plugins/qx/PornHub.conf",
-   "egern_module": false,
-   "enabled_in_conf": true,
-   "conf_section": "rewrite_remote",
-   "conf_tag": "P站会员@yqc007",
-   "update_interval": 2592000,
-   "fetch_ua": null,
-   "script_subdir": null,
-   "upstream_sha256": "9fd1f6dc726b25825392829ebfebfbc9dcfdb4cbcceaef4b1791546cb38bcf3a",
-   "local_sha256": "1a85f6c8097919a6c3017008470a7c3eefee3e27383a3ac1c5e02dc7a921c782",
-   "bytes": 431,
-   "fetched_at": "2026-12-11T05:13:57.161816+00:00",
-   "scripts": [
-    "https://raw.githubusercontent.com/yqc007/QuantumultX/master/PornHubPremiumCrack.js"
-   ],
-   "notes": null,
-   "extract": {
-    "start": "rewrite_local",
-    "end": "mitm",
-    "header": "#!name=P站会员\n#!author=@yqc007\n"
-   },
-   "script_records": [
-    {
-     "source_url": "https://raw.githubusercontent.com/yqc007/QuantumultX/master/PornHubPremiumCrack.js",
-     "local_path": "Plugins/scripts/shared/yqc007/PornHubPremiumCrack.js",
-     "author": "yqc007",
-     "sha256": "9fd1f6dc726b25825392829ebfebfbc9dcfdb4cbcceaef4b1791546cb38bcf3a",
-     "bytes": 7522
-    }
-   ]
-  },
-  {
-   "id": "caiyun-purify",
-   "name": "彩云天气净化",
-   "author": "ddgksf2013",
-   "type": "unique",
-   "source_url": "https://raw.githubusercontent.com/ddgksf2013/Rewrite/master/AdBlock/CaiYunAds.conf",
-   "source_format": "conf",
-   "resolved_url": "https://raw.githubusercontent.com/ddgksf2013/Rewrite/master/AdBlock/CaiYunAds.conf",
-   "local_path": "Plugins/qx/CaiYunAds.conf",
-   "egern_module": false,
-   "enabled_in_conf": true,
-   "conf_section": "rewrite_remote",
-   "conf_tag": "彩云天气净化@ddgksf2013",
-   "update_interval": 2592000,
-   "fetch_ua": null,
-   "script_subdir": null,
-   "upstream_sha256": "8ba68f9affa24bf759d157d1ab88c9920e1ea25b2cfc36720d0966ceb9220842",
-   "local_sha256": "02d16d744a91f3e0b62918b89d46fde9d52101662781a0e6a3b3e2fc3e0e86e6",
-   "bytes": 3709,
-   "fetched_at": "2026-12-11T05:13:57.596001+00:00",
-   "scripts": [
-    "https://raw.githubusercontent.com/ddgksf2013/Scripts/refs/heads/master/caiyun_json.js"
-   ],
-   "notes": null,
-   "script_records": [
-    {
-     "source_url": "https://raw.githubusercontent.com/ddgksf2013/Scripts/refs/heads/master/caiyun_json.js",
-     "local_path": "Plugins/scripts/shared/ddgksf2013/caiyun_json.js",
-     "author": "ddgksf2013",
-     "sha256": "1a165112aac24bf3830fa47b77d223d85beffdeaf91ee96eef05ab9429b36844",
-     "bytes": 2337
-    }
-   ]
-  },
-  {
-   "id": "cainiao",
-   "name": "菜鸟去广告",
-   "author": "ddgksf2013",
-   "type": "unique",
-   "source_url": "https://raw.githubusercontent.com/ddgksf2013/Rewrite/master/AdBlock/CainiaoAds.conf",
-   "source_format": "conf",
-   "resolved_url": "https://raw.githubusercontent.com/ddgksf2013/Rewrite/master/AdBlock/CainiaoAds.conf",
-   "local_path": "Plugins/qx/CainiaoAds.conf",
-   "egern_module": false,
-   "enabled_in_conf": true,
-   "conf_section": "rewrite_remote",
-   "conf_tag": "菜鸟去广告@ddgksf2013",
-   "update_interval": 2592000,
-   "fetch_ua": null,
-   "script_subdir": null,
-   "upstream_sha256": "c45b9717c6f474b652a2c8c49f0cb224c2592d222912932ffd127455c257ab6c",
-   "local_sha256": "d4708ea5befac23aaa4f9bfcff15dcb698ec542fb17a0f82882f54bae71bf044",
-   "bytes": 3499,
-   "fetched_at": "2026-12-11T05:13:57.957736+00:00",
-   "scripts": [
-    "https://raw.githubusercontent.com/ddgksf2013/Scripts/refs/heads/master/amdc.js",
-    "https://raw.githubusercontent.com/ddgksf2013/Scripts/refs/heads/master/cainiao_json.js"
-   ],
-   "notes": null,
-   "script_records": [
-    {
-     "source_url": "https://raw.githubusercontent.com/ddgksf2013/Scripts/refs/heads/master/amdc.js",
-     "local_path": "Plugins/scripts/shared/ddgksf2013/amdc.js",
-     "author": "ddgksf2013",
-     "sha256": "8217f2150f8d12ae04d2c49b5da0a838e83f4de68b34df71c2da16cc1267898f",
-     "bytes": 633
-    },
-    {
-     "source_url": "https://raw.githubusercontent.com/ddgksf2013/Scripts/refs/heads/master/cainiao_json.js",
-     "local_path": "Plugins/scripts/shared/ddgksf2013/cainiao_json.js",
-     "author": "ddgksf2013",
-     "sha256": "508701b04e3289d37d9baa649dce8a317329b21ebd4433872dc7906866bcdd5c",
-     "bytes": 1805
-    }
-   ]
-  },
-  {
-   "id": "smzdm",
-   "name": "什么值得买去广告",
-   "author": "ddgksf2013",
-   "type": "unique",
-   "source_url": "https://raw.githubusercontent.com/ddgksf2013/Rewrite/master/AdBlock/SmzdmAds.conf",
-   "source_format": "conf",
-   "resolved_url": "https://raw.githubusercontent.com/ddgksf2013/Rewrite/master/AdBlock/SmzdmAds.conf",
-   "local_path": "Plugins/qx/SmzdmAds.conf",
-   "egern_module": false,
-   "enabled_in_conf": true,
-   "conf_section": "rewrite_remote",
-   "conf_tag": "什么值得买@ddgksf2013",
-   "update_interval": 2592000,
-   "fetch_ua": null,
-   "script_subdir": null,
-   "upstream_sha256": "1a7b0c4a4c4bcb6ab474c447f2def2b526fa60fec36e21cf4d10fe327fe7ba33",
-   "local_sha256": "d981c3122d371a1a678748fa627c0d58f2c4659859af6158e4edcda118227db0",
-   "bytes": 3702,
-   "fetched_at": "2026-12-11T05:13:58.386603+00:00",
-   "scripts": [
-    "https://raw.githubusercontent.com/ddgksf2013/Scripts/refs/heads/master/smzdm_json.js"
-   ],
-   "notes": null,
-   "script_records": [
-    {
-     "source_url": "https://raw.githubusercontent.com/ddgksf2013/Scripts/refs/heads/master/smzdm_json.js",
-     "local_path": "Plugins/scripts/shared/ddgksf2013/smzdm_json.js",
-     "author": "ddgksf2013",
-     "sha256": "cbcabf770447117a66358314950a4233448eeb86274ccfb96d148294d327eece",
-     "bytes": 2631
-    }
-   ]
-  },
-  {
-   "id": "fanqie",
-   "name": "番茄小说去广告",
-   "author": "fmz200",
-   "type": "unique",
-   "source_url": "https://raw.githubusercontent.com/fmz200/wool_scripts/main/QuantumultX/rewrite/split/partF/FanQieNovel.snippet",
-   "source_format": "conf",
-   "resolved_url": "https://raw.githubusercontent.com/fmz200/wool_scripts/main/QuantumultX/rewrite/split/partF/FanQieNovel.snippet",
-   "local_path": "Plugins/qx/FanQieNovel.conf",
-   "egern_module": false,
-   "enabled_in_conf": true,
-   "conf_section": "rewrite_remote",
-   "conf_tag": "番茄小说@fmz200",
-   "update_interval": 2592000,
-   "fetch_ua": null,
-   "script_subdir": null,
-   "upstream_sha256": "30d044c3aa08a59878e1bba13869f631234f917a60912bbb8447054fdbfec76f",
-   "local_sha256": "30d044c3aa08a59878e1bba13869f631234f917a60912bbb8447054fdbfec76f",
-   "bytes": 2709,
-   "fetched_at": "2026-12-11T05:13:58.386851+00:00",
-   "scripts": [],
-   "notes": null,
-   "script_records": []
   },
   {
    "id": "boxjs",

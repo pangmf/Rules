@@ -45,7 +45,7 @@ for (const [name, key] of SCRIPTS) {
 }
 
 
-// 签到战报：访问 http://1.1.1.1/checkin/report 查看今日结果页（参考 Paperclip）
+// 自用签到战报：访问 http://1.1.1.1/checkin/my-report 查看今日结果页（参考 Paperclip）
 if (typeof $request !== "undefined" && $request && /\/checkin\/report/.test($request.url || "")) {
     const rows = [];
     for (const [name, key] of SCRIPTS) {
@@ -53,7 +53,7 @@ if (typeof $request !== "undefined" && $request && /\/checkin\/report/.test($req
         const st = !r ? "暂无记录" : r.s === "ok" ? "✅ 成功" : r.s === "cookie" ? "⚠️ 需重抓" : r.s === "none" ? "未使用" : "❌ 失败";
         rows.push(`<tr><td>${name}</td><td>${st}</td><td>${r ? (r.msg || "") : ""}</td><td>${r && r.t ? day(r.t) : ""}</td></tr>`);
     }
-    const html = `<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>签到战报</title><style>body{font-family:-apple-system,sans-serif;padding:16px}table{border-collapse:collapse;width:100%}td,th{border:1px solid #ddd;padding:8px;text-align:left}</style><h2>签到战报 ${today}</h2><table><tr><th>脚本</th><th>状态</th><th>详情</th><th>日期</th></tr>${rows.join("")}</table>`;
+    const html = `<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>自用签到战报</title><style>body{font-family:-apple-system,sans-serif;padding:16px}table{border-collapse:collapse;width:100%}td,th{border:1px solid #ddd;padding:8px;text-align:left}</style><h2>自用签到战报 ${today}</h2><table><tr><th>脚本</th><th>状态</th><th>详情</th><th>日期</th></tr>${rows.join("")}</table>`;
     $.done({ response: { status: 200, headers: { "Content-Type": "text/html; charset=utf-8" }, body: html } });
 } else {
 const counts = [

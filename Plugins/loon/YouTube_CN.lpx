@@ -50,7 +50,7 @@ response if ${url} ~= /^https:\/\/(?:[\w-]+\.)*googlevideo\.com(?::443)?\//i the
 # 更新于2026-10-07
 cron "0 * * * *" then script("https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/scripts/shared/raw.githubusercontent.com/devchristian1337__loon-plugins/main/Scripts/YouTube/request.min.js", {${blocked_channels_url}}) with tag="YouTube 定时更新屏蔽频道列表", timeout=10
 
-generic then script("https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/scripts/shared/raw.githubusercontent.com/devchristian1337__loon-plugins/main/Scripts/YouTube/request.min.js", {${blocked_channels_url}}) with tag="YouTube 手动更新屏蔽频道", img_url="person.crop.circle.badge.xmark.system", timeout=10
+generic then script("https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/scripts/shared/raw.githubusercontent.com/devchristian1337__loon-plugins/main/Scripts/YouTube/request.min.js", {${blocked_channels_url}}) with tag="YouTube 手动更新屏蔽频道", timeout=10
 
 request if ${url} ~= /^https:\/\/(?:www\.|m\.)?youtube\.com\/api\/timedtext\?[^#]+$/i then script("https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/scripts/shared/raw.githubusercontent.com/devchristian1337__loon-plugins/main/Scripts/YouTube/request.min.js", {${translation_enabled}, ${translation_target}}) with enable=${translation_enabled}, tag="YouTube 字幕目标语言", timeout=10
 

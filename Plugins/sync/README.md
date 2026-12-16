@@ -1,34 +1,25 @@
-# 同步工具（纯手动）
+# 同步工具
 
 仅个人自用，禁止一切网络分发。
 
-纯手动，不启用自动同步 workflow。流程：探活（区分失联/删除）→ 拉取比对 sha → 生成/报漂移 → 注册表对账 → 清单报 Pan 确认 → 分开提交推送 → 远程复核。上游删除标 `upstream_gone` 日期并把配置引用切回本仓库镜像；失联只报告不改文件。
+手动触发或 Actions workflow_dispatch。流程：探活（区分失联/删除）→ 拉取比对 sha → 生成/报漂移 → 注册表对账 → 清单报 Pan 确认 → 分开提交推送 → 远程复核。上游删除标 `upstream_gone` 日期并把配置引用切回本仓库镜像；失联只报告不改文件。
 
 ## 命令
 
 ```bash
-# Loon 主上游（loonlab）
+# 统一入口（推荐）：查漂移 / 同步，shared 版保护+同步后校验自动回滚
+python3 Plugins/sync/sync_all.py --check
+python3 Plugins/sync/sync_all.py --apply
+
+# Loon 主上游（loonlab，失联中，单独手动）
 python3 Plugins/sync/sync.py --check
 python3 Plugins/sync/sync.py
-python3 Plugins/sync/localize.py --update
-python3 Plugins/sync/rewrite.py
-
-# Loon 外部插件
-python3 Plugins/sync/sync_external.py --check
-python3 Plugins/sync/sync_external.py
-python3 Plugins/sync/localize.py --update
-python3 Plugins/sync/rewrite.py
-
-# Quantumult X 上游
-python3 Plugins/sync/sync_qx.py --check
-python3 Plugins/sync/sync_qx.py
-
-# 已本地化脚本漂移检查（只读，带 App UA 探测）
-python3 Plugins/sync/check_scripts.py
 
 # 插件列表排序（新增插件后运行，细则见脚本头注释）
 python3 Plugins/sync/sort_readme.py
 ```
+
+内部模块（sync_all 调用，勿单独运行）：common.py 公共库、sync_external.py、localize.py、rewrite.py、sync_qx.py、check_scripts.py。
 
 ## 路径约定
 

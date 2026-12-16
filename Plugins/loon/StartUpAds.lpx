@@ -30,7 +30,6 @@ DOMAIN-SUFFIX, adlog-ztjy.szy.cn, REJECT
 [Rewrite]
 # ======= 0~9 ======= #
 # Version
-request if ${url} ~= /^https?:\/\/2026.08.29/c415/v2.0.648/i then reject(200)
 
 # 58 TongCheng
 request if ${url} ~= /^https?:\/\/app\.58\.com\/api\/home\/(advertising|appadv)/i then reject(200)
@@ -123,7 +122,7 @@ request if ${url} ~= /^http:\/\/m\.meitun\.com\/newapi\/router\/topic\/hometptf\
 
 # BaiCiZhan
 request if ${url} ~= /^https?:\/\/notify\.baicizhan\.com\/rpc\/notify\/get_latest_notify/i then reject(200)
-request if ${url} ~= /^https?:\//advertise\.bczeducation\.cn\/rpc\/advertise/i then reject(200)
+request if ${url} ~= /^https?:\/\/advertise\.bczeducation\.cn\/rpc\/advertise/i then reject(200)
 
 # BaiShiTV
 request if ${url} ~= /^https?:\/\/bp-api\.bestv\.com\.cn\/cms\/api\/free\/open\/advertisingV2/i then reject(200)

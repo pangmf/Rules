@@ -1,33 +1,27 @@
-name: auto-sync
+name: sync-plugins
+
 on:
-  # 自动同步（去掉下面两行注释即启用）：每天北京时间 09:17
-  # schedule:
-  #   - cron: '17 1 * * *'
   workflow_dispatch:
+  # schedule:
+  #   - cron: "17 1 * * *"   # 北京时间 09:17，启用时去掉本段注释
+
 permissions:
   contents: write
+
 jobs:
   sync:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v7
-      - uses: actions/setup-python@v7
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
         with:
-          python-version: '3.12'
-      - name: Sync external Loon plugins
-        run: python3 Plugins/sync/sync_external.py
-      - name: Mirror scripts
-        run: python3 Plugins/sync/localize.py --update
-      - name: Rewrite script refs
-        run: python3 Plugins/sync/rewrite.py
-      - name: Sync QX plugins
-        run: python3 Plugins/sync/sync_qx.py
-      - name: Validate
-        run: python3 Plugins/sync/validate_plugins.py .
-      - name: Commit if changed
+          python-version: "3.12"
+      - name: 同步上游插件与脚本
+        run: python3 Plugins/sync/sync_all.py --apply
+      - name: 提交变更
         run: |
           git config user.name "github-actions[bot]"
-          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add -A
-          git diff --cached --quiet || git commit -m "chore(sync): auto sync upstream plugins"
+          git diff --cached --quiet || git commit -m "自动同步上游插件"
           git push

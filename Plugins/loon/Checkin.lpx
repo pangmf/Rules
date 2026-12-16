@@ -15,11 +15,11 @@ wetalk = switch,true,tag=【WeTalk】签到 + 视频奖励
 
 [Script]
 # 签到汇总：按「汇总时间」每天一条通知（「统一通知」打开时）
-cron ${summary_cron} then script("https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/scripts/shared/pangmf/summary.2.js", {${zeekr}, ${pingme}, ${wetalk}}) with tag="签到汇总", img_url="https://raw.githubusercontent.com/sooyaaabo/IconLibrary/main/App/Notifyman.png", timeout=60, enable=${merge}
+cron ${summary_cron} then script("https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/scripts/shared/pangmf/mysummary.js", {${zeekr}, ${pingme}, ${wetalk}}) with tag="签到汇总", img_url="https://raw.githubusercontent.com/sooyaaabo/IconLibrary/main/App/Notifyman.png", timeout=60, enable=${merge}
 # 签到战报：打开 http://1.1.1.1/checkin/my-report，列出今天的成功、失败、需重抓
-request if ${url} ~= /^http:\/\/1\.1\.1\.1\/checkin\/my-report(\?|$)/i then script("https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/scripts/shared/pangmf/summary.2.js", {${zeekr}, ${pingme}, ${wetalk}}) with tag="自用签到战报", img_url="https://raw.githubusercontent.com/sooyaaabo/IconLibrary/main/App/Notifyman.png", timeout=10
+request if ${url} ~= /^http:\/\/1\.1\.1\.1\/checkin\/my-report(\?|$)/i then script("https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/scripts/shared/pangmf/mysummary.js", {${zeekr}, ${pingme}, ${wetalk}}) with tag="自用签到战报", img_url="https://raw.githubusercontent.com/sooyaaabo/IconLibrary/main/App/Notifyman.png", timeout=10
 # 手动自检：随时发一条汇总
-generic then script("https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/scripts/shared/pangmf/summary.2.js", {${zeekr}, ${pingme}, ${wetalk}}) with tag="签到汇总·手动运行", img_url="https://raw.githubusercontent.com/sooyaaabo/IconLibrary/main/App/Notifyman.png", timeout=60
+generic then script("https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/scripts/shared/pangmf/mysummary.js", {${zeekr}, ${pingme}, ${wetalk}}) with tag="签到汇总·手动运行", img_url="https://raw.githubusercontent.com/sooyaaabo/IconLibrary/main/App/Notifyman.png", timeout=60
 
 # 定时签到：每个脚本按自己的时间跑，跟随各自的签到开关
 cron "40 10,20 * * *" then script("https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/scripts/shared/m20104600/zeekr.shared.js", {${merge}}) with tag="极氪签到", img_url="https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/43/a2/ab/43a2ab42-0f91-3ecc-dee7-90d54bf26b1f/ZeekrAppIcon-0-0-1x_U007emarketing-0-11-0-85-220.png/144x144bb.png", timeout=600, enable=${zeekr}
@@ -29,7 +29,7 @@ cron "20 8,20 * * *" then script("https://raw.githubusercontent.com/pangmf/Rules
 # ===== 以下只给桌面小组件用，不用小组件可以忽略 =====
 # 只在小组件请求 1.1.1.1/checkin/... 时运行，不会按时间触发，也不影响上面的定时签到
 # 签到数据：返回全部脚本的登记信息和签到结果 JSON，只读，不签到
-request if ${url} ~= /^http:\/\/1\.1\.1\.1\/checkin\/my-all(\?|$)/i then script("https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/scripts/shared/pangmf/summary.2.js") with tag="小组件 · 数据", img_url="https://raw.githubusercontent.com/MaYIHEI/pin/refs/heads/main/app/paperclip-widget.png", timeout=10
+request if ${url} ~= /^http:\/\/1\.1\.1\.1\/checkin\/my-all(\?|$)/i then script("https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/scripts/shared/pangmf/mysummary.js") with tag="小组件 · 数据", img_url="https://raw.githubusercontent.com/MaYIHEI/pin/refs/heads/main/app/paperclip-widget.png", timeout=10
 # 立即签到：小组件点按钮时现跑一次该脚本，跟随各自的签到开关
 request if ${url} ~= /^http:\/\/1\.1\.1\.1\/checkin\/zeekr(\?|$)/i then script("https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/scripts/shared/m20104600/zeekr.shared.js", {${merge}}) with tag="小组件 · 极氪", img_url="https://raw.githubusercontent.com/MaYIHEI/pin/refs/heads/main/app/paperclip-widget.png", timeout=60, enable=${zeekr}
 request if ${url} ~= /^http:\/\/1\.1\.1\.1\/checkin\/pingme(\?|$)/i then script("https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/scripts/shared/ZenmoFeiShi/pingme.shared.js", {${merge}}) with tag="小组件 · PingMe", img_url="https://raw.githubusercontent.com/MaYIHEI/pin/refs/heads/main/app/paperclip-widget.png", timeout=60, enable=${pingme}

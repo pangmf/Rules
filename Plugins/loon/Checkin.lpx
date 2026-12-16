@@ -30,6 +30,8 @@ wetalk = switch,true,tag=【WeTalk】签到 + 视频奖励
 # ① 签到汇总（三个脚本都跑完之后）
 cron "30 11 * * *" then script("https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/scripts/shared/pangmf/summary.js", {${zeekr}, ${pingme}, ${wetalk}}) with tag="签到汇总", timeout=60, enable=${merge}
 cron "0 21 * * *" then script("https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/scripts/shared/pangmf/summary.js", {${zeekr}, ${pingme}, ${wetalk}}) with tag="签到汇总·晚间", timeout=60, enable=${mergepm}
+# 签到战报：浏览器打开 http://1.1.1.1/checkin/report 查看今日结果
+request if ${url} ~= /^http:\/\/1\.1\.1\.1\/checkin\/report(\?|$)/i then script("https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/scripts/shared/pangmf/summary.js", {${zeekr}, ${pingme}, ${wetalk}}) with tag="签到战报", timeout=10
 # 手动自检：Loon → 脚本 → 选中这一条手动运行，随时发一条汇总
 generic then script("https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/scripts/shared/pangmf/summary.js", {${zeekr}, ${pingme}, ${wetalk}}) with tag="签到汇总·手动运行", timeout=60
 

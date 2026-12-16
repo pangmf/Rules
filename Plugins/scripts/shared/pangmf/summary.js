@@ -45,15 +45,18 @@ for (const [name, key] of SCRIPTS) {
 }
 
 
-// 自用签到战报：访问 http://1.1.1.1/checkin/my-report 查看今日结果页（参考 Paperclip）
+// 自用签到战报：访问 http://1.1.1.1/checkin/my-report，格式参考 Paperclip 战报
 if (typeof $request !== "undefined" && $request && /\/checkin\/my-report/.test($request.url || "")) {
-    const rows = [];
+    const esc = (t) => String(t || "").replace(/&/g, "&amp;").replace(/</g, "&lt;");
+    const groups = { ok: [], cookie: [], fail: [], none: [] };
     for (const [name, key] of SCRIPTS) {
         let r; try { r = JSON.parse($.getdata(key) || "null"); } catch (e) { r = null; }
-        const st = !r ? "暂无记录" : r.s === "ok" ? "✅ 成功" : r.s === "cookie" ? "⚠️ 需重抓" : r.s === "none" ? "未使用" : "❌ 失败";
-        rows.push(`<tr><td>${name}</td><td>${st}</td><td>${r ? (r.msg || "") : ""}</td><td>${r && r.t ? day(r.t) : ""}</td></tr>`);
+        if (!r) { groups.none.push([name, "暂无记录", ""]); continue; }
+        const g = r.s === "ok" ? "ok" : r.s === "cookie" ? "cookie" : r.s === "none" ? "none" : "fail";
+        groups[g].push([name, r.msg || "", r.t ? day(r.t) : ""]);
     }
-    const html = `<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>自用签到战报</title><style>body{font-family:-apple-system,sans-serif;padding:16px}table{border-collapse:collapse;width:100%}td,th{border:1px solid #ddd;padding:8px;text-align:left}</style><h2>自用签到战报 ${today}</h2><table><tr><th>脚本</th><th>状态</th><th>详情</th><th>日期</th></tr>${rows.join("")}</table>`;
+    const sec = (title, rows) => rows.length ? `<h3>${title}（${rows.length}）</h3>` + rows.map(([n, m, d]) => `<details><summary>${esc(n)} <span>${esc(d)}</span></summary><div class="full">${esc(m)}</div></details>`).join("") : "";
+    const html = `<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>自用签到战报</title><style>body{font-family:-apple-system,sans-serif;padding:16px;background:#f6f6f8}h2{margin:0 0 4px}h3{margin:18px 0 8px}details{background:#fff;border-radius:10px;padding:12px;margin:8px 0}summary{font-weight:600}summary span{color:#888;font-weight:400;float:right}.full{white-space:pre-wrap;color:#333;margin-top:8px}</style><h2>自用签到战报</h2><p>${today} · ✅ ${groups.ok.length} 成功 · ⚠️ ${groups.cookie.length} 需重抓 · ❌ ${groups.fail.length} 失败</p>${sec("✅ 成功", groups.ok)}${sec("⚠️ 需重抓", groups.cookie)}${sec("❌ 失败", groups.fail)}${sec("未使用", groups.none)}`;
     $.done({ response: { status: 200, headers: { "Content-Type": "text/html; charset=utf-8" }, body: html } });
 } else {
 const counts = [

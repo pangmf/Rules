@@ -101,6 +101,26 @@ def check_readme(path: Path, rel: str, out: list) -> None:
             out.append(("W3", rel, n, "裸 raw URL 后紧跟右括号，可能被自动链接吞入，建议尖括号包裹"))
 
 
+def check_regex_flags(root: Path, out: list) -> None:
+    """E9: Loon 正则字面量标志只许 i/m/s，未转义斜杠会提前结束正则。"""
+    import re as _re
+    for f in sorted((root / "Plugins/loon").glob("*.lpx")):
+        for n, line in enumerate(f.read_text(errors="replace").splitlines(), 1):
+            if "~= /" not in line:
+                continue
+            pat = line.split("~= /", 1)[1]
+            i = 0
+            while i < len(pat):
+                if pat[i] == "\\":
+                    i += 2; continue
+                if pat[i] == "/":
+                    flags = _re.match(r"[a-z]*", pat[i+1:]).group(0)
+                    if any(c not in "ims" for c in flags):
+                        out.append(("E9", str(f.relative_to(root)), n, f"正则标志 {flags} 不支持，疑未转义斜杠"))
+                    break
+                i += 1
+
+
 def check_localization(root: Path, out: list) -> None:
     """E6: 自动同步覆盖本地化修改时拦下提交。"""
     required = [
@@ -135,6 +155,7 @@ def main(root: Path) -> int:
         if p.name == "README.md":
             check_readme(p, rel, findings)
     check_localization(root, findings)
+    check_regex_flags(root, findings)
     errors = [f for f in findings if f[0].startswith("E")]
     for code, rel, n, msg in findings:
         print(f"{code} {rel}:{n} {msg}")

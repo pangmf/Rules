@@ -175,12 +175,12 @@ request if ${url} ~= /^https?:\/\/mime\.baidu\.com\/v\d\/IosStart\/getStartInfo/
 request if ${url} ~= /^https?:\/\/mime\.baidu\.com\/v\d\/activity\/advertisement/i then reject(404)
 
 # 百度输入法 - r6.mo.baidu.com, res.mi.baidu.com, mime.baidu.com, mbd.baidu.com
-request if ${url} ~= /^https?:\/\/r6\.mo\.baidu\.com\/res\/file/advertisement\/files\/.+\.jpg/i then reject(404)
+request if ${url} ~= /^https?:\/\/r6\.mo\.baidu\.com\/res\/file\/advertisement\/files\/.+\.jpg/i then reject(404)
 request if ${url} ~= /^https?:\/\/res\.mi\.baidu\.com\/imeres\/ime-res\/advertisement\/files\/.+\.jpg/i then reject(404)
 request if ${url} ~= /^https?:\/\/mime\.baidu\.com\/v5\/activity\/advertisementnonrealtime/i then reject(404)
 request if ${url} ~= /^https?:\/\/mime\.baidu\.com\/v5\/start_screen_ads\/list/i then reject(404)
 request if ${url} ~= /^https?:\/\/mime\.baidu\.com\/v5\/hotpatch\/check\?hotpatch/i then reject(404)
-request if ${url} ~= /^https?:\/\/mime\.baidu\.com\/v5\/start_screen_ads/list/i then reject_dict(200)
+request if ${url} ~= /^https?:\/\/mime\.baidu\.com\/v5\/start_screen_ads\/list/i then reject_dict(200)
 request if ${url} ~= /^https?:\/\/mime\.baidu\.com\/sapi\/v1\/lccorpus\/(applist|pannellist)/i then reject_dict(200)
 request if ${url} ~= /^https?:\/\/mime\.baidu\.com\/sapi\/v1\/circle\/joinedlist/i then reject_dict(200)
 request if ${url} ~= /^https?:\/\/mime\.baidu\.com\/commer\/pocket_api\/enterprise_list/i then reject_dict(200)
@@ -1054,7 +1054,7 @@ request if ${url} ~= /^https?:\/\/app2\.autoimg\.cn\/apppdfs\//i then reject_img
 # 前程无忧 51Job - appapi.51job*.com, cupid.51job*.com, img01.51jobcdn.com
 request if ${url} ~= /^https?:\/\/appapi\.51job(app)?\.com\/api\/market\/(adtrace|get_launch|get_prompt)/i then reject(404)
 request if ${url} ~= /^https?:\/\/cupid\.51job(app)?\.com\/open\/index\/recommend-infos/i then reject(404)
-request if ${url} ~= /^https:\/\/img01\.51jobcdn\.com\/im\/mkt/(?:tg/((19|20)\d{2})banner/(?!jcgz2/)|\d{4}/bd/\d{4}/).*\.jpg/i then reject(404)
+request if ${url} ~= /^https:\/\/img01\.51jobcdn\.com\/im\/mkt\/(?:tg\/((19|20)\d{2})banner\/(?!jcgz2/)|\d{4}\/bd\/\d{4}\/).*\.jpg/i then reject(404)
 request if ${url} ~= /^https?:\/\/appapi\.51job(app)?\.com\/api\/util\/get_version/i then reject_dict(200)
 request if ${url} ~= /^https?:\/\/cupid\.51job(app)?\.com\/open\/noauth\/index\/last-version/i then reject_dict(200)
 request if ${url} ~= /^https?:\/\/appapi\.51job(app)?\.com\/api\/market\/(?>adtrace|get_launch|get_prompt)/i then reject(404)
@@ -1433,7 +1433,7 @@ request if ${url} ~= /^https?:\/\/www.icourse163.org\/.*?(Advertisement)/i then 
 request if ${url} ~= /^https?:\/\/nex.163.com\/q/i then reject(404)
 request if ${url} ~= /^https?:\/\/g1.163.com\/madfeedback/i then reject(404)
 request if ${url} ~= /^https?:\/\/www\.icourse163\.org\/mob\/j\/v1\/mobRecommendRPCBean\.getMaxWeightAdvertisement\.rpc/i then reject(200)
-request if ${url} ~= /^https?:\/\/interface3?\.music\.163\.com/eapi/(ad|abtest|sp|hot|store|mlog|search/(specialkeyword|defaultkeyword|hot))/i then reject_img(200)
+request if ${url} ~= /^https?:\/\/interface3?\.music\.163\.com\/eapi\/(ad|abtest|sp|hot|store|mlog|search\/(specialkeyword|defaultkeyword|hot))/i then reject_img(200)
 
 # 网易有道词典 - dict.youdao.com, api-overmind.youdao.com, cdke.youdao.com, dictvip-business.youdao.com, dsp-impr2.youdao.com, impservice.dictapp.youdao.com, oral.youdao.com, oimage*.ydstatic.com
 request if ${url} ~= /^https?:\/\/dict\.youdao\.com\/course\/tab\/translateTab/i then reject_dict(200)

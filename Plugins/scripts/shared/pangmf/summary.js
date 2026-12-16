@@ -45,8 +45,8 @@ for (const [name, key] of SCRIPTS) {
 }
 
 
-// 自用签到战报：访问 http://1.1.1.1/checkin/my-report，格式参考 Paperclip 战报
-if (typeof $request !== "undefined" && $request && /\/checkin\/(my-report|my-all)/.test($request.url || "")) {
+// 自用签到战报：访问 http://1.1.1.1/checkin/myreport，格式参考 Paperclip 战报
+if (typeof $request !== "undefined" && $request && /\/checkin\/(myreport|my-all)/.test($request.url || "")) {
     const esc = (t) => String(t || "").replace(/&/g, "&amp;").replace(/</g, "&lt;");
     const groups = { ok: [], cookie: [], fail: [], none: [] };
     for (const [name, key] of SCRIPTS) {

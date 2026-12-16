@@ -1,5 +1,5 @@
 name: 自用 · 签到合集
-description: 极氪、PingMe、WeTalk 签到汇总与战报，战报页 http://1.1.1.1/checkin/my-report
+description: 极氪、PingMe、WeTalk 签到汇总与战报，战报页 http://1.1.1.1/checkin/myreport
 author: pangmf
 homepage: https://github.com/pangmf/Rules
 icon: https://raw.githubusercontent.com/sooyaaabo/IconLibrary/main/App/Notifyman.png
@@ -7,7 +7,7 @@ icon: https://raw.githubusercontent.com/sooyaaabo/IconLibrary/main/App/Notifyman
 scriptings:
   - http_request:
       name: 自用签到战报
-      match: '^http://1\.1\.1\.1/checkin/my-report(\?|$)'
+      match: '^http://1\.1\.1\.1/checkin/myreport(\?|$)'
       script_url: https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/scripts/egern/pangmf/mysummary.js
       timeout: 10
   - http_request:

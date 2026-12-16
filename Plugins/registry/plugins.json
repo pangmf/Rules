@@ -555,30 +555,6 @@
    "exclusive": null
   },
   {
-   "id": "cainiao",
-   "name": "菜鸟",
-   "author": "githubdulong[https://github.com/githubdulong]",
-   "category": [],
-   "loon": {
-    "kind": "native",
-    "path": "Plugins/loon/CaiNiao.lpx",
-    "source_url": "https://loon.103516.xyz/Plugin/CaiNiao.lpx",
-    "upstream_sha256": null
-   },
-   "egern": {
-    "kind": "reference",
-    "note": "引用 Loon .lpx"
-   },
-   "qx": {
-    "kind": "native",
-    "path": "Plugins/qx/CainiaoAds.conf",
-    "source_url": "https://raw.githubusercontent.com/ddgksf2013/Rewrite/master/AdBlock/CainiaoAds.conf",
-    "upstream_sha256": "c45b9717c6f474b652a2c8c49f0cb224c2592d222912932ffd127455c257ab6c",
-    "manifest_type": "unique"
-   },
-   "exclusive": null
-  },
-  {
    "id": "caixin",
    "name": "财新",
    "author": "ZenmoFeiShi[https://github.com/ZenmoFeiShi]",
@@ -3356,30 +3332,6 @@
    "exclusive": null
   },
   {
-   "id": "smzdm",
-   "name": "什么值得买",
-   "author": "ZenmoFeiShi[https://github.com/ZenmoFeiShi], 可莉🅥[https://github.com/luestr/ProxyResource/blob/main/README.md]",
-   "category": [],
-   "loon": {
-    "kind": "native",
-    "path": "Plugins/loon/smzdm.lpx",
-    "source_url": "https://loon.103516.xyz/Plugin/smzdm.lpx",
-    "upstream_sha256": null
-   },
-   "egern": {
-    "kind": "reference",
-    "note": "引用 Loon .lpx"
-   },
-   "qx": {
-    "kind": "native",
-    "path": "Plugins/qx/SmzdmAds.conf",
-    "source_url": "https://raw.githubusercontent.com/ddgksf2013/Rewrite/master/AdBlock/SmzdmAds.conf",
-    "upstream_sha256": "1a7b0c4a4c4bcb6ab474c447f2def2b526fa60fec36e21cf4d10fe327fe7ba33",
-    "manifest_type": "unique"
-   },
-   "exclusive": null
-  },
-  {
    "id": "wps",
    "name": "WPS每日签到",
    "author": "pangmf",
@@ -3453,17 +3405,15 @@
   },
   {
    "id": "caiyunads",
-   "name": "彩云天气净化",
+   "name": "彩云天气",
    "author": "ddgksf2013",
    "category": [
     "去广告"
    ],
    "loon": {
     "kind": "native",
-    "path": "Plugins/loon/CaiYunWeather.lpx",
-    "source_url": "https://raw.githubusercontent.com/fmz200/wool_scripts/main/Loon/plugin/split/partC/CaiYunWeather.lpx",
-    "upstream_sha256": "914ff54448f62fe385a1bca4da5973b197ac2bb093326073e9eb631357886dfb",
-    "note": "fmz200 Loon 原版（2026-12-14 补齐）"
+    "path": "Plugins/loon/ColorfulCloudsWeatherPro.lpx",
+    "note": "RuCu6 Pro 版，含 SVIP 解锁（2026-12-16 回退 A 版）"
    },
    "egern": {
     "kind": "reference",
@@ -3471,60 +3421,9 @@
    },
    "qx": {
     "kind": "native",
-    "path": "Plugins/qx/CaiYunAds.conf",
-    "source_url": "https://raw.githubusercontent.com/ddgksf2013/Rewrite/master/AdBlock/CaiYunAds.conf",
-    "manifest_type": "unique"
-   },
-   "exclusive": "qx"
-  },
-  {
-   "id": "fanqienovel",
-   "name": "番茄小说去广告",
-   "author": "fmz200",
-   "category": [
-    "去广告"
-   ],
-   "loon": {
-    "kind": "native",
-    "path": "Plugins/loon/FanQieNovel.lpx",
-    "source_url": "https://raw.githubusercontent.com/fmz200/wool_scripts/main/Loon/plugin/split/partF/FanQieNovel.lpx",
-    "upstream_sha256": "bb8891d705a22340f6bf739437e030df93f67ad6f9f9b5137f6e5fd882f78f45",
-    "note": "fmz200 Loon 原版（2026-12-14 补齐）"
-   },
-   "egern": {
-    "kind": "reference",
-    "note": "引用 Loon .lpx"
-   },
-   "qx": {
-    "kind": "native",
-    "path": "Plugins/qx/FanQieNovel.conf",
-    "source_url": "https://raw.githubusercontent.com/fmz200/wool_scripts/main/QuantumultX/rewrite/split/partF/FanQieNovel.snippet",
-    "manifest_type": "unique"
-   },
-   "exclusive": "qx"
-  },
-  {
-   "id": "fimo",
-   "name": "Fimo会员解锁",
-   "author": "ddgksf2013",
-   "category": [
-    "解锁会员"
-   ],
-   "loon": {
-    "kind": "none",
-    "note": "QX 独有/保留"
-   },
-   "egern": {
-    "kind": "none"
-   },
-   "qx": {
-    "kind": "exclusive",
-    "path": "Plugins/qx/Fimo.conf",
-    "source_url": "https://ddgksf2013.top/scripts/fimo.vip.js",
-    "manifest_type": "extracted",
-    "note": " source_url 为脚本源非重写文件源"
-   },
-   "exclusive": "qx"
+    "path": "Plugins/qx/ColorfulClouds.conf",
+    "note": "ishowshu 版（2026-12-16 回退 A 版）"
+   }
   },
   {
    "id": "meiyouads",
@@ -3549,29 +3448,6 @@
     "path": "Plugins/qx/MeiYouAds.conf",
     "source_url": "https://ddgksf2013.top/rewrite/MeiYouAds.conf",
     "manifest_type": "native"
-   },
-   "exclusive": "qx"
-  },
-  {
-   "id": "pornhub",
-   "name": "P站会员",
-   "author": "yqc007",
-   "category": [
-    "解锁会员"
-   ],
-   "loon": {
-    "kind": "none",
-    "note": "QX 独有/保留"
-   },
-   "egern": {
-    "kind": "none"
-   },
-   "qx": {
-    "kind": "exclusive",
-    "path": "Plugins/qx/PornHub.conf",
-    "source_url": "https://raw.githubusercontent.com/yqc007/QuantumultX/master/PornHubPremiumCrack.js",
-    "manifest_type": "extracted",
-    "note": " source_url 为脚本源非重写文件源"
    },
    "exclusive": "qx"
   },

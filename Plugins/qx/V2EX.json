@@ -2,6 +2,6 @@
   "name": "V2EX",
   "description": "过滤V2EX社区广告；V2EX每日签到，访问V2EX个人主页自动获取保存Cookie。（Quantumult X 任务仓库，手工转写自 Loon 插件 V2EX.lpx；定时任务默认禁用，启用前确认脚本参数；图标为上游外链，非 144px 时可能不显示）",
   "task": [
-    "0 9 * * * https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/scripts/shared/raw.githubusercontent.com/curtinp118__Scripthub/main/scripts/v2ex/v2ex.js, tag=[V2EX]每日签到Task, img-url=https://raw.githubusercontent.com/sooyaaabo/IconLibrary/main/App/V2EX-03.png, enabled=false"
+    "0 9 * * * https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/scripts/shared/curtinp118/v2ex.js, tag=[V2EX]每日签到Task, img-url=https://raw.githubusercontent.com/sooyaaabo/IconLibrary/main/App/V2EX-03.png, enabled=false"
   ]
 }

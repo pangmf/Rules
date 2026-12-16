@@ -2,6 +2,6 @@
   "name": "Sub-Store",
   "description": "高级订阅管理工具。使用前请在本插件的详情页面为[PROXY]项分配代理策略。定时任务默认为每天23点55分，可在插件设置中自定义。定时任务指定时将订阅/文件上传到私有Gist。在前端，叫做'同步'或'同步配置'。（Quantumult X 任务仓库，手工转写自 Loon 插件 Sub-Store.lpx；定时任务默认禁用，启用前确认脚本参数；图标为上游外链，非 144px 时可能不显示）",
   "task": [
-    "55 23 * * * https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/scripts/shared/github.comsub-store-org/Sub-Store/releases/latest/download/cron-sync-artifacts.min.js, tag=[Sub-Store] Sync, img-url=https://raw.githubusercontent.com/sooyaaabo/IconLibrary/main/App/Sub-Store.png, enabled=false"
+    "55 23 * * * https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/scripts/shared/sub-store-org/cron-sync-artifacts.min.js, tag=[Sub-Store] Sync, img-url=https://raw.githubusercontent.com/sooyaaabo/IconLibrary/main/App/Sub-Store.png, enabled=false"
   ]
 }

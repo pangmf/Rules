@@ -2,7 +2,7 @@
   "name": "YouTube",
   "description": "移除YouTube应用广告、启用后台播放，并翻译现有字幕轨道（目标语言为zh-CN或en-US；没有字幕的视频无法翻译）。默认仅记录媒体响应头；完整采样可能增加延迟。\\n该插件基于devchristian1337的YouTube插件汉化。（Quantumult X 任务仓库，手工转写自 Loon 插件 YouTube_CN.lpx；定时任务默认禁用，启用前确认脚本参数；图标为上游外链，非 144px 时可能不显示）",
   "task": [
-    "0 * * * * https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/scripts/shared/raw.githubusercontent.com/devchristian1337__loon-plugins/main/Scripts/YouTube/request.min.js, tag=YouTube 定时更新屏蔽频道列表, img-url=https://raw.githubusercontent.com/sooyaaabo/IconLibrary/main/App/YouTube.png, enabled=false",
-    "event-interaction https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/scripts/shared/raw.githubusercontent.com/devchristian1337__loon-plugins/main/Scripts/YouTube/request.min.js, tag=YouTube 手动更新屏蔽频道, img-url=https://raw.githubusercontent.com/sooyaaabo/IconLibrary/main/App/YouTube.png, enabled=true"
+    "0 * * * * https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/scripts/shared/devchristian1337/request.min.js, tag=YouTube 定时更新屏蔽频道列表, img-url=https://raw.githubusercontent.com/sooyaaabo/IconLibrary/main/App/YouTube.png, enabled=false",
+    "event-interaction https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/scripts/shared/devchristian1337/request.min.js, tag=YouTube 手动更新屏蔽频道, img-url=https://raw.githubusercontent.com/sooyaaabo/IconLibrary/main/App/YouTube.png, enabled=true"
   ]
 }

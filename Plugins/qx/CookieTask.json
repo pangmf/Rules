@@ -2,10 +2,10 @@
   "name": "Cookie & Task",
   "description": "定时每日签到任务，按需开启相应功能即可。（Quantumult X 任务仓库，手工转写自 Loon 插件 CookieTask.lpx；定时任务默认禁用，启用前确认脚本参数；图标为上游外链，非 144px 时可能不显示）",
   "task": [
-    "0 9 * * * https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/scripts/shared/raw.githubusercontent.com/FoKit__Scripts/main/scripts/wechat_pay_coupon.js, tag=[微信支付有优惠]领金币Task, img-url=https://raw.githubusercontent.com/sooyaaabo/IconLibrary/main/App/Notifyman.png, enabled=false",
-    "0 9 * * * https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/scripts/shared/loon.103516.xyz/Script/CookieTask/WeiboCookieTask.js, tag=[微博]每日签到Task, img-url=https://raw.githubusercontent.com/sooyaaabo/IconLibrary/main/App/Notifyman.png, enabled=false",
-    "0 9 * * * https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/scripts/shared/raw.githubusercontent.com/MaYIHEI__paperclip/main/app/weibotalk/weibotalk.js, tag=[微博超话]每日签到Task, img-url=https://raw.githubusercontent.com/sooyaaabo/IconLibrary/main/App/Notifyman.png, enabled=false",
-    "0 9 * * * https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/scripts/shared/raw.githubusercontent.com/ClydeTime__BiliBili/main/js/BiliBiliDailyBonus.js, tag=[哔哩哔哩]每日等级任务Task, img-url=https://raw.githubusercontent.com/sooyaaabo/IconLibrary/main/App/Notifyman.png, enabled=false",
-    "0 9 * * * https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/scripts/shared/raw.githubusercontent.com/MaYIHEI__paperclip/main/app/wps/wps.js, tag=[WPS]每日签到Task, img-url=https://raw.githubusercontent.com/sooyaaabo/IconLibrary/main/App/Notifyman.png, enabled=false"
+    "0 9 * * * https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/scripts/shared/FoKit/wechat_pay_coupon.js, tag=[微信支付有优惠]领金币Task, img-url=https://raw.githubusercontent.com/sooyaaabo/IconLibrary/main/App/Notifyman.png, enabled=false",
+    "0 9 * * * https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/scripts/shared/loonlab/WeiboCookieTask.js, tag=[微博]每日签到Task, img-url=https://raw.githubusercontent.com/sooyaaabo/IconLibrary/main/App/Notifyman.png, enabled=false",
+    "0 9 * * * https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/scripts/shared/MaYIHEI/weibotalk.2.js, tag=[微博超话]每日签到Task, img-url=https://raw.githubusercontent.com/sooyaaabo/IconLibrary/main/App/Notifyman.png, enabled=false",
+    "0 9 * * * https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/scripts/shared/ClydeTime/BiliBiliDailyBonus.js, tag=[哔哩哔哩]每日等级任务Task, img-url=https://raw.githubusercontent.com/sooyaaabo/IconLibrary/main/App/Notifyman.png, enabled=false",
+    "0 9 * * * https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/scripts/shared/MaYIHEI/wps.2.js, tag=[WPS]每日签到Task, img-url=https://raw.githubusercontent.com/sooyaaabo/IconLibrary/main/App/Notifyman.png, enabled=false"
   ]
 }

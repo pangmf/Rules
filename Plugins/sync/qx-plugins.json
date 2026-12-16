@@ -178,7 +178,7 @@
    "task_lines": [],
    "script_records": [
     {
-     "source_url": "Plugins/scripts/shared/pingme.js",
+     "source_url": "Plugins/scripts/shared/ZenmoFeiShi/pingme.js",
      "local_path": "Plugins/scripts/shared/pangmf/pingme.js",
      "author": "pangmf",
      "sha256": "7d8f332947e62055cd5872651d2d35cbe4d2554cc730a56a9b9ff7c032fd187a",
@@ -192,7 +192,7 @@
      "bytes": 35310
     },
     {
-     "source_url": "Plugins/scripts/shared/zeekr.js",
+     "source_url": "Plugins/scripts/shared/m20104600/zeekr.shared.js",
      "local_path": "Plugins/scripts/shared/pangmf/zeekr.js",
      "author": "pangmf",
      "sha256": "9c16ed644850d2c78782d3f132e2082bdc800ad435b4624ab37ed544ef271567",
@@ -482,7 +482,7 @@
     },
     {
      "source_url": "https://raw.githubusercontent.com/MaYIHEI/paperclip/refs/heads/main/miniprogram/lhtj/lhtj.js",
-     "local_path": "Plugins/scripts/shared/MaYIHEI/lhtj/lhtj.js",
+     "local_path": "Plugins/scripts/shared/MaYIHEI/lhtj.lhtj.js",
      "author": "MaYIHEI",
      "sha256": "1c218e9afadd3d0c8257b23fdb3771bdaa5861012da41fe2b1d2320d12f1f635",
      "bytes": 23642
@@ -837,7 +837,7 @@
     },
     {
      "source_url": "https://raw.githubusercontent.com/MaYIHEI/paperclip/refs/heads/main/miniprogram/lhtj/lhtj.js",
-     "local_path": "Plugins/scripts/shared/MaYIHEI/lhtj/lhtj.js",
+     "local_path": "Plugins/scripts/shared/MaYIHEI/lhtj.lhtj.js",
      "author": "MaYIHEI",
      "sha256": "1c218e9afadd3d0c8257b23fdb3771bdaa5861012da41fe2b1d2320d12f1f635",
      "bytes": 23642
@@ -946,14 +946,14 @@
    "script_records": [
     {
      "source_url": "https://github.com/NSRingo/WeatherKit/releases/download/v3.3.2/request.bundle.js",
-     "local_path": "Plugins/scripts/shared/NSRingo/WeatherKit/request.bundle.js",
+     "local_path": "Plugins/scripts/shared/NSRingo/request.bundle.js",
      "author": "NSRingo",
      "sha256": "2cee3efd26374dc501d829fedfe5f0157b895c177338d394498220f2697c5462",
      "bytes": 180168
     },
     {
      "source_url": "https://github.com/NSRingo/WeatherKit/releases/download/v3.3.2/response.bundle.js",
-     "local_path": "Plugins/scripts/shared/NSRingo/WeatherKit/response.bundle.js",
+     "local_path": "Plugins/scripts/shared/NSRingo/response.bundle.js",
      "author": "NSRingo",
      "sha256": "495fa3a3f6f80f5d9cf2e7cc97a059d56638ed68a24047c1cea266745e8b8bec",
      "bytes": 286491
@@ -1067,42 +1067,42 @@
    "script_records": [
     {
      "source_url": "https://biliverse.github.io/settings/bridge.mjs",
-     "local_path": "Plugins/scripts/shared/Biliverse/Enhanced/bridge.mjs",
+     "local_path": "Plugins/scripts/shared/Biliverse/bridge.mjs",
      "author": "Biliverse",
      "sha256": "83134692a70806ae146ec4007038412c1b2ba07c5831becee9a0186edf2f3e01",
      "bytes": 6715
     },
     {
      "source_url": "https://biliverse.github.io/settings/home.json",
-     "local_path": "Plugins/scripts/shared/Biliverse/Enhanced/home.json",
+     "local_path": "Plugins/scripts/shared/Biliverse/home.json",
      "author": "Biliverse",
      "sha256": "ebc6828c5c96e630f381b6bb63d533f08c16285ae4335b3eb2f0bd0e1d7b2ed8",
      "bytes": 2077
     },
     {
      "source_url": "https://biliverse.github.io/settings/theme.css",
-     "local_path": "Plugins/scripts/shared/Biliverse/Enhanced/theme.css",
+     "local_path": "Plugins/scripts/shared/Biliverse/theme.css",
      "author": "Biliverse",
      "sha256": "373b08e83a4727826a35df50ff889c95088783cc4a9d299f57c47d40be8a575f",
      "bytes": 1584
     },
     {
      "source_url": "https://github.com/Biliverse/Enhanced/releases/download/v0.6.4/Biliverse.Enhanced.PreferencePanes.json",
-     "local_path": "Plugins/scripts/shared/Biliverse/Enhanced/Biliverse.Enhanced.PreferencePanes.json",
+     "local_path": "Plugins/scripts/shared/Biliverse/Biliverse.Enhanced.PreferencePanes.json",
      "author": "Biliverse",
      "sha256": "c2a52e91be335056009f1834157c1cda86537bffa2e28d329d6fdd40168f2bf5",
      "bytes": 8158
     },
     {
      "source_url": "https://github.com/Biliverse/Enhanced/releases/download/v0.6.4/request.bundle.js",
-     "local_path": "Plugins/scripts/shared/Biliverse/Enhanced/request.bundle.js",
+     "local_path": "Plugins/scripts/shared/Biliverse/request.bundle.Enhanced.js",
      "author": "Biliverse",
      "sha256": "5b440fb492899ddbdc25846ad750af3cf8577b9bb1f497a0630ca32820b58ea4",
      "bytes": 149812
     },
     {
      "source_url": "https://github.com/Biliverse/Enhanced/releases/download/v0.6.4/response.bundle.js",
-     "local_path": "Plugins/scripts/shared/Biliverse/Enhanced/response.bundle.js",
+     "local_path": "Plugins/scripts/shared/Biliverse/response.bundle.Enhanced.js",
      "author": "Biliverse",
      "sha256": "54cb339ebdaa3f1da03cb11e0baa0aaf4dd1464b561618a219001b80f4b61a29",
      "bytes": 165562
@@ -1153,28 +1153,28 @@
    "script_records": [
     {
      "source_url": "https://github.com/Biliverse/ADBlock/releases/download/v0.7.5/BiliBili.ADBlock.boxjs.json",
-     "local_path": "Plugins/scripts/shared/Biliverse/ADBlock/BiliBili.ADBlock.boxjs.json",
+     "local_path": "Plugins/scripts/shared/Biliverse/BiliBili.ADBlock.boxjs.json",
      "author": "Biliverse",
      "sha256": "f5fb1319de5b2258064ac9180e73654b9c0ed29ee395d4c36b6e22e05990360b",
      "bytes": 5981
     },
     {
      "source_url": "https://github.com/Biliverse/ADBlock/releases/download/v0.7.5/request.bundle.js",
-     "local_path": "Plugins/scripts/shared/Biliverse/ADBlock/request.bundle.js",
+     "local_path": "Plugins/scripts/shared/Biliverse/request.bundle.ADBlock.js",
      "author": "Biliverse",
      "sha256": "47d002c07da40357110c8ae5406f117bc608812d075eb54a54b2cbd768ea5b1a",
      "bytes": 215238
     },
     {
      "source_url": "https://github.com/Biliverse/ADBlock/releases/download/v0.7.5/response.bundle.js",
-     "local_path": "Plugins/scripts/shared/Biliverse/ADBlock/response.bundle.js",
+     "local_path": "Plugins/scripts/shared/Biliverse/response.bundle.ADBlock.js",
      "author": "Biliverse",
      "sha256": "e8768eb5c75bbfaea78f5798ac7827c431f81a61416a7877753f36dd36b9cb60",
      "bytes": 1091042
     },
     {
      "source_url": "https://raw.githubusercontent.com/Biliverse/ADBlock/v0.7.5/src/assets/empty.grpc",
-     "local_path": "Plugins/scripts/shared/Biliverse/ADBlock/empty.grpc",
+     "local_path": "Plugins/scripts/shared/Biliverse/empty.grpc",
      "author": "Biliverse",
      "sha256": "8855508aade16ec573d21e6a485dfd0a7624085c1a14b5ecdd6485de0c6839a4",
      "bytes": 5
@@ -1208,7 +1208,7 @@
    "script_records": [
     {
      "source_url": "https://ddgksf2013.top/scripts/weibo_json.js",
-     "local_path": "Plugins/scripts/shared/ddgksf2013.top/scripts/weibo_json.js",
+     "local_path": "Plugins/scripts/shared/ddgksf2013/weibo_json.js",
      "author": "ddgksf2013",
      "sha256": "08d0bbc6a2e1dfbab50a5e45a86c65598c32a7658a6f756a6b20ab8b3cb274f5",
      "bytes": 223069
@@ -1299,7 +1299,7 @@
    "script_records": [
     {
      "source_url": "https://raw.githubusercontent.com/ddgksf2013/Scripts/refs/heads/master/weixin110.js",
-     "local_path": "Plugins/scripts/shared/ddgksf2013/weixin110.js",
+     "local_path": "Plugins/scripts/shared/ddgksf2013/weixin110.2.js",
      "author": "ddgksf2013",
      "sha256": "46067f2f84b38afedc9115b881f1d06018feb76a17b949a596fb261abae36a7b",
      "bytes": 88342
@@ -1899,7 +1899,7 @@
     },
     {
      "source_url": "https://raw.githubusercontent.com/ddgksf2013/Scripts/master/weixin110.js",
-     "local_path": "Plugins/scripts/shared/ddgksf2013/master/weixin110.js",
+     "local_path": "Plugins/scripts/shared/ddgksf2013/weixin110.2.js",
      "author": "ddgksf2013",
      "sha256": "46067f2f84b38afedc9115b881f1d06018feb76a17b949a596fb261abae36a7b",
      "bytes": 88342

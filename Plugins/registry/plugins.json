@@ -2890,7 +2890,7 @@
     "source_url": "https://ddgksf2013.top/rewrite/WeiboEnhanced.conf",
     "upstream_sha256": "04292535a10e6589371709a77480831fc42bc3ef6d4b212e4942050440953ac6",
     "manifest_type": "native",
-    "note": "ddgksf2013 上游原版；源站按 UA 放行，探测/同步须带 Quantumult X/Loon UA；脚本镜像 Plugins/scripts/shared/ddgksf2013.top/scripts/weibo_json.js（2026-12-14 核正错配旧脚本）"
+    "note": "ddgksf2013 上游原版；源站按 UA 放行，探测/同步须带 Quantumult X/Loon UA；脚本镜像 Plugins/scripts/shared/ddgksf2013/weibo_json.js（2026-12-14 核正错配旧脚本）"
    },
    "exclusive": null
   },

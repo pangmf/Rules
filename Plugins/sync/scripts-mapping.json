@@ -1,56 +1,56 @@
 {
  "https://ddgksf2013.top/": {
-  "path": "Plugins/scripts/shared/ddgksf2013.top.index.js",
+  "path": "Plugins/scripts/shared/ddgksf2013/index.js",
   "bytes": 77816,
   "sha256": "5faa0e9caac0757125d0d0d855fdc27b70b9044c56f862960155a5cf16bc4ae9"
  },
  "https://biliverse.github.io/settings/bridge.mjs": {
-  "path": "Plugins/scripts/shared/Biliverse/Enhanced/bridge.mjs",
+  "path": "Plugins/scripts/shared/Biliverse/bridge.mjs",
   "bytes": 6715,
   "sha256": "83134692a70806ae146ec4007038412c1b2ba07c5831becee9a0186edf2f3e01"
  },
  "https://biliverse.github.io/settings/home.json": {
-  "path": "Plugins/scripts/shared/Biliverse/Enhanced/home.json",
+  "path": "Plugins/scripts/shared/Biliverse/home.json",
   "bytes": 2077,
   "sha256": "ebc6828c5c96e630f381b6bb63d533f08c16285ae4335b3eb2f0bd0e1d7b2ed8"
  },
  "https://biliverse.github.io/settings/theme.css": {
-  "path": "Plugins/scripts/shared/Biliverse/Enhanced/theme.css",
+  "path": "Plugins/scripts/shared/Biliverse/theme.css",
   "bytes": 1584,
   "sha256": "373b08e83a4727826a35df50ff889c95088783cc4a9d299f57c47d40be8a575f"
  },
  "https://ddgksf2013.top/scripts/web.loon.js": {
-  "path": "Plugins/scripts/shared/ddgksf2013.top/scripts/web.loon.js",
+  "path": "Plugins/scripts/shared/ddgksf2013/web.loon.js",
   "bytes": 121,
   "sha256": "e51ec562ddec8d8d8504254da63ea5f895f8224af03f0a8fea6b3c51f2bffef9"
  },
  "https://github.com/Biliverse/ADBlock/releases/download/v0.7.5/BiliBili.ADBlock.boxjs.json": {
-  "path": "Plugins/scripts/shared/Biliverse/ADBlock/BiliBili.ADBlock.boxjs.json",
+  "path": "Plugins/scripts/shared/Biliverse/BiliBili.ADBlock.boxjs.json",
   "bytes": 5981,
   "sha256": "f5fb1319de5b2258064ac9180e73654b9c0ed29ee395d4c36b6e22e05990360b"
  },
  "https://github.com/Biliverse/ADBlock/releases/download/v0.7.5/request.bundle.js": {
-  "path": "Plugins/scripts/shared/Biliverse/ADBlock/request.bundle.js",
+  "path": "Plugins/scripts/shared/Biliverse/request.bundle.ADBlock.js",
   "bytes": 215238,
   "sha256": "47d002c07da40357110c8ae5406f117bc608812d075eb54a54b2cbd768ea5b1a"
  },
  "https://github.com/Biliverse/ADBlock/releases/download/v0.7.5/response.bundle.js": {
-  "path": "Plugins/scripts/shared/Biliverse/ADBlock/response.bundle.js",
+  "path": "Plugins/scripts/shared/Biliverse/response.bundle.ADBlock.js",
   "bytes": 1091042,
   "sha256": "e8768eb5c75bbfaea78f5798ac7827c431f81a61416a7877753f36dd36b9cb60"
  },
  "https://github.com/Biliverse/Enhanced/releases/download/v0.6.4/Biliverse.Enhanced.PreferencePanes.json": {
-  "path": "Plugins/scripts/shared/Biliverse/Enhanced/Biliverse.Enhanced.PreferencePanes.json",
+  "path": "Plugins/scripts/shared/Biliverse/Biliverse.Enhanced.PreferencePanes.json",
   "bytes": 8158,
   "sha256": "c2a52e91be335056009f1834157c1cda86537bffa2e28d329d6fdd40168f2bf5"
  },
  "https://github.com/Biliverse/Enhanced/releases/download/v0.6.4/request.bundle.js": {
-  "path": "Plugins/scripts/shared/Biliverse/Enhanced/request.bundle.js",
+  "path": "Plugins/scripts/shared/Biliverse/request.bundle.Enhanced.js",
   "bytes": 149812,
   "sha256": "5b440fb492899ddbdc25846ad750af3cf8577b9bb1f497a0630ca32820b58ea4"
  },
  "https://github.com/Biliverse/Enhanced/releases/download/v0.6.4/response.bundle.js": {
-  "path": "Plugins/scripts/shared/Biliverse/Enhanced/response.bundle.js",
+  "path": "Plugins/scripts/shared/Biliverse/response.bundle.Enhanced.js",
   "bytes": 165562,
   "sha256": "54cb339ebdaa3f1da03cb11e0baa0aaf4dd1464b561618a219001b80f4b61a29"
  },
@@ -65,137 +65,137 @@
   "sha256": "ded5d3650176881f3284379ea78f06d047c255ef0a23c4db9738cf891b91145d"
  },
  "https://github.com/NSRingo/WeatherKit/releases/download/v3.3.2/request.bundle.js": {
-  "path": "Plugins/scripts/shared/github.comNSRingo/WeatherKit/releases/download/v3.3.2/request.bundle.js",
+  "path": "Plugins/scripts/shared/NSRingo/request.bundle.2.js",
   "bytes": 180133,
   "sha256": "da05af299dd2172e1c25a2bff349cdda268114ee7fc43340cc48da29c76ea033"
  },
  "https://github.com/NSRingo/WeatherKit/releases/download/v3.3.2/response.bundle.js": {
-  "path": "Plugins/scripts/shared/github.comNSRingo/WeatherKit/releases/download/v3.3.2/response.bundle.js",
+  "path": "Plugins/scripts/shared/NSRingo/response.bundle.2.js",
   "bytes": 286476,
   "sha256": "ce1db90d77c44fce972db0c2e319845fc1d6a276d41d772c0294882e59d7f999"
  },
  "https://raw.githubusercontent.com/MaYIHEI/paperclip/refs/heads/main/app/agentrouter/agentrouter.js": {
-  "path": "Plugins/scripts/shared/raw.githubusercontent.com/MaYIHEI__paperclip/main/app/agentrouter/agentrouter.js",
+  "path": "Plugins/scripts/shared/MaYIHEI/agentrouter.2.js",
   "bytes": 20977,
   "sha256": "bca413bd00f30ae6ee65b91eb697552d8908cb2eff0d62d2bf60cf5e9c2e127b"
  },
  "https://raw.githubusercontent.com/MaYIHEI/paperclip/refs/heads/main/app/baidunetdisk/baidunetdisk.js": {
-  "path": "Plugins/scripts/shared/raw.githubusercontent.com/MaYIHEI__paperclip/main/app/baidunetdisk/baidunetdisk.js",
+  "path": "Plugins/scripts/shared/MaYIHEI/baidunetdisk.2.js",
   "bytes": 18897,
   "sha256": "82646c692929c5ee5197443cd94faadcaa7c68077b5addd2b26975051028caee"
  },
  "https://raw.githubusercontent.com/MaYIHEI/paperclip/refs/heads/main/app/camscanner/camscanner.cookie.js": {
-  "path": "Plugins/scripts/shared/raw.githubusercontent.com/MaYIHEI__paperclip/main/app/camscanner/camscanner.cookie.js",
+  "path": "Plugins/scripts/shared/MaYIHEI/camscanner.cookie.2.js",
   "bytes": 3778,
   "sha256": "76db980fdf5315b5a4af9def23c1347e6c2116831bbcd19d0730f2d3671e18bc"
  },
  "https://raw.githubusercontent.com/MaYIHEI/paperclip/refs/heads/main/app/camscanner/camscanner.js": {
-  "path": "Plugins/scripts/shared/raw.githubusercontent.com/MaYIHEI__paperclip/main/app/camscanner/camscanner.js",
+  "path": "Plugins/scripts/shared/MaYIHEI/camscanner.2.js",
   "bytes": 23268,
   "sha256": "ed06ba009aec511fb4e38fe457727d15246bb4acf7ab36ba1f84f477f7bce5b7"
  },
  "https://raw.githubusercontent.com/MaYIHEI/paperclip/refs/heads/main/app/cmcc/cmcc.js": {
-  "path": "Plugins/scripts/shared/raw.githubusercontent.com/MaYIHEI__paperclip/main/app/cmcc/cmcc.js",
+  "path": "Plugins/scripts/shared/MaYIHEI/cmcc.2.js",
   "bytes": 499380,
   "sha256": "aeb78684c9e9e7ddd46e01272be3bdd9fed966fe83b1bf25bd9874be4ee9e020"
  },
  "https://raw.githubusercontent.com/MaYIHEI/paperclip/refs/heads/main/app/dreame/dreame.js": {
-  "path": "Plugins/scripts/shared/raw.githubusercontent.com/MaYIHEI__paperclip/main/app/dreame/dreame.js",
+  "path": "Plugins/scripts/shared/MaYIHEI/dreame.2.js",
   "bytes": 28219,
   "sha256": "9fc216f3077e71d6ff5567293b4714751c0360dd3e494e3e19a1fe1097260d43"
  },
  "https://raw.githubusercontent.com/MaYIHEI/paperclip/refs/heads/main/app/heybox/heybox.js": {
-  "path": "Plugins/scripts/shared/raw.githubusercontent.com/MaYIHEI__paperclip/main/app/heybox/heybox.js",
+  "path": "Plugins/scripts/shared/MaYIHEI/heybox.2.js",
   "bytes": 392581,
   "sha256": "a5b46033960336c188d52180b305ed54dd2f1a739d51bb2ebbb1a53b345bc4db"
  },
  "https://raw.githubusercontent.com/MaYIHEI/paperclip/refs/heads/main/app/laifen/laifen.js": {
-  "path": "Plugins/scripts/shared/raw.githubusercontent.com/MaYIHEI__paperclip/main/app/laifen/laifen.js",
+  "path": "Plugins/scripts/shared/MaYIHEI/laifen.2.js",
   "bytes": 16216,
   "sha256": "3da3f4fd5375244722f19895631cbd76e07af69154bd501e7b766d1460c48df3"
  },
  "https://raw.githubusercontent.com/MaYIHEI/paperclip/refs/heads/main/app/lhtj/lhtj.js": {
-  "path": "Plugins/scripts/shared/raw.githubusercontent.com/MaYIHEI__paperclip/main/app/lhtj/lhtj.js",
+  "path": "Plugins/scripts/shared/MaYIHEI/lhtj.lhtj.2.js",
   "bytes": 31997,
   "sha256": "3fbeb001f6f1a2b4d93fc519562f9137d045ea2ff4a5ad68e8237d07b6f33ba1"
  },
  "https://raw.githubusercontent.com/MaYIHEI/paperclip/refs/heads/main/app/linghu/linghu.js": {
-  "path": "Plugins/scripts/shared/raw.githubusercontent.com/MaYIHEI__paperclip/main/app/linghu/linghu.js",
+  "path": "Plugins/scripts/shared/MaYIHEI/linghu.2.js",
   "bytes": 27794,
   "sha256": "e1c69f30e3144d1070b74dbca3819cc0448690d97eebd416f9877e6f7def2753"
  },
  "https://raw.githubusercontent.com/MaYIHEI/paperclip/refs/heads/main/app/mihoyo/mihoyo.cookie.js": {
-  "path": "Plugins/scripts/shared/raw.githubusercontent.com/MaYIHEI__paperclip/main/app/mihoyo/mihoyo.cookie.js",
+  "path": "Plugins/scripts/shared/MaYIHEI/mihoyo.cookie.2.js",
   "bytes": 6267,
   "sha256": "22b8156594368baf4749246d137fde6048e304d398620b764284ec5c6ad7470b"
  },
  "https://raw.githubusercontent.com/MaYIHEI/paperclip/refs/heads/main/app/mihoyo/mihoyo.js": {
-  "path": "Plugins/scripts/shared/raw.githubusercontent.com/MaYIHEI__paperclip/main/app/mihoyo/mihoyo.js",
+  "path": "Plugins/scripts/shared/MaYIHEI/mihoyo.2.js",
   "bytes": 19799,
   "sha256": "5137be92c3aae81d69dc42be2c644922101084606378bf7054741d1fddd113e5"
  },
  "https://raw.githubusercontent.com/MaYIHEI/paperclip/refs/heads/main/app/milottery/milottery.js": {
-  "path": "Plugins/scripts/shared/raw.githubusercontent.com/MaYIHEI__paperclip/main/app/milottery/milottery.js",
+  "path": "Plugins/scripts/shared/MaYIHEI/milottery.2.js",
   "bytes": 25635,
   "sha256": "dfe53b19e3091df17b9e213f74eaf36e3d456b2a4187f58cbdce7c5f2c4e7ea1"
  },
  "https://raw.githubusercontent.com/MaYIHEI/paperclip/refs/heads/main/app/mishop/mishop.cookie.js": {
-  "path": "Plugins/scripts/shared/raw.githubusercontent.com/MaYIHEI__paperclip/main/app/mishop/mishop.cookie.js",
+  "path": "Plugins/scripts/shared/MaYIHEI/mishop.cookie.2.js",
   "bytes": 5301,
   "sha256": "f58fbdbac4afba87e8ae443bf60403be1216455a29742680721b4c22319ac1fa"
  },
  "https://raw.githubusercontent.com/MaYIHEI/paperclip/refs/heads/main/app/mishop/mishop.js": {
-  "path": "Plugins/scripts/shared/raw.githubusercontent.com/MaYIHEI__paperclip/main/app/mishop/mishop.js",
+  "path": "Plugins/scripts/shared/MaYIHEI/mishop.2.js",
   "bytes": 14898,
   "sha256": "96192d4aace501684e31d7dab2ba6b1c3a3158b38b6448b5db6d05932a99a59d"
  },
  "https://raw.githubusercontent.com/MaYIHEI/paperclip/refs/heads/main/app/newmixc/newmixc.cookie.js": {
-  "path": "Plugins/scripts/shared/raw.githubusercontent.com/MaYIHEI__paperclip/main/app/newmixc/newmixc.cookie.js",
+  "path": "Plugins/scripts/shared/MaYIHEI/newmixc.cookie.2.js",
   "bytes": 4690,
   "sha256": "40e62aefec20f06e906f466677307f8b802c81aaf51ccc8866f4d39a4151a787"
  },
  "https://raw.githubusercontent.com/MaYIHEI/paperclip/refs/heads/main/app/newmixc/newmixc.js": {
-  "path": "Plugins/scripts/shared/raw.githubusercontent.com/MaYIHEI__paperclip/main/app/newmixc/newmixc.js",
+  "path": "Plugins/scripts/shared/MaYIHEI/newmixc.2.js",
   "bytes": 28454,
   "sha256": "02655176b1270be0cd80c9e970c9230a16561d46d806c296a70eb74a2601a1d2"
  },
  "https://raw.githubusercontent.com/MaYIHEI/paperclip/refs/heads/main/app/nodeseek/nodeseek.cookie.js": {
-  "path": "Plugins/scripts/shared/raw.githubusercontent.com/MaYIHEI__paperclip/main/app/nodeseek/nodeseek.cookie.js",
+  "path": "Plugins/scripts/shared/MaYIHEI/nodeseek.cookie.2.js",
   "bytes": 2466,
   "sha256": "072a8094b00fd953b77868fd7be2551f81ff34e270b4f6ce291ac41c1f61e1ef"
  },
  "https://raw.githubusercontent.com/MaYIHEI/paperclip/refs/heads/main/app/nodeseek/nodeseek.js": {
-  "path": "Plugins/scripts/shared/raw.githubusercontent.com/MaYIHEI__paperclip/main/app/nodeseek/nodeseek.js",
+  "path": "Plugins/scripts/shared/MaYIHEI/nodeseek.2.js",
   "bytes": 11708,
   "sha256": "dc67c9a0ed20a8a763e49a52474fc18593a8150357ed3506fd9eaf932300ced5"
  },
  "https://raw.githubusercontent.com/MaYIHEI/paperclip/refs/heads/main/app/pan1/pan1.js": {
-  "path": "Plugins/scripts/shared/raw.githubusercontent.com/MaYIHEI__paperclip/main/app/pan1/pan1.js",
+  "path": "Plugins/scripts/shared/MaYIHEI/pan1.2.js",
   "bytes": 16047,
   "sha256": "e320341c255428689b3ccd8fb2b33eacabf14449ae3dbb4c6e02c88cc7015335"
  },
  "https://raw.githubusercontent.com/MaYIHEI/paperclip/refs/heads/main/app/qqmusic/qqmusic.js": {
-  "path": "Plugins/scripts/shared/raw.githubusercontent.com/MaYIHEI__paperclip/main/app/qqmusic/qqmusic.js",
+  "path": "Plugins/scripts/shared/MaYIHEI/qqmusic.2.js",
   "bytes": 80161,
   "sha256": "d2d0c248fb1987a108c7358a7de3a09b7e41b3a18ca7e1aef4f49fc64f8207ec"
  },
  "https://raw.githubusercontent.com/MaYIHEI/paperclip/refs/heads/main/app/sgcc/sgcc.js": {
-  "path": "Plugins/scripts/shared/raw.githubusercontent.com/MaYIHEI__paperclip/main/app/sgcc/sgcc.js",
+  "path": "Plugins/scripts/shared/MaYIHEI/sgcc.2.js",
   "bytes": 61902,
   "sha256": "060f6a87de65b309df39826581d413d27996c59c114b52957c4f17ed7fbd0f59"
  },
  "https://raw.githubusercontent.com/MaYIHEI/paperclip/refs/heads/main/app/summary/summary.js": {
-  "path": "Plugins/scripts/shared/raw.githubusercontent.com/MaYIHEI__paperclip/main/app/summary/summary.js",
+  "path": "Plugins/scripts/shared/MaYIHEI/summary.2.js",
   "bytes": 30668,
   "sha256": "ec6fdd564a490681f08757951bd46bbb469d1c3744c092029ad9da04cc2dea7a"
  },
  "https://raw.githubusercontent.com/MaYIHEI/paperclip/refs/heads/main/app/tenvideo/tenvideo.js": {
-  "path": "Plugins/scripts/shared/raw.githubusercontent.com/MaYIHEI__paperclip/main/app/tenvideo/tenvideo.js",
+  "path": "Plugins/scripts/shared/MaYIHEI/tenvideo.2.js",
   "bytes": 25300,
   "sha256": "ff4366f5e64ebb0d5f36412ddd510f50ecb405859b0973e13498c0a35dc516a5"
  },
  "https://raw.githubusercontent.com/MaYIHEI/paperclip/refs/heads/main/app/tingtingfm/tingtingfm.js": {
-  "path": "Plugins/scripts/shared/raw.githubusercontent.com/MaYIHEI__paperclip/main/app/tingtingfm/tingtingfm.js",
+  "path": "Plugins/scripts/shared/MaYIHEI/tingtingfm.2.js",
   "bytes": 16540,
   "sha256": "7d9ec79bc1be291b2d99a50e426410b44ab5e1dbd9db133dcb25321862de64db"
  },
@@ -205,87 +205,87 @@
   "sha256": "41029f7df6fe8f5ed4a7139f7fb201b128fce3af5810bfb96390e80b1b5860a2"
  },
  "https://raw.githubusercontent.com/MaYIHEI/paperclip/refs/heads/main/app/wanda/wanda.js": {
-  "path": "Plugins/scripts/shared/raw.githubusercontent.com/MaYIHEI__paperclip/main/app/wanda/wanda.js",
+  "path": "Plugins/scripts/shared/MaYIHEI/wanda.2.js",
   "bytes": 172918,
   "sha256": "0d3ae745d4751c7b53a9f7abcdaaaeeec74f09b05745af68b0d677e9913ecaa0"
  },
  "https://raw.githubusercontent.com/MaYIHEI/paperclip/refs/heads/main/app/weibotalk/weibotalk.cookie.js": {
-  "path": "Plugins/scripts/shared/raw.githubusercontent.com/MaYIHEI__paperclip/main/app/weibotalk/weibotalk.cookie.js",
+  "path": "Plugins/scripts/shared/MaYIHEI/weibotalk.cookie.2.js",
   "bytes": 5100,
   "sha256": "cb4e01175daaf00459963f8d6c9d14db9f28ea8cf59628438f6d9e43a8ddb6d7"
  },
  "https://raw.githubusercontent.com/MaYIHEI/paperclip/refs/heads/main/app/weibotalk/weibotalk.js": {
-  "path": "Plugins/scripts/shared/raw.githubusercontent.com/MaYIHEI__paperclip/main/app/weibotalk/weibotalk.js",
+  "path": "Plugins/scripts/shared/MaYIHEI/weibotalk.2.js",
   "bytes": 20879,
   "sha256": "c68ff1f1f1e69d6fd203065ba8c89eb89b8a938569e9e4b68cdda9e2f198b7ff"
  },
  "https://raw.githubusercontent.com/MaYIHEI/paperclip/refs/heads/main/app/wps/wps.cookie.js": {
-  "path": "Plugins/scripts/shared/raw.githubusercontent.com/MaYIHEI__paperclip/main/app/wps/wps.cookie.js",
+  "path": "Plugins/scripts/shared/MaYIHEI/wps.cookie.2.js",
   "bytes": 4765,
   "sha256": "e51fcc7088848dc49dce3fa1ebcbf4f4d464dd391ecedc3b39c88611c48b54b5"
  },
  "https://raw.githubusercontent.com/MaYIHEI/paperclip/refs/heads/main/app/wps/wps.js": {
-  "path": "Plugins/scripts/shared/raw.githubusercontent.com/MaYIHEI__paperclip/main/app/wps/wps.js",
+  "path": "Plugins/scripts/shared/MaYIHEI/wps.2.js",
   "bytes": 62724,
   "sha256": "c446f1592b2ccc32ca67376ad5b310e04986e2231cf3645e2462523716963a87"
  },
  "https://raw.githubusercontent.com/MaYIHEI/paperclip/refs/heads/main/app/youpin/youpin.js": {
-  "path": "Plugins/scripts/shared/raw.githubusercontent.com/MaYIHEI__paperclip/main/app/youpin/youpin.js",
+  "path": "Plugins/scripts/shared/MaYIHEI/youpin.2.js",
   "bytes": 18422,
   "sha256": "8f91f08ff7a7a5c334e55c362bbd0f8cb8ccd0ec31067339aef5c0cee4978374"
  },
  "https://raw.githubusercontent.com/MaYIHEI/paperclip/refs/heads/main/miniprogram/bhg/bhg.js": {
-  "path": "Plugins/scripts/shared/raw.githubusercontent.com/MaYIHEI__paperclip/main/miniprogram/bhg/bhg.js",
+  "path": "Plugins/scripts/shared/MaYIHEI/bhg.2.js",
   "bytes": 32209,
   "sha256": "eaedfa44312381a15aabfcf96627a1e6571746df596ad1bde9682b041e62577c"
  },
  "https://raw.githubusercontent.com/MaYIHEI/paperclip/refs/heads/main/miniprogram/haidilao/haidilao.js": {
-  "path": "Plugins/scripts/shared/raw.githubusercontent.com/MaYIHEI__paperclip/main/miniprogram/haidilao/haidilao.js",
+  "path": "Plugins/scripts/shared/MaYIHEI/haidilao.2.js",
   "bytes": 29715,
   "sha256": "d31535c20df54fe8008dc7b2d8a13a8465ae363a4a2480419cca74969f38d2a6"
  },
  "https://raw.githubusercontent.com/MaYIHEI/paperclip/refs/heads/main/miniprogram/huisheng/huisheng.cookie.js": {
-  "path": "Plugins/scripts/shared/raw.githubusercontent.com/MaYIHEI__paperclip/main/miniprogram/huisheng/huisheng.cookie.js",
+  "path": "Plugins/scripts/shared/MaYIHEI/huisheng.cookie.2.js",
   "bytes": 4427,
   "sha256": "484f91bbb4347b13bee6e0ad13089aa34d53c56a1869417537958e7a53bdbb6a"
  },
  "https://raw.githubusercontent.com/MaYIHEI/paperclip/refs/heads/main/miniprogram/huisheng/huisheng.js": {
-  "path": "Plugins/scripts/shared/raw.githubusercontent.com/MaYIHEI__paperclip/main/miniprogram/huisheng/huisheng.js",
+  "path": "Plugins/scripts/shared/MaYIHEI/huisheng.huisheng.js",
   "bytes": 18801,
   "sha256": "05face97ff5ab1306c49edbfe2df1b44503098faec69bf217afb445785d3d0fb"
  },
  "https://raw.githubusercontent.com/MaYIHEI/paperclip/refs/heads/main/miniprogram/lhtj/lhtj.js": {
-  "path": "Plugins/scripts/shared/raw.githubusercontent.com/MaYIHEI__paperclip/main/miniprogram/lhtj/lhtj.js",
+  "path": "Plugins/scripts/shared/MaYIHEI/lhtj.lhtj.2.js",
   "bytes": 23642,
   "sha256": "1c218e9afadd3d0c8257b23fdb3771bdaa5861012da41fe2b1d2320d12f1f635"
  },
  "https://raw.githubusercontent.com/MaYIHEI/paperclip/refs/heads/main/miniprogram/linli/linli.js": {
-  "path": "Plugins/scripts/shared/raw.githubusercontent.com/MaYIHEI__paperclip/main/miniprogram/linli/linli.js",
+  "path": "Plugins/scripts/shared/MaYIHEI/linli.2.js",
   "bytes": 24399,
   "sha256": "563030926744eec3f3d9a27bddcb6e4e18e734ab3283039e2903d3fc14e58c44"
  },
  "https://raw.githubusercontent.com/MaYIHEI/paperclip/refs/heads/main/miniprogram/longde/longde.js": {
-  "path": "Plugins/scripts/shared/raw.githubusercontent.com/MaYIHEI__paperclip/main/miniprogram/longde/longde.js",
+  "path": "Plugins/scripts/shared/MaYIHEI/longde.2.js",
   "bytes": 29088,
   "sha256": "7c5ac1199f816416aa932184f72dde5364189599b87f991cde9f33379e5dcf14"
  },
  "https://raw.githubusercontent.com/MaYIHEI/paperclip/refs/heads/main/miniprogram/miniso/miniso.js": {
-  "path": "Plugins/scripts/shared/raw.githubusercontent.com/MaYIHEI__paperclip/main/miniprogram/miniso/miniso.js",
+  "path": "Plugins/scripts/shared/MaYIHEI/miniso.2.js",
   "bytes": 37945,
   "sha256": "c59fce9b27f99b10c50c193e2b0106a71971de7c8e2e7a5dbeb24c1de777f2bb"
  },
  "https://raw.githubusercontent.com/MaYIHEI/paperclip/refs/heads/main/miniprogram/ppmt/ppmt.js": {
-  "path": "Plugins/scripts/shared/raw.githubusercontent.com/MaYIHEI__paperclip/main/miniprogram/ppmt/ppmt.js",
+  "path": "Plugins/scripts/shared/MaYIHEI/ppmt.ppmt.js",
   "bytes": 33638,
   "sha256": "bb595533a4bd581085a3d77bd9b16929a697b1b33c50ba05ce96a105ac1dc9a3"
  },
  "https://raw.githubusercontent.com/MaYIHEI/paperclip/refs/heads/main/miniprogram/tuhu/tuhu.js": {
-  "path": "Plugins/scripts/shared/raw.githubusercontent.com/MaYIHEI__paperclip/main/miniprogram/tuhu/tuhu.js",
+  "path": "Plugins/scripts/shared/MaYIHEI/tuhu.2.js",
   "bytes": 30700,
   "sha256": "f3062e10ffe92e13702b0cc0079360353b80d4fcfe228b7d7f3f3e180074f3f2"
  },
  "https://raw.githubusercontent.com/MaYIHEI/paperclip/refs/heads/main/miniprogram/wedome/wedome.js": {
-  "path": "Plugins/scripts/shared/raw.githubusercontent.com/MaYIHEI__paperclip/main/miniprogram/wedome/wedome.js",
+  "path": "Plugins/scripts/shared/MaYIHEI/wedome.2.js",
   "bytes": 26152,
   "sha256": "9f22eb7dd2d2895f7eeb12f14e8d9580d9007314079be27d4caab4bd1e7ff44b"
  },
@@ -309,20 +309,20 @@
   "bytes": 60202,
   "sha256": "2cc94b71e330c17e7c79a67f3522ba02a485f18078ec88793ad8c3939b5f8428",
   "rewrite_in": [
-   "Plugins/scripts/shared/raw.githubusercontent.com/MaYIHEI__paperclip/main/miniprogram/ppmt/ppmt.js"
+   "Plugins/scripts/shared/MaYIHEI/ppmt.ppmt.js"
   ]
  },
  "https://raw.githubusercontent.com/NSRingo/QWeather-Location-Grid/refs/heads/main/data/qweather-china-city-list-grid.json": {
-  "path": "Plugins/scripts/shared/NSRingo/WeatherKit/qweather-china-city-list-grid.json",
+  "path": "Plugins/scripts/shared/NSRingo/qweather-china-city-list-grid.json",
   "bytes": 892348,
   "sha256": "5080e37990cda958f562c9c1cea7b80bb9e489b70fbb04b3cbfe653234041072",
   "rewrite_in": [
-   "Plugins/scripts/shared/github.comNSRingo/WeatherKit/releases/download/v3.3.2/request.bundle.js",
-   "Plugins/scripts/shared/github.comNSRingo/WeatherKit/releases/download/v3.3.2/response.bundle.js"
+   "Plugins/scripts/shared/NSRingo/request.bundle.2.js",
+   "Plugins/scripts/shared/NSRingo/response.bundle.2.js"
   ]
  },
  "https://ddgksf2013.top/scripts/weibo_json.js": {
-  "path": "Plugins/scripts/shared/ddgksf2013.top/scripts/weibo_json.js",
+  "path": "Plugins/scripts/shared/ddgksf2013/weibo_json.js",
   "bytes": 223069,
   "sha256": "08d0bbc6a2e1dfbab50a5e45a86c65598c32a7658a6f756a6b20ab8b3cb274f5"
  },
@@ -337,7 +337,7 @@
   "sha256": "2d49b52df9ba6234d60235d0c2f6e56b1ad251566976fc718221b5e32f8a71d6"
  },
  "https://raw.githubusercontent.com/ZenmoFeiShi/Qx/refs/heads/main/mgtv_vip.js": {
-  "path": "Plugins/scripts/shared/raw.githubusercontent.com/ZenmoFeiShi__Qx/main/mgtv_vip.js",
+  "path": "Plugins/scripts/shared/ZenmoFeiShi/mgtv_vip.js",
   "bytes": 272,
   "sha256": "7393e4f79938096a5ae000533dd228f88b7d03215031f6b22bbf3edf56bd1bec"
  },

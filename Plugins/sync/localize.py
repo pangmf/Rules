@@ -64,28 +64,28 @@ def is_mirrorable(u):
 
 
 def local_name(u):
-    """上游 URL -> 仓库根相对路径 Plugins/scripts/shared/<域名>/<路径>。"""
+    """上游 URL -> Plugins/scripts/shared/<作者>/<文件名>（2026-12-16 统一标准）。"""
     p = urlparse(u)
     host = p.netloc
-    if host == "raw.githubusercontent.com":
-        parts = [x for x in p.path.strip("/").split("/") if x]
-        if len(parts) >= 4 and parts[2] == "refs":
-            repo = f"{parts[0]}__{parts[1]}"
-            rest = parts[4:]
-        elif len(parts) >= 2:
-            repo = f"{parts[0]}__{parts[1]}"
-            rest = parts[2:]
-        else:
-            repo, rest = host, parts
-        sub = "/".join(rest[:-1]) if len(rest) > 1 else ""
-        name = rest[-1] if rest else "index"
-        rel = f"{host}/{repo}/{sub}".rstrip("/") + "/" + name
-    elif host == "github.com":
-        rel = host + p.path.strip("/")
+    parts = [x for x in p.path.strip("/").split("/") if x]
+    name = parts[-1] if parts else "index"
+    if host in ("raw.githubusercontent.com", "github.com") and parts:
+        author = parts[0]
+    elif host == "ddgksf2013.top":
+        author = "ddgksf2013"
+    elif host == "kelee.one":
+        author = "kelee"
+    elif host == "loon.103516.xyz":
+        author = "loonlab"
+    elif host == "rucu6.pages.dev":
+        author = "RuCu6"
+    elif "jsforbaby" in host:
+        author = "jsforbaby"
     else:
-        rel = host + p.path.rstrip("/")
+        author = host.split(".")[0]
+    rel = f"{author}/{name}"
     rel = re.sub(r"[^\w./\-@]", "_", rel)
-    if not os.path.splitext(rel)[1] and not rel.endswith(".js"):
+    if not os.path.splitext(rel)[1]:
         rel += ".js"
     return "Plugins/scripts/shared/" + rel
 

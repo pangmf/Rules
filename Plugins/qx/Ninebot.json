@@ -2,6 +2,6 @@
   "name": "九号出行",
   "description": "九号出行每日签到。首次使用需进入「我的-签到中心」，手动签到一次以获取凭证。获取成功后，可关闭获取凭证脚本。（Quantumult X 任务仓库，手工转写自 Loon 插件 Ninebot.lpx；定时任务默认禁用，启用前确认脚本参数；图标为上游外链，非 144px 时可能不显示）",
   "task": [
-    "0 8 * * * https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/scripts/loon/loon.103516.xyz/Script/Ninebot/Ninebot.checkin.js, tag=[九号出行]签到任务, img-url=https://raw.githubusercontent.com/sooyaaabo/IconLibrary/main/App/Ninebot-03.png, enabled=false"
+    "0 8 * * * https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/scripts/loon/loonlab/Ninebot.checkin.js, tag=[九号出行]签到任务, img-url=https://raw.githubusercontent.com/sooyaaabo/IconLibrary/main/App/Ninebot-03.png, enabled=false"
   ]
 }

@@ -124,9 +124,9 @@ def check_regex_flags(root: Path, out: list) -> None:
 def check_localization(root: Path, out: list) -> None:
     """E6: 自动同步覆盖本地化修改时拦下提交。"""
     required = [
-        ("Plugins/scripts/shared/zeekr.js", "zeekrMergeEnabled"),
+        ("Plugins/scripts/shared/m20104600/zeekr.shared.js", "zeekrMergeEnabled"),
         ("Plugins/scripts/shared/pangmf/zeekr.js", "zeekrMergeEnabled"),
-        ("Plugins/scripts/shared/pingme.js", "pingme_status"),
+        ("Plugins/scripts/shared/ZenmoFeiShi/pingme.js", "pingme_status"),
         ("Plugins/scripts/shared/pangmf/pingme.js", "pingme_status"),
         ("Plugins/qx/Checkin.json", "summary.js"),
         ("Plugins/loon/paperclip-checkin.lpx", "agentrouter_username"),

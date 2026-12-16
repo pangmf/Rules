@@ -8,25 +8,12 @@
 
 [Argument]
 zeekr = switch,false,tag=极氪汽车,desc=极氪 App 任意页面自动触发
-mishop = switch,false,tag=小米商城,desc=小米商城 App 进米金签到页触发(详见 README)
-milottery = switch,false,tag=小米抽奖,desc=小米商城 App 进「狂欢礼」抽奖活动页触发(详见 README)
-qqmusic = switch,false,tag=QQ音乐,desc=QQ 音乐 App 进绿钻会员中心触发(详见 README)
-wps = switch,false,tag=WPS,desc=WPS App 进任务中心或福利中心触发(详见 README)
-camscanner = switch,false,tag=扫描全能王,desc=扫描全能王 App 任意页停留几秒触发(详见 README)
-dreame = switch,false,tag=追觅,desc=追觅 App 进「商城」或「我的」页触发(详见 README)
 wetalk = switch,false,tag=WeTalk,desc=WeTalk App 停留1秒后自动抓包账号，收到通知即成功。
 pingme = switch,false,tag=PingMe,desc=PingMe App 停留1秒后自动抓包账号，收到通知即成功。
 
 [Script]
 response if ${url} ~= /^https:\/\/api-gw-toc\.zeekrlife\.com\/zeekrlife-app-user\/v\d\/user\/info\/query$/i then script("https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/scripts/shared/m20104600/zeekr.js") with tag="极氪获取Token", timeout=60, requires_body=true, enable=${zeekr}
-request if ${url} ~= /^https:\/\/shop-api\.retail\.mi\.com\/mtop\/mf\/act\/infinite\/(do|done)/i then script("https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/scripts/shared/MaYIHEI/mishop.cookie.2.js") with tag="小米商城 Cookie", timeout=60, enable=${mishop}
-request if ${url} ~= /^https:\/\/shop-api\.retail\.mi\.com\/mtop\/navi\/venue\/batch/i then script("https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/scripts/shared/MaYIHEI/milottery.2.js") with tag="小米抽奖 Cookie", timeout=60, requires_body=true, enable=${milottery}
-request if ${url} ~= /^https:\/\/u6\.y\.qq\.com\/cgi-bin\/musics\.fcg\?.*(EveryDaySignLvzScore|GetSignInSummary)/i then script("https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/scripts/shared/MaYIHEI/qqmusic.2.js") with tag="QQ音乐 Cookie", timeout=60, requires_body=true, enable=${qqmusic}
-request if ${url} ~= /^https:\/\/personal-act\.wps\.cn\/activity-rubik\/activity\/page_info/i then script("https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/scripts/shared/MaYIHEI/wps.cookie.2.js") with tag="WPS Cookie", timeout=60, enable=${wps}
-request if ${url} ~= /^https:\/\/api-cs\.intsig\.net\/user\/cs\/get_user_attribute/i then script("https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/scripts/shared/MaYIHEI/camscanner.cookie.2.js") with tag="扫描全能王 Cookie", timeout=60, enable=${camscanner}
-request if ${url} ~= /^https:\/\/cn-wxmall\.dreame\.tech\/main\/my\/info/i then script("https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/scripts/shared/MaYIHEI/dreame.2.js") with tag="追觅 Cookie", timeout=60, requires_body=true, enable=${dreame}
 request if ${url} ~= /^https:\/\/api\.wetalkapp\.com\/app\/(?:queryBalanceAndBonus|checkIn|videoBonus)/i then script("https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/scripts/shared/ZenmoFeiShi/wetalk.shared.js") with tag="WeTalk Cookie", timeout=60, enable=${wetalk}
 request if ${url} ~= /^https:\/\/api\.pingmeapp\.net\/app\/queryBalanceAndBonus(?:\?.*)?$/i then script("https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/scripts/shared/ZenmoFeiShi/pingme.shared.js") with tag="PingMe Cookie", timeout=60, enable=${pingme}
 
 [MITM]
-hostname = api-gw-toc.zeekrlife.com, app.mixcapp.com, shop-api.retail.mi.com, personal-act.wps.cn, api-cs.intsig.net, cn-wxmall.dreame.tech, cn-yx-wxmall.dreame.tech, api.wetalkapp.com, api.pingmeapp.net

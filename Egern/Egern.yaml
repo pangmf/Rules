@@ -1,6 +1,6 @@
 # @ConfigName      pangmf 的 Egern 配置文件
 # @Author          pangmf
-# @UpdateTime      2026/12/16 08:11UTC/GMT +8
+# @UpdateTime      2026/12/16 08:13UTC/GMT +8
 # @ConfigURL       https://raw.githubusercontent.com/pangmf/Rules/refs/heads/master/Egern/Egern.yaml
 # @Function        去开屏广告、应用净化、超级VIP、智能分流、自动优选
 # @Tips            请参考对应的注释或Tag，注释行默认不生效，去掉开头注释符后生效
@@ -689,7 +689,7 @@ modules:
   - url: https://raw.githubusercontent.com/pangmf/Rules/refs/heads/master/Plugins/egern/module/Oil_Widget.yaml
     update_interval: 0
     enabled: true
-  - url: https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/qx/Checkin.json
+  - url: https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/loon/Checkin.lpx
     update_interval: 0
     enabled: false
   - url: https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/loon/paperclip-cookie.lpx

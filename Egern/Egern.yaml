@@ -692,8 +692,8 @@ modules:
     update_interval: 0
     enabled: false
   - url: https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/loon/Checkin.lpx
-    update_interval: 0
-    enabled: false
+    update_interval: 86400
+    enabled: true
   - url: https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/loon/paperclip-cookie.lpx
     update_interval: 0
     enabled: false

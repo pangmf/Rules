@@ -14,7 +14,7 @@ force-http-engine-hosts = script.hub, *.script.hub
 AND, ((DOMAIN-SUFFIX, ddgksf2013.top), (PROTOCOL, QUIC)), REJECT-NO-DROP
 
 [Script]
-http-response ^https?:\/\/ddgksf2013.top\/$ script-path=https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/scripts/shared/ddgksf2013.top/scripts/web.loon.js, timeout=300, tag=网页变身
+http-response ^https?:\/\/ddgksf2013.top\/$ script-path=https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/scripts/shared/ddgksf2013/web.loon.js, timeout=300, tag=网页变身
 http-request ^https?:\/\/script\.hub\/file\/_start_\/.+type=(?:qx-rewrite|surge-module|loon-plugin|all-module) script-path=https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/scripts/shared/Script-Hub-Org/Rewrite-Parser.js, timeout=300, tag=脚本转换
 
 [MITM]

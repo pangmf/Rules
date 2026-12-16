@@ -69,7 +69,7 @@ response if ${url} ~= /^https:\/\/api\.coolapk\.com\/v6\/main\/init/i then respo
 response if ${url} ~= /^https:\/\/api\.coolapk\.com\/v6\/account\/loadConfig\?key=my_page_card_config/i then response.json.jq(".data |= map(select(.entityType != \"textLink\" and (.entityId != 1001 and .entityId != 1003 and .entityId != 1004 and .entityId != 1005)) | if .entities then .entities |= map(select(.entityType != \"textLink\")) else . end)")
 
 [Script]
-request if ${url} ~= /^https:\/\/www\.coolapk\.com\/link.*/i then script("https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/scripts/shared/raw.githubusercontent.com/VenenoSix24__Ivy-Script/main/Loon/script/Coolapk_Redirect.js") with tag="[酷安]链接重定向", timeout=10, requires_body=false
+request if ${url} ~= /^https:\/\/www\.coolapk\.com\/link.*/i then script("https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/scripts/shared/VenenoSix24/Coolapk_Redirect.js") with tag="[酷安]链接重定向", timeout=10, requires_body=false
 
 [MitM]
 hostname = api.coolapk.com, www.coolapk.com

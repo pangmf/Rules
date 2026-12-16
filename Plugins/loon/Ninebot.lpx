@@ -16,9 +16,9 @@ Task-Ninebot = switch, true, false, tag = [九号出行]签到任务, desc = 定
 Cron-Ninebot = input, "0 0 8 * * *", tag = [九号出行]定时参数Cron, desc = 输入Cron表达式来定时运行[九号出行]签到任务
 
 [Script]
-request if ${url} ~= /^https:\/\/cn-cbu-gateway\.ninebot\.com\/app-api\/api\/user-sign\/v2\/my-page\/status(?:\?|$)/ then script("https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/scripts/loon/loon.103516.xyz/Script/Ninebot/Ninebot.checkin.js") with enable=${Cookie-Ninebot}, tag="[九号出行]获取凭证", timeout=10
+request if ${url} ~= /^https:\/\/cn-cbu-gateway\.ninebot\.com\/app-api\/api\/user-sign\/v2\/my-page\/status(?:\?|$)/ then script("https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/scripts/loon/loonlab/Ninebot.checkin.js") with enable=${Cookie-Ninebot}, tag="[九号出行]获取凭证", timeout=10
 
-cron ${Cron-Ninebot} then script("https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/scripts/loon/loon.103516.xyz/Script/Ninebot/Ninebot.checkin.js") with enable=${Task-Ninebot}, tag="[九号出行]签到任务", timeout=120
+cron ${Cron-Ninebot} then script("https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/scripts/loon/loonlab/Ninebot.checkin.js") with enable=${Task-Ninebot}, tag="[九号出行]签到任务", timeout=120
 
 [MitM]
 hostname = cn-cbu-gateway.ninebot.com

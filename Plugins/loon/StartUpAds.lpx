@@ -1296,18 +1296,18 @@ response if ${url} ~= /^https?:\/\/bp-api\.bestv\.com\.cn\/cms\/api\/audit\/home
 response if ${url} ~= /^https?:\/\/gg\.caixin\.com\/s\?z=caixin&op=1&c=3362/i then script("https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/scripts/shared/ddgksf2013/caixinads.js") with tag="[墨鱼去开屏2.0]CaiXin", requires_body=true
 
 # Crunchyroll
-response if ${url} ~= /^https:\/\/beta-api\.crunchyroll\.com\/cms/i then script("https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/scripts/shared/raw.githubusercontent.com/Script-Hub-Org__Script-Hub/main/scripts/replace-body.js", "offset_ms\":\\d+->offset_ms\":99999999999999") with tag="[墨鱼去开屏2.0]Crunchyroll", requires_body=true
+response if ${url} ~= /^https:\/\/beta-api\.crunchyroll\.com\/cms/i then script("https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/scripts/shared/Script-Hub-Org/replace-body.js", "offset_ms\":\\d+->offset_ms\":99999999999999") with tag="[墨鱼去开屏2.0]Crunchyroll", requires_body=true
 
 # ======= D ======= #
 # DongHuaFeng
 # response if ${url} ~= /^https:\/\/api\.gamer\.com\.tw\/mobile_app\/anime\/v\d\/(token|m3u8).php\?/i then script("https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/scripts/shared/NobyDa/BahamutAnimeAds.js") with tag="[墨鱼去开屏2.0]DongHuaFeng", requires_body=true
 
 # DingDongMaiCai
-response if ${url} ~= /^https?:\/\/maicai\.api\.ddxq\.mobi\/advert\/getAd/i then script("https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/scripts/shared/raw.githubusercontent.com/Script-Hub-Org__Script-Hub/main/scripts/replace-body.js", "rt_time\":\\d{2}->rt_time\":40") with tag="[墨鱼去开屏2.0]DingDongMaiCai", requires_body=true
+response if ${url} ~= /^https?:\/\/maicai\.api\.ddxq\.mobi\/advert\/getAd/i then script("https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/scripts/shared/Script-Hub-Org/replace-body.js", "rt_time\":\\d{2}->rt_time\":40") with tag="[墨鱼去开屏2.0]DingDongMaiCai", requires_body=true
 
 # ======= F ======= #
 # FeiKeChaGuan
-response if ${url} ~= /^https?:\/\/.*flyert.*\/api\/mobile\/index\.php\?version=\d&mobile=yes&module=basicdata&type=forumlist/i then script("https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/scripts/shared/raw.githubusercontent.com/Script-Hub-Org__Script-Hub/main/scripts/replace-body.js", "adv->ddgksf2013") with tag="[墨鱼去开屏2.0]FeiKeChaGuan", requires_body=true
+response if ${url} ~= /^https?:\/\/.*flyert.*\/api\/mobile\/index\.php\?version=\d&mobile=yes&module=basicdata&type=forumlist/i then script("https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/scripts/shared/Script-Hub-Org/replace-body.js", "adv->ddgksf2013") with tag="[墨鱼去开屏2.0]FeiKeChaGuan", requires_body=true
 response if ${url} ~= /^https?:\/\/.*flyert.*\/source\/plugin\/mobile\/mobile\.php\?module=threadpost&.+?&page=1/i then script("https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/scripts/shared/ddgksf2013/fly.js") with tag="[墨鱼去开屏2.0]FeiKeChaGuan", requires_body=true
 
 # ======= H ======= #
@@ -1317,7 +1317,7 @@ response if ${url} ~= /^https?:\/\/.*umetrip\.com\.cn\/gateway\/api\/umetrip\/na
 
 # ======= I ======= #
 # i3 ZongHeSheQu
-# response if ${url} ~= /^https?:\/\/www\.i3zh\.com/i then script("https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/scripts/shared/raw.githubusercontent.com/Script-Hub-Org__Script-Hub/main/scripts/replace-body.js", "cm-pop-up-banners->ddgksf2013") with tag="[墨鱼去开屏2.0]i3 ZongHeSheQu", requires_body=true
+# response if ${url} ~= /^https?:\/\/www\.i3zh\.com/i then script("https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/scripts/shared/Script-Hub-Org/replace-body.js", "cm-pop-up-banners->ddgksf2013") with tag="[墨鱼去开屏2.0]i3 ZongHeSheQu", requires_body=true
 
 # IQIYI
 response if ${url} ~= /^https?:\/\/.*cupid\.iqiyi\.com\/mixer\?/i then script("https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/scripts/shared/ddgksf2013/iqiyi_open_ads.js") with tag="[墨鱼去开屏2.0]IQIYI", requires_body=true
@@ -1333,12 +1333,12 @@ response if ${url} ~= /^https?:\/\/api\.m\.jd\.com\/api\?functionId=delivery_sho
 response if ${url} ~= /^https?:\/\/api\.m\.jd\.com\/client\.action\?functionId=(hotWords|hotSearchTerms)/i then script("https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/scripts/shared/ddgksf2013/jd_json.js") with tag="[墨鱼去开屏2.0]JingDong", requires_body=true
 
 # JingDongLite
-response if ${url} ~= /^https?:\/\/api\.m\.jd\.com\/client\.action\?functionId=lite_advertising/i then script("https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/scripts/shared/raw.githubusercontent.com/Script-Hub-Org__Script-Hub/main/scripts/replace-body.js", "jdLiteAdvertisingVO->ddgksf2013") with tag="[墨鱼去开屏2.0]JingDongLite", requires_body=true
-response if ${url} ~= /^https?:\/\/api\.m\.jd\.com\/client\.action\?functionId=lite_SmartPush/i then script("https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/scripts/shared/raw.githubusercontent.com/Script-Hub-Org__Script-Hub/main/scripts/replace-body.js", "pushData->ddgksf2013") with tag="[墨鱼去开屏2.0]JingDongLite", requires_body=true
+response if ${url} ~= /^https?:\/\/api\.m\.jd\.com\/client\.action\?functionId=lite_advertising/i then script("https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/scripts/shared/Script-Hub-Org/replace-body.js", "jdLiteAdvertisingVO->ddgksf2013") with tag="[墨鱼去开屏2.0]JingDongLite", requires_body=true
+response if ${url} ~= /^https?:\/\/api\.m\.jd\.com\/client\.action\?functionId=lite_SmartPush/i then script("https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/scripts/shared/Script-Hub-Org/replace-body.js", "pushData->ddgksf2013") with tag="[墨鱼去开屏2.0]JingDongLite", requires_body=true
 
 # ======= K ======= #
 # KFC KenDeJi
-response if ${url} ~= /^https?:\/\/res.kfc.com.cn\/CRM\/kfcad\/apphome6\/apphome.*json/i then script("https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/scripts/shared/raw.githubusercontent.com/Script-Hub-Org__Script-Hub/main/scripts/replace-body.js", "bootStrapAd->ddgksf2013") with tag="[墨鱼去开屏2.0]KFC KenDeJi", requires_body=true
+response if ${url} ~= /^https?:\/\/res.kfc.com.cn\/CRM\/kfcad\/apphome6\/apphome.*json/i then script("https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/scripts/shared/Script-Hub-Org/replace-body.js", "bootStrapAd->ddgksf2013") with tag="[墨鱼去开屏2.0]KFC KenDeJi", requires_body=true
 
 # KuAn
 response if ${url} ~= /^https?:\/\/api\.coolapk\.com\/v6\/(feed\/(replyList|detail)|main\/indexV8|dataList)/i then script("https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/scripts/shared/ddgksf2013/coolapk.js") with tag="[墨鱼去开屏2.0]KuAn", requires_body=true
@@ -1349,7 +1349,7 @@ response if ${url} ~= /^https?:\/\/open-cms-api\.(uc|quark)\.cn\/open-cms/i then
 
 # ======= M ======= #
 # ManManMai
-response if ${url} ~= /^https?:\/\/apapia-sqk\.manmanbuy\.com\/index_json\.ashx/i then script("https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/scripts/shared/raw.githubusercontent.com/Script-Hub-Org__Script-Hub/main/scripts/replace-body.js", "splashAD->ddgksf2013") with tag="[墨鱼去开屏2.0]ManManMai", requires_body=true
+response if ${url} ~= /^https?:\/\/apapia-sqk\.manmanbuy\.com\/index_json\.ashx/i then script("https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/scripts/shared/Script-Hub-Org/replace-body.js", "splashAD->ddgksf2013") with tag="[墨鱼去开屏2.0]ManManMai", requires_body=true
 
 # ======= N ======= #
 # NongYeYinHang
@@ -1357,7 +1357,7 @@ response if ${url} ~= /^https?:\/\/mobilepaas\.abchina\.com\.cn:441\/mgw\.htm/i 
 
 # ======= O ======= #
 # Oclean Care
-response if ${url} ~= /^https?:\/\/careapi\.oclean\.com\/mall\/v\d\/User\/GetUserCenter/i then script("https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/scripts/shared/raw.githubusercontent.com/Script-Hub-Org__Script-Hub/main/scripts/replace-body.js", "banner\"->ddgksf2013\"") with tag="[墨鱼去开屏2.0]Oclean Care", requires_body=true
+response if ${url} ~= /^https?:\/\/careapi\.oclean\.com\/mall\/v\d\/User\/GetUserCenter/i then script("https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/scripts/shared/Script-Hub-Org/replace-body.js", "banner\"->ddgksf2013\"") with tag="[墨鱼去开屏2.0]Oclean Care", requires_body=true
 
 # ======= P ======= #
 # PuPuChaoShi
@@ -1367,7 +1367,7 @@ response if ${url} ~= /^https?:\/\/j1\.pupuapi\.com\/client\/marketing\/banner\/
 response if ${url} ~= /^https?:\/\/api\.jk\.cn\/m\.api/i then script("https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/scripts/shared/ddgksf2013/pinganads.js") with tag="[墨鱼去开屏2.0]PingAnJianKangQuanQiuBan", requires_body=false
 
 # PuPuChaoShi
-response if ${url} ~= /^https?:\/\/j1\.pupuapi\.com\/client\/marketing\/advertisement\/v/i then script("https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/scripts/shared/raw.githubusercontent.com/Script-Hub-Org__Script-Hub/main/scripts/replace-body.js", "launch_time_close\":\\d+->launch_time_close\":1660716799999") with tag="[墨鱼去开屏2.0]PuPuChaoShi", requires_body=true
+response if ${url} ~= /^https?:\/\/j1\.pupuapi\.com\/client\/marketing\/advertisement\/v/i then script("https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/scripts/shared/Script-Hub-Org/replace-body.js", "launch_time_close\":\\d+->launch_time_close\":1660716799999") with tag="[墨鱼去开屏2.0]PuPuChaoShi", requires_body=true
 
 # ======= Q ======= #
 # QiDianYueDu
@@ -1385,7 +1385,7 @@ response if ${url} ~= /^https?:\/\/ccsp-egmas\.sf-express\.com\/cx-app-base\/bas
 response if ${url} ~= /^https?:\/\/api\.shenyin\.name\/stay-fork\/browse\/featured$/i then script("https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/scripts/shared/ddgksf2013/stay.js") with tag="[墨鱼去开屏2.0]Stay", requires_body=true
 
 # ShiHuo
-response if ${url} ~= /^https?:\/\/sh-gateway\.shihuo\.cn\/v\d\/services\/sh-adapi\/home\/screen/i then script("https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/scripts/shared/raw.githubusercontent.com/Script-Hub-Org__Script-Hub/main/scripts/replace-body.js", "egin_time\":\"\\d{4}->egin_time\":\"2099") with tag="[墨鱼去开屏2.0]ShiHuo", requires_body=true
+response if ${url} ~= /^https?:\/\/sh-gateway\.shihuo\.cn\/v\d\/services\/sh-adapi\/home\/screen/i then script("https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/scripts/shared/Script-Hub-Org/replace-body.js", "egin_time\":\"\\d{4}->egin_time\":\"2099") with tag="[墨鱼去开屏2.0]ShiHuo", requires_body=true
 
 # ShenMeZhiDeMai
 response if ${url} ~= /^https?:\/\/.*zdmimg\.com\/cpm\/api\/v\d\/advert_distribution\/get_all_advertise/i then script("https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/scripts/shared/ddgksf2013/smzdm_json.js") with tag="[墨鱼去开屏2.0]ShenMeZhiDeMai", requires_body=true
@@ -1395,27 +1395,27 @@ response if ${url} ~= /^https?:\/\/apiproxy\.zuche\.com\/resource\/cardes\/toufa
 
 # ======= T ======= #
 # TianFuTong
-response if ${url} ~= /^https?:\/\/tft-app\.cdtft\.cn\/gateway-customer\/tftapp\/tft-ams\/api\/appAd/i then script("https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/scripts/shared/raw.githubusercontent.com/Script-Hub-Org__Script-Hub/main/scripts/replace-body.js", "officialAdvertResultVo->ddgksf2013") with tag="[墨鱼去开屏2.0]TianFuTong", requires_body=true
+response if ${url} ~= /^https?:\/\/tft-app\.cdtft\.cn\/gateway-customer\/tftapp\/tft-ams\/api\/appAd/i then script("https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/scripts/shared/Script-Hub-Org/replace-body.js", "officialAdvertResultVo->ddgksf2013") with tag="[墨鱼去开屏2.0]TianFuTong", requires_body=true
 
 # ======= W ======= #
 # WeiXin 110
 # response if ${url} ~= /^https\:\/\/(weixin110\.qq|security.wechat)\.com\/cgi-bin\/mmspamsupport-bin\/newredirectconfirmcgi\?/i then script("https://raw.githubusercontent.com/ddgksf2013/Scripts/master/weixin110.js") with tag="[墨鱼去开屏2.0]WeiXin 110", requires_body=true
 
 # WeiXin
-# response if ${url} ~= /^https?:\/\/mp\.weixin\.qq\.com\/mp\/getappmsgad/i then script("https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/scripts/shared/raw.githubusercontent.com/Script-Hub-Org__Script-Hub/main/scripts/replace-body.js", "advertisement->ddgksf2013") with tag="[墨鱼去开屏2.0]WeiXin", requires_body=true
+# response if ${url} ~= /^https?:\/\/mp\.weixin\.qq\.com\/mp\/getappmsgad/i then script("https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/scripts/shared/Script-Hub-Org/replace-body.js", "advertisement->ddgksf2013") with tag="[墨鱼去开屏2.0]WeiXin", requires_body=true
 
 # WeiFeng
-# response if ${url} ~= /^https?:\/\/api\.wfdata\.club\/v\d\/search\/hot\?/i then script("https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/scripts/shared/raw.githubusercontent.com/Script-Hub-Org__Script-Hub/main/scripts/replace-body.js", "dataList\":\\[.+\\]->dataList\":[{}]") with tag="[墨鱼去开屏2.0]WeiFeng", requires_body=true
+# response if ${url} ~= /^https?:\/\/api\.wfdata\.club\/v\d\/search\/hot\?/i then script("https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/scripts/shared/Script-Hub-Org/replace-body.js", "dataList\":\\[.+\\]->dataList\":[{}]") with tag="[墨鱼去开屏2.0]WeiFeng", requires_body=true
 
 # ======= X ======= #
 # XiaoTe
-response if ${url} ~= /^https?:\/\/lcen\.xiaote\.net\/api\/graphql/i then script("https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/scripts/shared/raw.githubusercontent.com/Script-Hub-Org__Script-Hub/main/scripts/replace-body.js", "screenSplashAd->ddgksf2013") with tag="[墨鱼去开屏2.0]XiaoTe", requires_body=true
+response if ${url} ~= /^https?:\/\/lcen\.xiaote\.net\/api\/graphql/i then script("https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/scripts/shared/Script-Hub-Org/replace-body.js", "screenSplashAd->ddgksf2013") with tag="[墨鱼去开屏2.0]XiaoTe", requires_body=true
 
 # XiaoXiongBoFangQi
-response if ${url} ~= /^https?:\/\/apps\.workair\.cn\/app\/version/i then script("https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/scripts/shared/raw.githubusercontent.com/Script-Hub-Org__Script-Hub/main/scripts/replace-body.js", "ads\"->ddgksf2013\"") with tag="[墨鱼去开屏2.0]XiaoXiongBoFangQi", requires_body=true
+response if ${url} ~= /^https?:\/\/apps\.workair\.cn\/app\/version/i then script("https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/scripts/shared/Script-Hub-Org/replace-body.js", "ads\"->ddgksf2013\"") with tag="[墨鱼去开屏2.0]XiaoXiongBoFangQi", requires_body=true
 
 # XiaoCanHuiShengHuo
-response if ${url} ~= /^https:\/\/gw\.xiaocantech\.com\/rpc/i then script("https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/scripts/shared/raw.githubusercontent.com/Script-Hub-Org__Script-Hub/main/scripts/replace-body.js", "\"vip_pop_up\":0->\"vip_pop_up\":2") with tag="[墨鱼去开屏2.0]XiaoCanHuiShengHuo", requires_body=true
+response if ${url} ~= /^https:\/\/gw\.xiaocantech\.com\/rpc/i then script("https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/scripts/shared/Script-Hub-Org/replace-body.js", "\"vip_pop_up\":0->\"vip_pop_up\":2") with tag="[墨鱼去开屏2.0]XiaoCanHuiShengHuo", requires_body=true
 
 # ======= Z ======= #
 # ZhiHu

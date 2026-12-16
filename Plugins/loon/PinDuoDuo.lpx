@@ -87,11 +87,11 @@ response if ${url} ~= /^https:\/\/api\.pinduoduo\.com\/order\//i then response.j
 response if ${url} ~= /^https:\/\/api\.pinduoduo\.com\/api\/aristotle\/order_list_v4\?/i then response.json.jq(".orders |= map(.order_buttons |= map(del(.order_growth_tip)))")
 
 [Script]
-# response if ${url} ~= /^https:\/\/api\.pinduoduo\.com\/api\/alexa\/homepage\/hub\?/i then script("https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/scripts/shared/rucu6.pages.dev/Scripts/pinduoduo.js") with tag="[拼多多]精简首页", timeout=10, requires_body=true
+# response if ${url} ~= /^https:\/\/api\.pinduoduo\.com\/api\/alexa\/homepage\/hub\?/i then script("https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/scripts/shared/RuCu6/pinduoduo.js") with tag="[拼多多]精简首页", timeout=10, requires_body=true
 
-response if ${url} ~= /^https:\/\/m\.pinduoduo\.net\/comment_result\.html\?/i then script("https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/scripts/shared/rucu6.pages.dev/Scripts/pinduoduo.js") with tag="[拼多多]精简评价页", requires_body=true
+response if ${url} ~= /^https:\/\/m\.pinduoduo\.net\/comment_result\.html\?/i then script("https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/scripts/shared/RuCu6/pinduoduo.js") with tag="[拼多多]精简评价页", requires_body=true
 
-response if ${url} ~= /^https:\/\/m\.pinduoduo\.net\/mdkd\/package\?/i then script("https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/scripts/shared/rucu6.pages.dev/Scripts/pinduoduo.js") with tag="[拼多多]精简取件页", requires_body=true
+response if ${url} ~= /^https:\/\/m\.pinduoduo\.net\/mdkd\/package\?/i then script("https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/scripts/shared/RuCu6/pinduoduo.js") with tag="[拼多多]精简取件页", requires_body=true
 
 [MitM]
 hostname = api.pinduoduo.com, api.yangkeduo.com, m.pinduoduo.net

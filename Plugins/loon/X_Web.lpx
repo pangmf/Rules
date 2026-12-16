@@ -21,9 +21,9 @@ pinned_tags = input, "", tag = X_Web Tags, desc = 输入自定义首页顶部标
 # response if ${url} ~= /^https?:\/\/x\.com\/i\/api\/graphql\/[^\/]+\/HomeTimeline/i then response.json.jq(".data.home.home_timeline_urt.instructions[]?.entries |= map(select(.content.itemContent.promotedMetadata == null and (.entryId | startswith(\"promoted-tweet-\") | not)))")
 
 [Script]
-response if ${url} ~= /^https?:\/\/x\.com\/i\/api\/graphql\/[^\/]+\/(HomeTimeline|HomeLatestTimeline|TweetDetail)/i then script("https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/scripts/shared/raw.githubusercontent.com/fmz200__wool_scripts/main/Scripts/X/X_ads.js") with tag="[X_Web]去除广告", requires_body=true
+response if ${url} ~= /^https?:\/\/x\.com\/i\/api\/graphql\/[^\/]+\/(HomeTimeline|HomeLatestTimeline|TweetDetail)/i then script("https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/scripts/shared/fmz200/X_ads.js") with tag="[X_Web]去除广告", requires_body=true
 
-response if ${url} ~= /^https?:\/\/x\.com\/i\/api\/graphql\/[^\/]+\/PinnedTimelines\?/i then script("https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/scripts/shared/loon.103516.xyz/Script/X_Web/XWeb.enhance.js", {${pinned_tags}}) with tag="[X_Web]自定义首页顶部标签", requires_body=true
+response if ${url} ~= /^https?:\/\/x\.com\/i\/api\/graphql\/[^\/]+\/PinnedTimelines\?/i then script("https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/scripts/shared/loonlab/XWeb.enhance.js", {${pinned_tags}}) with tag="[X_Web]自定义首页顶部标签", requires_body=true
 
 [MitM]
 hostname = x.com

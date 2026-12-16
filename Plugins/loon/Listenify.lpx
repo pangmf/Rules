@@ -14,7 +14,7 @@
 # https://github.com/Yswag/for-own-use/blob/main/module/Listenify.sgmodule
 
 [Script]
-request if ${url} ~= /^https:\/\/api\.lrc\.cx\/(lyrics|cover)/i then script("https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/scripts/shared/raw.githubusercontent.com/Yswag__for-own-use/main/js/listenify.js") with tag="[Listenify]Lyrics"
+request if ${url} ~= /^https:\/\/api\.lrc\.cx\/(lyrics|cover)/i then script("https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/scripts/shared/Yswag/listenify.js") with tag="[Listenify]Lyrics"
 
 [MitM]
 hostname = api.lrc.cx

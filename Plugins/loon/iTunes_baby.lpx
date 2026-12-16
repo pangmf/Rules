@@ -18,7 +18,7 @@ Expires = input, "2099-09-09", tag = 订阅到期日期, desc = 设置订阅到�
 Country = input, "HK", tag = App Store国家/地区, desc = 用于查询内购产品的App Store国家/地区代码，填写两位大写ISO 3166-1代码。建议填写下载该App的App Store地区。默认HK兼容性较好；国区独占或限定促销App需填写CN，否则产品未在该地区上架可能导致解锁失败。
 
 [Script]
-request if ${url} ~= /^https:\/\/buy\.itunes\.apple\.com\/verifyReceipt/i then script("https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/scripts/loon/reven.jsforbaby.workers.dev/reven/loon-itunes.js", {${Enabled}, ${Expires}, ${Country}}) with tag="[iTunes]Crack Relay", requires_body=true
+request if ${url} ~= /^https:\/\/buy\.itunes\.apple\.com\/verifyReceipt/i then script("https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/scripts/loon/jsforbaby/loon-itunes.js", {${Enabled}, ${Expires}, ${Country}}) with tag="[iTunes]Crack Relay", requires_body=true
 
 [MitM]
 hostname = buy.itunes.apple.com

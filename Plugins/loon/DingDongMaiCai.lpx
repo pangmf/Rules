@@ -87,9 +87,9 @@ request if ${url} ~= /^https:\/\/maicai\.api\.ddxq\.mobi\/homeApi\/queryMyPagePo
 request if ${url} ~= /^https?:\/\/maicai\.api\.ddxq\.mobi\/cart\/vipGuide/i then reject_dict(200)
 
 [Script]
-response if ${url} ~= /^https?:\/\/maicai\.api\.ddxq\.mobi\/tool\/getConfig/i then script("https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/scripts/shared/raw.githubusercontent.com/zirawell__R-Store/main/Res/Scripts/AntiAd/ddxq.js") with tag="[叮咚买菜]移除右下角AI", requires_body=true
+response if ${url} ~= /^https?:\/\/maicai\.api\.ddxq\.mobi\/tool\/getConfig/i then script("https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/scripts/shared/zirawell/ddxq.js") with tag="[叮咚买菜]移除右下角AI", requires_body=true
 
-response if ${url} ~= /^https?:\/\/user\.api\.ddxq\.mobi\/userportal-service\/api\/v\d\/user\/queryMyPage/i then script("https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/scripts/shared/raw.githubusercontent.com/zirawell__R-Store/main/Res/Scripts/AntiAd/ddxq.js") with tag="[叮咚买菜]净化我的页面", requires_body=true
+response if ${url} ~= /^https?:\/\/user\.api\.ddxq\.mobi\/userportal-service\/api\/v\d\/user\/queryMyPage/i then script("https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/scripts/shared/zirawell/ddxq.js") with tag="[叮咚买菜]净化我的页面", requires_body=true
 
 [MitM]
 hostname = 119.29.29.*, maicai.api.ddxq.mobi, user.api.ddxq.mobi, gw.api.ddxq.mobi

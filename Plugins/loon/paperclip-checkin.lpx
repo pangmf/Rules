@@ -11,6 +11,9 @@ merge = switch,true,tag=【统一通知】每天一条汇总,desc=打开后各�
 summary_cron = input,"30 11 * * *",type=string,tag=【统一通知】汇总时间,desc=cron 写法「分 时 * * *」：默认 30 11 * * * 是每天 11:30，改成 0 21 * * * 就是每天 21:00。建议不早于 10:30，那时大部分脚本已签完；写错了汇总不会运行，签到不受影响
 pan1 = switch,true,tag=【123网盘社区】签到
 agentrouter = switch,true,tag=【AgentRouter】签到
+agentrouter_username = input,"",tag=【AgentRouter】账号,desc=网站账号或邮箱
+agentrouter_password = input,"",tag=【AgentRouter】密码,desc=网站登录密码
+agentrouter_accounts = input,"",tag=【AgentRouter】多账号（JSON）,desc=选填；填写后优先使用列表
 baidunetdisk = switch,true,tag=【百度网盘】成长值签到
 bhg = switch,true,tag=【北京华联】签到
 amap = switch,true,tag=【高德地图】打车签到
@@ -37,6 +40,9 @@ tingtingfm = switch,true,tag=【听听FM】签到
 tuhu = switch,true,tag=【途虎养车】签到
 wanda = switch,true,tag=【万达电影】签到
 sgcc = switch,true,tag=【网上国网】签到
+sgcc_phone = input,"",tag=【网上国网】手机号,desc=网上国网登录手机号
+sgcc_password = input,"",tag=【网上国网】密码,desc=网上国网登录密码
+sgcc_sms = input,"",tag=【网上国网】短信验证码,desc=首次登录提示新设备验证时填写,再手动运行一次
 netease = switch,true,tag=【网易云】签到与云贝任务
 weibotalk = switch,true,tag=【微博超话】签到
 wedome = switch,true,tag=【味多美】签到
@@ -63,7 +69,7 @@ request if ${url} ~= /^http:\/\/1\.1\.1\.1\/checkin\/report(\?|$)/i then script(
 
 # 定时签到：每个脚本按自己的时间跑，跟随各自的签到开关
 cron "10 8 * * *" then script("https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/scripts/shared/raw.githubusercontent.com/MaYIHEI__paperclip/main/app/pan1/pan1.js", {${merge}}) with tag="123网盘社区签到", img_url="https://raw.githubusercontent.com/MaYIHEI/pin/refs/heads/main/app/pan1.png", enable=${pan1}
-cron "0 9 * * *" then script("https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/scripts/shared/raw.githubusercontent.com/MaYIHEI__paperclip/main/app/agentrouter/agentrouter.js", {${merge}}) with tag="AgentRouter 签到", img_url="https://raw.githubusercontent.com/MaYIHEI/paperclip/refs/heads/main/app/agentrouter/icon.png", timeout=300, enable=${agentrouter}
+cron "0 9 * * *" then script("https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/scripts/shared/raw.githubusercontent.com/MaYIHEI__paperclip/main/app/agentrouter/agentrouter.js", {${merge}, ${agentrouter_username}, ${agentrouter_password}, ${agentrouter_accounts}}) with tag="AgentRouter 签到", img_url="https://raw.githubusercontent.com/MaYIHEI/paperclip/refs/heads/main/app/agentrouter/icon.png", timeout=300, enable=${agentrouter}
 cron "15 8 * * *" then script("https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/scripts/shared/raw.githubusercontent.com/MaYIHEI__paperclip/main/app/baidunetdisk/baidunetdisk.js", {${merge}}) with tag="百度网盘成长值签到", img_url="https://raw.githubusercontent.com/MaYIHEI/pin/refs/heads/main/app/baidunetdisk.png", enable=${baidunetdisk}
 cron "8 8 * * *" then script("https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/scripts/shared/raw.githubusercontent.com/MaYIHEI__paperclip/main/miniprogram/bhg/bhg.js", {${merge}}) with tag="北京华联签到", img_url="https://raw.githubusercontent.com/MaYIHEI/pin/refs/heads/main/app/bhg.png", enable=${bhg}
 cron "10 9 * * *" then script("https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/scripts/shared/MaYIHEI/amap.js", {${merge}}) with tag="高德地图签到", img_url="https://raw.githubusercontent.com/MaYIHEI/pin/refs/heads/main/app/amap.png", enable=${amap}
@@ -92,7 +98,7 @@ cron "10 0 * * *" then script("https://raw.githubusercontent.com/pangmf/Rules/ma
 cron "20 9 * * *" then script("https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/scripts/shared/raw.githubusercontent.com/MaYIHEI__paperclip/main/app/tingtingfm/tingtingfm.js", {${merge}}) with tag="听听FM 签到", img_url="https://raw.githubusercontent.com/MaYIHEI/pin/refs/heads/main/app/tingtingfm.png", enable=${tingtingfm}
 cron "17 7 * * *" then script("https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/scripts/shared/raw.githubusercontent.com/MaYIHEI__paperclip/main/miniprogram/tuhu/tuhu.js", {${merge}}) with tag="途虎养车签到", img_url="https://raw.githubusercontent.com/MaYIHEI/pin/refs/heads/main/app/tuhu.png", enable=${tuhu}
 cron "20 9 * * *" then script("https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/scripts/shared/raw.githubusercontent.com/MaYIHEI__paperclip/main/app/wanda/wanda.js", {${merge}}) with tag="万达电影签到", img_url="https://raw.githubusercontent.com/MaYIHEI/pin/refs/heads/main/app/wanda.png", enable=${wanda}
-cron "30 8 * * *" then script("https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/scripts/shared/raw.githubusercontent.com/MaYIHEI__paperclip/main/app/sgcc/sgcc.js", {${merge}}) with tag="网上国网签到", img_url="https://raw.githubusercontent.com/MaYIHEI/pin/refs/heads/main/app/sgcc.png", timeout=60, enable=${sgcc}
+cron "30 8 * * *" then script("https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/scripts/shared/raw.githubusercontent.com/MaYIHEI__paperclip/main/app/sgcc/sgcc.js", {${merge}, ${sgcc_phone}, ${sgcc_password}, ${sgcc_sms}}) with tag="网上国网签到", img_url="https://raw.githubusercontent.com/MaYIHEI/pin/refs/heads/main/app/sgcc.png", timeout=60, enable=${sgcc}
 cron "5 9,13,17,21,23 * * *" then script("https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/scripts/shared/MaYIHEI/netease.js", {${merge}}) with tag="网易云签到", img_url="https://raw.githubusercontent.com/MaYIHEI/pin/refs/heads/main/app/netease.png", timeout=180, enable=${netease}
 cron "0 8 * * *" then script("https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/scripts/shared/raw.githubusercontent.com/MaYIHEI__paperclip/main/app/weibotalk/weibotalk.js", {${merge}}) with tag="微博超话签到", img_url="https://raw.githubusercontent.com/MaYIHEI/pin/refs/heads/main/app/weibo.png", enable=${weibotalk}
 cron "10 8 * * *" then script("https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/scripts/shared/raw.githubusercontent.com/MaYIHEI__paperclip/main/miniprogram/wedome/wedome.js", {${merge}}) with tag="味多美签到", img_url="https://raw.githubusercontent.com/MaYIHEI/pin/refs/heads/main/app/wedome.png", enable=${wedome}
@@ -134,7 +140,7 @@ request if ${url} ~= /^http:\/\/1\.1\.1\.1\/checkin\/tenvideo(\?|$)/i then scrip
 request if ${url} ~= /^http:\/\/1\.1\.1\.1\/checkin\/tingtingfm(\?|$)/i then script("https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/scripts/shared/raw.githubusercontent.com/MaYIHEI__paperclip/main/app/tingtingfm/tingtingfm.js", {${merge}}) with tag="小组件 · 听听FM", img_url="https://raw.githubusercontent.com/MaYIHEI/pin/refs/heads/main/app/paperclip-widget.png", timeout=60, enable=${tingtingfm}
 request if ${url} ~= /^http:\/\/1\.1\.1\.1\/checkin\/tuhu(\?|$)/i then script("https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/scripts/shared/raw.githubusercontent.com/MaYIHEI__paperclip/main/miniprogram/tuhu/tuhu.js", {${merge}}) with tag="小组件 · 途虎养车", img_url="https://raw.githubusercontent.com/MaYIHEI/pin/refs/heads/main/app/paperclip-widget.png", timeout=60, enable=${tuhu}
 request if ${url} ~= /^http:\/\/1\.1\.1\.1\/checkin\/wanda(\?|$)/i then script("https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/scripts/shared/raw.githubusercontent.com/MaYIHEI__paperclip/main/app/wanda/wanda.js", {${merge}}) with tag="小组件 · 万达电影", img_url="https://raw.githubusercontent.com/MaYIHEI/pin/refs/heads/main/app/paperclip-widget.png", timeout=60, enable=${wanda}
-request if ${url} ~= /^http:\/\/1\.1\.1\.1\/checkin\/sgcc(\?|$)/i then script("https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/scripts/shared/raw.githubusercontent.com/MaYIHEI__paperclip/main/app/sgcc/sgcc.js", {${merge}}) with tag="小组件 · 网上国网", img_url="https://raw.githubusercontent.com/MaYIHEI/pin/refs/heads/main/app/paperclip-widget.png", timeout=60, enable=${sgcc}
+request if ${url} ~= /^http:\/\/1\.1\.1\.1\/checkin\/sgcc(\?|$)/i then script("https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/scripts/shared/raw.githubusercontent.com/MaYIHEI__paperclip/main/app/sgcc/sgcc.js", {${merge}, ${sgcc_phone}, ${sgcc_password}, ${sgcc_sms}}) with tag="小组件 · 网上国网", img_url="https://raw.githubusercontent.com/MaYIHEI/pin/refs/heads/main/app/paperclip-widget.png", timeout=60, enable=${sgcc}
 request if ${url} ~= /^http:\/\/1\.1\.1\.1\/checkin\/netease(\?|$)/i then script("https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/scripts/shared/MaYIHEI/netease.js", {${merge}}) with tag="小组件 · 网易云", img_url="https://raw.githubusercontent.com/MaYIHEI/pin/refs/heads/main/app/paperclip-widget.png", timeout=180, enable=${netease}
 request if ${url} ~= /^http:\/\/1\.1\.1\.1\/checkin\/wedome(\?|$)/i then script("https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/scripts/shared/raw.githubusercontent.com/MaYIHEI__paperclip/main/miniprogram/wedome/wedome.js", {${merge}}) with tag="小组件 · 味多美", img_url="https://raw.githubusercontent.com/MaYIHEI/pin/refs/heads/main/app/paperclip-widget.png", timeout=60, enable=${wedome}
 request if ${url} ~= /^http:\/\/1\.1\.1\.1\/checkin\/heybox(\?|$)/i then script("https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/scripts/shared/raw.githubusercontent.com/MaYIHEI__paperclip/main/app/heybox/heybox.js", {${merge}}) with tag="小组件 · 小黑盒", img_url="https://raw.githubusercontent.com/MaYIHEI/pin/refs/heads/main/app/paperclip-widget.png", timeout=60, enable=${heybox}

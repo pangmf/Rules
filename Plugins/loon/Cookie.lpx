@@ -17,3 +17,4 @@ request if ${url} ~= /^https:\/\/api\.wetalkapp\.com\/app\/(?:queryBalanceAndBon
 request if ${url} ~= /^https:\/\/api\.pingmeapp\.net\/app\/queryBalanceAndBonus(?:\?.*)?$/i then script("https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/scripts/shared/ZenmoFeiShi/pingme.shared.js") with tag="PingMe Cookie", timeout=60, enable=${pingme}
 
 [MITM]
+hostname = api-gw-toc.zeekrlife.com, api.wetalkapp.com, api.pingmeapp.net

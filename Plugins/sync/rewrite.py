@@ -43,6 +43,10 @@ def rewrite_text(text, stats):
         if not line.lstrip().startswith("#"):
             # Loon 新语法脚本行不支持 img_url，同步时剥掉避免警告
             line = re.sub(r',\s*img_url="[^"]*"', "", line)
+            # StartUpAds 本地化：版本注释误转规则删除、百词斩正则补转义
+            if "2026.08.29/c415" in line:
+                continue
+            line = line.replace(r"/^https?:\//advertise", r"/^https?:\/\/advertise")
             for u, new in url_map.items():
                 if new in line:
                     line = line.replace(new, u)

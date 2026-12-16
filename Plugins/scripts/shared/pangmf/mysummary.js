@@ -59,7 +59,7 @@ const keys = [...new Set([...own.keys(), ...Object.keys(registry).filter((k) => 
 // 插件参数:Loon 传对象;Surge 传字符串「k=v&k=v」,签到开关的值是脚本名,填 # 是关
 const ARG = typeof $argument === "string" ? surgeArg($argument) : typeof $argument === "object" && $argument ? $argument : null;
 
-// 数据地址:请求 http://1.1.1.1/checkin/my-all 时返回索引和全部签到状态,只读,不受开关影响,不发通知
+// 数据地址:请求 http://1.1.1.1/checkin/myall 时返回索引和全部签到状态,只读,不受开关影响,不发通知
 if (typeof $request !== "undefined" && /\/checkin\/myreport(\?|$)/.test($request.url)) {
     // 页面出错时把错误显示出来;不接住的话 Loon 会把请求原样放给真的 1.1.1.1,只看到 Not Found
     try { reportPage(/[?&]clear=1(&|$)/.test($request.url)); }

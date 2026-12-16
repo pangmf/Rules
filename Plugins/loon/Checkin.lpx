@@ -29,7 +29,7 @@ cron "20 8,20 * * *" then script("https://raw.githubusercontent.com/pangmf/Rules
 # ===== 以下只给桌面小组件用，不用小组件可以忽略 =====
 # 只在小组件请求 1.1.1.1/checkin/... 时运行，不会按时间触发，也不影响上面的定时签到
 # 签到数据：返回全部脚本的登记信息和签到结果 JSON，只读，不签到
-request if ${url} ~= /^http:\/\/1\.1\.1\.1\/checkin\/my-all(\?|$)/i then script("https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/scripts/shared/pangmf/mysummary.js") with tag="自用小组件 · 数据", timeout=10
+request if ${url} ~= /^http:\/\/1\.1\.1\.1\/checkin\/myall(\?|$)/i then script("https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/scripts/shared/pangmf/mysummary.js") with tag="自用小组件 · 数据", timeout=10
 # 立即签到：小组件点按钮时现跑一次该脚本，跟随各自的签到开关
 request if ${url} ~= /^http:\/\/1\.1\.1\.1\/checkin\/zeekr(\?|$)/i then script("https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/scripts/shared/m20104600/zeekr.shared.js", {${merge}}) with tag="小组件 · 极氪", timeout=60, enable=${zeekr}
 request if ${url} ~= /^http:\/\/1\.1\.1\.1\/checkin\/pingme(\?|$)/i then script("https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/scripts/shared/ZenmoFeiShi/pingme.shared.js", {${merge}}) with tag="小组件 · PingMe", timeout=60, enable=${pingme}

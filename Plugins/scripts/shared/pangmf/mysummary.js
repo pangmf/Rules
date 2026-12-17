@@ -1,7 +1,7 @@
 /**
  * 签到汇总 · 一条通知看完所有签到脚本今天的结果和奖励
  *
- * 汇总:读取登记在 checkin_registry 里的各签到脚本最近一次结果;cron 每天 11:30,也可随时手动运行
+ * 汇总:读取登记在 my_checkin_registry 里的各签到脚本最近一次结果;cron 每天 11:30,也可随时手动运行
  * 战报页:点汇总通知打开 http://1.1.1.1/checkin/myreport,列出今天的成功和奖励、失败、需重抓;需重抓的可在页面上一键清除 Cookie
  * Surge 面板:签到合集模块里的「签到汇总」面板显示成功/需重抓/失败个数,点一下刷新
  *
@@ -48,11 +48,11 @@ const SCRIPTS = [
 // 一键清除用:各脚本「清除 Cookie」时自己会删的键,照抄各脚本的清除逻辑;AgentRouter 靠账号登录,不在这里清
 const COOKIE_KEYS = {};
 const REPORT_URL = "http://1.1.1.1/checkin/myreport";
-const STATE_KEY = "checkin_summary"; // 汇总脚本自己记的本月累计和 Cookie 失效时间,见 track()
+const STATE_KEY = "my_checkin_summary"; // 汇总脚本自己记的本月累计和 Cookie 失效时间,见 track()
 
-// 签到状态协议 v1:各脚本把自己登记在 checkin_registry({状态 key: {name, author}}),这里按索引发现脚本
+// 签到状态协议 v1:各脚本把自己登记在 my_checkin_registry({状态 key: {name, author}}),这里按索引发现脚本
 let registry = {};
-try { registry = JSON.parse($.getdata("checkin_registry") || "{}") || {}; } catch (e) {}
+try { registry = JSON.parse($.getdata("my_checkin_registry") || "{}") || {}; } catch (e) {}
 const own = new Map(SCRIPTS.map(([name, key]) => [key, name]));
 // 本仓库撤掉的脚本(作者是自己但不在 SCRIPTS 里)不再显示,别人登记的照常显示
 const keys = [...new Set([...own.keys(), ...Object.keys(registry).filter((k) => own.has(k) || (registry[k] || {}).author !== "MaYIHEI")])];
@@ -193,7 +193,7 @@ async function pushUpdates() {
     if (!auth || typeof $httpClient === "undefined") return;
     const date = new Date(Date.now() + 8 * 3600 * 1000).toISOString().slice(0, 10); // 北京日期
     let saved = {};
-    try { saved = JSON.parse($.getdata("checkin_push") || "{}") || {}; } catch (e) {}
+    try { saved = JSON.parse($.getdata("my_checkin_push") || "{}") || {}; } catch (e) {}
     if (saved.date !== date) saved = { date, activity: saved.activity, reqs: {} }; // reqs 只留当天发过的请求体
     const st = liveState();
     const digest = hash(JSON.stringify(Object.assign({}, st, { t: 0 })));
@@ -203,7 +203,7 @@ async function pushUpdates() {
             if (!body) return { ok: false };
             saved.reqs[key] = Object.assign(body, { idempotency_key: key });
         }
-        $.setdata(JSON.stringify(saved), "checkin_push"); // 先存再发,重发时请求体不变
+        $.setdata(JSON.stringify(saved), "my_checkin_push"); // 先存再发,重发时请求体不变
         const r = await pushCall(auth, path, saved.reqs[key]);
         if (!r.ok) $.log(`[push] ${path} 失败: ${r.code}`);
         return r;
@@ -215,7 +215,7 @@ async function pushUpdates() {
 
     const startTarget = String(arg.activity_start_target || "").trim();
     const version = String(arg.template_version || "").trim();
-    if (!startTarget || !version) return $.setdata(JSON.stringify(saved), "checkin_push");
+    if (!startTarget || !version) return $.setdata(JSON.stringify(saved), "my_checkin_push");
     let act = saved.activity;
     if (act && act.date !== date) { // 跨天:先结束昨天的,再开新的
         await send(`/activities/${encodeURIComponent(act.id)}/end`, `${date}:end:${act.id}`, async () => ({ dismiss_at: new Date().toISOString() }));
@@ -234,7 +234,7 @@ async function pushUpdates() {
         });
         if (r.ok) act.digest = digest;
     }
-    $.setdata(JSON.stringify(saved), "checkin_push");
+    $.setdata(JSON.stringify(saved), "my_checkin_push");
 }
 
 // 实时活动的状态,按小组件固定的 schema:只算 7 天内有更新的 ok/cookie/fail;计数和奖励都是整数;
@@ -286,7 +286,7 @@ function hash(str) {
     return h.toString(16);
 }
 
-// 本月累计 + Cookie 失效时间,存在 checkin_summary,每次汇总、打开战报、刷新面板时更新:
+// 本月累计 + Cookie 失效时间,存在 my_checkin_summary,每次汇总、打开战报、刷新面板时更新:
 // month 北京时间年月,跨月清零;from 开始统计的日期(只有第一个月有);
 // sum {状态 key: {单位: 数}} 本月已过去的那些天的合计;cur {状态 key: {d: 日期, g: {单位: 数}}} 最近一天的奖励,同一天取各单位的最大值
 // (一天跑多次时状态多是当天累计,取最大不重复算);dead {状态 key: 第一次看到需重抓的时间},算 Cookie 用了几天才失效

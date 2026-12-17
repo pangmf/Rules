@@ -13,8 +13,10 @@ pingme = switch,false,tag=PingMe,desc=PingMe App 停留1秒后自动抓包账号
 
 [Script]
 response if ${url} ~= /^https:\/\/api-gw-toc\.zeekrlife\.com\/zeekrlife-app-user\/v\d\/user\/info\/query$/i then script("https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/scripts/shared/m20104600/zeekr.js") with tag="极氪获取Token", timeout=60, requires_body=true, enable=${zeekr}
-request if ${url} ~= /^https:\/\/api\.wetalkapp\.com\/app\/(?:queryBalanceAndBonus|checkIn|videoBonus)/i then script("https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/scripts/shared/ZenmoFeiShi/wetalk.js") with tag="WeTalk Cookie", timeout=60, enable=${wetalk}
-request if ${url} ~= /^https:\/\/api\.pingmeapp\.net\/app\/queryBalanceAndBonus(?:\?.*)?$/i then script("https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/scripts/shared/ZenmoFeiShi/pingme.js") with tag="PingMe Cookie", timeout=60, enable=${pingme}
+request if ${url} ~= /^https:\/\/api\.wetalkapp\.com\/app\/(?:queryBalanceAndBonus|getProfile|getInviteCode|queryInviteInfo)(?:\?.*)?$/i then script("https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/scripts/shared/ZenmoFeiShi/wetalk.js") with tag="WeTalk Cookie", timeout=60, enable=${wetalk}
+request if ${url} ~= /^https:\/\/api\.pingmeapp\.net\/app\/(?:queryBalanceAndBonus|getProfile|getInviteCode|queryInviteInfo)(?:\?.*)?$/i then script("https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/scripts/shared/ZenmoFeiShi/pingme.js") with tag="PingMe Cookie", timeout=60, enable=${pingme}
+response if ${url} ~= /^https:\/\/api\.wetalkapp\.com\/app\/getInviteCode(?:\?.*)?$/i then script("https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/scripts/shared/ZenmoFeiShi/wetalk.js") with tag="WeTalk 邀请码", timeout=60, requires_body=true, enable=${wetalk}
+response if ${url} ~= /^https:\/\/api\.pingmeapp\.net\/app\/getInviteCode(?:\?.*)?$/i then script("https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/scripts/shared/ZenmoFeiShi/pingme.js") with tag="PingMe 邀请码", timeout=60, requires_body=true, enable=${pingme}
 
 [MITM]
 hostname = api-gw-toc.zeekrlife.com, api.wetalkapp.com, api.pingmeapp.net

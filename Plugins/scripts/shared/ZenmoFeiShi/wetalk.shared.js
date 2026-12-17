@@ -1,51 +1,48 @@
+//2026/12/17  15:55
 /*
- * WeTalk 自动签到与视频奖励
- * Loon 适配版
- *
- * 原脚本：
- * https://raw.githubusercontent.com/ZenmoFeiShi/Qx/refs/heads/main/WeTalk.js
- *
- * 适配：
- * Loon
- *
- * 功能：
- * 1. 自动抓取 WeTalk 登录账号参数
- * 2. 自动签到
- * 3. 自动领取视频奖励
- * 4. 查询余额
- * 5. 支持多账号
- * 6. 每天 08:15 / 20:15 自动运行
- *
- * 版本：2026-09-15
- */
-
-//2026/06/29
-/*
-@Name：WeTalk 自动化签到+视频奖励 (Env.js 多环境适配版)
-@Author：TG@ZenMoFiShi & yaowuliu
-
+@Name：WeTalk 每日签到与视频奖励
+@Author：TG@ZenMoFiShi
 [rewrite_local]
-^https:\/\/api\.wetalkapp\.com\/app\/queryBalanceAndBonus url script-request-header https://raw.githubusercontent.com/ZenmoFeiShi/Qx/refs/heads/main/WeTalk.js
+^https:\/\/api\.wetalkapp\.com\/app\/(queryBalanceAndBonus|getProfile|getInviteCode|queryInviteInfo) url script-request-header https://raw.githubusercontent.com/ZenmoFeiShi/Qx/refs/heads/main/wetalk.js
+^https:\/\/api\.wetalkapp\.com\/app\/getInviteCode url script-response-body https://raw.githubusercontent.com/ZenmoFeiShi/Qx/refs/heads/main/wetalk.js
 
 [task_local]
-15 8,20 * * * https://raw.githubusercontent.com/ZenmoFeiShi/Qx/refs/heads/main/WeTalk.js, tag=WeTalk签到, enabled=true
+55 8 * * * https://raw.githubusercontent.com/ZenmoFeiShi/Qx/refs/heads/main/wetalk.js, tag=WeTalk签到与5次视频, enabled=true
 
 [MITM]
 hostname = api.wetalkapp.com
+
 */
 
-// 初始化 Env.js
-const $ = new Env('WeTalk');
+/* ══════════ 本地适配（签到合集版）══════════
+ * 上游 2026/12/17 版为 QX 原生 API（$prefs/$task.fetch/$notify）。
+ * Loon/Egern 下把缺失的全局量映射到 $persistentStore/$httpClient/$notification；
+ * QX 下原样使用上游逻辑（含 opts.policy 出口选择，Loon 无此概念、按分流规则走）。
+ * $httpClient 显式 timeout 20s：Loon 默认 5s，videoBonus 响应慢会误判超时重试。
+ * merge 打开时不单独弹通知，结果登记到 wetalk_status 供自用签到汇总读取。
+ * ══════════════════════════════════════════ */
+if (typeof $prefs === 'undefined' && typeof $persistentStore !== 'undefined') {
+  globalThis.$prefs = {
+    valueForKey: (k) => $persistentStore.read(k),
+    setValueForKey: (v, k) => $persistentStore.write(v, k),
+  };
+}
+if (typeof $notify === 'undefined' && typeof $notification !== 'undefined') {
+  globalThis.$notify = (t, s, b) => $notification.post(t, s, b);
+}
+if (typeof $task === 'undefined' && typeof $httpClient !== 'undefined') {
+  globalThis.$task = {
+    fetch: (opts) => new Promise((resolve, reject) => {
+      $httpClient.get({ url: opts.url, headers: opts.headers, timeout: 20000, 'auto-cookie': false }, (error, response, body) => {
+        if (error) reject({ error: String(error) });
+        else resolve({ statusCode: response.status, headers: response.headers, body: body });
+      });
+    }),
+  };
+}
 
-const scriptName = 'WeTalk';
-const storeKey = 'wetalk_accounts_v1';
-
-/* ══════════ 签到合集 · 统一通知接入 ══════════
- * 插件里 merge 打开时：本脚本不再单独弹通知，只把结果登记到 wetalk_status，
- * 由 summary.js 每天固定时间发一条汇总。抓包阶段（$request 存在）照常通知。
- * ═════════════════════════════════════════════ */
 const MERGE_STATUS_KEY = 'wetalk_status';
-const IS_CAPTURE_RUN = typeof $request !== 'undefined' && !!$request;
+const IS_CAPTURE_RUN = (typeof $request !== 'undefined' && !!$request) || (typeof $response !== 'undefined' && !!$response);
 
 function mergeEnabled() {
   try {
@@ -54,7 +51,6 @@ function mergeEnabled() {
       const v = $argument.merge;
       return v === true || v === 'true' || v === 1 || v === '1';
     }
-    // 兜底：参数被当成字符串塞进来（"merge=true"）
     return typeof $argument === 'string' && /merge\s*[=:]\s*"?true"?/i.test($argument);
   } catch (e) { return false; }
 }
@@ -62,25 +58,17 @@ function mergeEnabled() {
 function bjDay(t) {
   return new Date(Number(t || 0) + 8 * 3600 * 1000).toISOString().slice(0, 10);
 }
-
-/* ── 播报口径 ──────────────────────────────────────────────
- * 只有「没抓到 Cookie / Cookie 失效」算失败；其余（限流、视频失败、超时…）
- * 一律不报错，只报余额变化：当天第一场记下余额，之后每场报
- * 「首次余额 → 本次余额（±N Coins）」。详细结果只写日志。
- * ────────────────────────────────────────────────────────── */
-
 function fmtCoin(n) {
   return String(Math.round(Number(n) * 100) / 100);
 }
-
-// 各账号的「签到前余额」与「结束时余额」分别求和（多账号累加）
+// 新版上游输出：每账号一块（—————— 分隔），含「余额：X Coins」与「最新余额：Y Coins」
 function pickBalances(text) {
-  const blocks = String(text || '').split('\n———\n');
+  const blocks = String(text || '').split('\n——————\n');
   let start = 0, end = 0, hasStart = false, hasEnd = false;
   blocks.forEach(function (b) {
-    let m = b.match(/💰 余额：(-?[\d.]+)/);
+    let m = b.match(/(?:^|\n)余额：(-?[\d.]+)/);
     if (m) { start += parseFloat(m[1]) || 0; hasStart = true; }
-    m = b.match(/💰 最新余额：(-?[\d.]+)/) || b.match(/💰 余额：(-?[\d.]+)/);
+    m = b.match(/最新余额：(-?[\d.]+)/) || b.match(/(?:^|\n)余额：(-?[\d.]+)/);
     if (m) { end += parseFloat(m[1]) || 0; hasEnd = true; }
   });
   return {
@@ -88,30 +76,25 @@ function pickBalances(text) {
     end: hasEnd ? Math.round(end * 100) / 100 : null,
   };
 }
-
 function isAuthIssue(text) {
-  return /登录|login|token\s*(失效|过期|无效)|未授权|unauthorized|账号不存在|已被注销/i.test(String(text || ''));
+  return /登录|login|token\s*(失效|过期|无效)|未授权|unauthorized|账号不存在|已被注销|重新获取 CK|更新 CK/i.test(String(text || ''));
 }
-
 function saveStatus(s, msg, base, bt) {
   const rec = { s: s, msg: String(msg == null ? '' : msg).replace(/\s+/g, ' ').trim().slice(0, 100), t: Date.now() };
   if (typeof base === 'number') { rec.base = base; rec.bt = bt || Date.now(); }
-  $.setdata(JSON.stringify(rec), MERGE_STATUS_KEY);
+  try { $prefs.setValueForKey(JSON.stringify(rec), MERGE_STATUS_KEY); } catch (e) {}
   return { s: s, msg: rec.msg };
 }
-
 function reportResult(text) {
   const bal = pickBalances(text);
   const cur = bal.end;
   if (cur === null) {
-    // 拿不到余额：只有登录态真的失效才算失败，其他情况不吭声
     if (isAuthIssue(text)) return saveStatus('fail', 'Cookie 已失效');
     return { s: 'skip', msg: '本次未取到余额' };
   }
-  // 当天第一场记下「签到前余额」做基准，之后每场报基准 → 本次结束余额的变化
   const first = bal.start === null ? cur : bal.start;
   let old = null;
-  try { old = JSON.parse($.getdata(MERGE_STATUS_KEY) || 'null'); } catch (e) {}
+  try { old = JSON.parse($prefs.valueForKey(MERGE_STATUS_KEY) || 'null'); } catch (e) {}
   if (old && typeof old.base === 'number' && bjDay(old.t) === bjDay(Date.now())) {
     const delta = Math.round((cur - old.base) * 100) / 100;
     return saveStatus('ok',
@@ -120,19 +103,7 @@ function reportResult(text) {
   }
   return saveStatus('ok', '余额 ' + fmtCoin(first) + ' Coins', first, Date.now());
 }
-const SECRET = '0fOiukQq7jXZV2GRi9LGlO';
-const API_HOST = 'api.wetalkapp.com';
-const MAX_VIDEO = 3;
-const VIDEO_DELAY = 8000;
-const ACCOUNT_GAP = 3500;
-const MAX_RATE_RETRY = 1;      // 单个视频被服务端限流后的最大重试次数
-const VIDEO_BACKOFF = 30000;   // 被限流后的退避等待（毫秒），遵循服务端"请稍后再试"的提示
 
-const IOS_VERSIONS = ['17.5.1','17.6.1','17.4.1','17.2.1','16.7.8','17.6','17.3.1','18.0.1','17.1.2','16.6.1'];
-const IOS_SCALES = ['2.00','3.00','3.00','2.00','3.00'];
-const IPHONE_MODELS = ['iPhone14,3','iPhone13,3','iPhone15,3','iPhone16,1','iPhone14,7','iPhone13,2','iPhone15,2','iPhone12,1'];
-const CFN_VERS = ['1410.0.3','1494.0.7','1568.100.1','1209.1','1474.0.4','1568.200.2'];
-const DARWIN_VERS = ['22.6.0','23.5.0','23.6.0','24.0.0','22.4.0'];
 
 function MD5(string) {
   function RotateLeft(lValue, iShiftBits) { return (lValue << iShiftBits) | (lValue >>> (32 - iShiftBits)); }
@@ -207,324 +178,196 @@ function MD5(string) {
   return (WordToHex(a) + WordToHex(b) + WordToHex(c) + WordToHex(d)).toLowerCase();
 }
 
-function getUTCSignDate() {
-  const now = new Date();
-  const pad = n => String(n).padStart(2, '0');
-  return `${now.getUTCFullYear()}-${pad(now.getUTCMonth()+1)}-${pad(now.getUTCDate())} ${pad(now.getUTCHours())}:${pad(now.getUTCMinutes())}:${pad(now.getUTCSeconds())}`;
-}
 
-function normalizeHeaderNameMap(headers) {
-  const out = {};
-  Object.keys(headers || {}).forEach(k => out[k] = headers[k]);
-  return out;
-}
+const WT_NAME = 'WeTalk';
+const WT_STORE = 'wetalk_qx_accounts_v3';
+const WT_INVITER = 'wetalk_qx_inviter';
+const WT_SECRET = '0fOiukQq7jXZV2GRi9LGlO';
+const WT_HOST = 'https://api.wetalkapp.com/app/';
+const WT_VIDEO_COUNT = 5;
+const WT_VIDEO_GAP = 30000;
+const wtIsRequest = typeof $request !== 'undefined' && !!$request;
+const wtIsResponse = typeof $response !== 'undefined' && !!$response;
 
-function parseRawQuery(url) {
-  const query = (url.split('?')[1] || '').split('#')[0];
-  const rawMap = {};
-  query.split('&').forEach(pair => {
+function wtDecode(value) {
+  try { return decodeURIComponent(String(value || '')); } catch (_) { return String(value || ''); }
+}
+function wtParse(text) {
+  const result = {};
+  String(text || '').split('&').forEach(pair => {
     if (!pair) return;
-    const idx = pair.indexOf('=');
-    if (idx < 0) return;
-    const k = pair.slice(0, idx);
-    const v = pair.slice(idx + 1);
-    rawMap[k] = v;
+    const i = pair.indexOf('=');
+    if (i > 0) result[pair.slice(0, i)] = pair.slice(i + 1);
   });
-  return rawMap;
+  return result;
 }
-
-function safeDecode(v) {
-  if (v == null) return '';
-  try { return decodeURIComponent(String(v)); } catch (e) { return String(v); }
+function wtCapture(request) {
+  const url = String(request.url || '');
+  if (url.indexOf('?') >= 0) return wtParse(url.split('?')[1].split('#')[0]);
+  return wtParse(request.body || '');
 }
-
-function emailKeyOf(paramsRaw) {
-  const raw = (paramsRaw || {}).email;
-  if (!raw) return '';
-  return safeDecode(raw).trim().toLowerCase();
+function wtSignDate() {
+  const d = new Date();
+  const z = n => String(n).padStart(2, '0');
+  return `${d.getUTCFullYear()}-${z(d.getUTCMonth() + 1)}-${z(d.getUTCDate())} ${z(d.getUTCHours())}:${z(d.getUTCMinutes())}:${z(d.getUTCSeconds())}`;
 }
-
-function fingerprintOf(paramsRaw) {
-  const email = emailKeyOf(paramsRaw);
-  if (email) return email;
-  const drop = { sign:1, signDate:1, timestamp:1, ts:1, nonce:1, random:1, reqTime:1, reqId:1, requestId:1 };
-  const base = Object.keys(paramsRaw || {}).filter(k => !drop[k]).sort().map(k => `${k}=${paramsRaw[k]}`).join('&');
-  return 'fp_' + MD5(base).slice(0, 12);
+function wtSigned(account, extra) {
+  const p = {};
+  Object.keys(account.raw).forEach(k => {
+    if (k !== 'sign' && k !== 'signDate') p[k] = wtDecode(account.raw[k]);
+  });
+  Object.keys(extra || {}).forEach(k => { p[k] = extra[k]; });
+  p.signDate = wtSignDate();
+  const plain = Object.keys(p).sort().map(k => `${k}=${p[k]}`).join('&');
+  p.sign = MD5(plain + WT_SECRET);
+  return p;
 }
-
-function migrateStore(store) {
-  if (!store || !store.accounts) return store;
-  const newAccounts = {};
-  const newOrder = [];
-  let migrated = false;
-  (store.order || Object.keys(store.accounts)).forEach(oldId => {
-    const acc = store.accounts[oldId];
-    if (!acc) return;
-    const email = emailKeyOf(acc.capture && acc.capture.paramsRaw);
-    const newId = email || oldId;
-    if (newId !== oldId) migrated = true;
-    const prev = newAccounts[newId];
-    if (!prev || (acc.updatedAt || 0) >= (prev.updatedAt || 0)) {
-      newAccounts[newId] = Object.assign({}, acc, { id: newId, alias: acc.alias || email || newId });
-      if (newOrder.indexOf(newId) < 0) newOrder.push(newId);
+function wtHeaders(account) {
+  const h = {};
+  Object.keys(account.headers || {}).forEach(k => {
+    const lower = k.toLowerCase();
+    if (['content-length', 'host', ':authority', ':method', ':path', ':scheme', 'cookie'].indexOf(lower) < 0) h[k] = account.headers[k];
+  });
+  h.Host = 'api.wetalkapp.com';
+  h.Accept = 'application/json';
+  if (!h['User-Agent'] && !h['user-agent']) h['User-Agent'] = account.ua || 'WeTalk/1.9.4 Alamofire/5.11.2';
+  return h;
+}
+function wtError(err) {
+  return (err && (err.error || err.message)) || String(err || '未知错误');
+}
+function wtRequest(account, path, extra) {
+  const p = wtSigned(account, extra);
+  const query = Object.keys(p).map(k => `${encodeURIComponent(k)}=${encodeURIComponent(p[k])}`).join('&');
+  return $task.fetch({ url: WT_HOST + path + '?' + query, method: 'GET', headers: wtHeaders(account), opts: { policy: account.policy || '𝑷𝒓𝒐𝒙𝒚', hints: false, redirection: true } }).then(resp => {
+    let obj;
+    try { obj = JSON.parse(resp.body || '{}'); } catch (_) { throw new Error(`HTTP ${resp.statusCode}，响应不是 JSON`); }
+    if (resp.statusCode !== 200) throw new Error(`HTTP ${resp.statusCode}`);
+    if (obj.retcode !== undefined && obj.retcode !== 0) {
+      const error = new Error(obj.retmsg || '业务请求失败');
+      error.code = obj.retcode;
+      throw error;
     }
+    return obj.result !== undefined ? obj.result : obj;
   });
-  if (migrated) {
-    store.accounts = newAccounts;
-    store.order = newOrder;
-  }
-  return store;
+}
+function wtLoad() {
+  try { return JSON.parse($prefs.valueForKey(WT_STORE) || '{}'); } catch (_) { return {}; }
+}
+function wtSave(store) { $prefs.setValueForKey(JSON.stringify(store), WT_STORE); }
+function wtSleep(ms) { return new Promise(resolve => setTimeout(resolve, ms)); }
+function wtNotify(title, body) { $notify(WT_NAME, title, body || ''); }
+function wtAccountId(raw) { return MD5((raw.callpin || '') + '|' + (raw.uniquedeviceid || '')).slice(0, 12); }
+function wtAmount(result, fallback) {
+  if (result.bonus !== undefined) return result.bonus;
+  if (result.checkinbonus !== undefined) return result.checkinbonus;
+  if (result.videobonus !== undefined) return result.videobonus;
+  return fallback;
 }
 
-// 适配多环境数据加载
-function loadStore() {
-  const raw = $.getdata(storeKey);
-  if (!raw) return { version: 2, accounts: {}, order: [] };
+async function wtBalance(id, account, store) {
+  if (account.policy) return wtRequest(account, 'queryBalanceAndBonus');
+  let result;
   try {
-    const obj = JSON.parse(raw);
-    if (!obj.accounts) obj.accounts = {};
-    if (!Array.isArray(obj.order)) obj.order = Object.keys(obj.accounts);
-    return migrateStore(obj);
+    result = await wtRequest(account, 'queryBalanceAndBonus');
+    account.policy = '𝑷𝒓𝒐𝒙𝒚';
   } catch (e) {
-    return { version: 2, accounts: {}, order: [] };
+    if (e.code !== 100008) throw e;
+    account.policy = 'direct';
+    const result = await wtRequest(account, 'queryBalanceAndBonus');
+    store[id].policy = 'direct';
+    wtSave(store);
+    return result;
   }
+  store[id].policy = account.policy;
+  wtSave(store);
+  return result;
 }
-
-// 适配多环境数据保存
-function saveStore(store) {
-  $.setdata(JSON.stringify(store), storeKey);
-}
-
-function pickItem(arr, seed) {
-  return arr[seed % arr.length];
-}
-
-function buildUA(baseUA, seed) {
-  const iosVer = pickItem(IOS_VERSIONS, seed);
-  const scale = pickItem(IOS_SCALES, seed + 1);
-  const model = pickItem(IPHONE_MODELS, seed + 2);
-  const cfn = pickItem(CFN_VERS, seed + 3);
-  const darwin = pickItem(DARWIN_VERS, seed + 4);
-  if (baseUA && typeof baseUA === 'string') {
-    let ua = baseUA;
-    let changed = false;
-    if (/iOS \d+(\.\d+){0,2}/.test(ua)) { ua = ua.replace(/iOS \d+(\.\d+){0,2}/, `iOS ${iosVer}`); changed = true; }
-    if (/Scale\/\d+(\.\d+)?/.test(ua)) { ua = ua.replace(/Scale\/\d+(\.\d+)?/, `Scale/${scale}`); changed = true; }
-    if (/iPhone\d+,\d+/.test(ua)) { ua = ua.replace(/iPhone\d+,\d+/, model); changed = true; }
-    if (/CFNetwork\/[\d.]+/.test(ua)) { ua = ua.replace(/CFNetwork\/[\d.]+/, `CFNetwork/${cfn}`); changed = true; }
-    if (/Darwin\/[\d.]+/.test(ua)) { ua = ua.replace(/Darwin\/[\d.]+/, `Darwin/${darwin}`); changed = true; }
-    if (changed) return ua;
-  }
-  return `WeTalk/30.6.0 (com.innovationworks.wetalk; build:28; iOS ${iosVer}) Alamofire/5.4.3`;
-}
-
-function buildSignedParamsRaw(capture, overrideDeviceId) {
-  const params = {};
-  Object.keys(capture.paramsRaw || {}).forEach(k => {
-    if (k !== 'sign' && k !== 'signDate') params[k] = capture.paramsRaw[k];
-  });
-  if (overrideDeviceId && params.uniquedeviceid) {
-    params.uniquedeviceid = overrideDeviceId;
-  }
-  params.signDate = getUTCSignDate();
-  const signBase = Object.keys(params).sort().map(k => `${k}=${params[k]}`).join('&');
-  params.sign = MD5(signBase + SECRET);
-  return params;
-}
-
-function buildUrl(path, capture, overrideDeviceId) {
-  const params = buildSignedParamsRaw(capture, overrideDeviceId);
-  const qs = Object.keys(params).map(k => `${k}=${encodeURIComponent(params[k])}`).join('&');
-  return `https://${API_HOST}/app/${path}?${qs}`;
-}
-
-function randHex(n) {
-  let s = '';
-  for (let i = 0; i < n; i++) s += Math.floor(Math.random() * 16).toString(16);
-  return s.toUpperCase();
-}
-
-function genFakeDeviceId() {
-  return `${randHex(8)}-${randHex(4)}-${randHex(4)}-${randHex(4)}-${randHex(12)}WeTalkIOS`;
-}
-
-function cloneHeaders(headers) {
-  const out = {};
-  Object.keys(headers || {}).forEach(k => out[k] = headers[k]);
-  return out;
-}
-
-function buildHeaders(capture, ua) {
-  const headers = cloneHeaders(capture.headers || {});
-  delete headers['Content-Length']; delete headers['content-length'];
-  delete headers[':authority']; delete headers[':method']; delete headers[':path']; delete headers[':scheme'];
-  headers['Host'] = API_HOST;
-  headers['Accept'] = headers['Accept'] || 'application/json';
-  Object.keys(headers).forEach(k => {
-    const lk = k.toLowerCase();
-    if (lk === 'user-agent' || lk === 'connection' || lk === 'proxy-connection' || lk === 'keep-alive') delete headers[k];
-  });
-  headers['User-Agent'] = ua;
-  headers['Connection'] = 'close';
-  return headers;
-}
-
-function notify(title, body) {
-  console.log(`【${scriptName} 通知】${title}\n${body}`);
-  if (!IS_CAPTURE_RUN && mergeEnabled()) return; // 统一通知模式：交给签到汇总
-  $.msg(scriptName, title, body);
-}
-
-function sleep(ms) {
-  return new Promise(r => setTimeout(r, ms));
-}
-
-function runAccount(acc, index, total) {
-  const email = acc.email || (acc.capture && acc.capture.paramsRaw ? emailKeyOf(acc.capture.paramsRaw) : '');
-  const tag = `[账号${index+1}/${total} ${acc.alias || email || acc.id}]`;
-  const ua = buildUA(acc.baseUA, acc.uaSeed);
-  const headers = buildHeaders(acc.capture, ua);
-  const fakeDeviceId = genFakeDeviceId();
-  const msgs = [`${tag}${email ? `\n📧 ${email}` : ''}`];
-
-  function fetchApi(path, useFakeId, retry) {
-    retry = (retry === undefined) ? 3 : retry;
-    const overrideId = useFakeId ? fakeDeviceId : null;
-    
-    return new Promise((resolve, reject) => {
-      $.http.get({ url: buildUrl(path, acc.capture, overrideId), headers }).then(res => {
-        resolve(res);
-      }).catch(err => {
-        const m = (err && (err.error || String(err))) || '';
-        if (retry > 0 && /SSL|SSLSessionState|timeout|timed out|reset|connection|network|stream closed|closed|EOF/i.test(m)) {
-          return sleep(1200).then(() => fetchApi(path, useFakeId, retry - 1).then(resolve).catch(reject));
-        }
-        reject(err);
-      });
-    });
-  }
-
-  function doVideoLoop(count) {
-    let i = 0;
-    function next() {
-      if (i >= count) return Promise.resolve();
-      return new Promise(resolve => {
-        setTimeout(() => {
-          i++;
-          fetchApi('videoBonus', true).then(res => {
-            try {
-              const d = JSON.parse(res.body);
-              if (d.retcode === 0) {
-                msgs.push(`🎬 视频${i}：+${d.result?.bonus || '?'} Coins`);
-                resolve(next());
-              } else {
-                msgs.push(`⏸ 视频${i}：${d.retmsg}`);
-                resolve();
-              }
-            } catch (e) {
-              msgs.push(`❌ 视频${i}：解析失败`);
-              resolve();
-            }
-          }).catch(err => {
-            msgs.push(`❌ 视频${i}：${err.error || '请求失败'}`);
-            resolve();
-          });
-        }, i === 0 ? 1500 : VIDEO_DELAY);
-      });
+async function wtExecute(id, account, store) {
+  const label = account.label || id;
+  const messages = [];
+  const before = await wtBalance(id, account, store);
+  messages.push(`出口：${account.policy === 'direct' ? '直连' : '代理'}`);
+  messages.push(`余额：${before.balance} Coins`);
+  if (before.isallowcheckin) {
+    try {
+      const result = await wtRequest(account, 'checkIn');
+      messages.push(`签到：成功，+${wtAmount(result, before.checkinbonus)} Coins`);
+    } catch (e) { messages.push(`签到：${wtError(e)}`); }
+  } else messages.push(`签到：${before.notallowcheckinreason || '今日已完成'}`);
+  let videoOK = 0;
+  let videoCoins = 0;
+  if (before.isallowvideobonus === false) {
+    messages.push(`视频：${before.notallowvideobonusreason || '当前不可领取，跳过无效请求'}`);
+  } else for (let i = 1; i <= WT_VIDEO_COUNT; i++) {
+    try {
+      const result = await wtRequest(account, 'videoBonus');
+      const amount = Number(wtAmount(result, before.videobonus)) || 0;
+      videoOK++;
+      videoCoins += amount;
+      messages.push(`视频 ${i}/5：+${amount} Coins`);
+    } catch (e) {
+      messages.push(`视频 ${i}/5：${wtError(e)}`);
+      break;
     }
-    return next();
+    if (i < WT_VIDEO_COUNT) await wtSleep(WT_VIDEO_GAP);
   }
-
-  return fetchApi('queryBalanceAndBonus').then(res => {
-    try {
-      const d = JSON.parse(res.body);
-      if (d.retcode === 0) msgs.push(`💰 余额：${d.result.balance} Coins`);
-      else msgs.push(`⚠️ 查询：${d.retmsg}`);
-    } catch (e) { msgs.push('❌ 查询：解析失败'); }
-    return fetchApi('checkIn');
-  }).then(res => {
-    try {
-      const d = JSON.parse(res.body);
-      if (d.retcode === 0) msgs.push(`✅ 签到：${(d.result?.bonusHint || d.retmsg || '').replace(/\n/g, ' ')}`);
-      else msgs.push(`⚠️ 签到：${d.retmsg}`);
-    } catch (e) { msgs.push('❌ 签到：解析失败'); }
-    return doVideoLoop(MAX_VIDEO);
-  }).then(() => fetchApi('queryBalanceAndBonus')).then(res => {
-    try {
-      const d = JSON.parse(res.body);
-      if (d.retcode === 0) msgs.push(`💰 最新余额：${d.result.balance} Coins`);
-    } catch (e) {}
-    return msgs.join('\n');
-  }).catch(err => {
-    msgs.push(`❌ 异常：${err.error || String(err)}`);
-    return msgs.join('\n');
-  });
+  messages.push(`视频合计：成功 ${videoOK}/5，+${videoCoins.toFixed(4)} Coins`);
+  const code = $prefs.valueForKey(WT_INVITER) || '';
+  if (before.canSetInviter && code) {
+    try { await wtRequest(account, 'setInviter', { inviteCode: code }); messages.push('邀请码：回填成功'); }
+    catch (e) { messages.push(`邀请码：${wtError(e)}`); }
+  }
+  const after = await wtRequest(account, 'queryBalanceAndBonus');
+  const delta = Number(after.balance) - Number(before.balance);
+  messages.push(`最新余额：${after.balance} Coins（${delta >= 0 ? '+' : ''}${delta.toFixed(4)}）`);
+  return `${label}\n${messages.join('\n')}`;
 }
-
-if (typeof $request !== 'undefined' && $request) {
-  const paramsRaw = parseRawQuery($request.url);
-  const headersMap = normalizeHeaderNameMap($request.headers || {});
-  let baseUA = '';
-  Object.keys(headersMap).forEach(k => { if (k.toLowerCase() === 'user-agent') baseUA = headersMap[k]; });
-
-  const email = emailKeyOf(paramsRaw);
-  if (!email) {
-    notify('⚠️ 抓取失败', '请求里未取到 email 参数，无法识别账号。请确认已登录后再触发抓包。');
-    $.done({});
-  } else {
-    const store = loadStore();
-    const accId = email; 
-    const now = Date.now();
-    const existed = !!store.accounts[accId];
-    const uaSeed = existed ? store.accounts[accId].uaSeed : store.order.length;
-    const alias = existed ? (store.accounts[accId].alias || email) : email;
-
-    store.accounts[accId] = {
-      id: accId,
-      email: email,
-      alias,
-      uaSeed,
-      baseUA,
-      capture: { url: $request.url, paramsRaw, headers: headersMap },
-      createdAt: existed ? store.accounts[accId].createdAt : now,
-      updatedAt: now
-    };
-    if (!existed) store.order.push(accId);
-    saveStore(store);
-
-    const total = store.order.length;
-    notify(existed ? '🔄 账号参数已更新' : '✅ 新账号已入库', `${email}\n当前账号总数：${total}`);
-    console.log(`【${scriptName}】${existed ? 'update' : 'add'} account ${email}\n${JSON.stringify(store.accounts[accId], null, 2)}`);
-    $.done({});
+async function wtTask() {
+  const store = wtLoad();
+  const ids = Object.keys(store);
+  if (!ids.length) { saveStatus('fail', '未获取 Cookie'); wtNotify('需要重新获取 CK', '打开「我的」页，等待余额加载完成'); return; }
+  const output = [];
+  for (let i = 0; i < ids.length; i++) {
+    const account = store[ids[i]];
+    try { output.push(await wtExecute(ids[i], account, store)); }
+    catch (e) { output.push(`${account.label || ids[i]}\n失败：${wtError(e)}\n请冷启动 App 并重新进入「我的」页更新 CK`); }
+    if (i + 1 < ids.length) await wtSleep(3000);
   }
+  const _text = output.join('\n——————\n');
+  console.log(_text);
+  const _brief = reportResult(_text);
+  if (!mergeEnabled()) wtNotify(`执行完成（${ids.length} 个账号）`, _text);
+  else if (_brief.s === 'fail') wtNotify('⚠️ ' + _brief.msg, '请打开 App 重新抓包后再试');
+}
+if (wtIsResponse) {
+  try {
+    const obj = JSON.parse($response.body || '{}');
+    const code = obj && obj.result && obj.result.inviteCode;
+    if (code && $prefs.valueForKey(WT_INVITER) !== code) {
+      $prefs.setValueForKey(code, WT_INVITER);
+      wtNotify('邀请码已保存', '允许绑定邀请人的账号会在任务中自动回填');
+    }
+  } catch (e) { console.log(`[WeTalk] 邀请码解析失败：${wtError(e)}`); }
+  $done({});
+} else if (wtIsRequest) {
+  try {
+    const raw = wtCapture($request);
+    if (!raw.callpin || !raw.uniquedeviceid || !raw.email) throw new Error('缺少账号、设备或邮箱参数');
+    const headers = {};
+    let ua = '';
+    Object.keys($request.headers || {}).forEach(k => {
+      headers[k] = $request.headers[k];
+      if (k.toLowerCase() === 'user-agent') ua = $request.headers[k];
+    });
+    const store = wtLoad();
+    const id = wtAccountId(raw);
+    const isNew = !store[id];
+    store[id] = { raw, headers, ua, label: wtDecode(raw.email), updatedAt: Date.now() };
+    wtSave(store);
+    wtNotify(isNew ? '新版 CK 已获取' : '新版 CK 已更新', `${store[id].label}\n账号数：${Object.keys(store).length}\n原始请求头：已保存`);
+  } catch (e) { wtNotify('CK 获取失败', wtError(e)); }
+  $done({});
 } else {
-  const store = loadStore();
-  const ids = store.order.filter(id => store.accounts[id]);
-  if (!ids.length) {
-    saveStatus('fail', '未获取 Cookie');
-    notify('⚠️ 未获取 Cookie', '请打开 ' + scriptName + ' 抓包后再试');
-    $.done();
-  } else {
-    const total = ids.length;
-    const results = [];
-    let chain = Promise.resolve();
-    ids.forEach((id, idx) => {
-      chain = chain.then(() => runAccount(store.accounts[id], idx, total))
-        .then(text => { results.push(text); })
-        .then(() => idx < ids.length - 1 ? sleep(ACCOUNT_GAP) : null);
-    });
-    chain.then(() => {
-      const text = results.join('\n———\n');
-      console.log(text); // 详细结果只留日志，通知里只报余额变化
-      const brief = reportResult(text);
-      if (brief.s === 'ok') notify('🎉 签到完成', brief.msg);
-      else if (brief.s === 'fail') notify('⚠️ ' + brief.msg, '请打开 ' + scriptName + ' 抓包后再试');
-      $.done();
-    }).catch(err => {
-      console.log('任务异常：' + ((err && (err.error || err.message)) || err));
-      $.done();
-    });
-  }
+  wtTask().catch(e => wtNotify('任务异常', wtError(e))).then(() => $done(), () => $done());
 }
-
-function Env(e,t){class s{constructor(e){this.env=e}send(e,t="GET"){e="string"==typeof e?{url:e}:e;let s=this.get;"POST"===t&&(s=this.post);const i=new Promise((t,i)=>{s.call(this,e,(e,s,o)=>{e?i(e):t(s)})});return e.timeout?((e,t=1e3)=>Promise.race([e,new Promise((e,s)=>{setTimeout(()=>{s(new Error("请求超时"))},t)})]))(i,e.timeout):i}get(e){return this.send.call(this.env,e)}post(e){return this.send.call(this.env,e,"POST")}}return new class{constructor(e,t){this.logLevels={debug:0,info:1,warn:2,error:3},this.logLevelPrefixs={debug:"[DEBUG] ",info:"[INFO] ",warn:"[WARN] ",error:"[ERROR] "},this.logLevel="info",this.name=e,this.http=new s(this),this.data=null,this.dataFile="box.dat",this.logs=[],this.isMute=!1,this.isNeedRewrite=!1,this.logSeparator="\n",this.encoding="utf-8",this.startTime=(new Date).getTime(),Object.assign(this,t),this.log("",`🔔${this.name}, 开始!`)}getEnv(){return"undefined"!=typeof Egern?"Egern":"undefined"!=typeof $environment&&$environment["surge-version"]?"Surge":"undefined"!=typeof $environment&&$environment["stash-version"]?"Stash":"undefined"!=typeof module&&module.exports?"Node.js":"undefined"!=typeof $task?"Quantumult X":"undefined"!=typeof $loon?"Loon":"undefined"!=typeof $rocket?"Shadowrocket":void 0}isNode(){return"Node.js"===this.getEnv()}isQuanX(){return"Quantumult X"===this.getEnv()}isSurge(){return"Surge"===this.getEnv()}isLoon(){return"Loon"===this.getEnv()}isShadowrocket(){return"Shadowrocket"===this.getEnv()}isStash(){return"Stash"===this.getEnv()}isEgern(){return"Egern"===this.getEnv()}toObj(e,t=null){try{return JSON.parse(e)}catch{return t}}toStr(e,t=null,...s){try{return JSON.stringify(e,...s)}catch{return t}}getjson(e,t){let s=t;if(this.getdata(e))try{s=JSON.parse(this.getdata(e))}catch{}return s}setjson(e,t){try{return this.setdata(JSON.stringify(e),t)}catch{return!1}}getScript(e){return new Promise(t=>{this.get({url:e},(e,s,i)=>t(i))})}runScript(e,t){return new Promise(s=>{let i=this.getdata("@chavy_boxjs_userCfgs.httpapi");i=i?i.replace(/\n/g,"").trim():i;let o=this.getdata("@chavy_boxjs_userCfgs.httpapi_timeout");o=o?1*o:20,o=t&&t.timeout?t.timeout:o;const[r,a]=i.split("@"),n={url:`http://${a}/v1/scripting/evaluate`,body:{script_text:e,mock_type:"cron",timeout:o},headers:{"X-Key":r,Accept:"*/*"},policy:"DIRECT",timeout:o};this.post(n,(e,t,i)=>s(i))}).catch(e=>this.logErr(e))}loaddata(){if(!this.isNode())return{};{this.fs=this.fs?this.fs:require("fs"),this.path=this.path?this.path:require("path");const e=this.path.resolve(this.dataFile),t=this.path.resolve(process.cwd(),this.dataFile),s=this.fs.existsSync(e),i=!s&&this.fs.existsSync(t);if(!s&&!i)return{};{const i=s?e:t;try{return JSON.parse(this.fs.readFileSync(i))}catch(e){return{}}}}}writedata(){if(this.isNode()){this.fs=this.fs?this.fs:require("fs"),this.path=this.path?this.path:require("path");const e=this.path.resolve(this.dataFile),t=this.path.resolve(process.cwd(),this.dataFile),s=this.fs.existsSync(e),i=!s&&this.fs.existsSync(t),o=JSON.stringify(this.data);s?this.fs.writeFileSync(e,o):i?this.fs.writeFileSync(t,o):this.fs.writeFileSync(e,o)}}lodash_get(e,t,s=void 0){const i=t.replace(/\[(\d+)\]/g,".$1").split(".");let o=e;for(const e of i)if(o=Object(o)[e],void 0===o)return s;return o}lodash_set(e,t,s){return Object(e)!==e||(Array.isArray(t)||(t=t.toString().match(/[^.[\]]+/g)||[]),t.slice(0,-1).reduce((e,s,i)=>Object(e[s])===e[s]?e[s]:e[s]=(Math.abs(t[i+1])|0)===+t[i+1]?[]:{},e)[t[t.length-1]]=s),e}getdata(e){let t=this.getval(e);if(/^@/.test(e)){const[,s,i]=/^@(.*?)\.(.*?)$/.exec(e),o=s?this.getval(s):"";if(o)try{const e=JSON.parse(o);t=e?this.lodash_get(e,i,""):t}catch(e){t=""}}return t}setdata(e,t){let s=!1;if(/^@/.test(t)){const[,i,o]=/^@(.*?)\.(.*?)$/.exec(t),r=this.getval(i),a=i?"null"===r?null:r||"{}":"{}";try{const t=JSON.parse(a);this.lodash_set(t,o,e),s=this.setval(JSON.stringify(t),i)}catch(t){const r={};this.lodash_set(r,o,e),s=this.setval(JSON.stringify(r),i)}}else s=this.setval(e,t);return s}getval(e){switch(this.getEnv()){case"Surge":case"Loon":case"Stash":case"Shadowrocket":case"Egern":return $persistentStore.read(e);case"Quantumult X":return $prefs.valueForKey(e);case"Node.js":return this.data=this.loaddata(),this.data[e];default:return this.data&&this.data[e]||null}}setval(e,t){switch(this.getEnv()){case"Surge":case"Loon":case"Stash":case"Shadowrocket":case"Egern":return $persistentStore.write(e,t);case"Quantumult X":return $prefs.setValueForKey(e,t);case"Node.js":return this.data=this.loaddata(),this.data[t]=e,this.writedata(),!0;default:return this.data&&this.data[t]||null}}initGotEnv(e){this.got=this.got?this.got:require("got"),this.cktough=this.cktough?this.cktough:require("tough-cookie"),this.ckjar=this.ckjar?this.ckjar:new this.cktough.CookieJar,e&&(e.headers=e.headers?e.headers:{},e&&(e.headers=e.headers?e.headers:{},void 0===e.headers.cookie&&void 0===e.headers.Cookie&&void 0===e.cookieJar&&(e.cookieJar=this.ckjar)))}get(e,t=()=>{}){switch(e.headers&&(delete e.headers["Content-Type"],delete e.headers["Content-Length"],delete e.headers["content-type"],delete e.headers["content-length"]),e.params&&(e.url+="?"+this.queryStr(e.params)),void 0===e.followRedirect||e.followRedirect||((this.isSurge()||this.isLoon())&&(e["auto-redirect"]=!1),this.isQuanX()&&(e.opts?e.opts.redirection=!1:e.opts={redirection:!1})),this.getEnv()){case"Surge":case"Loon":case"Stash":case"Shadowrocket":case"Egern":default:this.isSurge()&&this.isNeedRewrite&&(e.headers=e.headers||{},Object.assign(e.headers,{"X-Surge-Skip-Scripting":!1})),$httpClient.get(e,(e,s,i)=>{!e&&s&&(s.body=i,s.statusCode=s.status?s.status:s.statusCode,s.status=s.statusCode),t(e,s,i)});break;case"Quantumult X":this.isNeedRewrite&&(e.opts=e.opts||{},Object.assign(e.opts,{hints:!1})),$task.fetch(e).then(e=>{const{statusCode:s,statusCode:i,headers:o,body:r,bodyBytes:a}=e;t(null,{status:s,statusCode:i,headers:o,body:r,bodyBytes:a},r,a)},e=>t(e&&e.error||"UndefinedError"));break;case"Node.js":let s=require("iconv-lite");this.initGotEnv(e),this.got(e).on("redirect",(e,t)=>{try{if(e.headers["set-cookie"]){const s=e.headers["set-cookie"].map(this.cktough.Cookie.parse).toString();s&&this.ckjar.setCookieSync(s,null),t.cookieJar=this.ckjar}}catch(e){this.logErr(e)}}).then(e=>{const{statusCode:i,statusCode:o,headers:r,rawBody:a}=e,n=s.decode(a,this.encoding);t(null,{status:i,statusCode:o,headers:r,rawBody:a,body:n},n)},e=>{const{message:i,response:o}=e;t(i,o,o&&s.decode(o.rawBody,this.encoding))})}}post(e,t=()=>{}){const s=e.method?e.method.toLocaleLowerCase():"post";switch(e.body&&e.headers&&!e.headers["Content-Type"]&&!e.headers["content-type"]&&(e.headers["content-type"]="application/x-www-form-urlencoded"),e.headers&&(delete e.headers["Content-Length"],delete e.headers["content-length"]),void 0===e.followRedirect||e.followRedirect||((this.isSurge()||this.isLoon())&&(e["auto-redirect"]=!1),this.isQuanX()&&(e.opts?e.opts.redirection=!1:e.opts={redirection:!1})),this.getEnv()){case"Surge":case"Loon":case"Stash":case"Shadowrocket":case"Egern":default:this.isSurge()&&this.isNeedRewrite&&(e.headers=e.headers||{},Object.assign(e.headers,{"X-Surge-Skip-Scripting":!1})),$httpClient[s](e,(e,s,i)=>{!e&&s&&(s.body=i,s.statusCode=s.status?s.status:s.statusCode,s.status=s.statusCode),t(e,s,i)});break;case"Quantumult X":e.method=s,this.isNeedRewrite&&(e.opts=e.opts||{},Object.assign(e.opts,{hints:!1})),$task.fetch(e).then(e=>{const{statusCode:s,statusCode:i,headers:o,body:r,bodyBytes:a}=e;t(null,{status:s,statusCode:i,headers:o,body:r,bodyBytes:a},r,a)},e=>t(e&&e.error||"UndefinedError"));break;case"Node.js":let i=require("iconv-lite");this.initGotEnv(e);const{url:o,...r}=e;this.got[s](o,r).then(e=>{const{statusCode:s,statusCode:o,headers:r,rawBody:a}=e,n=i.decode(a,this.encoding);t(null,{status:s,statusCode:o,headers:r,rawBody:a,body:n},n)},e=>{const{message:s,response:o}=e;t(s,o,o&&i.decode(o.rawBody,this.encoding))})}}time(e,t=null){const s=t?new Date(t):new Date;let i={"M+":s.getMonth()+1,"d+":s.getDate(),"H+":s.getHours(),"m+":s.getMinutes(),"s+":s.getSeconds(),"q+":Math.floor((s.getMonth()+3)/3),S:s.getMilliseconds()};/(y+)/.test(e)&&(e=e.replace(RegExp.$1,(s.getFullYear()+"").substr(4-RegExp.$1.length)));for(let t in i)new RegExp("("+t+")").test(e)&&(e=e.replace(RegExp.$1,1==RegExp.$1.length?i[t]:("00"+i[t]).substr((""+i[t]).length)));return e}queryStr(e){let t="";for(const s in e){let i=e[s];null!=i&&""!==i&&("object"==typeof i&&(i=JSON.stringify(i)),t+=`${s}=${i}&`)}return t=t.substring(0,t.length-1),t}msg(t=e,s="",i="",o={}){const r=e=>{const{$open:t,$copy:s,$media:i,$mediaMime:o}=e;switch(typeof e){case void 0:return e;case"string":switch(this.getEnv()){case"Surge":case"Stash":case"Egern":default:return{url:e};case"Loon":case"Shadowrocket":return e;case"Quantumult X":return{"open-url":e};case"Node.js":return}case"object":switch(this.getEnv()){case"Surge":case"Stash":case"Shadowrocket":case"Egern":default:{const r={};let a=e.openUrl||e.url||e["open-url"]||t;a&&Object.assign(r,{action:"open-url",url:a});let n=e["update-pasteboard"]||e.updatePasteboard||s;n&&Object.assign(r,{action:"clipboard",text:n});let h=e.mediaUrl||e["media-url"]||i;if(h){let e,t;if(h.startsWith("http"));else if(h.startsWith("data:")){const[s]=h.split(";"),[,i]=h.split(",");e=i,t=s.replace("data:","")}else{e=h,t=(e=>{const t={JVBERi0:"application/pdf",R0lGODdh:"image/gif",R0lGODlh:"image/gif",iVBORw0KGgo:"image/png","/9j/":"image/jpg"};for(var s in t)if(0===e.indexOf(s))return t[s];return null})(h)}Object.assign(r,{"media-url":h,"media-base64":e,"media-base64-mime":o??t})}return Object.assign(r,{"auto-dismiss":e["auto-dismiss"],sound:e.sound}),r}case"Loon":{const s={};let o=e.openUrl||e.url||e["open-url"]||t;o&&Object.assign(s,{openUrl:o});let r=e.mediaUrl||e["media-url"]||i;return r&&Object.assign(s,{mediaUrl:r}),console.log(JSON.stringify(s)),s}case"Quantumult X":{const o={};let r=e["open-url"]||e.url||e.openUrl||t;r&&Object.assign(o,{"open-url":r});let a=e.mediaUrl||e["media-url"]||i;a&&Object.assign(o,{"media-url":a});let n=e["update-pasteboard"]||e.updatePasteboard||s;return n&&Object.assign(o,{"update-pasteboard":n}),console.log(JSON.stringify(o)),o}case"Node.js":return}default:return}};if(!this.isMute)switch(this.getEnv()){case"Surge":case"Loon":case"Stash":case"Shadowrocket":case"Egern":default:$notification.post(t,s,i,r(o));break;case"Quantumult X":$notify(t,s,i,r(o));case"Node.js":}if(!this.isMuteLog){let e=["","==============📣系统通知📣=============="];e.push(t),s&&e.push(s),i&&e.push(i),console.log(e.join("\n")),this.logs=this.logs.concat(e)}}debug(...e){this.logLevels[this.logLevel]<=this.logLevels.debug&&(e.length>0&&(this.logs=[...this.logs,...e]),console.log(`${this.logLevelPrefixs.debug}${e.map(e=>e??String(e)).join(this.logSeparator)}`))}info(...e){this.logLevels[this.logLevel]<=this.logLevels.info&&(e.length>0&&(this.logs=[...this.logs,...e]),console.log(`${this.logLevelPrefixs.info}${e.map(e=>e??String(e)).join(this.logSeparator)}`))}warn(...e){this.logLevels[this.logLevel]<=this.logLevels.warn&&(e.length>0&&(this.logs=[...this.logs,...e]),console.log(`${this.logLevelPrefixs.warn}${e.map(e=>e??String(e)).join(this.logSeparator)}`))}error(...e){this.logLevels[this.logLevel]<=this.logLevels.error&&(e.length>0&&(this.logs=[...this.logs,...e]),console.log(`${this.logLevelPrefixs.error}${e.map(e=>e??String(e)).join(this.logSeparator)}`))}log(...e){e.length>0&&(this.logs=[...this.logs,...e]),console.log(e.map(e=>e??String(e)).join(this.logSeparator))}logErr(e,t){switch(this.getEnv()){case"Surge":case"Loon":case"Stash":case"Shadowrocket":case"Egern":case"Quantumult X":default:this.log("",`❗️${this.name}, 错误!`,t,e);break;case"Node.js":this.log("",`❗️${this.name}, 错误!`,t,void 0!==e.message?e.message:e,e.stack)}}wait(e){return new Promise(t=>setTimeout(t,e))}done(e={}){const t=((new Date).getTime()-this.startTime)/1e3;switch(this.log("",`🔔${this.name}, 结束! 🕛 ${t} 秒`),this.log(),this.getEnv()){case"Surge":case"Loon":case"Stash":case"Shadowrocket":case"Egern":case"Quantumult X":default:$done(e);break;case"Node.js":process.exit(1)}}}(e,t)}

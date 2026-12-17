@@ -1,29 +1,18 @@
-//2026/09/15
+//2026/12/17  15:55
 /*
-@Name：WeTalk 自动签到与视频奖励（30.6.3）
-@Based on：TG@ZenMoFiShi
-
+@Name：WeTalk 每日签到与视频奖励
+@Author：TG@ZenMoFiShi
 [rewrite_local]
-^https:\/\/api\.wetalkapp\.com\/app\/(?:queryBalanceAndBonus|checkIn|videoBonus) url script-request-header WeTalk_2026-09-15.js
+^https:\/\/api\.wetalkapp\.com\/app\/(queryBalanceAndBonus|getProfile|getInviteCode|queryInviteInfo) url script-request-header https://raw.githubusercontent.com/ZenmoFeiShi/Qx/refs/heads/main/wetalk.js
+^https:\/\/api\.wetalkapp\.com\/app\/getInviteCode url script-response-body https://raw.githubusercontent.com/ZenmoFeiShi/Qx/refs/heads/main/wetalk.js
 
 [task_local]
-20 8,20 * * * WeTalk_2026-09-15.js, tag=WeTalk签到, enabled=true
+55 8 * * * https://raw.githubusercontent.com/ZenmoFeiShi/Qx/refs/heads/main/wetalk.js, tag=WeTalk签到与5次视频, enabled=true
 
 [MITM]
 hostname = api.wetalkapp.com
+
 */
-
-const scriptName = 'WeTalk';
-const storeKey = 'wetalk_accounts_v1';
-const SECRET = '0fOiukQq7jXZV2GRi9LGlO';
-const API_HOST = 'api.wetalkapp.com';
-const MAX_VIDEO = 1;
-const VIDEO_FIRST_DELAY = 3000;
-const VIDEO_DELAY = 8000;
-const VIDEO_LIMIT_CODE = 200007;
-const ACCOUNT_GAP = 5000;
-const NETWORK_RETRIES = 1;
-
 function MD5(string) {
   function RotateLeft(lValue, iShiftBits) { return (lValue << iShiftBits) | (lValue >>> (32 - iShiftBits)); }
   function AddUnsigned(lX, lY) {
@@ -97,289 +86,192 @@ function MD5(string) {
   return (WordToHex(a) + WordToHex(b) + WordToHex(c) + WordToHex(d)).toLowerCase();
 }
 
-function getUTCSignDate() {
-  const now = new Date();
-  const pad = n => String(n).padStart(2, '0');
-  return `${now.getUTCFullYear()}-${pad(now.getUTCMonth()+1)}-${pad(now.getUTCDate())} ${pad(now.getUTCHours())}:${pad(now.getUTCMinutes())}:${pad(now.getUTCSeconds())}`;
-}
 
-function normalizeHeaderNameMap(headers) {
-  const out = {};
-  Object.keys(headers || {}).forEach(k => out[k] = headers[k]);
-  return out;
-}
+const WT_NAME = 'WeTalk';
+const WT_STORE = 'wetalk_qx_accounts_v3';
+const WT_INVITER = 'wetalk_qx_inviter';
+const WT_SECRET = '0fOiukQq7jXZV2GRi9LGlO';
+const WT_HOST = 'https://api.wetalkapp.com/app/';
+const WT_VIDEO_COUNT = 5;
+const WT_VIDEO_GAP = 30000;
+const wtIsRequest = typeof $request !== 'undefined' && !!$request;
+const wtIsResponse = typeof $response !== 'undefined' && !!$response;
 
-function parseQuery(url) {
-  const query = (url.split('?')[1] || '').split('#')[0];
-  const params = {};
-  query.split('&').forEach(pair => {
+function wtDecode(value) {
+  try { return decodeURIComponent(String(value || '')); } catch (_) { return String(value || ''); }
+}
+function wtParse(text) {
+  const result = {};
+  String(text || '').split('&').forEach(pair => {
     if (!pair) return;
-    const idx = pair.indexOf('=');
-    if (idx < 0) return;
-    const key = safeDecode(pair.slice(0, idx).replace(/\+/g, ' '));
-    const value = safeDecode(pair.slice(idx + 1).replace(/\+/g, ' '));
-    params[key] = value;
+    const i = pair.indexOf('=');
+    if (i > 0) result[pair.slice(0, i)] = pair.slice(i + 1);
   });
-  return params;
+  return result;
 }
-
-function safeDecode(v) {
-  if (v == null) return '';
-  try { return decodeURIComponent(String(v)); } catch (e) { return String(v); }
+function wtCapture(request) {
+  const url = String(request.url || '');
+  if (url.indexOf('?') >= 0) return wtParse(url.split('?')[1].split('#')[0]);
+  return wtParse(request.body || '');
 }
-
-function emailKeyOf(params) {
-  const email = (params || {}).email;
-  return email ? safeDecode(email).trim().toLowerCase() : '';
+function wtSignDate() {
+  const d = new Date();
+  const z = n => String(n).padStart(2, '0');
+  return `${d.getUTCFullYear()}-${z(d.getUTCMonth() + 1)}-${z(d.getUTCDate())} ${z(d.getUTCHours())}:${z(d.getUTCMinutes())}:${z(d.getUTCSeconds())}`;
 }
-
-function fingerprintOf(params) {
-  const email = emailKeyOf(params);
-  if (email) return email;
-  const drop = { sign:1, signDate:1, timestamp:1, ts:1, nonce:1, random:1, reqTime:1, reqId:1, requestId:1 };
-  const base = Object.keys(params || {}).filter(k => !drop[k]).sort().map(k => `${k}=${params[k]}`).join('&');
-  return 'fp_' + MD5(base).slice(0, 12);
-}
-
-// 兼容老版本：把以 MD5 fingerprint 为 key 的账号迁移成以 email 为 key。
-function migrateStore(store) {
-  if (!store || !store.accounts) return store;
-  const newAccounts = {};
-  const newOrder = [];
-  (store.order || Object.keys(store.accounts)).forEach(oldId => {
-    const acc = store.accounts[oldId];
-    if (!acc) return;
-    if (acc.capture && !acc.capture.params && acc.capture.paramsRaw) {
-      const decoded = {};
-      Object.keys(acc.capture.paramsRaw).forEach(k => decoded[safeDecode(k)] = safeDecode(acc.capture.paramsRaw[k]));
-      acc.capture.params = decoded;
-    }
-    const email = emailKeyOf(acc.capture && (acc.capture.params || acc.capture.paramsRaw));
-    const newId = email || oldId;
-    const prev = newAccounts[newId];
-    if (!prev || (acc.updatedAt || 0) >= (prev.updatedAt || 0)) {
-      newAccounts[newId] = Object.assign({}, acc, { id: newId, email: acc.email || email, alias: acc.alias || email || newId });
-      if (newOrder.indexOf(newId) < 0) newOrder.push(newId);
-    }
+function wtSigned(account, extra) {
+  const p = {};
+  Object.keys(account.raw).forEach(k => {
+    if (k !== 'sign' && k !== 'signDate') p[k] = wtDecode(account.raw[k]);
   });
-  store.version = 3;
-  store.accounts = newAccounts;
-  store.order = newOrder;
-  return store;
+  Object.keys(extra || {}).forEach(k => { p[k] = extra[k]; });
+  p.signDate = wtSignDate();
+  const plain = Object.keys(p).sort().map(k => `${k}=${p[k]}`).join('&');
+  p.sign = MD5(plain + WT_SECRET);
+  return p;
+}
+function wtHeaders(account) {
+  const h = {};
+  Object.keys(account.headers || {}).forEach(k => {
+    const lower = k.toLowerCase();
+    if (['content-length', 'host', ':authority', ':method', ':path', ':scheme', 'cookie'].indexOf(lower) < 0) h[k] = account.headers[k];
+  });
+  h.Host = 'api.wetalkapp.com';
+  h.Accept = 'application/json';
+  if (!h['User-Agent'] && !h['user-agent']) h['User-Agent'] = account.ua || 'WeTalk/1.9.4 Alamofire/5.11.2';
+  return h;
+}
+function wtError(err) {
+  return (err && (err.error || err.message)) || String(err || '未知错误');
+}
+function wtRequest(account, path, extra) {
+  const p = wtSigned(account, extra);
+  const query = Object.keys(p).map(k => `${encodeURIComponent(k)}=${encodeURIComponent(p[k])}`).join('&');
+  return $task.fetch({ url: WT_HOST + path + '?' + query, method: 'GET', headers: wtHeaders(account), opts: { policy: account.policy || '𝑷𝒓𝒐𝒙𝒚', hints: false, redirection: true } }).then(resp => {
+    let obj;
+    try { obj = JSON.parse(resp.body || '{}'); } catch (_) { throw new Error(`HTTP ${resp.statusCode}，响应不是 JSON`); }
+    if (resp.statusCode !== 200) throw new Error(`HTTP ${resp.statusCode}`);
+    if (obj.retcode !== undefined && obj.retcode !== 0) {
+      const error = new Error(obj.retmsg || '业务请求失败');
+      error.code = obj.retcode;
+      throw error;
+    }
+    return obj.result !== undefined ? obj.result : obj;
+  });
+}
+function wtLoad() {
+  try { return JSON.parse($prefs.valueForKey(WT_STORE) || '{}'); } catch (_) { return {}; }
+}
+function wtSave(store) { $prefs.setValueForKey(JSON.stringify(store), WT_STORE); }
+function wtSleep(ms) { return new Promise(resolve => setTimeout(resolve, ms)); }
+function wtNotify(title, body) { $notify(WT_NAME, title, body || ''); }
+function wtAccountId(raw) { return MD5((raw.callpin || '') + '|' + (raw.uniquedeviceid || '')).slice(0, 12); }
+function wtAmount(result, fallback) {
+  if (result.bonus !== undefined) return result.bonus;
+  if (result.checkinbonus !== undefined) return result.checkinbonus;
+  if (result.videobonus !== undefined) return result.videobonus;
+  return fallback;
 }
 
-function loadStore() {
-  const raw = $prefs.valueForKey(storeKey);
-  if (!raw) return { version: 3, accounts: {}, order: [] };
+async function wtBalance(id, account, store) {
+  if (account.policy) return wtRequest(account, 'queryBalanceAndBonus');
+  let result;
   try {
-    const obj = JSON.parse(raw);
-    if (!obj.accounts) obj.accounts = {};
-    if (!Array.isArray(obj.order)) obj.order = Object.keys(obj.accounts);
-    return migrateStore(obj);
+    result = await wtRequest(account, 'queryBalanceAndBonus');
+    account.policy = '𝑷𝒓𝒐𝒙𝒚';
   } catch (e) {
-    return { version: 3, accounts: {}, order: [] };
+    if (e.code !== 100008) throw e;
+    account.policy = 'direct';
+    const result = await wtRequest(account, 'queryBalanceAndBonus');
+    store[id].policy = 'direct';
+    wtSave(store);
+    return result;
   }
+  store[id].policy = account.policy;
+  wtSave(store);
+  return result;
 }
-
-function saveStore(store) {
-  $prefs.setValueForKey(JSON.stringify(store), storeKey);
+async function wtExecute(id, account, store) {
+  const label = account.label || id;
+  const messages = [];
+  const before = await wtBalance(id, account, store);
+  messages.push(`出口：${account.policy === 'direct' ? '直连' : '代理'}`);
+  messages.push(`余额：${before.balance} Coins`);
+  if (before.isallowcheckin) {
+    try {
+      const result = await wtRequest(account, 'checkIn');
+      messages.push(`签到：成功，+${wtAmount(result, before.checkinbonus)} Coins`);
+    } catch (e) { messages.push(`签到：${wtError(e)}`); }
+  } else messages.push(`签到：${before.notallowcheckinreason || '今日已完成'}`);
+  let videoOK = 0;
+  let videoCoins = 0;
+  if (before.isallowvideobonus === false) {
+    messages.push(`视频：${before.notallowvideobonusreason || '当前不可领取，跳过无效请求'}`);
+  } else for (let i = 1; i <= WT_VIDEO_COUNT; i++) {
+    try {
+      const result = await wtRequest(account, 'videoBonus');
+      const amount = Number(wtAmount(result, before.videobonus)) || 0;
+      videoOK++;
+      videoCoins += amount;
+      messages.push(`视频 ${i}/5：+${amount} Coins`);
+    } catch (e) {
+      messages.push(`视频 ${i}/5：${wtError(e)}`);
+      break;
+    }
+    if (i < WT_VIDEO_COUNT) await wtSleep(WT_VIDEO_GAP);
+  }
+  messages.push(`视频合计：成功 ${videoOK}/5，+${videoCoins.toFixed(4)} Coins`);
+  const code = $prefs.valueForKey(WT_INVITER) || '';
+  if (before.canSetInviter && code) {
+    try { await wtRequest(account, 'setInviter', { inviteCode: code }); messages.push('邀请码：回填成功'); }
+    catch (e) { messages.push(`邀请码：${wtError(e)}`); }
+  }
+  const after = await wtRequest(account, 'queryBalanceAndBonus');
+  const delta = Number(after.balance) - Number(before.balance);
+  messages.push(`最新余额：${after.balance} Coins（${delta >= 0 ? '+' : ''}${delta.toFixed(4)}）`);
+  return `${label}\n${messages.join('\n')}`;
 }
-
-function buildSignedParams(capture) {
-  const params = {};
-  const saved = capture.params || capture.paramsRaw || {};
-  const alreadyDecoded = !!capture.params;
-  Object.keys(saved).forEach(k => {
-    if (k !== 'sign' && k !== 'signDate') params[k] = alreadyDecoded ? String(saved[k]) : safeDecode(saved[k]);
-  });
-  params.signDate = getUTCSignDate();
-  const signBase = Object.keys(params).sort().map(k => `${k}=${params[k]}`).join('&');
-  params.sign = MD5(signBase + SECRET);
-  return params;
+async function wtTask() {
+  const store = wtLoad();
+  const ids = Object.keys(store);
+  if (!ids.length) { wtNotify('需要重新获取 CK', '打开「我的」页，等待余额加载完成'); return; }
+  const output = [];
+  for (let i = 0; i < ids.length; i++) {
+    const account = store[ids[i]];
+    try { output.push(await wtExecute(ids[i], account, store)); }
+    catch (e) { output.push(`${account.label || ids[i]}\n失败：${wtError(e)}\n请冷启动 App 并重新进入「我的」页更新 CK`); }
+    if (i + 1 < ids.length) await wtSleep(3000);
+  }
+  wtNotify(`执行完成（${ids.length} 个账号）`, output.join('\n——————\n'));
 }
-
-function buildUrl(path, capture) {
-  const params = buildSignedParams(capture);
-  const qs = Object.keys(params).sort().map(k => `${encodeURIComponent(k)}=${encodeURIComponent(params[k])}`).join('&');
-  return `https://${API_HOST}/app/${path}?${qs}`;
-}
-
-function cloneHeaders(headers) {
-  const out = {};
-  Object.keys(headers || {}).forEach(k => out[k] = headers[k]);
-  return out;
-}
-
-function buildHeaders(capture) {
-  const headers = cloneHeaders(capture.headers || {});
-  Object.keys(headers).forEach(k => {
-    const lk = k.toLowerCase();
-    if (lk === 'content-length' || lk === 'host' || lk === ':authority' || lk === ':method' || lk === ':path' || lk === ':scheme' || lk === 'connection' || lk === 'proxy-connection' || lk === 'keep-alive' || lk === 'accept-encoding') delete headers[k];
-  });
-  headers['Host'] = API_HOST;
-  if (!Object.keys(headers).some(k => k.toLowerCase() === 'accept')) headers['Accept'] = 'application/json';
-  if (!Object.keys(headers).some(k => k.toLowerCase() === 'user-agent') && capture.baseUA) headers['User-Agent'] = capture.baseUA;
-  return headers;
-}
-
-function notify(title, body) {
-  console.log(`【${scriptName} 通知】${title}\n${body}`);
-  $notify(scriptName, title, body);
-}
-
-function sleep(ms) {
-  return new Promise(r => setTimeout(r, ms));
-}
-
-function runAccount(acc, index, total) {
-  const capture = acc.capture || {};
-  const email = acc.email || emailKeyOf(capture.params || capture.paramsRaw);
-  const tag = `[账号${index+1}/${total} ${acc.alias || email || acc.id}]`;
-  const headers = buildHeaders(capture);
-  const msgs = [`${tag}${email ? `\n📧 ${email}` : ''}`];
-  let initialBalance = null;
-
-  function fetchApi(path, retry) {
-    retry = retry === undefined ? (path === 'queryBalanceAndBonus' ? NETWORK_RETRIES : 0) : retry;
-    return $task.fetch({ url: buildUrl(path, capture), method: 'GET', headers: cloneHeaders(headers), opts: { 'auto-cookie': false } }).catch(err => {
-      const message = (err && (err.error || String(err))) || '';
-      if (retry > 0 && /SSL|SSLSessionState|timeout|timed out|reset|connection|network|stream closed|closed|EOF/i.test(message)) {
-        return sleep(1500).then(() => fetchApi(path, retry - 1));
-      }
-      return Promise.reject(err);
+if (wtIsResponse) {
+  try {
+    const obj = JSON.parse($response.body || '{}');
+    const code = obj && obj.result && obj.result.inviteCode;
+    if (code && $prefs.valueForKey(WT_INVITER) !== code) {
+      $prefs.setValueForKey(code, WT_INVITER);
+      wtNotify('邀请码已保存', '允许绑定邀请人的账号会在任务中自动回填');
+    }
+  } catch (e) { console.log(`[WeTalk] 邀请码解析失败：${wtError(e)}`); }
+  $done({});
+} else if (wtIsRequest) {
+  try {
+    const raw = wtCapture($request);
+    if (!raw.callpin || !raw.uniquedeviceid || !raw.email) throw new Error('缺少账号、设备或邮箱参数');
+    const headers = {};
+    let ua = '';
+    Object.keys($request.headers || {}).forEach(k => {
+      headers[k] = $request.headers[k];
+      if (k.toLowerCase() === 'user-agent') ua = $request.headers[k];
     });
-  }
-
-  function parseResponse(res) {
-    try { return JSON.parse(res.body || '{}'); } catch (e) { return null; }
-  }
-
-  function doVideoLoop(count) {
-    let index = 0;
-    function next() {
-      if (index >= count) return Promise.resolve();
-      const delay = index === 0 ? VIDEO_FIRST_DELAY : VIDEO_DELAY;
-      return sleep(delay).then(() => {
-        index++;
-        return fetchApi('videoBonus').then(res => {
-          const data = parseResponse(res);
-          if (!data) {
-            msgs.push(`❌ 视频${index}：响应解析失败`);
-            return;
-          }
-          if (data.retcode === 0) {
-            const result = data.result || {};
-            msgs.push(`🎬 视频${index}：+${result.bonus == null ? '?' : result.bonus} Coins`);
-            return next();
-          }
-          const message = data.retmsg || `错误 ${data.retcode}`;
-          msgs.push(`⏸ 视频${index}：${message}${data.retcode === VIDEO_LIMIT_CODE ? '（已停止，避免继续触发限流）' : ''}`);
-        }).catch(err => {
-          msgs.push(`❌ 视频${index}：${err.error || String(err) || '请求失败'}`);
-        });
-      });
-    }
-    return next();
-  }
-
-  return fetchApi('queryBalanceAndBonus').then(res => {
-    const data = parseResponse(res);
-    if (!data) throw new Error('查询余额响应解析失败');
-    if (data.retcode !== 0) throw new Error(data.retmsg || `查询失败 ${data.retcode}`);
-    const result = data.result || {};
-    initialBalance = Number(result.balance);
-    msgs.push(`💰 运行前余额：${result.balance} Coins`);
-    if (result.isallowcheckin === false) {
-      msgs.push(`⏭ 签到：${result.notallowcheckinreason || '当前不可签到'}`);
-      return null;
-    }
-    return fetchApi('checkIn').then(checkRes => {
-      const check = parseResponse(checkRes);
-      if (!check) msgs.push('❌ 签到：响应解析失败');
-      else if (check.retcode === 0) msgs.push(`✅ 签到：${((check.result || {}).bonusHint || `+${(check.result || {}).bonus || '?'} Coins`).replace(/\n/g, ' ')}`);
-      else msgs.push(`⚠️ 签到：${check.retmsg || `错误 ${check.retcode}`}`);
-    });
-  }).then(() => fetchApi('queryBalanceAndBonus')).then(res => {
-    const data = parseResponse(res);
-    if (!data || data.retcode !== 0) {
-      msgs.push(`⚠️ 视频资格查询：${data ? (data.retmsg || data.retcode) : '解析失败'}`);
-      return null;
-    }
-    const result = data.result || {};
-    if (result.isallowvideobonus === false) {
-      msgs.push(`⏭ 视频：${result.notallowvideobonusreason || '当前不可领取'}`);
-      return null;
-    }
-    return doVideoLoop(MAX_VIDEO);
-  }).then(() => fetchApi('queryBalanceAndBonus')).then(res => {
-    const data = parseResponse(res);
-    if (data && data.retcode === 0) {
-      const balance = (data.result || {}).balance;
-      msgs.push(`💰 最新余额：${balance} Coins`);
-      if (Number.isFinite(initialBalance) && Number.isFinite(Number(balance))) msgs.push(`📈 本次增加：${(Number(balance) - initialBalance).toFixed(4)} Coins`);
-    }
-    return msgs.join('\n');
-  }).catch(err => {
-    msgs.push(`❌ 异常：${err.error || err.message || String(err)}`);
-    return msgs.join('\n');
-  });
-}
-
-if (typeof $request !== 'undefined' && $request) {
-  const params = parseQuery($request.url);
-  const headersMap = normalizeHeaderNameMap($request.headers || {});
-  let baseUA = '';
-  Object.keys(headersMap).forEach(k => { if (k.toLowerCase() === 'user-agent') baseUA = headersMap[k]; });
-
-  const email = emailKeyOf(params);
-  if (!email) {
-    notify('⚠️ 抓取失败', '请求里未取到 email 参数，无法识别账号。请确认已登录后再触发抓包。');
-    $done({});
-  } else {
-    const store = loadStore();
-    const accId = email; // 以邮箱作为账号唯一标识
-    const now = Date.now();
-    const existed = !!store.accounts[accId];
-    const alias = existed ? (store.accounts[accId].alias || email) : email;
-
-    store.accounts[accId] = {
-      id: accId,
-      email: email,
-      alias,
-      baseUA,
-      capture: { url: $request.url, params, headers: headersMap, baseUA },
-      createdAt: existed ? store.accounts[accId].createdAt : now,
-      updatedAt: now
-    };
-    if (!existed) store.order.push(accId);
-    saveStore(store);
-
-    const total = store.order.length;
-    notify(existed ? '🔄 账号参数已更新' : '✅ 新账号已入库', `${email}\n当前账号总数：${total}`);
-    console.log(`【${scriptName}】${existed ? 'update' : 'add'} account ${email}`);
-    $done({});
-  }
+    const store = wtLoad();
+    const id = wtAccountId(raw);
+    const isNew = !store[id];
+    store[id] = { raw, headers, ua, label: wtDecode(raw.email), updatedAt: Date.now() };
+    wtSave(store);
+    wtNotify(isNew ? '新版 CK 已获取' : '新版 CK 已更新', `${store[id].label}\n账号数：${Object.keys(store).length}\n原始请求头：已保存`);
+  } catch (e) { wtNotify('CK 获取失败', wtError(e)); }
+  $done({});
 } else {
-  const store = loadStore();
-  const ids = store.order.filter(id => store.accounts[id]);
-  if (!ids.length) {
-    notify('⚠️ 未抓到任何账号', '请先打开 WeTalk 触发抓包');
-    $done();
-  } else {
-    const total = ids.length;
-    const results = [];
-    let chain = Promise.resolve();
-    ids.forEach((id, idx) => {
-      chain = chain.then(() => runAccount(store.accounts[id], idx, total))
-        .then(text => { results.push(text); })
-        .then(() => idx < ids.length - 1 ? sleep(ACCOUNT_GAP) : null);
-    });
-    chain.then(() => {
-      notify(`🎉 全部完成 (${total}个账号)`, results.join('\n———\n'));
-      $done();
-    }).catch(err => {
-      notify('❌ 任务异常', results.join('\n———\n') + '\n' + (err.error || String(err)));
-      $done();
-    });
-  }
+  wtTask().catch(e => wtNotify('任务异常', wtError(e))).then(() => $done(), () => $done());
 }

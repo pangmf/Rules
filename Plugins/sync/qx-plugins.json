@@ -77,8 +77,8 @@
     "https://raw.githubusercontent.com/MaYIHEI/paperclip/refs/heads/main/app/mishop/mishop.cookie.js",
     "https://raw.githubusercontent.com/MaYIHEI/paperclip/refs/heads/main/app/qqmusic/qqmusic.js",
     "https://raw.githubusercontent.com/MaYIHEI/paperclip/refs/heads/main/app/wps/wps.cookie.js",
-    "https://raw.githubusercontent.com/ZenmoFeiShi/Qx/refs/heads/main/PingMe.js",
-    "https://raw.githubusercontent.com/ZenmoFeiShi/Qx/refs/heads/main/WeTalk.js",
+    "https://raw.githubusercontent.com/ZenmoFeiShi/Qx/refs/heads/main/pingme.js",
+    "https://raw.githubusercontent.com/ZenmoFeiShi/Qx/refs/heads/main/wetalk.js",
     "https://raw.githubusercontent.com/m20104600/zeekr-checkin/main/dist/zeekr.js"
    ],
    "notes": null,
@@ -126,18 +126,18 @@
      "bytes": 4765
     },
     {
-     "source_url": "https://raw.githubusercontent.com/ZenmoFeiShi/Qx/refs/heads/main/PingMe.js",
-     "local_path": "Plugins/scripts/qx/ZenmoFeiShi/PingMe.js",
+     "source_url": "https://raw.githubusercontent.com/ZenmoFeiShi/Qx/refs/heads/main/pingme.js",
+     "local_path": "Plugins/scripts/qx/ZenmoFeiShi/pingme.js",
      "author": "ZenmoFeiShi",
-     "sha256": "bedeeb0af02ca926844b10506945437d08697b3ebc2772d7d991c42a187cdcb8",
-     "bytes": 18263
+     "sha256": "205668fede9984e0cfed8fb4f72a674fbe15c2cd0bfcab953106b29573539c4c",
+     "bytes": 14650
     },
     {
-     "source_url": "https://raw.githubusercontent.com/ZenmoFeiShi/Qx/refs/heads/main/WeTalk.js",
-     "local_path": "Plugins/scripts/qx/ZenmoFeiShi/WeTalk.js",
+     "source_url": "https://raw.githubusercontent.com/ZenmoFeiShi/Qx/refs/heads/main/wetalk.js",
+     "local_path": "Plugins/scripts/qx/ZenmoFeiShi/wetalk.js",
      "author": "ZenmoFeiShi",
-     "sha256": "68361ab1428311f1b88ad5b37b8e0fa76dfd61a77328c837da4450b4f5042d16",
-     "bytes": 17660
+     "sha256": "55dd4fbed7e13d3e39a45343100ee5f8840804a94debdfe5c5ef57b8fa147a3c",
+     "bytes": 14650
     },
     {
      "source_url": "https://raw.githubusercontent.com/m20104600/zeekr-checkin/main/dist/zeekr.js",

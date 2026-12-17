@@ -33,16 +33,22 @@ if (typeof $notify === 'undefined' && typeof $notification !== 'undefined') {
 if (typeof $task === 'undefined' && typeof $httpClient !== 'undefined') {
   globalThis.$task = {
     fetch: (opts) => new Promise((resolve, reject) => {
-      $httpClient.get({ url: opts.url, headers: opts.headers, timeout: 20000, 'auto-cookie': false }, (error, response, body) => {
+      const headers = {};
+      Object.keys(opts.headers || {}).forEach((k) => {
+        // Host/Content-Length 交给 $httpClient 按 URL/正文生成，手写易被拒或对不上
+        if (['host', ':authority', 'content-length'].indexOf(k.toLowerCase()) < 0) headers[k] = opts.headers[k];
+      });
+      const method = String(opts.method || 'GET').toLowerCase();
+      const fn = $httpClient[method] || $httpClient.get;
+      fn({ url: opts.url, headers: headers, body: opts.body, timeout: opts.timeout || 20000, 'auto-cookie': false }, (error, response, body) => {
         if (error) reject({ error: String(error) });
-        else resolve({ statusCode: response.status, headers: response.headers, body: body });
+        else resolve({ statusCode: response.status != null ? response.status : response.statusCode, headers: response.headers, body: body || '' });
       });
     }),
   };
 }
 
 const MERGE_STATUS_KEY = 'wetalk_status';
-const IS_CAPTURE_RUN = (typeof $request !== 'undefined' && !!$request) || (typeof $response !== 'undefined' && !!$response);
 
 function mergeEnabled() {
   try {
@@ -89,8 +95,8 @@ function reportResult(text) {
   const bal = pickBalances(text);
   const cur = bal.end;
   if (cur === null) {
-    if (isAuthIssue(text)) return saveStatus('fail', 'Cookie 已失效');
-    return { s: 'skip', msg: '本次未取到余额' };
+    if (isAuthIssue(text)) return saveStatus('cookie', 'Cookie 已失效');
+    return saveStatus('fail', '本次未取到余额');
   }
   const first = bal.start === null ? cur : bal.start;
   let old = null;
@@ -186,8 +192,11 @@ const WT_SECRET = '0fOiukQq7jXZV2GRi9LGlO';
 const WT_HOST = 'https://api.wetalkapp.com/app/';
 const WT_VIDEO_COUNT = 5;
 const WT_VIDEO_GAP = 30000;
-const wtIsRequest = typeof $request !== 'undefined' && !!$request;
-const wtIsResponse = typeof $response !== 'undefined' && !!$response;
+// 抓包只认自家 API 域名；小组件立即签到是 1.1.1.1/checkin/* 的 request，要走任务分支
+const wtReqUrl = (typeof $request !== 'undefined' && $request && $request.url) || '';
+const wtIsRequest = wtReqUrl.indexOf('api.wetalkapp.com') >= 0;
+const wtIsResponse = typeof $response !== 'undefined' && !!$response && wtReqUrl.indexOf('getInviteCode') >= 0;
+const wtIsWidget = !!wtReqUrl && !wtIsRequest;
 
 function wtDecode(value) {
   try { return decodeURIComponent(String(value || '')); } catch (_) { return String(value || ''); }
@@ -326,7 +335,7 @@ async function wtExecute(id, account, store) {
 async function wtTask() {
   const store = wtLoad();
   const ids = Object.keys(store);
-  if (!ids.length) { saveStatus('fail', '未获取 Cookie'); wtNotify('需要重新获取 CK', '打开「我的」页，等待余额加载完成'); return; }
+  if (!ids.length) { saveStatus('cookie', '未获取 Cookie'); if (!mergeEnabled()) wtNotify('需要重新获取 CK', '打开「我的」页，等待余额加载完成'); return '未获取 Cookie'; }
   const output = [];
   for (let i = 0; i < ids.length; i++) {
     const account = store[ids[i]];
@@ -338,7 +347,8 @@ async function wtTask() {
   console.log(_text);
   const _brief = reportResult(_text);
   if (!mergeEnabled()) wtNotify(`执行完成（${ids.length} 个账号）`, _text);
-  else if (_brief.s === 'fail') wtNotify('⚠️ ' + _brief.msg, '请打开 App 重新抓包后再试');
+  else if (_brief.s === 'cookie' || _brief.s === 'fail') wtNotify('⚠️ ' + _brief.msg, '请打开 App 重新抓包后再试');
+  return _text;
 }
 if (wtIsResponse) {
   try {
@@ -369,5 +379,13 @@ if (wtIsResponse) {
   } catch (e) { wtNotify('CK 获取失败', wtError(e)); }
   $done({});
 } else {
-  wtTask().catch(e => wtNotify('任务异常', wtError(e))).then(() => $done(), () => $done());
+  wtTask().catch(e => {
+    const _m = wtError(e);
+    saveStatus(isAuthIssue(_m) ? 'cookie' : 'fail', '任务异常：' + _m);
+    if (!mergeEnabled()) wtNotify('任务异常', _m);
+    return '任务异常：' + _m;
+  }).then(_t => {
+    if (wtIsWidget) $done({ response: { status: 200, headers: { 'Content-Type': 'text/plain; charset=utf-8' }, body: String(_t || '已触发签到') } });
+    else $done();
+  }, () => $done());
 }

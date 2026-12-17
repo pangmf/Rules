@@ -2,7 +2,7 @@
  * 签到汇总 · 一条通知看完所有签到脚本今天的结果和奖励
  *
  * 汇总:读取登记在 checkin_registry 里的各签到脚本最近一次结果;cron 每天 11:30,也可随时手动运行
- * 战报页:点汇总通知打开 http://1.1.1.1/checkin/paperreport,列出今天的成功和奖励、失败、需重抓;需重抓的可在页面上一键清除 Cookie
+ * 战报页:点汇总通知打开 http://1.1.1.1/checkin/report,列出今天的成功和奖励、失败、需重抓;需重抓的可在页面上一键清除 Cookie
  * Surge 面板:签到合集模块里的「签到汇总」面板显示成功/需重抓/失败个数,点一下刷新
  *
  * @Author: MaYIHEI <https://github.com/MaYIHEI/paperclip>
@@ -126,7 +126,7 @@ const COOKIE_KEYS = {
     linli_status: ["linli_data"],
     youzan_status: ["youzan_data"],
 };
-const REPORT_URL = "http://1.1.1.1/checkin/paperreport";
+const REPORT_URL = "http://1.1.1.1/checkin/report";
 const STATE_KEY = "checkin_summary"; // 汇总脚本自己记的本月累计和 Cookie 失效时间,见 track()
 
 // 签到状态协议 v1:各脚本把自己登记在 checkin_registry({状态 key: {name, author}}),这里按索引发现脚本
@@ -139,7 +139,7 @@ const keys = [...new Set([...own.keys(), ...Object.keys(registry).filter((k) => 
 const ARG = typeof $argument === "string" ? surgeArg($argument) : typeof $argument === "object" && $argument ? $argument : null;
 
 // 数据地址:请求 http://1.1.1.1/checkin/all 时返回索引和全部签到状态,只读,不受开关影响,不发通知
-if (typeof $request !== "undefined" && /\/checkin\/paperreport(\?|$)/.test($request.url)) {
+if (typeof $request !== "undefined" && /\/checkin\/report(\?|$)/.test($request.url)) {
     // 页面出错时把错误显示出来;不接住的话 Loon 会把请求原样放给真的 1.1.1.1,只看到 Not Found
     try { reportPage(/[?&]clear=1(&|$)/.test($request.url)); }
     catch (e) { $.done({ response: { status: 500, headers: { "Content-Type": "text/plain; charset=utf-8" }, body: `签到战报出错(签到汇总 ${SCRIPT_VERSION}):\n${e}\n${(e && e.stack) || ""}` } }); }

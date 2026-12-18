@@ -7,9 +7,9 @@
 #!tag=签到, Cookie
 
 [Argument]
-zeekr = switch,false,tag=极氪汽车,desc=极氪 App 任意页面自动触发
-wetalk = switch,false,tag=WeTalk,desc=WeTalk App 停留1秒后自动抓包账号，收到通知即成功。
-pingme = switch,false,tag=PingMe,desc=PingMe App 停留1秒后自动抓包账号，收到通知即成功。
+zeekr = switch,true,tag=极氪汽车,desc=极氪 App 任意页面自动触发
+wetalk = switch,true,tag=WeTalk,desc=WeTalk App 停留1秒后自动抓包账号，收到通知即成功。
+pingme = switch,true,tag=PingMe,desc=PingMe App 停留1秒后自动抓包账号，收到通知即成功。
 
 [Script]
 response if ${url} ~= /^https:\/\/api-gw-toc\.zeekrlife\.com\/zeekrlife-app-user\/v\d\/user\/info\/query$/i then script("https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/scripts/shared/m20104600/zeekr.shared.js") with tag="极氪获取Token", timeout=60, requires_body=true, enable=${zeekr}

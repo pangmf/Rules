@@ -66,7 +66,18 @@ function pddSave(state) {
 }
 
 function pddNotify(title, body) {
-    $notify(PDD_NAME, title, body || "");
+    // 本地适配：登记状态供自用签到汇总读取；merge 打开时不单独弹通知
+    try {
+        const text = String(title || "") + " " + String(body || "");
+        const st = /成功|已打卡|完成/.test(text) ? "ok" : /CK|Cookie|登录|未获取/.test(text) ? "cookie" : "fail";
+        $prefs.setValueForKey(JSON.stringify({ s: st, msg: text.replace(/\s+/g, " ").trim().slice(0, 100), t: Date.now() }), "pdddk_status");
+    } catch (e) {}
+    let merge = false;
+    try {
+        if (typeof $argument === "object" && $argument) merge = $argument.merge === true || $argument.merge === "true";
+        else if (typeof $argument === "string") merge = /merge\s*[=:]\s*"?true"?/i.test($argument);
+    } catch (e) {}
+    if (!merge) $notify(PDD_NAME, title, body || "");
 }
 
 function pddLog(text) {

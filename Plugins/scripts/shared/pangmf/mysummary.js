@@ -43,6 +43,7 @@ const SCRIPTS = [
     ["极氪", "zeekr_status"],
     ["PingMe", "pingme_status"],
     ["WeTalk", "wetalk_status"],
+    ["拼多多打卡", "pdddk_status"],
 ];
 
 // 一键清除用:各脚本「清除 Cookie」时自己会删的键,照抄各脚本的清除逻辑;AgentRouter 靠账号登录,不在这里清

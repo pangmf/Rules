@@ -126,6 +126,7 @@ def check_localization(root: Path, out: list) -> None:
     required = [
         ("Plugins/scripts/shared/m20104600/zeekr.shared.js", "zeekrMergeEnabled"),
         ("Plugins/scripts/shared/ZenmoFeiShi/pingme.shared.js", "pingme_status"),
+        ("Plugins/scripts/shared/ZenmoFeiShi/pdddk.shared.js", "pdddk_status"),
         ("Plugins/scripts/shared/pangmf/mysummary.js", "my_checkin_summary"),
         ("Plugins/qx/Checkin.json", "summary.js"),
         ("Plugins/loon/paperclip-checkin.lpx", "agentrouter_username"),

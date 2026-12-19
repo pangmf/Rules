@@ -1,6 +1,6 @@
 # @ConfigName      pangmf 的 Clash 配置文件
 # @Author          pangmf
-# @UpdateTime      2026/12/15 23:48UTC/GMT +8
+# @UpdateTime      2026/12/19 21:29UTC/GMT +8
 # @ConfigURL       https://raw.githubusercontent.com/pangmf/Rules/refs/heads/master/Clash/Clash.yaml
 # @Function        通用配置（iOS / Android / Windows 客户端通用，Mihomo 内核），智能分流、自动优选
 # @Tips            请参考对应的注释或Tag，注释行默认不生效，去掉开头注释符后生效
@@ -9,14 +9,34 @@
 # ==================== 基础设置 ====================
 mixed-port: 7890             
 allow-lan: false              
-bind-address: "*"
+bind-address: "127.0.0.1"
 mode: rule
 log-level: info
-ipv6: true                  
+ipv6: false
 external-controller: 127.0.0.1:9090
 secret: ""
 unified-delay: true
 tcp-concurrent: true
+
+tun:
+  enable: false
+  stack: system
+  auto-route: true
+  auto-detect-interface: true
+  route-exclude-address:
+    - 10.0.0.0/8
+    - 100.64.0.0/10
+    - 127.0.0.0/8
+    - 169.254.0.0/16
+    - 172.16.0.0/12
+    - 192.0.0.0/24
+    - 192.0.2.0/24
+    - 192.88.99.0/24
+    - 192.168.0.0/16
+    - 198.51.100.0/24
+    - 203.0.113.0/24
+    - 224.0.0.0/4
+    - 255.255.255.255/32
 
 profile:
   store-selected: true
@@ -719,14 +739,14 @@ rules:
   - RULE-SET,line,Global,no-resolve
   - RULE-SET,naver,Global,no-resolve
   - RULE-SET,github,Global,no-resolve
-  - RULE-SET,google,Global,no-resolve
   - RULE-SET,googlevoice,美国节点,no-resolve
+  - RULE-SET,google,Global,no-resolve
   - RULE-SET,microsoft,Microsoft,no-resolve
   - RULE-SET,steam,GlobalGame,no-resolve
   - RULE-SET,globalgame,GlobalGame,no-resolve
   - RULE-SET,amazoncloud,Global,no-resolve
-  - RULE-SET,global,Global,no-resolve
   - RULE-SET,chinaips,DIRECT,no-resolve
   - RULE-SET,chinaasn,DIRECT,no-resolve
+  - RULE-SET,global,Global,no-resolve
   - GEOIP,CN,DIRECT
   - MATCH,Final

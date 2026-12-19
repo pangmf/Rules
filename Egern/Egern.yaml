@@ -1,6 +1,6 @@
 # @ConfigName      pangmf 的 Egern 配置文件
 # @Author          pangmf
-# @UpdateTime      2026/12/18 15:55UTC/GMT +8
+# @UpdateTime      2026/12/19 21:29UTC/GMT +8
 # @ConfigURL       https://raw.githubusercontent.com/pangmf/Rules/refs/heads/master/Egern/Egern.yaml
 # @Function        去开屏广告、应用净化、超级VIP、智能分流、自动优选
 # @Tips            请参考对应的注释或Tag，注释行默认不生效，去掉开头注释符后生效
@@ -162,6 +162,14 @@ dns:
       value: GLOBAL-DNS
       update_interval: 2592000
       disabled: false
+  - rule_set:
+      match: https://raw.githubusercontent.com/Valiumlove/MultiClientProxyCore/refs/heads/main/rules/Egern/ChinaIPs.yaml
+      policy: DIRECT
+      update_interval: 2592000
+  - rule_set:
+      match: https://raw.githubusercontent.com/Valiumlove/MultiClientProxyCore/refs/heads/main/rules/Egern/ChinaASN.yaml
+      policy: DIRECT
+      update_interval: 2592000
   - proxy_rule_set:
       match: https://raw.githubusercontent.com/Valiumlove/MultiClientProxyCore/refs/heads/main/rules/Egern/Global.yaml
       value: GLOBAL-DNS
@@ -304,14 +312,14 @@ rules:
       policy: Global
       update_interval: 2592000
   - rule_set:
+      match: https://raw.githubusercontent.com/Valiumlove/MultiClientProxyCore/refs/heads/main/rules/Egern/GoogleVoice.yaml
+      policy: 美国节点
+      update_interval: 2592000
+  - rule_set:
       match: https://raw.githubusercontent.com/Valiumlove/MultiClientProxyCore/refs/heads/main/rules/Egern/Google.yaml
       policy: Global
       update_interval: 2592000
   # ---------- 7. 工具 / 游戏 ----------
-  - rule_set:
-      match: https://raw.githubusercontent.com/Valiumlove/MultiClientProxyCore/refs/heads/main/rules/Egern/GoogleVoice.yaml
-      policy: 美国节点
-      update_interval: 2592000
   - rule_set:
       match: https://raw.githubusercontent.com/Valiumlove/MultiClientProxyCore/refs/heads/main/rules/Egern/Microsoft.yaml
       policy: Microsoft
@@ -335,14 +343,6 @@ rules:
       policy: Global
       update_interval: 2592000
   # ---------- 9. 国内 IP / ASN 兜底 ----------
-  - rule_set:
-      match: https://raw.githubusercontent.com/Valiumlove/MultiClientProxyCore/refs/heads/main/rules/Egern/ChinaIPs.yaml
-      policy: DIRECT
-      update_interval: 2592000
-  - rule_set:
-      match: https://raw.githubusercontent.com/Valiumlove/MultiClientProxyCore/refs/heads/main/rules/Egern/ChinaASN.yaml
-      policy: DIRECT
-      update_interval: 2592000
   # 地理位置兜底
   - geoip:
       match: CN
@@ -360,6 +360,8 @@ bypass_tunnel_proxy:
 - 172.16.0.0/12
 - localhost
 - '*.local'
+- 100.64.0.0/10
+- captive.apple.com
 
 # 代理列表。
 proxies:

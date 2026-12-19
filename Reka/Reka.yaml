@@ -1,6 +1,6 @@
 # @ConfigName      pangmf 的 Reka 配置文件
 # @Author          pangmf
-# @UpdateTime      2026/12/19 10:07UTC/GMT +8
+# @UpdateTime      2026/12/19 10:25UTC/GMT +8
 # @ConfigURL       https://raw.githubusercontent.com/pangmf/Rules/refs/heads/master/Reka/Reka.yaml
 # @Function        去开屏广告、应用净化、超级VIP、智能分流、自动优选
 # @Tips            请参考对应的注释或Tag，注释行默认不生效，去掉开头注释符后生效
@@ -739,46 +739,4 @@ mitm:
     - -www.google.com
   quic-block: true
 
-imports:
-  - source: s-11a398cf-8214-4ac8-8381-367b6dd455c8
-    outbounds: true
-
-  - source: s-3e19e96e-5af5-4622-980f-a32187dc8941
-    outbounds: true
-
-  - source: s-b9cc957e-5551-425a-975e-2f825cb448f6
-    outbounds: true
 # 本配置导入的订阅。用 Reka 导入时会先添加本机没有的订阅。
-subscriptions:
-- id: 11A398CF-8214-4AC8-8381-367B6DD455C8
-  name: CrossWall
-  url: https://162.19.79.201/s/e7e47a5f81fdd9be8648cc986703f40a
-  nodesOnly: true
-  transform:
-    filter: ''
-    exclude: ''
-    rename: []
-    prefix: ''
-    suffix: ''
-    dedupe: false
-    exclude-types: []
-    region-groups: smart
-  referenceOnly: true
-- id: 3E19E96E-5AF5-4622-980F-A32187DC8941
-  name: Kitty
-  url: https://m1.tohno-0.top/oosaka/b5e1573fa71c38b1808cd8c19c1a9960
-  nodesOnly: true
-  transform:
-    filter: ''
-    exclude: ''
-    rename: []
-    prefix: ''
-    suffix: ''
-    dedupe: false
-    exclude-types: []
-    region-groups: smart
-  referenceOnly: true
-- id: B9CC957E-5551-425A-975E-2F825CB448F6
-  name: "\u591C\u715E\u4E91"
-  url: https://45.137.180.216/L?ZG93bmxvYWRDb25maWcuanMvOTE1ZjY4OGNkODY3Mjg3M2RkNzBhMmNiNjUyNTI3NDQ/dGltZXN0YW1wPTEyMjY5
-  referenceOnly: true

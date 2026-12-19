@@ -1930,6 +1930,32 @@
    "exclusive": null
   },
   {
+   "id": "pdddk",
+   "name": "拼多多打卡",
+   "author": "TG@ZenMoFiShi",
+   "category": [
+    "签到"
+   ],
+   "loon": {
+    "kind": "converted",
+    "path": "Plugins/loon/Pdddk.lpx",
+    "source_url": "https://raw.githubusercontent.com/ZenmoFeiShi/Qx/main/docs/qx/pdddk.snippet",
+    "upstream_sha256": "e8a0e8f763c2e33399ae3f553714e73c3ce6bdfc2586e23a7ed4fce77d7a3e0e"
+   },
+   "egern": {
+    "kind": "reference",
+    "ref": "loon"
+   },
+   "qx": {
+    "kind": "native",
+    "path": "Plugins/qx/Pdddk.conf",
+    "source_url": "https://raw.githubusercontent.com/ZenmoFeiShi/Qx/main/docs/qx/pdddk.snippet",
+    "upstream_sha256": "e8a0e8f763c2e33399ae3f553714e73c3ce6bdfc2586e23a7ed4fce77d7a3e0e",
+    "manifest_type": "native"
+   },
+   "exclusive": null
+  },
+  {
    "id": "pingmewetalk",
    "name": "PingMe&WeTalk抓取账号参数",
    "author": "pangmf",

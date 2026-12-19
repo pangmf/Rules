@@ -1,6 +1,6 @@
 # @ConfigName      pangmf 的 Reka 配置文件
 # @Author          pangmf
-# @UpdateTime      2026/12/19 12:20UTC/GMT +8
+# @UpdateTime      2026/12/19 10:25UTC/GMT +8
 # @ConfigURL       https://raw.githubusercontent.com/pangmf/Rules/refs/heads/master/Reka/Reka.yaml
 # @Function        去开屏广告、应用净化、超级VIP、智能分流、自动优选
 # @Tips            请参考对应的注释或Tag，注释行默认不生效，去掉开头注释符后生效
@@ -455,224 +455,224 @@ rule-sets:
   lan:
     name: Lan
     behavior: classical
-    url: https://raw.githubusercontent.com/Valiumlove/MultiClientProxyCore/refs/heads/main/rules/Surge/Lan.list
-    format: text
+    url: https://raw.githubusercontent.com/Valiumlove/MultiClientProxyCore/refs/heads/main/rules/Egern/Lan.yaml
+    format: egern
     interval: 86400
   advertisinglite:
     name: AdvertisingLite
     behavior: classical
-    url: https://raw.githubusercontent.com/Valiumlove/MultiClientProxyCore/refs/heads/main/rules/Surge/AdvertisingLite.list
-    format: text
+    url: https://raw.githubusercontent.com/Valiumlove/MultiClientProxyCore/refs/heads/main/rules/Egern/AdvertisingLite.yaml
+    format: egern
     interval: 86400
   wechat:
     name: WeChat
     behavior: classical
-    url: https://raw.githubusercontent.com/Valiumlove/MultiClientProxyCore/refs/heads/main/rules/Surge/WeChat.list
-    format: text
+    url: https://raw.githubusercontent.com/Valiumlove/MultiClientProxyCore/refs/heads/main/rules/Egern/WeChat.yaml
+    format: egern
     interval: 86400
   direct:
     name: Direct
     behavior: classical
-    url: https://raw.githubusercontent.com/Valiumlove/MultiClientProxyCore/refs/heads/main/rules/Surge/Direct.list
-    format: text
+    url: https://raw.githubusercontent.com/Valiumlove/MultiClientProxyCore/refs/heads/main/rules/Egern/Direct.yaml
+    format: egern
     interval: 86400
   china:
     name: China
     behavior: classical
-    url: https://raw.githubusercontent.com/Valiumlove/MultiClientProxyCore/refs/heads/main/rules/Surge/China.list
-    format: text
+    url: https://raw.githubusercontent.com/Valiumlove/MultiClientProxyCore/refs/heads/main/rules/Egern/China.yaml
+    format: egern
     interval: 86400
   chinamedia:
     name: ChinaMedia
     behavior: classical
-    url: https://raw.githubusercontent.com/Valiumlove/MultiClientProxyCore/refs/heads/main/rules/Surge/ChinaMedia.list
-    format: text
+    url: https://raw.githubusercontent.com/Valiumlove/MultiClientProxyCore/refs/heads/main/rules/Egern/ChinaMedia.yaml
+    format: egern
     interval: 86400
   appleintelligence:
     name: AppleIntelligence
     behavior: classical
-    url: https://raw.githubusercontent.com/Valiumlove/MultiClientProxyCore/refs/heads/main/rules/Surge/AppleIntelligence.list
-    format: text
+    url: https://raw.githubusercontent.com/Valiumlove/MultiClientProxyCore/refs/heads/main/rules/Egern/AppleIntelligence.yaml
+    format: egern
     interval: 86400
   appledirect:
     name: AppleDirect
     behavior: classical
-    url: https://raw.githubusercontent.com/Valiumlove/MultiClientProxyCore/refs/heads/main/rules/Surge/AppleDirect.list
-    format: text
+    url: https://raw.githubusercontent.com/Valiumlove/MultiClientProxyCore/refs/heads/main/rules/Egern/AppleDirect.yaml
+    format: egern
     interval: 86400
   apple:
     name: Apple
     behavior: classical
-    url: https://raw.githubusercontent.com/Valiumlove/MultiClientProxyCore/refs/heads/main/rules/Surge/Apple.list
-    format: text
+    url: https://raw.githubusercontent.com/Valiumlove/MultiClientProxyCore/refs/heads/main/rules/Egern/Apple.yaml
+    format: egern
     interval: 86400
   globalai:
     name: GlobalAI
     behavior: classical
-    url: https://raw.githubusercontent.com/Valiumlove/MultiClientProxyCore/refs/heads/main/rules/Surge/GlobalAI.list
-    format: text
+    url: https://raw.githubusercontent.com/Valiumlove/MultiClientProxyCore/refs/heads/main/rules/Egern/GlobalAI.yaml
+    format: egern
     interval: 86400
   paypal:
     name: PayPal
     behavior: classical
-    url: https://raw.githubusercontent.com/Valiumlove/MultiClientProxyCore/refs/heads/main/rules/Surge/PayPal.list
-    format: text
+    url: https://raw.githubusercontent.com/Valiumlove/MultiClientProxyCore/refs/heads/main/rules/Egern/PayPal.yaml
+    format: egern
     interval: 86400
   youtube:
     name: YouTube
     behavior: classical
-    url: https://raw.githubusercontent.com/Valiumlove/MultiClientProxyCore/refs/heads/main/rules/Surge/YouTube.list
-    format: text
+    url: https://raw.githubusercontent.com/Valiumlove/MultiClientProxyCore/refs/heads/main/rules/Egern/YouTube.yaml
+    format: egern
     interval: 86400
   youtubemusic:
     name: YouTubeMusic
     behavior: classical
-    url: https://raw.githubusercontent.com/Valiumlove/MultiClientProxyCore/refs/heads/main/rules/Surge/YouTubeMusic.list
-    format: text
+    url: https://raw.githubusercontent.com/Valiumlove/MultiClientProxyCore/refs/heads/main/rules/Egern/YouTubeMusic.yaml
+    format: egern
     interval: 86400
   spotify:
     name: Spotify
     behavior: classical
-    url: https://raw.githubusercontent.com/Valiumlove/MultiClientProxyCore/refs/heads/main/rules/Surge/Spotify.list
-    format: text
+    url: https://raw.githubusercontent.com/Valiumlove/MultiClientProxyCore/refs/heads/main/rules/Egern/Spotify.yaml
+    format: egern
     interval: 86400
   tiktok:
     name: TikTok
     behavior: classical
-    url: https://raw.githubusercontent.com/Valiumlove/MultiClientProxyCore/refs/heads/main/rules/Surge/TikTok.list
-    format: text
+    url: https://raw.githubusercontent.com/Valiumlove/MultiClientProxyCore/refs/heads/main/rules/Egern/TikTok.yaml
+    format: egern
     interval: 86400
   asianmedia:
     name: AsianMedia
     behavior: classical
-    url: https://raw.githubusercontent.com/Valiumlove/MultiClientProxyCore/refs/heads/main/rules/Surge/AsianMedia.list
-    format: text
+    url: https://raw.githubusercontent.com/Valiumlove/MultiClientProxyCore/refs/heads/main/rules/Egern/AsianMedia.yaml
+    format: egern
     interval: 86400
   netflix:
     name: Netflix
     behavior: classical
-    url: https://raw.githubusercontent.com/Valiumlove/MultiClientProxyCore/refs/heads/main/rules/Surge/Netflix.list
-    format: text
+    url: https://raw.githubusercontent.com/Valiumlove/MultiClientProxyCore/refs/heads/main/rules/Egern/Netflix.yaml
+    format: egern
     interval: 86400
   disney:
     name: Disney
     behavior: classical
-    url: https://raw.githubusercontent.com/Valiumlove/MultiClientProxyCore/refs/heads/main/rules/Surge/Disney.list
-    format: text
+    url: https://raw.githubusercontent.com/Valiumlove/MultiClientProxyCore/refs/heads/main/rules/Egern/Disney.yaml
+    format: egern
     interval: 86400
   hbo:
     name: HBO
     behavior: classical
-    url: https://raw.githubusercontent.com/Valiumlove/MultiClientProxyCore/refs/heads/main/rules/Surge/HBO.list
-    format: text
+    url: https://raw.githubusercontent.com/Valiumlove/MultiClientProxyCore/refs/heads/main/rules/Egern/HBO.yaml
+    format: egern
     interval: 86400
   amazonprimevideo:
     name: AmazonPrimeVideo
     behavior: classical
-    url: https://raw.githubusercontent.com/Valiumlove/MultiClientProxyCore/refs/heads/main/rules/Surge/AmazonPrimeVideo.list
-    format: text
+    url: https://raw.githubusercontent.com/Valiumlove/MultiClientProxyCore/refs/heads/main/rules/Egern/AmazonPrimeVideo.yaml
+    format: egern
     interval: 86400
   telegram:
     name: Telegram
     behavior: classical
-    url: https://raw.githubusercontent.com/Valiumlove/MultiClientProxyCore/refs/heads/main/rules/Surge/Telegram.list
-    format: text
+    url: https://raw.githubusercontent.com/Valiumlove/MultiClientProxyCore/refs/heads/main/rules/Egern/Telegram.yaml
+    format: egern
     interval: 86400
   twitter:
     name: Twitter
     behavior: classical
-    url: https://raw.githubusercontent.com/Valiumlove/MultiClientProxyCore/refs/heads/main/rules/Surge/Twitter.list
-    format: text
+    url: https://raw.githubusercontent.com/Valiumlove/MultiClientProxyCore/refs/heads/main/rules/Egern/Twitter.yaml
+    format: egern
     interval: 86400
   facebook:
     name: Facebook
     behavior: classical
-    url: https://raw.githubusercontent.com/Valiumlove/MultiClientProxyCore/refs/heads/main/rules/Surge/Facebook.list
-    format: text
+    url: https://raw.githubusercontent.com/Valiumlove/MultiClientProxyCore/refs/heads/main/rules/Egern/Facebook.yaml
+    format: egern
     interval: 86400
   whatsapp:
     name: Whatsapp
     behavior: classical
-    url: https://raw.githubusercontent.com/Valiumlove/MultiClientProxyCore/refs/heads/main/rules/Surge/Whatsapp.list
-    format: text
+    url: https://raw.githubusercontent.com/Valiumlove/MultiClientProxyCore/refs/heads/main/rules/Egern/Whatsapp.yaml
+    format: egern
     interval: 86400
   line:
     name: Line
     behavior: classical
-    url: https://raw.githubusercontent.com/Valiumlove/MultiClientProxyCore/refs/heads/main/rules/Surge/Line.list
-    format: text
+    url: https://raw.githubusercontent.com/Valiumlove/MultiClientProxyCore/refs/heads/main/rules/Egern/Line.yaml
+    format: egern
     interval: 86400
   naver:
     name: Naver
     behavior: classical
-    url: https://raw.githubusercontent.com/Valiumlove/MultiClientProxyCore/refs/heads/main/rules/Surge/Naver.list
-    format: text
+    url: https://raw.githubusercontent.com/Valiumlove/MultiClientProxyCore/refs/heads/main/rules/Egern/Naver.yaml
+    format: egern
     interval: 86400
   github:
     name: GitHub
     behavior: classical
-    url: https://raw.githubusercontent.com/Valiumlove/MultiClientProxyCore/refs/heads/main/rules/Surge/GitHub.list
-    format: text
+    url: https://raw.githubusercontent.com/Valiumlove/MultiClientProxyCore/refs/heads/main/rules/Egern/GitHub.yaml
+    format: egern
     interval: 86400
   google:
     name: Google
     behavior: classical
-    url: https://raw.githubusercontent.com/Valiumlove/MultiClientProxyCore/refs/heads/main/rules/Surge/Google.list
-    format: text
+    url: https://raw.githubusercontent.com/Valiumlove/MultiClientProxyCore/refs/heads/main/rules/Egern/Google.yaml
+    format: egern
     interval: 86400
   googlevoice:
     name: GoogleVoice
     behavior: classical
-    url: https://raw.githubusercontent.com/Valiumlove/MultiClientProxyCore/refs/heads/main/rules/Surge/GoogleVoice.list
-    format: text
+    url: https://raw.githubusercontent.com/Valiumlove/MultiClientProxyCore/refs/heads/main/rules/Egern/GoogleVoice.yaml
+    format: egern
     interval: 86400
   microsoft:
     name: Microsoft
     behavior: classical
-    url: https://raw.githubusercontent.com/Valiumlove/MultiClientProxyCore/refs/heads/main/rules/Surge/Microsoft.list
-    format: text
+    url: https://raw.githubusercontent.com/Valiumlove/MultiClientProxyCore/refs/heads/main/rules/Egern/Microsoft.yaml
+    format: egern
     interval: 86400
   steam:
     name: Steam
     behavior: classical
-    url: https://raw.githubusercontent.com/Valiumlove/MultiClientProxyCore/refs/heads/main/rules/Surge/Steam.list
-    format: text
+    url: https://raw.githubusercontent.com/Valiumlove/MultiClientProxyCore/refs/heads/main/rules/Egern/Steam.yaml
+    format: egern
     interval: 86400
   globalgame:
     name: GlobalGame
     behavior: classical
-    url: https://raw.githubusercontent.com/Valiumlove/MultiClientProxyCore/refs/heads/main/rules/Surge/GlobalGame.list
-    format: text
+    url: https://raw.githubusercontent.com/Valiumlove/MultiClientProxyCore/refs/heads/main/rules/Egern/GlobalGame.yaml
+    format: egern
     interval: 86400
   amazoncloud:
     name: AmazonCloud
     behavior: classical
-    url: https://raw.githubusercontent.com/Valiumlove/MultiClientProxyCore/refs/heads/main/rules/Surge/AmazonCloud.list
-    format: text
+    url: https://raw.githubusercontent.com/Valiumlove/MultiClientProxyCore/refs/heads/main/rules/Egern/AmazonCloud.yaml
+    format: egern
     interval: 86400
   global:
     name: Global
     behavior: classical
-    url: https://raw.githubusercontent.com/Valiumlove/MultiClientProxyCore/refs/heads/main/rules/Surge/Global.list
-    format: text
+    url: https://raw.githubusercontent.com/Valiumlove/MultiClientProxyCore/refs/heads/main/rules/Egern/Global.yaml
+    format: egern
     interval: 86400
   chinaips:
     name: ChinaIPs
     behavior: classical
-    url: https://raw.githubusercontent.com/Valiumlove/MultiClientProxyCore/refs/heads/main/rules/Surge/ChinaIPs.list
-    format: text
+    url: https://raw.githubusercontent.com/Valiumlove/MultiClientProxyCore/refs/heads/main/rules/Egern/ChinaIPs.yaml
+    format: egern
     interval: 86400
   cloudflare:
     name: Cloudflare
     behavior: classical
-    url: https://raw.githubusercontent.com/Valiumlove/MultiClientProxyCore/refs/heads/main/rules/Surge/Cloudflare.list
-    format: text
+    url: https://raw.githubusercontent.com/Valiumlove/MultiClientProxyCore/refs/heads/main/rules/Egern/Cloudflare.yaml
+    format: egern
     interval: 86400
   globalmedia:
     name: GlobalMedia
     behavior: classical
-    url: https://raw.githubusercontent.com/Valiumlove/MultiClientProxyCore/refs/heads/main/rules/Surge/GlobalMedia.list
-    format: text
+    url: https://raw.githubusercontent.com/Valiumlove/MultiClientProxyCore/refs/heads/main/rules/Egern/GlobalMedia.yaml
+    format: egern
     interval: 86400
 
 rules:

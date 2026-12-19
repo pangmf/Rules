@@ -15,7 +15,7 @@
 
 [Script]
 # WARP Panel
-generic then script("https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/scripts/shared/VirgilClyne/1.1.1.1.panel.js") with tag="WARP Panel", img_url="lock.icloud.fill", timeout=10
+generic then script("https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/scripts/shared/VirgilClyne/1.1.1.1.panel.js") with tag="WARP Panel", timeout=10
 
 # WARP Personal
 request if ${url} ~= /^https?:\/\/(api|zero-trust-client)\.cloudflareclient\.com\/(.*)\/reg\/[0-9a-f]{8}-[0-9a-f]{4}-[0-5][0-9a-f]{3}-[089ab][0-9a-f]{3}-[0-9a-f]{12}$/i then script("https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/scripts/shared/VirgilClyne/1.1.1.1.request.js") with tag="[1.1.1.1]WARP Personal Request", requires_body=true

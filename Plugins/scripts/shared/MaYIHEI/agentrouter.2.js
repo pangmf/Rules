@@ -133,7 +133,7 @@ async function run() {
 }
 
 function readAccounts() {
-    const multi = IS_LOON ? (PLUGIN.accounts || "").trim() : "";
+    const multi = IS_LOON ? String(PLUGIN.accounts || PLUGIN.agentrouter_accounts || "").trim() : "";
     if (multi) {
         let accounts;
         try {
@@ -153,8 +153,9 @@ function readAccounts() {
         });
     }
     // 插件里没填(例如在签到合集里运行)时读 BoxJS
-    const username = (PLUGIN.username || $.getdata(USER_KEY) || "").trim();
-    const password = PLUGIN.password || $.getdata(PASSWORD_KEY) || "";
+    const username = String(PLUGIN.username || PLUGIN.agentrouter_username || $.getdata(USER_KEY) || "").trim();
+    const password = PLUGIN.password || PLUGIN.agentrouter_password || $.getdata(PASSWORD_KEY) || "";
+    if (username && password) { $.setdata(username, USER_KEY); $.setdata(password, PASSWORD_KEY); }
     return username && password ? [{ username, password }] : [];
 }
 

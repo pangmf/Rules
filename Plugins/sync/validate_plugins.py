@@ -130,6 +130,8 @@ def check_localization(root: Path, out: list) -> None:
         ("Plugins/qx/Checkin.json", "summary.js"),
         ("Plugins/loon/paperclip-checkin.lpx", "agentrouter_username"),
         ("Plugins/loon/paperclip-checkin.lpx", "sgcc_phone"),
+        ("Plugins/scripts/shared/MaYIHEI/agentrouter.2.js", "PLUGIN.agentrouter_username"),
+        ("Plugins/scripts/shared/MaYIHEI/sgcc.2.js", "ARG.sgcc_phone"),
     ]
     for rel, marker in required:
         f = root / rel

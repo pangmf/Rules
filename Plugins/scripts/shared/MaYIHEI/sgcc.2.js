@@ -85,8 +85,9 @@ const setJ = (k, v) => $.setdata(v == null ? "" : JSON.stringify(v), k);
 const post = (opt) => new Promise((ok) => $.post({ ...opt, node: "DIRECT", policy: "DIRECT", opts: { policy: "direct" } }, (err, resp, data) => ok({ err, status: resp && resp.status, data })));
 class SgError extends Error { constructor(code, msg) { super(msg || code); this.code = String(code || ""); } }
 
-const user = String(ARG.phone || $.getdata(KEY_PHONE) || "").replace(/\D/g, "").replace(/^86(?=1\d{10}$)/, "");
-const pass = String(ARG.password || $.getdata(KEY_PASS) || "");
+const user = String(ARG.phone || ARG.sgcc_phone || $.getdata(KEY_PHONE) || "").replace(/\D/g, "").replace(/^86(?=1\d{10}$)/, "");
+const pass = String(ARG.password || ARG.sgcc_password || $.getdata(KEY_PASS) || "");
+if (user && pass) { $.setdata(user, KEY_PHONE); $.setdata(pass, KEY_PASS); }
 const mask = user ? user.slice(0, 3) + "****" + user.slice(-4) : "";
 
 // ----- 设备与请求头(按 Android App 3.2.3)-----
@@ -154,7 +155,7 @@ async function login(code, codeKey) {
 async function ensureLogin(force) {
   const s = getJ(KEY_SESS);
   if (!force && s && s.user === user && s.token && s.exp > Date.now() + 3600000) { $.log("[INFO] 使用已保存的登录凭证"); return s; }
-  const sms = String(ARG.sms || $.getdata(KEY_SMS) || "").replace(/\D/g, "");
+  const sms = String(ARG.sms || ARG.sgcc_sms || $.getdata(KEY_SMS) || "").replace(/\D/g, "");
   const pend = getJ(KEY_PEND);
   const pendOk = pend && pend.user === user && Date.now() - pend.ts < 15 * 60000;
   if (pendOk && sms.length === 6 && sms !== pend.used) { setJ(KEY_PEND, { ...pend, used: sms }); return login(sms, pend.codeKey); }

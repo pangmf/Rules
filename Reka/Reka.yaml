@@ -1,6 +1,6 @@
 # @ConfigName      pangmf 的 Reka 配置文件
 # @Author          pangmf
-# @UpdateTime      2026/12/19 21:29UTC/GMT +8
+# @UpdateTime      2026/12/19 21:34UTC/GMT +8
 # @ConfigURL       https://raw.githubusercontent.com/pangmf/Rules/refs/heads/master/Reka/Reka.yaml
 # @Function        去开屏广告、应用净化、超级VIP、智能分流、自动优选
 # @Tips            请参考对应的注释或Tag，注释行默认不生效，去掉开头注释符后生效
@@ -608,6 +608,12 @@ rule-sets:
     url: https://raw.githubusercontent.com/Valiumlove/MultiClientProxyCore/refs/heads/main/rules/Egern/Naver.yaml
     format: egern
     interval: 86400
+  socialmediaglobal:
+    name: SocialMediaGlobal
+    behavior: classical
+    url: https://raw.githubusercontent.com/Valiumlove/MultiClientProxyCore/refs/heads/main/rules/Egern/SocialMediaGlobal.yaml
+    format: egern
+    interval: 86400
   github:
     name: GitHub
     behavior: classical
@@ -632,6 +638,18 @@ rule-sets:
     url: https://raw.githubusercontent.com/Valiumlove/MultiClientProxyCore/refs/heads/main/rules/Egern/Microsoft.yaml
     format: egern
     interval: 86400
+  steamcn:
+    name: SteamCN
+    behavior: classical
+    url: https://raw.githubusercontent.com/Valiumlove/MultiClientProxyCore/refs/heads/main/rules/Egern/SteamCN.yaml
+    format: egern
+    interval: 86400
+  chinagame:
+    name: ChinaGame
+    behavior: classical
+    url: https://raw.githubusercontent.com/Valiumlove/MultiClientProxyCore/refs/heads/main/rules/Egern/ChinaGame.yaml
+    format: egern
+    interval: 86400
   steam:
     name: Steam
     behavior: classical
@@ -654,6 +672,12 @@ rule-sets:
     name: Global
     behavior: classical
     url: https://raw.githubusercontent.com/Valiumlove/MultiClientProxyCore/refs/heads/main/rules/Egern/Global.yaml
+    format: egern
+    interval: 86400
+  download:
+    name: Download
+    behavior: classical
+    url: https://raw.githubusercontent.com/Valiumlove/MultiClientProxyCore/refs/heads/main/rules/Egern/Download.yaml
     format: egern
     interval: 86400
   chinaips:
@@ -696,19 +720,24 @@ rules:
   - RULE-SET, disney, globalmedia
   - RULE-SET, hbo, globalmedia
   - RULE-SET, amazonprimevideo, globalmedia
+  - RULE-SET, globalmedia, globalmedia
   - RULE-SET, telegram, global
   - RULE-SET, twitter, global
   - RULE-SET, facebook, global
   - RULE-SET, whatsapp, global
   - RULE-SET, line, global
   - RULE-SET, naver, global
+  - RULE-SET, socialmediaglobal, global
   - RULE-SET, github, global
   - RULE-SET, googlevoice, us
   - RULE-SET, google, global
   - RULE-SET, microsoft, microsoft
+  - RULE-SET, steamcn, direct
+  - RULE-SET, chinagame, direct
   - RULE-SET, steam, globalgame
   - RULE-SET, globalgame, globalgame
   - RULE-SET, amazoncloud, global
+  - RULE-SET, download, direct
   - RULE-SET, chinaips, direct
   - RULE-SET, global, global
   - GEOIP, CN, direct, no-resolve

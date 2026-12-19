@@ -1,6 +1,6 @@
 # @ConfigName      pangmf 的 Clash 配置文件
 # @Author          pangmf
-# @UpdateTime      2026/12/19 21:29UTC/GMT +8
+# @UpdateTime      2026/12/19 21:34UTC/GMT +8
 # @ConfigURL       https://raw.githubusercontent.com/pangmf/Rules/refs/heads/master/Clash/Clash.yaml
 # @Function        通用配置（iOS / Android / Windows 客户端通用，Mihomo 内核），智能分流、自动优选
 # @Tips            请参考对应的注释或Tag，注释行默认不生效，去掉开头注释符后生效
@@ -596,6 +596,13 @@ rule-providers:
     url: "https://raw.githubusercontent.com/Valiumlove/MultiClientProxyCore/refs/heads/main/rules/Mihomo/AmazonPrimeVideo.yaml"
     path: ./ruleset/amazonprimevideo.yaml
     interval: 2592000
+  globalmedia:
+    type: http
+    behavior: classical
+    format: yaml
+    url: "https://raw.githubusercontent.com/Valiumlove/MultiClientProxyCore/refs/heads/main/rules/Mihomo/GlobalMedia.yaml"
+    path: ./ruleset/globalmedia.yaml
+    interval: 2592000
   telegram:
     type: http
     behavior: classical
@@ -638,6 +645,13 @@ rule-providers:
     url: "https://raw.githubusercontent.com/Valiumlove/MultiClientProxyCore/refs/heads/main/rules/Mihomo/Naver.yaml"
     path: ./ruleset/naver.yaml
     interval: 2592000
+  socialmediaglobal:
+    type: http
+    behavior: classical
+    format: yaml
+    url: "https://raw.githubusercontent.com/Valiumlove/MultiClientProxyCore/refs/heads/main/rules/Mihomo/SocialMediaGlobal.yaml"
+    path: ./ruleset/socialmediaglobal.yaml
+    interval: 2592000
   github:
     type: http
     behavior: classical
@@ -666,6 +680,20 @@ rule-providers:
     url: "https://raw.githubusercontent.com/Valiumlove/MultiClientProxyCore/refs/heads/main/rules/Mihomo/Microsoft.yaml"
     path: ./ruleset/microsoft.yaml
     interval: 2592000
+  steamcn:
+    type: http
+    behavior: classical
+    format: yaml
+    url: "https://raw.githubusercontent.com/Valiumlove/MultiClientProxyCore/refs/heads/main/rules/Mihomo/SteamCN.yaml"
+    path: ./ruleset/steamcn.yaml
+    interval: 2592000
+  chinagame:
+    type: http
+    behavior: classical
+    format: yaml
+    url: "https://raw.githubusercontent.com/Valiumlove/MultiClientProxyCore/refs/heads/main/rules/Mihomo/ChinaGame.yaml"
+    path: ./ruleset/chinagame.yaml
+    interval: 2592000
   steam:
     type: http
     behavior: classical
@@ -693,6 +721,13 @@ rule-providers:
     format: yaml
     url: "https://raw.githubusercontent.com/Valiumlove/MultiClientProxyCore/refs/heads/main/rules/Mihomo/Global.yaml"
     path: ./ruleset/global.yaml
+    interval: 2592000
+  download:
+    type: http
+    behavior: classical
+    format: yaml
+    url: "https://raw.githubusercontent.com/Valiumlove/MultiClientProxyCore/refs/heads/main/rules/Mihomo/Download.yaml"
+    path: ./ruleset/download.yaml
     interval: 2592000
   chinaips:
     type: http
@@ -732,19 +767,24 @@ rules:
   - RULE-SET,disney,GlobalMedia,no-resolve
   - RULE-SET,hbo,GlobalMedia,no-resolve
   - RULE-SET,amazonprimevideo,GlobalMedia,no-resolve
+  - RULE-SET,globalmedia,GlobalMedia,no-resolve
   - RULE-SET,telegram,Global,no-resolve
   - RULE-SET,twitter,Global,no-resolve
   - RULE-SET,facebook,Global,no-resolve
   - RULE-SET,whatsapp,Global,no-resolve
   - RULE-SET,line,Global,no-resolve
   - RULE-SET,naver,Global,no-resolve
+  - RULE-SET,socialmediaglobal,Global,no-resolve
   - RULE-SET,github,Global,no-resolve
   - RULE-SET,googlevoice,美国节点,no-resolve
   - RULE-SET,google,Global,no-resolve
   - RULE-SET,microsoft,Microsoft,no-resolve
+  - RULE-SET,steamcn,DIRECT,no-resolve
+  - RULE-SET,chinagame,DIRECT,no-resolve
   - RULE-SET,steam,GlobalGame,no-resolve
   - RULE-SET,globalgame,GlobalGame,no-resolve
   - RULE-SET,amazoncloud,Global,no-resolve
+  - RULE-SET,download,DIRECT,no-resolve
   - RULE-SET,chinaips,DIRECT,no-resolve
   - RULE-SET,chinaasn,DIRECT,no-resolve
   - RULE-SET,global,Global,no-resolve

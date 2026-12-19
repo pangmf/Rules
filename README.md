@@ -1,6 +1,6 @@
 # Rules
 
-多客户端代理配置与插件镜像仓库：收录 Loon、Egern、Clash、Quantumult X、Shadowrocket 的参考配置与使用手册，其中 Loon 插件、Quantumult X 重写插件及各自引用脚本已完整镜像到本仓库，可独立于上游源站使用。
+多客户端代理配置与插件镜像仓库：收录 Loon、Egern、Clash、Quantumult X、Shadowrocket、Reka 的参考配置与使用手册，其中 Loon 插件、Quantumult X 重写插件及各自引用脚本已完整镜像到本仓库，可独立于上游源站使用。
 
 > 本手册对应 `master` 分支。仓库默认分支为 `rm`（仅含一个 README），导入配置与浏览文件请以 `master` 分支的地址为准。
 
@@ -13,6 +13,7 @@
 | Clash | [`Clash/Clash.yaml`](Clash/Clash.yaml) | [Clash 使用手册](Clash/README.md) | Mihomo 通用参考配置 |
 | Quantumult X | [`QuantumultX/QuantumultX.conf`](QuantumultX/QuantumultX.conf) | [Quantumult X 使用手册](QuantumultX/README.md) | 参考配置 + 155 个 QX 重写/gallery 文件（注册表 151 条：QX native 41 / converted 104 / none 6），含规则文件与两个签到任务仓库 |
 | Shadowrocket | [`Shadowrocket/Shadowrocket.conf`](Shadowrocket/Shadowrocket.conf) | [Shadowrocket 使用手册](Shadowrocket/README.md) | 参考配置，含模块与任务文件 |
+| Reka | [`Reka/Reka.yaml`](Reka/Reka.yaml) | [Reka 使用手册](Reka/README.md) | 参考配置，分流参考 Egern 配置，地区组 include-all 自动匹配外部节点 |
 
 ## 快速入口
 
@@ -25,6 +26,7 @@
 | Quantumult X | 手动导入 raw 地址（设置 → 配置文件 → 下载） | https://raw.githubusercontent.com/pangmf/Rules/master/QuantumultX/QuantumultX.conf |
 | Clash | 手动导入 raw 地址 | https://raw.githubusercontent.com/pangmf/Rules/master/Clash/Clash.yaml |
 | Shadowrocket | 手动导入 raw 地址 | https://raw.githubusercontent.com/pangmf/Rules/master/Shadowrocket/Shadowrocket.conf |
+| Reka | 手动导入 raw 地址 | https://raw.githubusercontent.com/pangmf/Rules/master/Reka/Reka.yaml |
 
 单个插件三端导入（Loon / QX / Egern 逐条一键链接）见 [插件列表](Plugins/README.md)。
 

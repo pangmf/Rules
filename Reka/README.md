@@ -1,6 +1,6 @@
 # Reka 使用手册
 
-`Reka.yaml` 含分流规则、策略组与 DNS 配置，适用于 Reka（iOS），分流参考 Egern 配置。
+`Reka.yaml` 含分流规则、策略组、DNS、42 个模块（40 个启用、2 个 Cookie 合集关闭）与 4 个外部订阅，适用于 Reka（iOS），分流参考 Egern 配置。
 
 ## 快速导入
 
@@ -10,13 +10,13 @@
 https://raw.githubusercontent.com/pangmf/Rules/master/Reka/Reka.yaml
 ```
 
-导入后在「外部节点」中勾选订阅，地区组以 `include-all: true` 自动匹配节点。含个人订阅地址的配置不要公开分享。
+配置已写入当前设备的 `imports`、`subscriptions` 与 `modules`，地区组以 `include-all: true` 自动匹配外部节点。文件含个人订阅地址。
 
 ## 目录结构
 
 ```
 Reka/
-├── Reka.yaml    # Reka 参考配置文件（分流规则、策略组与 DNS 配置）
+├── Reka.yaml    # Reka 当前设备配置（分流规则、策略组、DNS、模块与订阅）
 └── README.md    # 本手册
 ```
 

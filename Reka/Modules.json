@@ -1,0 +1,291 @@
+{
+  "modules": [
+    {
+      "id": "cookie",
+      "url": "https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/loon/Cookie.lpx",
+      "interval": 86400,
+      "enabled": false,
+      "format": "loon"
+    },
+    {
+      "id": "checkin",
+      "url": "https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/loon/Checkin.lpx",
+      "interval": 86400,
+      "enabled": false,
+      "format": "loon"
+    },
+    {
+      "id": "paperclip-cookie",
+      "url": "https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/loon/paperclip-cookie.lpx",
+      "interval": 86400,
+      "enabled": false,
+      "format": "loon"
+    },
+    {
+      "id": "paperclip-checkin",
+      "url": "https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/loon/paperclip-checkin.lpx",
+      "interval": 86400,
+      "enabled": false,
+      "format": "loon"
+    },
+    {
+      "id": "google-redirect",
+      "url": "https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/loon/Google-Redirect.lpx",
+      "interval": 86400,
+      "enabled": true,
+      "format": "loon"
+    },
+    {
+      "id": "itunes-baby",
+      "url": "https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/loon/iTunes_baby.lpx",
+      "interval": 86400,
+      "enabled": true,
+      "format": "loon"
+    },
+    {
+      "id": "revenuecat-baby",
+      "url": "https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/loon/RevenueCat_baby.lpx",
+      "interval": 86400,
+      "enabled": true,
+      "format": "loon"
+    },
+    {
+      "id": "spotify-cn",
+      "url": "https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/loon/Spotify_CN.lpx",
+      "interval": 86400,
+      "enabled": true,
+      "format": "loon"
+    },
+    {
+      "id": "iringo-weatherkit",
+      "url": "https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/loon/iRingo.WeatherKit.lpx",
+      "interval": 86400,
+      "enabled": true,
+      "format": "loon"
+    },
+    {
+      "id": "camscanner",
+      "url": "https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/loon/CamScanner.lpx",
+      "interval": 86400,
+      "enabled": true,
+      "format": "loon"
+    },
+    {
+      "id": "biliverse-enhanced",
+      "url": "https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/loon/Biliverse.Enhanced.lpx",
+      "interval": 86400,
+      "enabled": true,
+      "format": "loon"
+    },
+    {
+      "id": "bilibili-adblock",
+      "url": "https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/loon/BiliBili.ADBlock.lpx",
+      "interval": 86400,
+      "enabled": true,
+      "format": "loon"
+    },
+    {
+      "id": "weibopure",
+      "url": "https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/loon/WeiboPure.lpx",
+      "interval": 86400,
+      "enabled": true,
+      "format": "loon"
+    },
+    {
+      "id": "meituan",
+      "url": "https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/loon/Meituan.lpx",
+      "interval": 86400,
+      "enabled": true,
+      "format": "loon"
+    },
+    {
+      "id": "coolapk",
+      "url": "https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/loon/CoolApk.lpx",
+      "interval": 86400,
+      "enabled": true,
+      "format": "loon"
+    },
+    {
+      "id": "xcameraad",
+      "url": "https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/loon/XCameraAD.lpx",
+      "interval": 86400,
+      "enabled": true,
+      "format": "loon"
+    },
+    {
+      "id": "wechat",
+      "url": "https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/loon/WeChat.lpx",
+      "interval": 86400,
+      "enabled": true,
+      "format": "loon"
+    },
+    {
+      "id": "baidunetdisk",
+      "url": "https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/loon/BaiduNetDisk.lpx",
+      "interval": 86400,
+      "enabled": true,
+      "format": "loon"
+    },
+    {
+      "id": "chinamobile",
+      "url": "https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/loon/ChinaMobile.lpx",
+      "interval": 86400,
+      "enabled": true,
+      "format": "loon"
+    },
+    {
+      "id": "amappure",
+      "url": "https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/loon/AmapPure.lpx",
+      "interval": 86400,
+      "enabled": true,
+      "format": "loon"
+    },
+    {
+      "id": "youtube-cn",
+      "url": "https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/loon/YouTube_CN.lpx",
+      "interval": 86400,
+      "enabled": true,
+      "format": "loon"
+    },
+    {
+      "id": "zhihu",
+      "url": "https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/loon/Zhihu.lpx",
+      "interval": 86400,
+      "enabled": true,
+      "format": "loon"
+    },
+    {
+      "id": "rednote",
+      "url": "https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/loon/RedNote.lpx",
+      "interval": 86400,
+      "enabled": true,
+      "format": "loon"
+    },
+    {
+      "id": "meetyou",
+      "url": "https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/loon/MeetYou.lpx",
+      "interval": 86400,
+      "enabled": true,
+      "format": "loon"
+    },
+    {
+      "id": "hupu",
+      "url": "https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/loon/HUPU.lpx",
+      "interval": 86400,
+      "enabled": true,
+      "format": "loon"
+    },
+    {
+      "id": "damai",
+      "url": "https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/loon/Damai.lpx",
+      "interval": 86400,
+      "enabled": true,
+      "format": "loon"
+    },
+    {
+      "id": "dianping",
+      "url": "https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/loon/Dianping.lpx",
+      "interval": 86400,
+      "enabled": true,
+      "format": "loon"
+    },
+    {
+      "id": "wyy",
+      "url": "https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/loon/wyy.lpx",
+      "interval": 86400,
+      "enabled": true,
+      "format": "loon"
+    },
+    {
+      "id": "qqmusic-remove-ads",
+      "url": "https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/loon/QQMusic_remove_ads.lpx",
+      "interval": 86400,
+      "enabled": true,
+      "format": "loon"
+    },
+    {
+      "id": "pddpure",
+      "url": "https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/loon/PDDPure.lpx",
+      "interval": 86400,
+      "enabled": true,
+      "format": "loon"
+    },
+    {
+      "id": "jdpure",
+      "url": "https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/loon/JDPure.lpx",
+      "interval": 86400,
+      "enabled": true,
+      "format": "loon"
+    },
+    {
+      "id": "xianyupure",
+      "url": "https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/loon/XianyuPure.lpx",
+      "interval": 86400,
+      "enabled": true,
+      "format": "loon"
+    },
+    {
+      "id": "iqiyi",
+      "url": "https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/loon/IQIYI.lpx",
+      "interval": 86400,
+      "enabled": true,
+      "format": "loon"
+    },
+    {
+      "id": "youku",
+      "url": "https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/loon/Youku.lpx",
+      "interval": 86400,
+      "enabled": true,
+      "format": "loon"
+    },
+    {
+      "id": "mgtvad",
+      "url": "https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/loon/MgtvAd.lpx",
+      "interval": 86400,
+      "enabled": true,
+      "format": "loon"
+    },
+    {
+      "id": "startupads",
+      "url": "https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/loon/StartUpAds.lpx",
+      "interval": 86400,
+      "enabled": true,
+      "format": "loon"
+    },
+    {
+      "id": "cadreader",
+      "url": "https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/loon/CADReader.lpx",
+      "interval": 86400,
+      "enabled": true,
+      "format": "loon"
+    },
+    {
+      "id": "colorfulcloudsweatherpro",
+      "url": "https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/loon/ColorfulCloudsWeatherPro.lpx",
+      "interval": 86400,
+      "enabled": true,
+      "format": "loon"
+    },
+    {
+      "id": "boxjs",
+      "url": "https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/qx/boxjs.rewrite.quanx.conf",
+      "interval": 86400,
+      "enabled": true,
+      "format": "quantumultx"
+    },
+    {
+      "id": "tencentvideo-adblock",
+      "url": "https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/loon/TencentVideoAdBlock.lpx",
+      "interval": 86400,
+      "enabled": true,
+      "format": "loon"
+    },
+    {
+      "id": "tieba-lite",
+      "url": "https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/loon/Tieba.Lite.lpx",
+      "interval": 86400,
+      "enabled": true,
+      "format": "loon"
+    }
+  ]
+}

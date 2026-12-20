@@ -241,12 +241,6 @@
       "format": "loon"
     },
     {
-      "id": "scripthub-egern",
-      "url": "https://ddgksf2013.top/module/ScriptHub.Egern.sgmodule",
-      "enabled": true,
-      "format": "surge"
-    },
-    {
       "id": "tieba-lite",
       "url": "https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/loon/Tieba.Lite.lpx",
       "enabled": true,

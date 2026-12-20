@@ -1,0 +1,15 @@
+#!name= 拼多多打卡（自动获取 CK）
+#!desc=拼多多打卡签到，自动获取 CK。进拼多多 App 触发抓包，每天 8:18 自动打卡。
+#!author=TG@ZenMoFiShi
+#!homepage=https://github.com/ZenmoFeiShi/Qx
+#!loon_version = 3.5.1(983)
+#!tag=签到
+
+[Script]
+cron "18 8 * * *" then script("https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/scripts/shared/ZenmoFeiShi/pdddk.shared.js") with tag="拼多多打卡", timeout=60
+request if ${url} ~= /^https:\/\/m\.pinduoduo\.net\//i then script("https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/scripts/shared/ZenmoFeiShi/pdddk.shared.js") with tag="拼多多打卡 CK", timeout=60
+request if ${url} ~= /^https:\/\/api\.pinduoduo\.com\/api\//i then script("https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/scripts/shared/ZenmoFeiShi/pdddk.shared.js") with tag="拼多多打卡 CK", timeout=60
+request if ${url} ~= /^https:\/\/mobile\.yangkeduo\.com\//i then script("https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/scripts/shared/ZenmoFeiShi/pdddk.shared.js") with tag="拼多多打卡 CK", timeout=60
+
+[MITM]
+hostname = m.pinduoduo.net, api.pinduoduo.com, mobile.yangkeduo.com

@@ -1,0 +1,115 @@
+#!name = 美团去广告
+#!desc = 纯 jq 原生净化（无外部脚本）：清理开屏、搜索热词、购物车横幅/推荐流，支持开关隐藏底部视频、小团 AI 及我的页钱包与工具栏，强制回退 HTTPS 防止 QUIC / Shark 绕过。
+#!author = ZenmoFeiShi, nono, aoomee
+#!homepage = https://github.com/aoomee/Loon-Adblock
+#!icon = https://raw.githubusercontent.com/ishowshu/loon/main/icon/meituan.png
+#!tag = 去广告
+#!system = iOS,iPadOS
+#!date = 2026-12-13
+#!loon_version = 3.5.1(998)
+
+[Argument]
+hide_video_tab = switch,true,type=boolean,tag=隐藏底部视频标签,desc=移除首页底部「视频」标签
+hide_ai_tab = switch,true,type=boolean,tag=隐藏小团AI与角标,desc=移除底部「小团 AI」标签与 AI 助手角标
+clean_search = switch,true,type=boolean,tag=清理搜索热词推荐,desc=移除搜索默认词、热词、热搜推荐与 AI 气泡
+clean_cart_mine_feed = switch,true,type=boolean,tag=清理购物车与我的页推荐,desc=移除购物车顶部横幅/底部推流及我的页底部推荐
+hide_mine_wallet = switch,true,type=boolean,tag=隐藏我的页钱包,desc=移除「我的」页面钱包模块
+hide_mine_service = switch,true,type=boolean,tag=隐藏我的页工具与小游戏,desc=移除「我的」页面工具栏、服务及小美餐厅/小美果园等互动小游戏卡片
+
+[Rule]
+# 阻断 QUIC（含 UDP 443 兜底）、mquic 节点与已纳入 MitM 的核心网关 443 非 HTTPS 私有长连接（Shark），强制回退标准 HTTPS
+AND,((DOMAIN-SUFFIX,meituan.com),(PROTOCOL,QUIC)),REJECT
+AND,((DOMAIN-SUFFIX,meituan.com),(PROTOCOL,UDP),(DEST-PORT,443)),REJECT
+AND,((DOMAIN-SUFFIX,sankuai.com),(PROTOCOL,QUIC)),REJECT
+AND,((DOMAIN-SUFFIX,sankuai.com),(PROTOCOL,UDP),(DEST-PORT,443)),REJECT
+AND,((DOMAIN-SUFFIX,dianping.com),(PROTOCOL,QUIC)),REJECT
+AND,((DOMAIN-SUFFIX,meituan.com),(DOMAIN-KEYWORD,mquic-)),REJECT
+AND,((DOMAIN,apimobile.meituan.com),(DEST-PORT,443),(NOT,((PROTOCOL,HTTPS)))),REJECT
+AND,((DOMAIN,feedguess.meituan.com),(DEST-PORT,443),(NOT,((PROTOCOL,HTTPS)))),REJECT
+AND,((DOMAIN,mop.meituan.com),(DEST-PORT,443),(NOT,((PROTOCOL,HTTPS)))),REJECT
+AND,((DOMAIN,mt-personalcenter.meituan.com),(DEST-PORT,443),(NOT,((PROTOCOL,HTTPS)))),REJECT
+AND,((DOMAIN,assistify.meituan.com),(DEST-PORT,443),(NOT,((PROTOCOL,HTTPS)))),REJECT
+
+# 美团 Shark 私有长连接与 HTTPDNS 域名拦截
+DOMAIN,shark-mt.meituan.com,REJECT
+DOMAIN,shark-default.meituan.com,REJECT
+DOMAIN,shark-dp.meituan.com,REJECT
+DOMAIN,shark-ps.meituan.com,REJECT
+DOMAIN,shark-wm.sankuai.com,REJECT
+DOMAIN,shark.dianping.com,REJECT
+DOMAIN,httpdnsmultiapi.meituan.com,REJECT
+DOMAIN,httpdnsmultiapivip.meituan.com,REJECT
+DOMAIN,httpdns.meituan.com,REJECT
+DOMAIN,httpdnsvip.meituan.com,REJECT
+DOMAIN,dnspod.meituan.httpdns.qcloud.com,REJECT
+DOMAIN,dnspod.meituan.httpdns.start.qcloud.com,REJECT
+
+# 美团 HTTPDNS / Shark 裸 IP 拦截
+IP-CIDR,202.90.108.13/32,REJECT,no-resolve
+IP-CIDR,202.90.110.46/32,REJECT,no-resolve
+IP-CIDR,202.90.108.69/32,REJECT,no-resolve
+IP-CIDR,202.90.110.45/32,REJECT,no-resolve
+IP-CIDR,202.90.108.68/32,REJECT,no-resolve
+IP-CIDR,202.90.110.48/32,REJECT,no-resolve
+IP-CIDR,202.90.108.67/32,REJECT,no-resolve
+IP-CIDR,202.90.110.36/32,REJECT,no-resolve
+IP-CIDR,202.90.108.54/32,REJECT,no-resolve
+IP-CIDR,202.90.108.55/32,REJECT,no-resolve
+IP-CIDR,203.76.217.51/32,REJECT,no-resolve
+IP-CIDR,203.76.217.53/32,REJECT,no-resolve
+IP-CIDR,203.76.217.241/32,REJECT,no-resolve
+IP-CIDR,203.76.217.243/32,REJECT,no-resolve
+IP-CIDR,103.202.146.30/32,REJECT,no-resolve
+IP-CIDR,103.202.146.49/32,REJECT,no-resolve
+IP-CIDR,101.50.8.64/32,REJECT,no-resolve
+IP-CIDR,103.63.160.64/32,REJECT,no-resolve
+IP-CIDR,103.63.160.69/32,REJECT,no-resolve
+IP-CIDR,103.37.155.77/32,REJECT,no-resolve
+IP-CIDR,103.37.155.60/32,REJECT,no-resolve
+IP-CIDR,111.230.0.200/32,REJECT,no-resolve
+IP-CIDR,139.9.47.231/32,REJECT,no-resolve
+IP-CIDR,121.37.4.167/32,REJECT,no-resolve
+IP-CIDR,119.29.126.219/32,REJECT,no-resolve
+IP-CIDR,106.55.217.56/32,REJECT,no-resolve
+IP-CIDR,103.37.152.224/32,REJECT,no-resolve
+IP-CIDR,119.29.48.215/32,REJECT,no-resolve
+IP-CIDR,42.193.128.160/32,REJECT,no-resolve
+IP-CIDR6,2405:1480:3000:303b::303b/128,REJECT,no-resolve
+IP-CIDR6,2405:1480:1000:3::1e/128,REJECT,no-resolve
+IP-CIDR6,2405:1480:1000:4::15/128,REJECT,no-resolve
+IP-CIDR6,2402:4e00:40:40::2:373/128,REJECT,no-resolve
+
+[Rewrite]
+# 拦截明文与 HTTPS HTTPDNS 请求
+request if ${url} ~= /^https?:\/\/(?:httpdns|httpdnsvip|httpdnsmultiapi|httpdnsmultiapivip)\.meituan\.com\//i then reject(404)
+request if ${url} ~= /^http:\/\/103\.37\.155\.60\/fetch/i then reject(404)
+
+# 剥离关键配置接口缓存协商头，避免返回 304 跳过响应体净化
+request if ${url} ~= /^https?:\/\/apimobile\.meituan\.com\/(?:aggroup\/indexTab|group\/v1\/deal\/searchpage\/)/i then request.header.del("If-None-Match") | request.header.del("If-Modified-Since")
+request if ${url} ~= /^https?:\/\/mop\.meituan\.com\/(?:api\/entryModule\/startupPicture|mop\/entry\/shoppingCartEntry)/i then request.header.del("If-None-Match") | request.header.del("If-Modified-Since")
+request if ${url} ~= /^https?:\/\/mt-personalcenter\.meituan\.com\/usercenter\//i then request.header.del("If-None-Match") | request.header.del("If-Modified-Since")
+request if ${url} ~= /^https?:\/\/assistify\.meituan\.com\/assistant\/getAppClientHornConfig/i then request.header.del("If-None-Match") | request.header.del("If-Modified-Since")
+
+# 开屏广告
+response if ${url} ~= /^https?:\/\/mop\.meituan\.com\/api\/entryModule\/startupPicture/i then response.json.jq("def cleararea($k): if type==\"object\" then (if (.resourcesMap|type)==\"object\" and (.resourcesMap[$k]|type)==\"array\" then .resourcesMap[$k]=[] else . end) | (if (.resource|type)==\"object\" and (.resource[$k]|type)==\"array\" then .resource[$k]=[] else . end) else . end; cleararea(\"startupPicArea\") | (if type==\"object\" and (.data|type)==\"object\" then .data |= cleararea(\"startupPicArea\") else . end)")
+
+# 购物车顶部横幅与购物车/我的页底部信息流
+response if ${clean_cart_mine_feed} == true && ${url} ~= /^https?:\/\/mop\.meituan\.com\/mop\/entry\/shoppingCartEntry/i then response.json.jq("def cleararea($k): if type==\"object\" then (if (.resourcesMap|type)==\"object\" and (.resourcesMap[$k]|type)==\"array\" then .resourcesMap[$k]=[] else . end) | (if (.resource|type)==\"object\" and (.resource[$k]|type)==\"array\" then .resource[$k]=[] else . end) else . end; cleararea(\"topBannerArea\") | (if type==\"object\" and (.data|type)==\"object\" then .data |= cleararea(\"topBannerArea\") else . end)")
+response if ${clean_cart_mine_feed} == true && ${url} ~= /^https?:\/\/feedguess\.meituan\.com\/lycoris\/scene\/(?:gwc_feed1_2265|personalcenter_2154)(?:\?|$)/i then response.json.jq("if type==\"object\" and (.data|type)==\"array\" then .data=[] | .bottom=true | (if (.ext|type)==\"object\" then .ext.forbidByExp=true else .ext={forbidByExp:true} end) else . end")
+
+# 首页底栏视频与小团 AI 标签 + AI 助手角标
+response if ${hide_video_tab} == true && ${url} ~= /^https?:\/\/apimobile\.meituan\.com\/aggroup\/indexTab/i then response.json.jq("if type==\"object\" and (.data|type)==\"object\" and (.data.resource|type)==\"object\" and (.data.resource.tabArea|type)==\"array\" and ([.data.resource.tabArea[] | select(type==\"object\") | .tabName] | (index(\"homepage\")!=null and index(\"mine\")!=null)) then .data.resource.tabArea |= map(select((type!=\"object\") or (.tabName!=\"video\"))) else . end")
+response if ${hide_ai_tab} == true && ${url} ~= /^https?:\/\/apimobile\.meituan\.com\/aggroup\/indexTab/i then response.json.jq("if type==\"object\" and (.data|type)==\"object\" and (.data.resource|type)==\"object\" and (.data.resource.tabArea|type)==\"array\" and ([.data.resource.tabArea[] | select(type==\"object\") | .tabName] | (index(\"homepage\")!=null and index(\"mine\")!=null)) then .data.resource.tabArea |= map(select((type!=\"object\") or (.tabName!=\"xiaotuan\"))) else . end")
+response if ${hide_ai_tab} == true && ${url} ~= /^https?:\/\/assistify\.meituan\.com\/assistant\/getAppClientHornConfig/i then response.json.jq("if type==\"object\" and (.data|type)==\"string\" then (.data as $orig | .data = (try ($orig | fromjson | if type==\"object\" and (.skills|type)==\"object\" then .skills={} else . end | tojson) catch $orig)) else . end")
+
+# 我的页面：底部推荐、钱包模块、工具栏与登录后互动小游戏卡片精简（支持嵌套节点与未知模块名识别，保护头像/会员/资产/订单卡）
+response if ${clean_cart_mine_feed} == true && ${url} ~= /^https?:\/\/mt-personalcenter\.meituan\.com\/usercenter\//i then response.json.jq("def is_core: ((.name|type)==\"string\" and (.name|test(\"order|header|vip|member|asset|collect|coupon|profile|user_?info|account|setting\";\"i\"))) or (tojson|test(\"全部订单|退款售后|红包卡券|浏览记录|会员中心|点击登录\")); def drop_node: ((.name|type)==\"string\" and (.name|test(\"cross_recommend|recommend_feed|guess_like\";\"i\"))); def walk_children: if type==\"object\" then (if (.children|type)==\"array\" then .children |= map(select((type!=\"object\") or is_core or (drop_node|not)) | walk_children) else . end) | (if (.data|type)==\"object\" then .data |= walk_children else . end) else . end; walk_children")
+response if ${hide_mine_wallet} == true && ${url} ~= /^https?:\/\/mt-personalcenter\.meituan\.com\/usercenter\//i then response.json.jq("def is_core: ((.name|type)==\"string\" and (.name|test(\"order|header|vip|member|asset|collect|coupon|profile|user_?info|account|setting\";\"i\"))) or (tojson|test(\"全部订单|退款售后|红包卡券|浏览记录|会员中心|点击登录\")); def drop_node: ((.name|type)==\"string\" and (.name|test(\"wallet\";\"i\"))) or (tojson|test(\"我的钱包|美团月付|美团借钱\")); def walk_children: if type==\"object\" then (if (.children|type)==\"array\" then .children |= map(select((type!=\"object\") or is_core or (drop_node|not)) | walk_children) else . end) | (if (.data|type)==\"object\" then .data |= walk_children else . end) else . end; walk_children")
+response if ${hide_mine_service} == true && ${url} ~= /^https?:\/\/mt-personalcenter\.meituan\.com\/usercenter\//i then response.json.jq("def is_core: ((.name|type)==\"string\" and (.name|test(\"order|header|vip|member|asset|collect|coupon|profile|user_?info|account|setting\";\"i\"))) or (tojson|test(\"全部订单|退款售后|红包卡券|浏览记录|会员中心|点击登录\")); def drop_node: ((.name|type)==\"string\" and (.name|test(\"service|tool|game|interact|activity|welfare|marketing|entertainment|play|fun|farm|garden|reward|task|checkin|signin|operation\";\"i\"))) or (tojson|test(\"小美餐厅|天天领现金|小美果园|四季物语|全民种红包|鲜果消消|游戏中心|美食小镇|免费领水果|签到领现金|天天赚现金|小美消消乐|推荐工具|更多服务\")); def walk_children: if type==\"object\" then (if (.children|type)==\"array\" then .children |= map(select((type!=\"object\") or is_core or (drop_node|not)) | walk_children) else . end) | (if (.data|type)==\"object\" then .data |= walk_children else . end) else . end; walk_children")
+
+# 搜索默认词、热词、热搜推荐与 AI 气泡
+response if ${clean_search} == true && ${url} ~= /^https?:\/\/apimobile\.meituan\.com\/group\/v1\/deal\/searchpage\/defaultword/i then response.json.jq("if type==\"object\" and (.searchIntroduceResponse|type)==\"object\" then .searchIntroduceResponse |= ((if (.defaultWordRes|type)==\"object\" and (.defaultWordRes.defaultWordItems|type)==\"array\" then .defaultWordRes.defaultWordItems=[] else . end) | (if (.HotWordInfos|type)==\"array\" then .HotWordInfos=[] else . end)) else . end")
+response if ${clean_search} == true && ${url} ~= /^https?:\/\/apimobile\.meituan\.com\/group\/v1\/deal\/searchpage\/hotword\/city\/divide\/hotrecommend\//i then response.json.jq("if type==\"object\" and (.data|type)==\"object\" then .data |= ((if (.segmentsV2|type)==\"array\" then .segmentsV2 |= map(if (type==\"object\") and (.hotwordSegments|type)==\"array\" then ((.hotwordSegments|length) as $before | (.hotwordSegments |= map(select((type!=\"object\") or ((.pageName as $n | [\"EntranceHotwordsV2Hotwords\",\"EntranceHotwordsV2ContentCard\"] | index($n))==null)))) | if (.hotwordSegments|length)==$before or (.hotwordSegments|length)>0 then . else empty end) else . end) else . end) | (if (.aiSearchBubble|type)==\"object\" and (.aiSearchBubble.bubbleTexts|type)==\"array\" then .aiSearchBubble.bubbleTexts=[] else . end)) else . end")
+
+[MitM]
+hostname = apimobile.meituan.com, feedguess.meituan.com, mop.meituan.com, mt-personalcenter.meituan.com, assistify.meituan.com, httpdns.meituan.com, httpdnsmultiapi.meituan.com, httpdnsvip.meituan.com, httpdnsmultiapivip.meituan.com

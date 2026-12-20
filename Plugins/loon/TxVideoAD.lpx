@@ -4,7 +4,7 @@
 #!homepage = https://github.com/ZenmoFeiShi/Qx
 #!icon = https://raw.githubusercontent.com/sooyaaabo/IconLibrary/main/App/TencentVideo.png
 #!date = 2026-10-27
-#!tag = 广告拦截,腾讯视频
+#!tag=去广告
 #!type = normal
 
 [Rule]

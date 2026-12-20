@@ -2,7 +2,7 @@
  "source": "https://loonlab.103516.xyz/Plugin/",
  "last_updated": "2026-12-02 21:07",
  "synced_at": "2026-12-02 15:52:49",
- "count": 115,
+ "count": 114,
  "plugins": [
   {
    "name": "1.1.1.1 with WARP",
@@ -2742,32 +2742,6 @@
    "local_path": "Plugins/loon/XueQiu.lpx",
    "bytes": 4304,
    "sha256": "7942625ef551fd2525b9d069f3e24ee10c16af5c775c851766f449b111296761"
-  },
-  {
-   "name": "优酷视频",
-   "desc": "为好内容 全力以赴 [为好广告 全力以赴]",
-   "icon": "https://raw.githubusercontent.com/sooyaaabo/IconLibrary/main/App/YoukuVideo.png",
-   "date": "2026-11-02 21:00",
-   "tags": [
-    "去广告"
-   ],
-   "authors": [
-    {
-     "name": "RuCu6",
-     "url": "https://github.com/RuCu6",
-     "avatar": "https://github.com/RuCu6.png"
-    },
-    {
-     "name": "可莉🅥",
-     "url": "https://github.com/luestr/ProxyResource/blob/main/README.md",
-     "avatar": "https://github.com/luestr.png"
-    }
-   ],
-   "url": "https://loon.103516.xyz/Plugin/YoukuVideo.lpx",
-   "filename": "YoukuVideo.lpx",
-   "local_path": "Plugins/loon/YoukuVideo.lpx",
-   "bytes": 3800,
-   "sha256": "6b20462b8ecc61577aeaceecc041d7cbf22c573b25a98026e4367063d2d9169f"
   },
   {
    "name": "YouTube",

@@ -410,5 +410,10 @@
   "path": "Plugins/scripts/shared/xingjiu29/Zhihu.js",
   "bytes": 55623,
   "sha256": "9e558f7b378e627738177b176a2bbc7918293b6d845f96ec7066c8c23e1145ae"
+ },
+ "https://raw.githubusercontent.com/xingjiu29/Youku/refs/heads/main/Youku.js": {
+  "path": "Plugins/scripts/shared/xingjiu29/Youku.js",
+  "bytes": 49057,
+  "sha256": "e14c6fcdc781c9fdd1d926b11b01401eb2005aad5d00bdf0e6209c10ea9aeec8"
  }
 }

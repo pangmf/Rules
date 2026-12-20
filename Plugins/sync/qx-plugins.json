@@ -1681,12 +1681,12 @@
   },
   {
    "id": "youku",
-   "name": "YoukuVideo",
-   "author": "fmz200",
-   "type": "same",
-   "source_url": "https://raw.githubusercontent.com/fmz200/wool_scripts/main/QuantumultX/rewrite/split/partY/Youku.snippet",
+   "name": "优酷去广告",
+   "author": "杏九",
+   "type": "native",
+   "source_url": "https://raw.githubusercontent.com/xingjiu29/Youku/refs/heads/main/Youku.snippet",
    "source_format": "snippet",
-   "resolved_url": "https://raw.githubusercontent.com/fmz200/wool_scripts/main/QuantumultX/rewrite/split/partY/Youku.snippet",
+   "resolved_url": "https://raw.githubusercontent.com/xingjiu29/Youku/refs/heads/main/Youku.snippet",
    "local_path": "Plugins/qx/Youku.conf",
    "egern_module": true,
    "enabled_in_conf": true,
@@ -1695,21 +1695,21 @@
    "update_interval": 2592000,
    "fetch_ua": null,
    "script_subdir": null,
-   "upstream_sha256": "5f3102767033c1280e344c8ca66290e04ec132197b5b3e49f408b896ab92cae6",
-   "local_sha256": "26bd583b00f000415259aef27e88c86081ab34ed039e2e4608a50b7418b31365",
-   "bytes": 4764,
+   "upstream_sha256": "c0fdfce8b68291fd54f7f70a35b7f472d4df0728e4e0ef9a9c17be374cc13aac",
+   "local_sha256": "e87d44c2c5602da3736f155e9fcaa9d953cf494011df46ef87e1ff1a23b720df",
+   "bytes": 3551,
    "fetched_at": "2026-12-11T05:13:44.778561+00:00",
    "scripts": [
-    "https://raw.githubusercontent.com/fmz200/wool_scripts/main/Scripts/cnftp.js"
+    "https://raw.githubusercontent.com/xingjiu29/Youku/refs/heads/main/Youku.js"
    ],
-   "notes": "同功能版",
+   "notes": "上游原生 snippet + Youku.list 分流规则合并，脚本镜像 shared/xingjiu29/Youku.js",
    "script_records": [
     {
-     "source_url": "https://raw.githubusercontent.com/fmz200/wool_scripts/main/Scripts/cnftp.js",
-     "local_path": "Plugins/scripts/shared/fmz200/cnftp.js",
-     "author": "fmz200",
-     "sha256": "4a95ce816c3e0bbaddf99e76c0f4b5ae3adb74318b9509e24ace40b675f11954",
-     "bytes": 31606
+     "source_url": "https://raw.githubusercontent.com/xingjiu29/Youku/refs/heads/main/Youku.js",
+     "local_path": "Plugins/scripts/shared/xingjiu29/Youku.js",
+     "author": "xingjiu29",
+     "sha256": "e14c6fcdc781c9fdd1d926b11b01401eb2005aad5d00bdf0e6209c10ea9aeec8",
+     "bytes": 49057
     }
    ]
   },

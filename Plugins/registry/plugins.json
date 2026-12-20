@@ -3118,14 +3118,16 @@
   },
   {
    "id": "youkuvideo",
-   "name": "优酷视频",
-   "author": "RuCu6[https://github.com/RuCu6], 可莉🅥[https://github.com/luestr/ProxyResource/blob/main/README.md]",
-   "category": [],
+   "name": "优酷去广告",
+   "author": "杏九",
+   "category": [
+    "去广告"
+   ],
    "loon": {
     "kind": "native",
     "path": "Plugins/loon/YoukuVideo.lpx",
-    "source_url": "https://loon.103516.xyz/Plugin/YoukuVideo.lpx",
-    "upstream_sha256": null
+    "source_url": "https://raw.githubusercontent.com/xingjiu29/Youku/refs/heads/main/Youku.plugin",
+    "upstream_sha256": "8e3220bfd24b780d6aa4d224149e00d37a644604dbd440a721215c856486cc38"
    },
    "egern": {
     "kind": "reference",
@@ -3134,9 +3136,9 @@
    "qx": {
     "kind": "native",
     "path": "Plugins/qx/Youku.conf",
-    "source_url": "https://raw.githubusercontent.com/fmz200/wool_scripts/main/QuantumultX/rewrite/split/partY/Youku.snippet",
-    "upstream_sha256": "5f3102767033c1280e344c8ca66290e04ec132197b5b3e49f408b896ab92cae6",
-    "manifest_type": "same"
+    "source_url": "https://raw.githubusercontent.com/xingjiu29/Youku/refs/heads/main/Youku.snippet",
+    "upstream_sha256": "c0fdfce8b68291fd54f7f70a35b7f472d4df0728e4e0ef9a9c17be374cc13aac",
+    "manifest_type": "native"
    },
    "exclusive": null
   },

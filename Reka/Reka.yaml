@@ -772,7 +772,7 @@ mitm:
 
 # 当前设备模块与订阅（2026-12-20 同步）
 imports:
-  outbounds: true
-  outbounds: true
-  outbounds: true
-  outbounds: true
+- outbounds: true
+- outbounds: true
+- outbounds: true
+- outbounds: true

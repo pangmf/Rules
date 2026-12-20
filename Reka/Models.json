@@ -73,13 +73,13 @@
       "format": "loon"
     },
     {
-      "id": "weiboenhanced",
+      "id": "weibopure",
       "url": "https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/loon/WeiboPure.lpx",
       "enabled": true,
       "format": "loon"
     },
     {
-      "id": "mt",
+      "id": "meituan",
       "url": "https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/loon/Meituan.lpx",
       "enabled": true,
       "format": "loon"
@@ -115,7 +115,7 @@
       "format": "loon"
     },
     {
-      "id": "amap",
+      "id": "amappure",
       "url": "https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/loon/AmapPure.lpx",
       "enabled": true,
       "format": "loon"
@@ -151,7 +151,7 @@
       "format": "loon"
     },
     {
-      "id": "damai-xingjiu",
+      "id": "damai",
       "url": "https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/loon/Damai.lpx",
       "enabled": true,
       "format": "loon"
@@ -175,7 +175,7 @@
       "format": "loon"
     },
     {
-      "id": "pinduoduo",
+      "id": "pddpure",
       "url": "https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/loon/PDDPure.lpx",
       "enabled": true,
       "format": "loon"
@@ -187,7 +187,7 @@
       "format": "loon"
     },
     {
-      "id": "goofish",
+      "id": "xianyupure",
       "url": "https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/loon/XianyuPure.lpx",
       "enabled": true,
       "format": "loon"
@@ -199,7 +199,7 @@
       "format": "loon"
     },
     {
-      "id": "youkuvideo",
+      "id": "youku",
       "url": "https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/loon/Youku.lpx",
       "enabled": true,
       "format": "loon"
@@ -235,7 +235,7 @@
       "format": "quantumultx"
     },
     {
-      "id": "txvideoad",
+      "id": "tencentvideo-adblock",
       "url": "https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/loon/TencentVideoAdBlock.lpx",
       "enabled": true,
       "format": "loon"
@@ -247,7 +247,7 @@
       "format": "surge"
     },
     {
-      "id": "tieba-nekosayax",
+      "id": "tieba-lite",
       "url": "https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/loon/Tieba.Lite.lpx",
       "enabled": true,
       "format": "loon"

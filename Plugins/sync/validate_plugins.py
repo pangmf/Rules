@@ -16,6 +16,7 @@
   E7 Loon 新 Rewrite 裸 then reject 无括号参数（美团 aoomee 版，Loon 拒绝整行）
   E8 #!loon_version 高于 3.5.3（Pan 主力 Loon 3.5.3 保回环，淘宝杏九版标 3.5.4 致插件受限）
   W3 裸 raw URL 后紧跟右括号，自动链接可能吞括号（README 导入链接）
+  E11 scripts-mapping 指向已删文件（CryptoJS/城市网格被当孤儿删，脚本运行时 fetch 404）
 """
 import json
 import re
@@ -144,6 +145,18 @@ def check_localization(root: Path, out: list) -> None:
                     "paperclip merge 汇总注入丢失，疑被上游同步覆盖"))
 
 
+def check_scripts_mapping(root: Path, out: list) -> None:
+    """E11: 映射表本地路径必须存在；脚本运行时 fetch 的依赖不在插件引用里。"""
+    f = root / "Plugins/sync/scripts-mapping.json"
+    if not f.exists():
+        return
+    for url, rec in json.loads(f.read_text(encoding="utf-8")).items():
+        rel = rec.get("path", "")
+        if rel and not (root / rel).exists():
+            out.append(("E11", "Plugins/sync/scripts-mapping.json", 0,
+                        f"映射指向不存在的文件 {rel}（{url}）"))
+
+
 def main(root: Path) -> int:
     findings: list = []
     for p in sorted(root.rglob("*")):
@@ -157,6 +170,7 @@ def main(root: Path) -> int:
         if p.name == "README.md":
             check_readme(p, rel, findings)
     check_localization(root, findings)
+    check_scripts_mapping(root, findings)
     check_regex_flags(root, findings)
     errors = [f for f in findings if f[0].startswith("E")]
     for code, rel, n, msg in findings:

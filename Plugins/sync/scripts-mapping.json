@@ -299,11 +299,6 @@
   "bytes": 143810,
   "sha256": "a903f5c79f69e2eb82428318f454c26d311c1d77cec13a9e827d3008119c14ce"
  },
- "https://raw.githubusercontent.com/ZenmoFeiShi/Qx/refs/heads/main/MT.js": {
-  "path": "Plugins/scripts/shared/ZenmoFeiShi/MT.js",
-  "bytes": 4652,
-  "sha256": "9a48981f5d1cdac2d7c72c8f1164752ce712113eaf687aeeba2829e78c66308a"
- },
  "https://cdn.jsdelivr.net/gh/Sliverkiss/QuantumultX@main/Utils/CryptoJS.min.js": {
   "path": "Plugins/scripts/shared/Sliverkiss/CryptoJS.min.js",
   "bytes": 60202,

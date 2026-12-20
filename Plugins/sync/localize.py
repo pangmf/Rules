@@ -21,10 +21,9 @@ import sys
 import time
 import urllib.request
 from urllib.parse import urlparse
+HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 import common
-
-HERE = os.path.dirname(os.path.abspath(__file__))          # .../Loon
 ROOT = os.path.dirname(os.path.dirname(HERE))                               # 仓库根目录
 PLUGIN_DIR = os.path.join(os.path.dirname(HERE), "loon")
 SCRIPT_DIR = os.path.join(os.path.dirname(HERE), "scripts", "shared")

@@ -2,7 +2,7 @@
  "source": "https://loonlab.103516.xyz/Plugin/",
  "last_updated": "2026-12-02 21:07",
  "synced_at": "2026-12-02 15:52:49",
- "count": 114,
+ "count": 110,
  "plugins": [
   {
    "name": "1.1.1.1 with WARP",
@@ -103,42 +103,6 @@
    "local_path": "Plugins/loon/Alipan.lpx",
    "bytes": 2298,
    "sha256": "02cfa66d1d13d536254bb738684b4e66d0f39358b54cfdf023aa4eb4a3d9a364"
-  },
-  {
-   "name": "高德地图",
-   "desc": "过滤高德地图广告",
-   "icon": "https://raw.githubusercontent.com/sooyaaabo/IconLibrary/main/App/Amap.png",
-   "date": "2026-11-02 21:00",
-   "tags": [
-    "去广告"
-   ],
-   "authors": [
-    {
-     "name": "RuCu6",
-     "url": "https://github.com/RuCu6",
-     "avatar": "https://github.com/RuCu6.png"
-    },
-    {
-     "name": "kokoryh",
-     "url": "https://github.com/kokoryh",
-     "avatar": "https://github.com/kokoryh.png"
-    },
-    {
-     "name": "ishowshu",
-     "url": "https://github.com/ishowshu",
-     "avatar": "https://github.com/ishowshu.png"
-    },
-    {
-     "name": "可莉🅥",
-     "url": "https://github.com/luestr/ProxyResource/blob/main/README.md",
-     "avatar": "https://github.com/luestr.png"
-    }
-   ],
-   "url": "https://loon.103516.xyz/Plugin/Amap.lpx",
-   "filename": "Amap.lpx",
-   "local_path": "Plugins/loon/Amap.lpx",
-   "bytes": 15162,
-   "sha256": "6fef57571c6d93514c2febdb1fb3acf3d1ff7e9fa4192c2fd3e74b3cba615e17"
   },
   {
    "name": "DNS防污染",
@@ -1001,42 +965,6 @@
    "sha256": "75aaf5f436c9da0cb65c1e846c58211f7d33e078119dfe76af359d723d8c1e93"
   },
   {
-   "name": "闲鱼",
-   "desc": "过滤闲鱼广告",
-   "icon": "https://raw.githubusercontent.com/sooyaaabo/IconLibrary/main/App/Goofish.png",
-   "date": "2026-11-02 21:00",
-   "tags": [
-    "去广告"
-   ],
-   "authors": [
-    {
-     "name": "RuCu6",
-     "url": "https://github.com/RuCu6",
-     "avatar": "https://github.com/RuCu6.png"
-    },
-    {
-     "name": "ZenmoFeiShi",
-     "url": "https://github.com/ZenmoFeiShi",
-     "avatar": "https://github.com/ZenmoFeiShi.png"
-    },
-    {
-     "name": "ishowshu",
-     "url": "https://github.com/ishowshu",
-     "avatar": "https://github.com/ishowshu.png"
-    },
-    {
-     "name": "可莉🅥",
-     "url": "https://github.com/luestr/ProxyResource/blob/main/README.md",
-     "avatar": "https://github.com/luestr.png"
-    }
-   ],
-   "url": "https://loon.103516.xyz/Plugin/Goofish.lpx",
-   "filename": "Goofish.lpx",
-   "local_path": "Plugins/loon/Goofish.lpx",
-   "bytes": 10902,
-   "sha256": "1dc83ea65319fdd75b7be41e1a8c156d2247ee60fb2ee8e813520def7cb8a7f3"
-  },
-  {
    "name": "Google",
    "desc": "将Google搜索重定向至.com域名，如遇频繁跳转请禁用本插件。",
    "icon": "https://raw.githubusercontent.com/sooyaaabo/IconLibrary/main/App/Google.png",
@@ -1701,42 +1629,6 @@
    "local_path": "Plugins/loon/PandaTV.lpx",
    "bytes": 806,
    "sha256": "0502d42a5a90a8f9c3f1e10c9b502258d3e1115143e9968759ab3e6cd4780c3a"
-  },
-  {
-   "name": "拼多多",
-   "desc": "过滤拼多多广告",
-   "icon": "https://raw.githubusercontent.com/sooyaaabo/IconLibrary/main/App/PinDuoDuo.png",
-   "date": "2026-11-02 21:00",
-   "tags": [
-    "去广告"
-   ],
-   "authors": [
-    {
-     "name": "sooyaaabo",
-     "url": "https://github.com/sooyaaabo",
-     "avatar": "https://github.com/sooyaaabo.png"
-    },
-    {
-     "name": "RuCu6",
-     "url": "https://github.com/RuCu6",
-     "avatar": "https://github.com/RuCu6.png"
-    },
-    {
-     "name": "ishowshu",
-     "url": "https://github.com/ishowshu",
-     "avatar": "https://github.com/ishowshu.png"
-    },
-    {
-     "name": "可莉🅥",
-     "url": "https://github.com/luestr/ProxyResource/blob/main/README.md",
-     "avatar": "https://github.com/luestr.png"
-    }
-   ],
-   "url": "https://loon.103516.xyz/Plugin/PinDuoDuo.lpx",
-   "filename": "PinDuoDuo.lpx",
-   "local_path": "Plugins/loon/PinDuoDuo.lpx",
-   "bytes": 8583,
-   "sha256": "86f5e95545503332a6dfb0c11ed76f8d408459714de464f07fd5494d3c697178"
   },
   {
    "name": "QQ",
@@ -2627,32 +2519,6 @@
    "local_path": "Plugins/loon/X_Web.lpx",
    "bytes": 2342,
    "sha256": "187a24a0deb23f40c8df6f65398ff1f489a1db1d88de58a790ca4fd60908cfed"
-  },
-  {
-   "name": "小蚕惠生活",
-   "desc": "过滤小蚕惠生活广告",
-   "icon": "https://raw.githubusercontent.com/sooyaaabo/IconLibrary/main/App/XiaoCan.png",
-   "date": "2026-11-02 21:00",
-   "tags": [
-    "去广告"
-   ],
-   "authors": [
-    {
-     "name": "Sliverkiss",
-     "url": "https://github.com/Sliverkiss",
-     "avatar": "https://github.com/Sliverkiss.png"
-    },
-    {
-     "name": "可莉🅥",
-     "url": "https://github.com/luestr/ProxyResource/blob/main/README.md",
-     "avatar": "https://github.com/luestr.png"
-    }
-   ],
-   "url": "https://loon.103516.xyz/Plugin/XiaoCan.lpx",
-   "filename": "XiaoCan.lpx",
-   "local_path": "Plugins/loon/XiaoCan.lpx",
-   "bytes": 1528,
-   "sha256": "4fc45b3bc161c00a5a99a940aa9b28e1d32262b971c6d6f769b1ad013592787f"
   },
   {
    "name": "小黑盒",

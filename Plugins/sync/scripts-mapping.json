@@ -415,5 +415,40 @@
   "path": "Plugins/scripts/shared/xingjiu29/Youku.js",
   "bytes": 49057,
   "sha256": "e14c6fcdc781c9fdd1d926b11b01401eb2005aad5d00bdf0e6209c10ea9aeec8"
+ },
+ "https://raw.githubusercontent.com/Hey-sayiwanna/Surge-Modules/main/Amap/AmapPure.v6.js": {
+  "path": "Plugins/scripts/shared/Hey-sayiwanna/AmapPure.v6.js",
+  "bytes": 13243,
+  "sha256": "ccc5a6b12030ec089f0b07c1d2495df020417429eb9220757c142af63cfa2cf2"
+ },
+ "https://raw.githubusercontent.com/Hey-sayiwanna/Surge-Modules/main/PDD/PDDPure.v15.js": {
+  "path": "Plugins/scripts/shared/Hey-sayiwanna/PDDPure.v15.js",
+  "bytes": 31684,
+  "sha256": "89f297124a70f9fbba9d663a58677dd23d8cbe658037c76bdee7399f8d098994"
+ },
+ "https://raw.githubusercontent.com/Hey-sayiwanna/Surge-Modules/main/TencentVideo/Txvideoad.surge.v1.35.js": {
+  "path": "Plugins/scripts/shared/Hey-sayiwanna/Txvideoad.surge.v1.35.js",
+  "bytes": 70022,
+  "sha256": "e57f0094c1cc29162b955f0d33f804931763aca3bb0e83dfdf3504045d3616db"
+ },
+ "https://raw.githubusercontent.com/Hey-sayiwanna/Surge-Modules/main/Weibo/WeiboPure.v28.js": {
+  "path": "Plugins/scripts/shared/Hey-sayiwanna/WeiboPure.v28.js",
+  "bytes": 92095,
+  "sha256": "bb7dab5cc22432055100a75e36ca762889c6c0a251412ede3aa8ac3c28f00b04"
+ },
+ "https://raw.githubusercontent.com/Hey-sayiwanna/Surge-Modules/main/Xianyu/XianyuPure.v5.js": {
+  "path": "Plugins/scripts/shared/Hey-sayiwanna/XianyuPure.v5.js",
+  "bytes": 32618,
+  "sha256": "677705f7f0db63b9fe5afef531ecddf3e42a0490eadb64bedd33815683224f3f"
+ },
+ "https://raw.githubusercontent.com/Hey-sayiwanna/Surge-Modules/main/Xiaocan/XiaocanPure.v12.js": {
+  "path": "Plugins/scripts/shared/Hey-sayiwanna/XiaocanPure.v12.js",
+  "bytes": 37516,
+  "sha256": "6c3ea0c45e9ee4033736690b8a1659d85e3bb6527b8ff18b5b4a1d11003110d2"
+ },
+ "https://raw.githubusercontent.com/Hey-sayiwanna/Surge-Modules/main/TaobaoGlobal/TaobaoGlobal.v9.js": {
+  "path": "Plugins/scripts/shared/Hey-sayiwanna/TaobaoGlobal.v9.js",
+  "bytes": 40000,
+  "sha256": "24a5d20b9ca45aaa19402f2a6d8ab78594b4c22c766857e407cafb3a77816c0c"
  }
 }

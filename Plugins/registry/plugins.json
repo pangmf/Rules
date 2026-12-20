@@ -122,14 +122,14 @@
   },
   {
    "id": "amap",
-   "name": "高德地图",
-   "author": "RuCu6[https://github.com/RuCu6], kokoryh[https://github.com/kokoryh], ishowshu[https://github.com/ishowshu], 可莉🅥[https://github.com/luestr/ProxyResource/blob/main/README.md]",
+   "name": "Hey高德地图！",
+   "author": "Hey-sayiwanna",
    "category": [],
    "loon": {
     "kind": "native",
     "path": "Plugins/loon/Amap.lpx",
-    "source_url": "https://loon.103516.xyz/Plugin/Amap.lpx",
-    "upstream_sha256": null
+    "source_url": "https://raw.githubusercontent.com/Hey-sayiwanna/Surge-Modules/main/Amap/AmapPure.plugin",
+    "upstream_sha256": "764c20405a72e07e938057f81feb3aa2402edb5eaa874a1c91bd377d62375c6f"
    },
    "egern": {
     "kind": "reference",
@@ -138,10 +138,9 @@
    "qx": {
     "kind": "native",
     "path": "Plugins/qx/amap.conf",
-    "source_url": "https://raw.githubusercontent.com/ishowshu/qx/main/rewrite/amap-new.snippet",
-    "upstream_sha256": "46501be7318c8593c1ca06078f1fac06cafdec14dbb818662a62a397838a440f",
-    "manifest_type": "native",
-    "note": "上游停维旧地址已切 amap-new.snippet（2026-12-14）"
+    "source_url": "https://raw.githubusercontent.com/Hey-sayiwanna/Surge-Modules/main/Amap/AmapPure.qx.conf",
+    "upstream_sha256": "91f3143e4abd45206414a5b6efdfffabb7f74a0a2d1aac5fded9b951e07027f1",
+    "manifest_type": "native"
    },
    "exclusive": null
   },
@@ -1134,14 +1133,14 @@
   },
   {
    "id": "goofish",
-   "name": "闲鱼",
-   "author": "RuCu6[https://github.com/RuCu6], ZenmoFeiShi[https://github.com/ZenmoFeiShi], ishowshu[https://github.com/ishowshu], 可莉🅥[https://github.com/luestr/ProxyResource/blob/main/README.md]",
+   "name": "Hey闲鱼！",
+   "author": "Hey-sayiwanna",
    "category": [],
    "loon": {
     "kind": "native",
     "path": "Plugins/loon/Goofish.lpx",
-    "source_url": "https://loon.103516.xyz/Plugin/Goofish.lpx",
-    "upstream_sha256": null
+    "source_url": "https://raw.githubusercontent.com/Hey-sayiwanna/Surge-Modules/main/Xianyu/XianyuPure.plugin",
+    "upstream_sha256": "47bf4be9162158df4677c709d7a60cc9a1de02a51e97449147e45b12036ea1a8"
    },
    "egern": {
     "kind": "reference",
@@ -1150,8 +1149,8 @@
    "qx": {
     "kind": "native",
     "path": "Plugins/qx/goofish.conf",
-    "source_url": "https://raw.githubusercontent.com/ishowshu/qx/main/rewrite/goofish.snippet",
-    "upstream_sha256": "4604a68889c9e86e7c5dddc4602c53dd62d90c494b5216c777a9b2040d1ea868",
+    "source_url": "https://raw.githubusercontent.com/Hey-sayiwanna/Surge-Modules/main/Xianyu/XianyuPure.qx.conf",
+    "upstream_sha256": "2f2453f8119f30688a744254eaa4c8c87aee4c6f99c1915d15dac56c88aa06a8",
     "manifest_type": "native"
    },
    "exclusive": null
@@ -1907,25 +1906,25 @@
   },
   {
    "id": "pinduoduo",
-   "name": "拼多多",
-   "author": "sooyaaabo[https://github.com/sooyaaabo], ZenmoFeiShi[https://github.com/ZenmoFeiShi], RuCu6[https://github.com/RuCu6], ishowshu[https://github.com/ishowshu], 可莉🅥[https://github.com/luestr/ProxyResource/blob/main/README.md]",
+   "name": "Hey拼多多！",
+   "author": "Hey-sayiwanna",
    "category": [],
    "loon": {
     "kind": "native",
     "path": "Plugins/loon/PinDuoDuo.lpx",
-    "source_url": "https://loon.103516.xyz/Plugin/PinDuoDuo.lpx",
-    "upstream_sha256": null
+    "source_url": "https://raw.githubusercontent.com/Hey-sayiwanna/Surge-Modules/main/PDDPure.plugin",
+    "upstream_sha256": "94b7f382a8968294e093b7d845ddd91ea75b5dd55a940162f783e3a1a70ce9a1"
    },
    "egern": {
     "kind": "reference",
     "ref": "loon"
    },
    "qx": {
-    "kind": "native",
+    "kind": "converted",
     "path": "Plugins/qx/Pinduoduo.conf",
-    "source_url": "https://raw.githubusercontent.com/ZenmoFeiShi/Qx/main/Pinduoduo.snippet",
-    "upstream_sha256": "e098a68e61241bfd0bf2378da3c14ecfe99d9579c03f8cee0459542e9ebf3e1a",
-    "manifest_type": "native"
+    "source_url": null,
+    "upstream_sha256": "94b7f382a8968294e093b7d845ddd91ea75b5dd55a940162f783e3a1a70ce9a1",
+    "note": "手工转写自 Loon 版（上游无 QX 版）；AND/PROTOCOL 分流规则 QX 无法承载，已在文件头注明"
    },
    "exclusive": null
   },
@@ -2653,26 +2652,25 @@
   },
   {
    "id": "txvideoad",
-   "name": "腾讯视频净化",
-   "author": "@ZenMoFiShi",
+   "name": "Hey腾讯视频！",
+   "author": "Hey-sayiwanna",
    "category": [],
    "loon": {
     "kind": "native",
     "path": "Plugins/loon/TxVideoAD.lpx",
-    "source_url": "https://loon.103516.xyz/Plugin/TxVideoAD.lpx",
-    "upstream_sha256": null
+    "source_url": "https://raw.githubusercontent.com/Hey-sayiwanna/Surge-Modules/main/TencentVideoAdBlock.plugin",
+    "upstream_sha256": "0547e74cc15f47d61a169143c4c97304a60eb62c193af70029c93348d4d045b7"
    },
    "egern": {
     "kind": "reference",
     "ref": "loon"
    },
    "qx": {
-    "kind": "native",
+    "kind": "converted",
     "path": "Plugins/qx/TxvideoAD.conf",
-    "source_url": "https://raw.githubusercontent.com/ZenmoFeiShi/Qx/refs/heads/main/TxvideoAD.snippet",
-    "upstream_sha256": "b7f26fd7e01b50111129a71fb58c8f268289bc504bd8c29c22ad3b38ec1fb0a6",
-    "manifest_type": "native",
-    "note": "上游以 Pan 2026-12-14 指定链接为准，覆盖仓库版"
+    "source_url": null,
+    "upstream_sha256": "0547e74cc15f47d61a169143c4c97304a60eb62c193af70029c93348d4d045b7",
+    "note": "手工转写自 Loon 版（上游无 QX 版）；AND/PROTOCOL 分流规则 QX 无法承载，已在文件头注明"
    },
    "exclusive": null
   },
@@ -2896,12 +2894,36 @@
   },
   {
    "id": "weiboenhanced",
-   "name": "微博助手功能增强",
-   "author": "ddgksf2013",
+   "name": "Hey微博！",
+   "author": "Hey-sayiwanna",
    "category": [],
    "loon": {
     "kind": "native",
     "path": "Plugins/loon/WeiboEnhanced.lpx",
+    "source_url": "https://raw.githubusercontent.com/Hey-sayiwanna/Surge-Modules/main/WeiboPure.plugin",
+    "upstream_sha256": "bda5148faa8b412e2c270a7d8ae18d44e286be0df348a921e0bdcd2028c93cc6"
+   },
+   "egern": {
+    "kind": "reference",
+    "ref": "loon"
+   },
+   "qx": {
+    "kind": "native",
+    "path": "Plugins/qx/WeiboEnhanced.conf",
+    "source_url": "https://raw.githubusercontent.com/Hey-sayiwanna/Surge-Modules/main/WeiboPure.qx.conf",
+    "upstream_sha256": "2f0fbeac5de834e5091734e7cc982abe003b308785494ad05fc2845ec7c54a6d",
+    "manifest_type": "native"
+   },
+   "exclusive": null
+  },
+  {
+   "id": "weiboenhanced_ddgksf",
+   "name": "微博助手功能增强（ddgksf版）",
+   "author": "ddgksf2013",
+   "category": [],
+   "loon": {
+    "kind": "native",
+    "path": "Plugins/loon/WeiboEnhanced_ddgksf.lpx",
     "source_url": "https://ddgksf2013.top/rewrite/WeiboEnhanced.conf",
     "upstream_sha256": "04292535a10e6589371709a77480831fc42bc3ef6d4b212e4942050440953ac6",
     "note": "ddgksf2013 上游 WeiboEnhanced 转 Loon 版；源站按 UA 放行，探测/同步须带 Quantumult X/Loon UA"
@@ -2912,13 +2934,14 @@
    },
    "qx": {
     "kind": "native",
-    "path": "Plugins/qx/WeiboEnhanced.conf",
+    "path": "Plugins/qx/WeiboEnhanced_ddgksf.conf",
     "source_url": "https://ddgksf2013.top/rewrite/WeiboEnhanced.conf",
     "upstream_sha256": "04292535a10e6589371709a77480831fc42bc3ef6d4b212e4942050440953ac6",
     "manifest_type": "native",
     "note": "ddgksf2013 上游原版；源站按 UA 放行，探测/同步须带 Quantumult X/Loon UA；脚本镜像 Plugins/scripts/shared/ddgksf2013/weibo_json.js（2026-12-14 核正错配旧脚本）"
    },
-   "exclusive": null
+   "exclusive": null,
+   "note": "与 Hey微博！ 并存，主配置引用 Hey 版；本版保留备选，勿与 Hey 版同时启用"
   },
   {
    "id": "xcameraad",
@@ -2997,25 +3020,25 @@
   },
   {
    "id": "xiaocan",
-   "name": "小蚕惠生活",
-   "author": "Sliverkiss[https://github.com/Sliverkiss], 可莉🅥[https://github.com/luestr/ProxyResource/blob/main/README.md]",
+   "name": "Hey小蚕霸王餐！",
+   "author": "Hey-sayiwanna",
    "category": [],
    "loon": {
     "kind": "native",
     "path": "Plugins/loon/XiaoCan.lpx",
-    "source_url": "https://loon.103516.xyz/Plugin/XiaoCan.lpx",
-    "upstream_sha256": null
+    "source_url": "https://raw.githubusercontent.com/Hey-sayiwanna/Surge-Modules/main/Xiaocan/XiaocanPure.plugin",
+    "upstream_sha256": "d499f57bd524d22bb938865517ac7d1c853f14960f87750393225e96f3fb4af5"
    },
    "egern": {
     "kind": "reference",
-    "note": "引用 Loon .lpx"
+    "ref": "loon"
    },
    "qx": {
-    "kind": "converted",
+    "kind": "native",
     "path": "Plugins/qx/XiaoCan.conf",
-    "source_url": null,
-    "upstream_sha256": "4fc45b3bc161c00a5a99a940aa9b28e1d32262b971c6d6f769b1ad013592787f",
-    "note": "手工转写自 Loon 版；6 条规则，未转换 0 条，未承载 0 条；默认不进主配置"
+    "source_url": "https://raw.githubusercontent.com/Hey-sayiwanna/Surge-Modules/main/Xiaocan/XiaocanPure.qx.conf",
+    "upstream_sha256": "75394306a8162db9a4171029dc2f2ba837fcd026b6c5836b2c2c4ff5feccb427",
+    "manifest_type": "native"
    },
    "exclusive": null
   },
@@ -3612,6 +3635,30 @@
     "source_url": null,
     "upstream_sha256": "71153a176f022c390aade73459989d31ef14abc138b69086987985d3e88fe7f3",
     "note": "手工转写自 Loon 版；30 条规则，未转换 4 条，未承载 34 条；默认不进主配置"
+   },
+   "exclusive": null
+  },
+  {
+   "id": "taobaoglobal",
+   "name": "Hey淘宝Global！",
+   "author": "Hey-sayiwanna",
+   "category": [],
+   "loon": {
+    "kind": "native",
+    "path": "Plugins/loon/TaobaoGlobal.lpx",
+    "source_url": "https://raw.githubusercontent.com/Hey-sayiwanna/Surge-Modules/main/TaobaoGlobal/TaobaoGlobal.plugin",
+    "upstream_sha256": "ef5f13a9f4cfca3457bb1f0273544013cf6c6ec39285447547e92b36a0c670d1"
+   },
+   "egern": {
+    "kind": "reference",
+    "ref": "loon"
+   },
+   "qx": {
+    "kind": "converted",
+    "path": "Plugins/qx/TaobaoGlobal.conf",
+    "source_url": null,
+    "upstream_sha256": "9cc05e26ea7180c2302d9c5e9caceb8580599d4c9ea36a0776a410398a09643a",
+    "note": "手工转写自 Hey Loon 原生版；AND/PROTOCOL、DIRECT 分流规则 QX 无法承载已省略"
    },
    "exclusive": null
   },

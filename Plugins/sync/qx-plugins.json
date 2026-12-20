@@ -1183,12 +1183,12 @@
   },
   {
    "id": "weibo",
-   "name": "WeiboEnhanced",
-   "author": "ddgksf2013",
+   "name": "Hey微博！",
+   "author": "Hey-sayiwanna",
    "type": "native",
-   "source_url": "https://ddgksf2013.top/rewrite/WeiboEnhanced.conf",
+   "source_url": "https://raw.githubusercontent.com/Hey-sayiwanna/Surge-Modules/main/WeiboPure.qx.conf",
    "source_format": "conf",
-   "resolved_url": "https://ddgksf2013.top/rewrite/WeiboEnhanced.conf",
+   "resolved_url": "https://raw.githubusercontent.com/Hey-sayiwanna/Surge-Modules/main/WeiboPure.qx.conf",
    "local_path": "Plugins/qx/WeiboEnhanced.conf",
    "egern_module": true,
    "enabled_in_conf": true,
@@ -1197,21 +1197,21 @@
    "update_interval": 2592000,
    "fetch_ua": "qx",
    "script_subdir": null,
-   "upstream_sha256": "04292535a10e6589371709a77480831fc42bc3ef6d4b212e4942050440953ac6",
-   "local_sha256": "082434374739cf7902a0d1e0040bf2c437f592f1a11bba9ed3bbf3cd90c20bd5",
-   "bytes": 2800,
+   "upstream_sha256": "2f0fbeac5de834e5091734e7cc982abe003b308785494ad05fc2845ec7c54a6d",
+   "local_sha256": "04139f47962d5198e86f197cd3051ecc3273755f5d354efe174e94dea1765d69",
+   "bytes": 8350,
    "fetched_at": "2026-12-11T06:03:34.428829+00:00",
    "scripts": [
-    "https://ddgksf2013.top/scripts/weibo_json.js"
+    "https://raw.githubusercontent.com/Hey-sayiwanna/Surge-Modules/main/Weibo/WeiboPure.v28.js"
    ],
-   "notes": "源站按 UA 放行，探测/同步须带 Quantumult X/Loon UA；2026-12-14 核正脚本镜像路径（旧记录指向旧版脚本）",
+   "notes": "上游原生 QX 版，脚本镜像 Plugins/scripts/shared/Hey-sayiwanna/WeiboPure.v28.js",
    "script_records": [
     {
-     "source_url": "https://ddgksf2013.top/scripts/weibo_json.js",
-     "local_path": "Plugins/scripts/shared/ddgksf2013/weibo_json.js",
-     "author": "ddgksf2013",
-     "sha256": "08d0bbc6a2e1dfbab50a5e45a86c65598c32a7658a6f756a6b20ab8b3cb274f5",
-     "bytes": 223069
+     "source_url": "https://raw.githubusercontent.com/Hey-sayiwanna/Surge-Modules/main/Weibo/WeiboPure.v28.js",
+     "local_path": "Plugins/scripts/shared/Hey-sayiwanna/WeiboPure.v28.js",
+     "author": "Hey-sayiwanna",
+     "sha256": "bb7dab5cc22432055100a75e36ca762889c6c0a251412ede3aa8ac3c28f00b04",
+     "bytes": 92095
     }
    ]
   },
@@ -1371,12 +1371,12 @@
   },
   {
    "id": "amap",
-   "name": "Amap",
-   "author": "ishowshu",
+   "name": "Hey高德地图！",
+   "author": "Hey-sayiwanna",
    "type": "native",
-   "source_url": "https://raw.githubusercontent.com/ishowshu/qx/main/rewrite/amap-new.snippet",
-   "source_format": "snippet",
-   "resolved_url": "https://raw.githubusercontent.com/ishowshu/qx/main/rewrite/amap-new.snippet",
+   "source_url": "https://raw.githubusercontent.com/Hey-sayiwanna/Surge-Modules/main/Amap/AmapPure.qx.conf",
+   "source_format": "conf",
+   "resolved_url": "https://raw.githubusercontent.com/Hey-sayiwanna/Surge-Modules/main/Amap/AmapPure.qx.conf",
    "local_path": "Plugins/qx/amap.conf",
    "egern_module": true,
    "enabled_in_conf": true,
@@ -1385,21 +1385,21 @@
    "update_interval": 2592000,
    "fetch_ua": null,
    "script_subdir": null,
-   "upstream_sha256": "f16ff0ee3054f6fcc296a59fe00dbc5c5f4dd4b053e63711cec32502271b7025",
-   "local_sha256": "29223429cd0a3409cd432ec9d12815709fa5054ef980719d2de4417ff9562a30",
-   "bytes": 7542,
+   "upstream_sha256": "91f3143e4abd45206414a5b6efdfffabb7f74a0a2d1aac5fded9b951e07027f1",
+   "local_sha256": "e98659e3a8a74f790aa8aecbcac355b9a6118f60fb5a431749c5975c57ae6fee",
+   "bytes": 2329,
    "fetched_at": "2026-12-11T05:13:37.800953+00:00",
    "scripts": [
-    "https://github.com/ishowshu/qx/raw/refs/heads/main/script/amap.js"
+    "https://raw.githubusercontent.com/Hey-sayiwanna/Surge-Modules/main/Amap/AmapPure.v6.js"
    ],
-   "notes": null,
+   "notes": "上游原生 QX 版，脚本镜像 Plugins/scripts/shared/Hey-sayiwanna/AmapPure.v6.js",
    "script_records": [
     {
-     "source_url": "https://github.com/ishowshu/qx/raw/refs/heads/main/script/amap.js",
-     "local_path": "Plugins/scripts/shared/ishowshu/amap.js",
-     "author": "ishowshu",
-     "sha256": "9755019569d8cdbf3050b5b90e16e71cf6f6c957713dbe964ba544fe84dab6a0",
-     "bytes": 22191
+     "source_url": "https://raw.githubusercontent.com/Hey-sayiwanna/Surge-Modules/main/Amap/AmapPure.v6.js",
+     "local_path": "Plugins/scripts/shared/Hey-sayiwanna/AmapPure.v6.js",
+     "author": "Hey-sayiwanna",
+     "sha256": "ccc5a6b12030ec089f0b07c1d2495df020417429eb9220757c142af63cfa2cf2",
+     "bytes": 13243
     }
    ]
   },
@@ -1579,12 +1579,12 @@
   },
   {
    "id": "pinduoduo",
-   "name": "PinDuoDuo",
-   "author": "ZenmoFeiShi",
-   "type": "native",
-   "source_url": "https://raw.githubusercontent.com/ZenmoFeiShi/Qx/main/Pinduoduo.snippet",
-   "source_format": "snippet",
-   "resolved_url": "https://raw.githubusercontent.com/ZenmoFeiShi/Qx/main/Pinduoduo.snippet",
+   "name": "Hey拼多多！",
+   "author": "Hey-sayiwanna",
+   "type": "converted",
+   "source_url": "https://raw.githubusercontent.com/Hey-sayiwanna/Surge-Modules/main/PDDPure.plugin",
+   "source_format": "plugin",
+   "resolved_url": "https://raw.githubusercontent.com/Hey-sayiwanna/Surge-Modules/main/PDDPure.plugin",
    "local_path": "Plugins/qx/Pinduoduo.conf",
    "egern_module": true,
    "enabled_in_conf": true,
@@ -1593,32 +1593,32 @@
    "update_interval": 2592000,
    "fetch_ua": null,
    "script_subdir": null,
-   "upstream_sha256": "e098a68e61241bfd0bf2378da3c14ecfe99d9579c03f8cee0459542e9ebf3e1a",
-   "local_sha256": "2a5808255e009aa606bb075ff69660ff5b95da9efa17b2fd2273f806ddd12e5f",
-   "bytes": 1422,
+   "upstream_sha256": "94b7f382a8968294e093b7d845ddd91ea75b5dd55a940162f783e3a1a70ce9a1",
+   "local_sha256": "4c02f1b58db38d346e58ff1ee9def6212c638be874f55f65d5da50f80ab98bb7",
+   "bytes": 7777,
    "fetched_at": "2026-12-11T05:13:42.597321+00:00",
    "scripts": [
-    "https://raw.githubusercontent.com/ZenmoFeiShi/Qx/refs/heads/main/Pinduoduo.js"
+    "https://raw.githubusercontent.com/Hey-sayiwanna/Surge-Modules/main/PDD/PDDPure.v15.js"
    ],
-   "notes": null,
+   "notes": "手工转写自 Loon 版，脚本镜像 Plugins/scripts/shared/Hey-sayiwanna/PDDPure.v15.js",
    "script_records": [
     {
-     "source_url": "https://raw.githubusercontent.com/ZenmoFeiShi/Qx/refs/heads/main/Pinduoduo.js",
-     "local_path": "Plugins/scripts/shared/ZenmoFeiShi/Pinduoduo.js",
-     "author": "ZenmoFeiShi",
-     "sha256": "587448986828c98251a8ca26d7322ca61a57f27beb8600cf96c4e3819f47c39c",
-     "bytes": 2848
+     "source_url": "https://raw.githubusercontent.com/Hey-sayiwanna/Surge-Modules/main/PDD/PDDPure.v15.js",
+     "local_path": "Plugins/scripts/shared/Hey-sayiwanna/PDDPure.v15.js",
+     "author": "Hey-sayiwanna",
+     "sha256": "89f297124a70f9fbba9d663a58677dd23d8cbe658037c76bdee7399f8d098994",
+     "bytes": 31684
     }
    ]
   },
   {
    "id": "goofish",
-   "name": "Goofish",
-   "author": "ishowshu",
+   "name": "Hey闲鱼！",
+   "author": "Hey-sayiwanna",
    "type": "native",
-   "source_url": "https://raw.githubusercontent.com/ishowshu/qx/main/rewrite/goofish.snippet",
-   "source_format": "snippet",
-   "resolved_url": "https://raw.githubusercontent.com/ishowshu/qx/main/rewrite/goofish.snippet",
+   "source_url": "https://raw.githubusercontent.com/Hey-sayiwanna/Surge-Modules/main/Xianyu/XianyuPure.qx.conf",
+   "source_format": "conf",
+   "resolved_url": "https://raw.githubusercontent.com/Hey-sayiwanna/Surge-Modules/main/Xianyu/XianyuPure.qx.conf",
    "local_path": "Plugins/qx/goofish.conf",
    "egern_module": true,
    "enabled_in_conf": true,
@@ -1627,21 +1627,21 @@
    "update_interval": 2592000,
    "fetch_ua": null,
    "script_subdir": null,
-   "upstream_sha256": "4604a68889c9e86e7c5dddc4602c53dd62d90c494b5216c777a9b2040d1ea868",
-   "local_sha256": "2d2b8588e0b5843596a665cd5ea8168865057191bb4cc796c0b93b32904ffcd9",
-   "bytes": 6150,
+   "upstream_sha256": "2f2453f8119f30688a744254eaa4c8c87aee4c6f99c1915d15dac56c88aa06a8",
+   "local_sha256": "7b1fc927c67c5996eb92feca9b8c266e49cfdfe116106b19da6d4fb6cc7dd0f0",
+   "bytes": 1600,
    "fetched_at": "2026-12-11T05:13:43.384317+00:00",
    "scripts": [
-    "https://github.com/ishowshu/qx/raw/refs/heads/main/script/goofish.js"
+    "https://raw.githubusercontent.com/Hey-sayiwanna/Surge-Modules/main/Xianyu/XianyuPure.v5.js"
    ],
-   "notes": null,
+   "notes": "上游原生 QX 版，脚本镜像 Plugins/scripts/shared/Hey-sayiwanna/XianyuPure.v5.js",
    "script_records": [
     {
-     "source_url": "https://github.com/ishowshu/qx/raw/refs/heads/main/script/goofish.js",
-     "local_path": "Plugins/scripts/shared/ishowshu/goofish.js",
-     "author": "ishowshu",
-     "sha256": "d76d0a65d975a523ad4bb62c5d90dc9898a5a93ad79cf03dea01150705792b20",
-     "bytes": 7810
+     "source_url": "https://raw.githubusercontent.com/Hey-sayiwanna/Surge-Modules/main/Xianyu/XianyuPure.v5.js",
+     "local_path": "Plugins/scripts/shared/Hey-sayiwanna/XianyuPure.v5.js",
+     "author": "Hey-sayiwanna",
+     "sha256": "677705f7f0db63b9fe5afef531ecddf3e42a0490eadb64bedd33815683224f3f",
+     "bytes": 32618
     }
    ]
   },
@@ -1715,12 +1715,12 @@
   },
   {
    "id": "txvideo",
-   "name": "TxVideoAD",
-   "author": "ZenmoFeiShi",
-   "type": "native",
-   "source_url": "https://raw.githubusercontent.com/ZenmoFeiShi/Qx/main/TxvideoAD.snippet",
-   "source_format": "snippet",
-   "resolved_url": "https://raw.githubusercontent.com/ZenmoFeiShi/Qx/main/TxvideoAD.snippet",
+   "name": "Hey腾讯视频！",
+   "author": "Hey-sayiwanna",
+   "type": "converted",
+   "source_url": "https://raw.githubusercontent.com/Hey-sayiwanna/Surge-Modules/main/TencentVideoAdBlock.plugin",
+   "source_format": "plugin",
+   "resolved_url": "https://raw.githubusercontent.com/Hey-sayiwanna/Surge-Modules/main/TencentVideoAdBlock.plugin",
    "local_path": "Plugins/qx/TxvideoAD.conf",
    "egern_module": true,
    "enabled_in_conf": true,
@@ -1729,21 +1729,21 @@
    "update_interval": 2592000,
    "fetch_ua": null,
    "script_subdir": null,
-   "upstream_sha256": "b7f26fd7e01b50111129a71fb58c8f268289bc504bd8c29c22ad3b38ec1fb0a6",
-   "local_sha256": "426a3c3ef9f63950b9e53f65817c4356e3a1b1042354fef3e4d2d4ac233cdbed",
-   "bytes": 1328,
+   "upstream_sha256": "0547e74cc15f47d61a169143c4c97304a60eb62c193af70029c93348d4d045b7",
+   "local_sha256": "fcdb24a7eeb5df11b7764679c9bbbebb80d26cbd3971fa4e5cde610b0adef618",
+   "bytes": 3727,
    "fetched_at": "2026-12-11T05:13:44.779076+00:00",
    "scripts": [
-    "https://raw.githubusercontent.com/ZenmoFeiShi/Qx/refs/heads/main/Txvideoad.js"
+    "https://raw.githubusercontent.com/Hey-sayiwanna/Surge-Modules/main/TencentVideo/Txvideoad.surge.v1.35.js"
    ],
-   "notes": null,
+   "notes": "手工转写自 Loon 版，脚本镜像 Plugins/scripts/shared/Hey-sayiwanna/Txvideoad.surge.v1.35.js",
    "script_records": [
     {
-     "source_url": "https://raw.githubusercontent.com/ZenmoFeiShi/Qx/refs/heads/main/Txvideoad.js",
-     "local_path": "Plugins/scripts/shared/ZenmoFeiShi/Txvideoad.js",
-     "author": "ZenmoFeiShi",
-     "sha256": "1c8d1129acbdc4f61098463eef6911ccd076249f343775c299f7f9342f1ec9c9",
-     "bytes": 32256
+     "source_url": "https://raw.githubusercontent.com/Hey-sayiwanna/Surge-Modules/main/TencentVideo/Txvideoad.surge.v1.35.js",
+     "local_path": "Plugins/scripts/shared/Hey-sayiwanna/Txvideoad.surge.v1.35.js",
+     "author": "Hey-sayiwanna",
+     "sha256": "e57f0094c1cc29162b955f0d33f804931763aca3bb0e83dfdf3504045d3616db",
+     "bytes": 70022
     }
    ]
   },
@@ -2189,6 +2189,38 @@
      "bytes": 6274
     }
    ]
+  },
+  {
+   "id": "xiaocan",
+   "egern_module": true,
+   "enabled_in_conf": false,
+   "update_interval": 2592000,
+   "fetch_ua": null,
+   "script_subdir": null,
+   "name": "Hey小蚕霸王餐！",
+   "author": "Hey-sayiwanna",
+   "type": "native",
+   "source_url": "https://raw.githubusercontent.com/Hey-sayiwanna/Surge-Modules/main/Xiaocan/XiaocanPure.qx.conf",
+   "source_format": "conf",
+   "resolved_url": "https://raw.githubusercontent.com/Hey-sayiwanna/Surge-Modules/main/Xiaocan/XiaocanPure.qx.conf",
+   "local_path": "Plugins/qx/XiaoCan.conf",
+   "upstream_sha256": "75394306a8162db9a4171029dc2f2ba837fcd026b6c5836b2c2c4ff5feccb427",
+   "local_sha256": "3e66f364f6cd0cd602d485b60715a2947f4e8613c68a4b1f1f32c27d76abb2f8",
+   "bytes": 5588,
+   "scripts": [
+    "https://raw.githubusercontent.com/Hey-sayiwanna/Surge-Modules/main/Xiaocan/XiaocanPure.v12.js"
+   ],
+   "notes": "上游原生 QX 版，脚本镜像 Plugins/scripts/shared/Hey-sayiwanna/XiaocanPure.v12.js",
+   "script_records": [
+    {
+     "source_url": "https://raw.githubusercontent.com/Hey-sayiwanna/Surge-Modules/main/Xiaocan/XiaocanPure.v12.js",
+     "local_path": "Plugins/scripts/shared/Hey-sayiwanna/XiaocanPure.v12.js",
+     "author": "Hey-sayiwanna",
+     "sha256": "6c3ea0c45e9ee4033736690b8a1659d85e3bb6527b8ff18b5b4a1d11003110d2",
+     "bytes": 37516
+    }
+   ],
+   "fetched_at": "2026-12-20T20:48:00+08:00"
   }
  ]
 }

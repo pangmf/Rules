@@ -13,7 +13,7 @@
 | Clash | [`Clash/Clash.yaml`](Clash/Clash.yaml) | [Clash 使用手册](Clash/README.md) | Mihomo 通用参考配置 |
 | Quantumult X | [`QuantumultX/QuantumultX.conf`](QuantumultX/QuantumultX.conf) | [Quantumult X 使用手册](QuantumultX/README.md) | 参考配置 + 160 个 QX 重写/gallery 文件（注册表 161 条：QX native 44 / converted 105 / none 12），含规则文件与两个签到任务仓库 |
 | Shadowrocket | [`Shadowrocket/Shadowrocket.conf`](Shadowrocket/Shadowrocket.conf) | [Shadowrocket 使用手册](Shadowrocket/README.md) | 参考配置，含模块与任务文件 |
-| Reka | [`Reka/Reka.yaml`](Reka/Reka.yaml) | [Reka 使用手册](Reka/README.md) | 当前设备配置，分流参考 Egern 配置，含 4 个外部订阅，41 个模块单列在 `Reka/Models.json`，地区组 include-all 自动匹配外部节点 |
+| Reka | [`Reka/Reka.yaml`](Reka/Reka.yaml) | [Reka 使用手册](Reka/README.md) | 当前设备配置，分流参考 Egern 配置，41 个模块单列在 `Reka/Models.json`，地区组 include-all 自动匹配外部节点 |
 
 ## 快速入口
 

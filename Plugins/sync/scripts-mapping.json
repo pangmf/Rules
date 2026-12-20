@@ -75,7 +75,7 @@
   "sha256": "ce1db90d77c44fce972db0c2e319845fc1d6a276d41d772c0294882e59d7f999"
  },
  "https://raw.githubusercontent.com/MaYIHEI/paperclip/refs/heads/main/app/agentrouter/agentrouter.js": {
-  "path": "Plugins/scripts/shared/MaYIHEI/agentrouter.2.js",
+  "path": "Plugins/scripts/shared/MaYIHEI/agentrouter.js",
   "bytes": 20977,
   "sha256": "bca413bd00f30ae6ee65b91eb697552d8908cb2eff0d62d2bf60cf5e9c2e127b"
  },
@@ -95,7 +95,7 @@
   "sha256": "ed06ba009aec511fb4e38fe457727d15246bb4acf7ab36ba1f84f477f7bce5b7"
  },
  "https://raw.githubusercontent.com/MaYIHEI/paperclip/refs/heads/main/app/cmcc/cmcc.js": {
-  "path": "Plugins/scripts/shared/MaYIHEI/cmcc.2.js",
+  "path": "Plugins/scripts/shared/MaYIHEI/cmcc.js",
   "bytes": 499380,
   "sha256": "aeb78684c9e9e7ddd46e01272be3bdd9fed966fe83b1bf25bd9874be4ee9e020"
  },
@@ -180,7 +180,7 @@
   "sha256": "d2d0c248fb1987a108c7358a7de3a09b7e41b3a18ca7e1aef4f49fc64f8207ec"
  },
  "https://raw.githubusercontent.com/MaYIHEI/paperclip/refs/heads/main/app/sgcc/sgcc.js": {
-  "path": "Plugins/scripts/shared/MaYIHEI/sgcc.2.js",
+  "path": "Plugins/scripts/shared/MaYIHEI/sgcc.js",
   "bytes": 61902,
   "sha256": "060f6a87de65b309df39826581d413d27996c59c114b52957c4f17ed7fbd0f59"
  },
@@ -450,5 +450,40 @@
   "path": "Plugins/scripts/shared/ZenmoFeiShi/cmcc-ad-clean.js",
   "bytes": 19278,
   "sha256": "ad63457a3c424d590ec55d592b712302690835d64b84112d4f6501ad93ca5a31"
+ },
+ "https://raw.githubusercontent.com/MaYIHEI/paperclip/refs/heads/main/loon/nodecheck/nodecheck.js": {
+  "path": "Plugins/scripts/shared/MaYIHEI/nodecheck.js",
+  "bytes": 10402,
+  "sha256": "a834b804d16dc60e5dd34ce2a44bcf788ff24dd22beae182c3716172254e61e0"
+ },
+ "https://raw.githubusercontent.com/MaYIHEI/paperclip/refs/heads/main/loon/ipquality-web-test/ipquality-quick.js": {
+  "path": "Plugins/scripts/shared/MaYIHEI/ipquality-quick.js",
+  "bytes": 3142,
+  "sha256": "5e5279884deebbced725cdfd90d107a7204655a912aa6cf7038fcd0fe2ca6973"
+ },
+ "https://raw.githubusercontent.com/MaYIHEI/paperclip/refs/heads/main/loon/ipquality-web-test/ipquality-web-test.js": {
+  "path": "Plugins/scripts/shared/MaYIHEI/ipquality-web-test.js",
+  "bytes": 2007,
+  "sha256": "72baa0e19f41223e38bc99949eaf8fcad63fc9603e29d07bd38c2275c64e4e1b"
+ },
+ "https://raw.githubusercontent.com/MaYIHEI/paperclip/refs/heads/main/loon/ipquality-web-test/ipquality-web-module.js": {
+  "path": "Plugins/scripts/shared/MaYIHEI/ipquality-web-module.js",
+  "bytes": 8073,
+  "sha256": "5e3b824f80cebd22280b094abddff147f084d88b9ed44fc38540c78fb79eed94"
+ },
+ "https://raw.githubusercontent.com/MaYIHEI/paperclip/refs/heads/main/loon/ipquality-web-test/ipquality-speed.js": {
+  "path": "Plugins/scripts/shared/MaYIHEI/ipquality-speed.js",
+  "bytes": 13149,
+  "sha256": "271d994f0d208b78119c2887902771e4cd1594305133f9f918ed8f7d81a603fc"
+ },
+ "https://raw.githubusercontent.com/MaYIHEI/paperclip/refs/heads/main/loon/hellobike/easybike-ad.js": {
+  "path": "Plugins/scripts/shared/MaYIHEI/easybike-ad.js",
+  "bytes": 119326,
+  "sha256": "40ca49999901265fefe9f3d4092ecc9d59f2b7fd401f29fbb5e788c2521d84a7"
+ },
+ "https://raw.githubusercontent.com/ZenmoFeiShi/Qx/main/easybike-ad.js": {
+  "path": "Plugins/scripts/shared/MaYIHEI/easybike-ad.js",
+  "bytes": 120841,
+  "sha256": "48bd012c7a98c804c6a4d0608ffe00034bec7ed8c52921f96c451968fece53dd"
  }
 }

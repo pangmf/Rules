@@ -12,11 +12,11 @@
 
 ## 总览
 
-共 154 条。QX：native 43 / converted 105 / none 6（其中 dev-loopback、DNS防污染、SkipProxy 无法转换，Almanac/ChinaMobile/Oil_Widget 为 Egern 独占）。Egern 以引用 Loon .lpx（reference）为主，原生 module/widget 见独占项。
+共 161 条。QX：native 44 / converted 105 / none 12（其中 dev-loopback、DNS防污染、SkipProxy 无法转换，Almanac/ChinaMobile/Oil_Widget 为 Egern 独占）。Egern 以引用 Loon .lpx（reference）为主，原生 module/widget 见独占项。
 
 ## 插件列表
 
-### 去广告（99）
+### 去广告（100）
 
 | 名称 | 用途简述 | Loon | QX | Egern | 源地址 |
 |---|---|---|---|---|---|
@@ -171,7 +171,7 @@
 | WeChat | 某些APP要清除缓存或者重新安装拦截广告才会生效！ | [导入](https://www.nsloon.com/openloon/import?plugin=https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/loon/WeChatUnlockLinkRestrict.lpx) | [导入](https://quantumult.app/x/open-app/add-resource?remote-resource=%7B%22rewrite_remote%22%3A%20%5B%22https%3A%2F%2Fraw.githubusercontent.com%2Fpangmf%2FRules%2Fmaster%2FPlugins%2Fqx%2FUnblockURLinWeChat.conf%2C%20tag%3DWeChat%2C%20enabled%3Dfalse%22%5D%7D) (native) | [导入](https://egernapp.com/modules/new?name=WeChat&url=https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/loon/WeChatUnlockLinkRestrict.lpx) (reference) | https://raw.githubusercontent.com/fmz200/wool_scripts/main/Loon/plugin/split/partW/WeChatUnlockLinkRestrict.lpx / https://raw.githubusercontent.com/ddgksf2013/Rewrite/master/Function/UnblockURLinWeChat.conf |
 | XPTV | 伪CMS源，安装此插件后在XPTV内添加订阅地址：https://ykusu.ykusu/getJSON/cmsbeta… | [导入](https://www.nsloon.com/openloon/import?plugin=https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/loon/XPTV.lpx) | [导入](https://quantumult.app/x/open-app/add-resource?remote-resource=%7B%22rewrite_remote%22%3A%20%5B%22https%3A%2F%2Fraw.githubusercontent.com%2Fpangmf%2FRules%2Fmaster%2FPlugins%2Fqx%2FXPTV.conf%2C%20tag%3DXPTV%2C%20enabled%3Dfalse%22%5D%7D) (converted) | [导入](https://egernapp.com/modules/new?name=XPTV&url=https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/loon/XPTV.lpx) (reference) | https://loon.103516.xyz/Plugin/XPTV.lpx |
 
-### 签到（7）
+### 签到（11）
 
 | 名称 | 用途简述 | Loon | QX | Egern | 源地址 |
 |---|---|---|---|---|---|
@@ -198,7 +198,7 @@
 |---|---|---|---|---|---|
 | 本机开发服务回环 | 配置[General]中添加参数 include-tun，与 bypass-tun 作用相反：让指定 IPv4 网段进入… | [导入](https://www.nsloon.com/openloon/import?plugin=https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/loon/dev-loopback.lpx) | none | [导入](https://egernapp.com/modules/new?name=%E6%9C%AC%E6%9C%BA%E5%BC%80%E5%8F%91%E6%9C%8D%E5%8A%A1%E5%9B%9E%E7%8E%AF&url=https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/loon/dev-loopback.lpx) (reference) | https://raw.githubusercontent.com/ios151/Rewrite/refs/heads/main/dev-loopback/modules/dev-loopback.lpx |
 
-### 工具（2）
+### 工具（4）
 
 | 名称 | 用途简述 | Loon | QX | Egern | 源地址 |
 |---|---|---|---|---|---|
@@ -217,3 +217,10 @@
 - 同步纯手动，命令见 `sync/README.md`；手工转写版上游变化时按漂移检测人工重转
 - 同 App 多版本以作者名后缀区分（如 Damai_xingjiu），两版并存
 - 插件列表排序：tag 分组内按 App 首字母 A–Z 混排、同 App 按上游时间新到老，新增插件后运行 `python3 Plugins/sync/sort_readme.py` 自动排序（细则见该脚本与 `sync/README.md`）
+| 哈啰净化 | 净化弹窗、首页推荐流、借钱入口与会员横条，隐藏我的页推广（ZenmoFeiShi 版） | [导入](https://www.nsloon.com/openloon/import?plugin=https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/loon/hellobike.lpx) | [导入](https://quantumult.app/x/open-app/add-resource?remote-resource=%7B%22rewrite_remote%22%3A%20%5B%22https%3A%2F%2Fraw.githubusercontent.com%2Fpangmf%2FRules%2Fmaster%2FPlugins%2Fqx%2Fhellobike.conf%2C%20tag%3D%E5%93%88%E5%95%B0%E5%87%80%E5%8C%96%2C%20enabled%3Dfalse%22%5D%7D) (native) | [导入](https://egernapp.com/modules/new?name=%E5%93%88%E5%95%B0%E5%87%80%E5%8C%96&url=https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/loon/hellobike.lpx) (reference) | https://raw.githubusercontent.com/MaYIHEI/paperclip/refs/heads/main/loon/hellobike/hellobike.lpx / https://raw.githubusercontent.com/ZenmoFeiShi/Qx/main/helloobike.snippet |
+| AgentRouter签到 | 每日自动签到，查看奖励与余额；已在用 Paperclip 签到合集的不用再开 | [导入](https://www.nsloon.com/openloon/import?plugin=https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/loon/agentrouter.lpx) | none | [导入](https://egernapp.com/modules/new?name=AgentRouter%E7%AD%BE%E5%88%B0&url=https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/loon/agentrouter.lpx) (reference) | https://raw.githubusercontent.com/MaYIHEI/paperclip/refs/heads/main/loon/agentrouter/agentrouter.lpx |
+| 网上国网签到 | 每天 8:30 自动登录签到，插件内填手机号密码，无需抓包；已在用合集的不用再开 | [导入](https://www.nsloon.com/openloon/import?plugin=https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/loon/sgcc.lpx) | none | [导入](https://egernapp.com/modules/new?name=%E7%BD%91%E4%B8%8A%E5%9B%BD%E7%BD%91%E7%AD%BE%E5%88%B0&url=https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/loon/sgcc.lpx) (reference) | https://raw.githubusercontent.com/MaYIHEI/paperclip/refs/heads/main/loon/sgcc/sgcc.lpx |
+| 中国移动签到 | 签到赢好礼每日签到，自动续登免短信，顺带查积分；已在用合集的不用再开 | [导入](https://www.nsloon.com/openloon/import?plugin=https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/loon/cmcc.lpx) | none | [导入](https://egernapp.com/modules/new?name=%E4%B8%AD%E5%9B%BD%E7%A7%BB%E5%8A%A8%E7%AD%BE%E5%88%B0&url=https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/loon/cmcc.lpx) (reference) | https://raw.githubusercontent.com/MaYIHEI/paperclip/refs/heads/main/loon/cmcc/cmcc.lpx |
+| 中国联通签到 | 每天 9:30 签到领话费红包+浏览任务，支持多号码；已在用合集的不用再开 | [导入](https://www.nsloon.com/openloon/import?plugin=https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/loon/unicom.lpx) | none | [导入](https://egernapp.com/modules/new?name=%E4%B8%AD%E5%9B%BD%E8%81%94%E9%80%9A%E7%AD%BE%E5%88%B0&url=https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/loon/unicom.lpx) (reference) | https://raw.githubusercontent.com/MaYIHEI/paperclip/refs/heads/main/loon/unicom/unicom.lpx |
+| 节点阻断检测 | 在节点/策略组页面检测出口、本机网络与远端 TCP 可达性 | [导入](https://www.nsloon.com/openloon/import?plugin=https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/loon/nodecheck.lpx) | none | [导入](https://egernapp.com/modules/new?name=%E8%8A%82%E7%82%B9%E9%98%BB%E6%96%AD%E6%A3%80%E6%B5%8B&url=https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/loon/nodecheck.lpx) (reference) | https://raw.githubusercontent.com/MaYIHEI/paperclip/refs/heads/main/loon/nodecheck/nodecheck.lpx |
+| 节点 IP 质量检测 · 混合模式 | 单项原生报告+网页多项自选检测：IP 类型、风险评分、三网探针、流媒体与 AI | [导入](https://www.nsloon.com/openloon/import?plugin=https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/loon/ipquality-web-test.lpx) | none | [导入](https://egernapp.com/modules/new?name=%E8%8A%82%E7%82%B9%20IP%20%E8%B4%A8%E9%87%8F%E6%A3%80%E6%B5%8B%20%C2%B7%20%E6%B7%B7%E5%90%88%E6%A8%A1%E5%BC%8F&url=https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/loon/ipquality-web-test.lpx) (reference) | https://raw.githubusercontent.com/MaYIHEI/paperclip/refs/heads/main/loon/ipquality-web-test/ipquality-web-test.lpx |

@@ -3,23 +3,21 @@
  "generated_from": "master a986e0b",
  "note": "阶段1注册表：三端对照，kind 判定见 README",
  "counts": {
-  "entries": 157,
+  "entries": 161,
   "loon": {
-   "native": 150,
+   "native": 156,
    "converted": 2,
-   "none": 5
+   "none": 3
   },
   "qx": {
-   "native": 44,
    "converted": 105,
-   "exclusive": 2,
-   "none": 6
+   "native": 44,
+   "none": 12
   },
   "egern": {
-   "reference": 151,
-   "native": 1,
+   "reference": 157,
    "exclusive": 3,
-   "none": 2
+   "native": 1
   }
  },
  "plugins": [
@@ -3740,6 +3738,169 @@
     "path": "Plugins/qx/NIO.conf",
     "source_url": "https://raw.githubusercontent.com/ZenmoFeiShi/Qx/refs/heads/main/NIO.js",
     "upstream_sha256": "5fc4d6c670e20c1b073c5e94c0c7771aba7dec432374601686a19cd63a138040"
+   },
+   "exclusive": null
+  },
+  {
+   "id": "nodecheck",
+   "name": "节点阻断检测",
+   "author": "RavelloH, MaYIHEI",
+   "category": [
+    "工具"
+   ],
+   "loon": {
+    "kind": "native",
+    "path": "Plugins/loon/nodecheck.lpx",
+    "source_url": "https://raw.githubusercontent.com/MaYIHEI/paperclip/refs/heads/main/loon/nodecheck/nodecheck.lpx",
+    "upstream_sha256": "d3382e4d7c23e2c410729f19d8d84e1571a2a1d02baf5a0df793aa8061b8174c"
+   },
+   "egern": {
+    "kind": "reference",
+    "note": "引用 Loon .lpx"
+   },
+   "qx": {
+    "kind": "none",
+    "note": "Loon 独有机制（generic/Rewrite v2/插件参数），QX 无法转换"
+   },
+   "exclusive": null
+  },
+  {
+   "id": "ipqualitywebtest",
+   "name": "节点 IP 质量检测 · 混合模式",
+   "author": "MaYIHEI",
+   "category": [
+    "工具"
+   ],
+   "loon": {
+    "kind": "native",
+    "path": "Plugins/loon/ipquality-web-test.lpx",
+    "source_url": "https://raw.githubusercontent.com/MaYIHEI/paperclip/refs/heads/main/loon/ipquality-web-test/ipquality-web-test.lpx",
+    "upstream_sha256": "9e9f3503ad119d664a4f0ee2a3dd0eb15e282a76c6ce75068d053239bf632ba6"
+   },
+   "egern": {
+    "kind": "reference",
+    "note": "引用 Loon .lpx"
+   },
+   "qx": {
+    "kind": "none",
+    "note": "Loon 独有机制（generic/Rewrite v2/插件参数），QX 无法转换"
+   },
+   "exclusive": null
+  },
+  {
+   "id": "hellobike",
+   "name": "哈啰净化",
+   "author": "ZenmoFeiShi",
+   "category": [
+    "去广告"
+   ],
+   "loon": {
+    "kind": "native",
+    "path": "Plugins/loon/hellobike.lpx",
+    "source_url": "https://raw.githubusercontent.com/MaYIHEI/paperclip/refs/heads/main/loon/hellobike/hellobike.lpx",
+    "upstream_sha256": "c887802b8af24dea6ee2f60699645799b263647d7e4d20684ce1c159b54d78e6"
+   },
+   "egern": {
+    "kind": "reference",
+    "note": "引用 Loon .lpx"
+   },
+   "qx": {
+    "kind": "native",
+    "path": "Plugins/qx/hellobike.conf",
+    "source_url": "https://raw.githubusercontent.com/ZenmoFeiShi/Qx/main/helloobike.snippet",
+    "upstream_sha256": "a37cfc3976938c0fadcfa26d407d96d4d6ca299c253eee76648f97c199dec195"
+   },
+   "exclusive": null
+  },
+  {
+   "id": "agentrouter",
+   "name": "AgentRouter签到",
+   "author": "773075692, MaYIHEI",
+   "category": [
+    "签到"
+   ],
+   "loon": {
+    "kind": "native",
+    "path": "Plugins/loon/agentrouter.lpx",
+    "source_url": "https://raw.githubusercontent.com/MaYIHEI/paperclip/refs/heads/main/loon/agentrouter/agentrouter.lpx",
+    "upstream_sha256": "d9967635e32c1b9b0d9a48e6c212f0b100aa0e505b60ef06d9ab763c15f85661"
+   },
+   "egern": {
+    "kind": "reference",
+    "note": "引用 Loon .lpx"
+   },
+   "qx": {
+    "kind": "none",
+    "note": "Loon 独有机制（generic/Rewrite v2/插件参数），QX 无法转换"
+   },
+   "exclusive": null
+  },
+  {
+   "id": "sgcc",
+   "name": "网上国网签到",
+   "author": "脑瓜, stevenjoezhang, MaYIHEI",
+   "category": [
+    "签到"
+   ],
+   "loon": {
+    "kind": "native",
+    "path": "Plugins/loon/sgcc.lpx",
+    "source_url": "https://raw.githubusercontent.com/MaYIHEI/paperclip/refs/heads/main/loon/sgcc/sgcc.lpx",
+    "upstream_sha256": "700b770bfd05cb818b308844600193aeb3353581c3dad79ac8366516abf68a47"
+   },
+   "egern": {
+    "kind": "reference",
+    "note": "引用 Loon .lpx"
+   },
+   "qx": {
+    "kind": "none",
+    "note": "Loon 独有机制（generic/Rewrite v2/插件参数），QX 无法转换"
+   },
+   "exclusive": null
+  },
+  {
+   "id": "cmcc",
+   "name": "中国移动签到",
+   "author": "MaYIHEI",
+   "category": [
+    "签到"
+   ],
+   "loon": {
+    "kind": "native",
+    "path": "Plugins/loon/cmcc.lpx",
+    "source_url": "https://raw.githubusercontent.com/MaYIHEI/paperclip/refs/heads/main/loon/cmcc/cmcc.lpx",
+    "upstream_sha256": "7a2ea730df841e843293234fb82831e1736c6f5b1387a7dc5d86bfe3d9dc33ff"
+   },
+   "egern": {
+    "kind": "reference",
+    "note": "引用 Loon .lpx"
+   },
+   "qx": {
+    "kind": "none",
+    "note": "Loon 独有机制（generic/Rewrite v2/插件参数），QX 无法转换"
+   },
+   "exclusive": null
+  },
+  {
+   "id": "unicom",
+   "name": "中国联通签到",
+   "author": "MaYIHEI",
+   "category": [
+    "签到"
+   ],
+   "loon": {
+    "kind": "native",
+    "path": "Plugins/loon/unicom.lpx",
+    "source_url": "https://raw.githubusercontent.com/MaYIHEI/paperclip/refs/heads/main/loon/unicom/unicom.lpx",
+    "upstream_sha256": "6d6659dad6956e0cf8e29fbb7286ea0e09ba6a237308aee4d88b55f0748888c7"
+   },
+   "egern": {
+    "kind": "reference",
+    "note": "引用 Loon .lpx"
+   },
+   "qx": {
+    "kind": "none",
+    "note": "Loon 独有机制（generic/Rewrite v2/插件参数），QX 无法转换"
    },
    "exclusive": null
   }

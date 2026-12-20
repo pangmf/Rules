@@ -1356,11 +1356,11 @@
    "notes": "ZenmoFeiShi 原生 QX 版，仅 QX",
    "script_records": [
     {
-     "source_url": "https://raw.githubusercontent.com/Yuheng0101/X/main/Scripts/ChinaMobile/NoAds.js",
-     "local_path": "Plugins/scripts/shared/Yuheng0101/NoAds.js",
-     "author": "Yuheng0101",
-     "sha256": "26d560b8c5fa038bc0f8f0ac751b1739e72b3c9d228a1bee064c420bfb5c76dd",
-     "bytes": 433855
+     "source_url": "https://raw.githubusercontent.com/ZenmoFeiShi/Qx/main/cmcc-ad-clean.js",
+     "local_path": "Plugins/scripts/shared/ZenmoFeiShi/cmcc-ad-clean.js",
+     "author": "ZenmoFeiShi",
+     "sha256": "ad63457a3c424d590ec55d592b712302690835d64b84112d4f6501ad93ca5a31",
+     "bytes": 19278
     }
    ]
   },

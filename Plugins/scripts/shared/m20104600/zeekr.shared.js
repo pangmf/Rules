@@ -2035,7 +2035,7 @@ async function zeekrMain(RT) {
       // Loon's capture switch must also confirm an already-saved Token.
       // Batch repeated API hits without changing other clients' notification policy.
       var captureNoticeAt = Date.now();
-      if (platform === "Loon" && !captureNotice) {
+      if ((platform === "Loon" || platform === "Loon/Stash/Surge") && !captureNotice) {
         var previousNoticeAt = 0;
         try {
           previousNoticeAt = Number($persistentStore.read("zeekr_loon_cap_notice_at")) || 0;
@@ -2043,7 +2043,7 @@ async function zeekrMain(RT) {
         captureNotice = !previousNoticeAt || captureNoticeAt - previousNoticeAt >= 60000 || captureNoticeAt < previousNoticeAt;
       }
       if (captureNotice) {
-        if (platform === "Loon") {
+        if (platform === "Loon" || platform === "Loon/Stash/Surge") {
           try {
             $persistentStore.write(String(captureNoticeAt), "zeekr_loon_cap_notice_at");
           } catch (e) {}

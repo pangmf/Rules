@@ -10,7 +10,7 @@
 https://raw.githubusercontent.com/pangmf/Rules/master/Reka/Reka.yaml
 ```
 
-配置已写入当前设备的 `imports`，模块列表见 `Models.json`，地区组以 `include-all: true` 自动匹配外部节点。文件含个人订阅地址。
+`imports` 仅保留 `outbounds: true`（`source` 已删除），模块列表见 `Models.json`，地区组以 `include-all: true` 自动匹配外部节点。配置文件不含订阅地址，订阅需在本机自行添加。
 
 ## 目录结构
 

@@ -1,206 +1,248 @@
-modules:
-- id: cookie
-  url: https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/loon/Cookie.lpx
-  interval: 86400
-  enabled: false
-  format: loon
-- id: checkin
-  url: https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/loon/Checkin.lpx
-  interval: 86400
-  enabled: false
-  format: loon
-- id: paperclip-cookie
-  url: https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/loon/paperclip-cookie.lpx
-  interval: 86400
-  enabled: false
-  format: loon
-- id: paperclip-checkin
-  url: https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/loon/paperclip-checkin.lpx
-  interval: 86400
-  enabled: false
-  format: loon
-- id: google-redirect
-  url: https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/loon/Google-Redirect.lpx
-  interval: 86400
-  enabled: true
-  format: loon
-- id: itunes-baby
-  url: https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/loon/iTunes_baby.lpx
-  interval: 86400
-  enabled: true
-  format: loon
-- id: revenuecat-baby
-  url: https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/loon/RevenueCat_baby.lpx
-  interval: 86400
-  enabled: true
-  format: loon
-- id: spotify-cn
-  url: https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/loon/Spotify_CN.lpx
-  interval: 86400
-  enabled: true
-  format: loon
-- id: iringo-weatherkit
-  url: https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/loon/iRingo.WeatherKit.lpx
-  interval: 86400
-  enabled: true
-  format: loon
-- id: camscanner
-  url: https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/loon/CamScanner.lpx
-  interval: 86400
-  enabled: true
-  format: loon
-- id: biliverse-enhanced
-  url: https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/loon/Biliverse.Enhanced.lpx
-  interval: 86400
-  enabled: true
-  format: loon
-- id: bilibili-adblock
-  url: https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/loon/BiliBili.ADBlock.lpx
-  interval: 86400
-  enabled: true
-  format: loon
-- id: weibopure
-  url: https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/loon/WeiboPure.lpx
-  interval: 86400
-  enabled: true
-  format: loon
-- id: meituan
-  url: https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/loon/Meituan.lpx
-  interval: 86400
-  enabled: true
-  format: loon
-- id: coolapk
-  url: https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/loon/CoolApk.lpx
-  interval: 86400
-  enabled: true
-  format: loon
-- id: xcameraad
-  url: https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/loon/XCameraAD.lpx
-  interval: 86400
-  enabled: true
-  format: loon
-- id: wechat
-  url: https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/loon/WeChat.lpx
-  interval: 86400
-  enabled: true
-  format: loon
-- id: baidunetdisk
-  url: https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/loon/BaiduNetDisk.lpx
-  interval: 86400
-  enabled: true
-  format: loon
-- id: chinamobile
-  url: https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/loon/ChinaMobile.lpx
-  interval: 86400
-  enabled: true
-  format: loon
-- id: amappure
-  url: https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/loon/AmapPure.lpx
-  interval: 86400
-  enabled: true
-  format: loon
-- id: youtube-cn
-  url: https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/loon/YouTube_CN.lpx
-  interval: 86400
-  enabled: true
-  format: loon
-- id: zhihu
-  url: https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/loon/Zhihu.lpx
-  interval: 86400
-  enabled: true
-  format: loon
-- id: rednote
-  url: https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/loon/RedNote.lpx
-  interval: 86400
-  enabled: true
-  format: loon
-- id: meetyou
-  url: https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/loon/MeetYou.lpx
-  interval: 86400
-  enabled: true
-  format: loon
-- id: hupu
-  url: https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/loon/HUPU.lpx
-  interval: 86400
-  enabled: true
-  format: loon
-- id: damai
-  url: https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/loon/Damai.lpx
-  interval: 86400
-  enabled: true
-  format: loon
-- id: dianping
-  url: https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/loon/Dianping.lpx
-  interval: 86400
-  enabled: true
-  format: loon
-- id: wyy
-  url: https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/loon/wyy.lpx
-  interval: 86400
-  enabled: true
-  format: loon
-- id: qqmusic-remove-ads
-  url: https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/loon/QQMusic_remove_ads.lpx
-  interval: 86400
-  enabled: true
-  format: loon
-- id: pddpure
-  url: https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/loon/PDDPure.lpx
-  interval: 86400
-  enabled: true
-  format: loon
-- id: jdpure
-  url: https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/loon/JDPure.lpx
-  interval: 86400
-  enabled: true
-  format: loon
-- id: xianyupure
-  url: https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/loon/XianyuPure.lpx
-  interval: 86400
-  enabled: true
-  format: loon
-- id: iqiyi
-  url: https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/loon/IQIYI.lpx
-  interval: 86400
-  enabled: true
-  format: loon
-- id: youku
-  url: https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/loon/Youku.lpx
-  interval: 86400
-  enabled: true
-  format: loon
-- id: mgtvad
-  url: https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/loon/MgtvAd.lpx
-  interval: 86400
-  enabled: true
-  format: loon
-- id: startupads
-  url: https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/loon/StartUpAds.lpx
-  interval: 86400
-  enabled: true
-  format: loon
-- id: cadreader
-  url: https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/loon/CADReader.lpx
-  interval: 86400
-  enabled: true
-  format: loon
-- id: colorfulcloudsweatherpro
-  url: https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/loon/ColorfulCloudsWeatherPro.lpx
-  interval: 86400
-  enabled: true
-  format: loon
-- id: boxjs
-  url: https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/qx/boxjs.rewrite.quanx.conf
-  interval: 86400
-  enabled: true
-  format: quantumultx
-- id: tencentvideo-adblock
-  url: https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/loon/TencentVideoAdBlock.lpx
-  interval: 86400
-  enabled: true
-  format: loon
-- id: tieba-lite
-  url: https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/loon/Tieba.Lite.lpx
-  interval: 86400
-  enabled: true
-  format: loon
+[
+  {
+    "enabled" : false,
+    "id" : "cookie",
+    "name" : "自用 · Cookie 获取合集",
+    "url" : "https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/loon/Cookie.lpx"
+  },
+  {
+    "enabled" : false,
+    "id" : "checkin",
+    "name" : "自用 · 签到合集",
+    "url" : "https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/loon/Checkin.lpx"
+  },
+  {
+    "enabled" : false,
+    "id" : "paperclip-cookie",
+    "name" : "Paperclip · Cookie 抓取合集",
+    "url" : "https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/loon/paperclip-cookie.lpx"
+  },
+  {
+    "enabled" : false,
+    "id" : "paperclip-checkin",
+    "name" : "Paperclip · 签到合集",
+    "url" : "https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/loon/paperclip-checkin.lpx"
+  },
+  {
+    "enabled" : true,
+    "id" : "google-redirect",
+    "name" : "Google区域搜索重定向",
+    "url" : "https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/loon/Google-Redirect.lpx"
+  },
+  {
+    "enabled" : true,
+    "id" : "itunes-baby",
+    "name" : "iTunes",
+    "url" : "https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/loon/iTunes_baby.lpx"
+  },
+  {
+    "enabled" : true,
+    "id" : "revenuecat-baby",
+    "name" : "RevenueCat",
+    "url" : "https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/loon/RevenueCat_baby.lpx"
+  },
+  {
+    "enabled" : true,
+    "id" : "spotify-cn",
+    "name" : "Spotify",
+    "url" : "https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/loon/Spotify_CN.lpx"
+  },
+  {
+    "enabled" : true,
+    "id" : "iringo-weatherkit",
+    "name" : " iRingo: 🌤 WeatherKit",
+    "url" : "https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/loon/iRingo.WeatherKit.lpx"
+  },
+  {
+    "enabled" : true,
+    "id" : "camscanner",
+    "name" : "扫描全能王",
+    "url" : "https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/loon/CamScanner.lpx"
+  },
+  {
+    "enabled" : true,
+    "id" : "biliverse-enhanced",
+    "name" : "🪐 Biliverse: ⚙️ Enhanced",
+    "url" : "https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/loon/Biliverse.Enhanced.lpx"
+  },
+  {
+    "enabled" : true,
+    "id" : "bilibili-adblock",
+    "name" : "📺 BiliBili: 🛡️ ADBlock",
+    "url" : "https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/loon/BiliBili.ADBlock.lpx"
+  },
+  {
+    "enabled" : true,
+    "id" : "weibopure",
+    "name" : "Hey微博！",
+    "url" : "https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/loon/WeiboPure.lpx"
+  },
+  {
+    "enabled" : true,
+    "id" : "meituan",
+    "name" : "美团去广告",
+    "url" : "https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/loon/Meituan.lpx"
+  },
+  {
+    "enabled" : true,
+    "id" : "coolapk",
+    "name" : "酷安",
+    "url" : "https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/loon/CoolApk.lpx"
+  },
+  {
+    "enabled" : true,
+    "id" : "xcameraad",
+    "name" : "今日水印相机",
+    "url" : "https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/loon/XCameraAD.lpx"
+  },
+  {
+    "enabled" : true,
+    "id" : "wechat",
+    "name" : "微信",
+    "url" : "https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/loon/WeChat.lpx"
+  },
+  {
+    "enabled" : true,
+    "id" : "baidunetdisk",
+    "name" : "百度网盘",
+    "url" : "https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/loon/BaiduNetDisk.lpx"
+  },
+  {
+    "enabled" : true,
+    "id" : "chinamobile",
+    "name" : "中国移动",
+    "url" : "https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/loon/ChinaMobile.lpx"
+  },
+  {
+    "enabled" : true,
+    "id" : "amappure",
+    "name" : "Hey高德地图！",
+    "url" : "https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/loon/AmapPure.lpx"
+  },
+  {
+    "enabled" : true,
+    "id" : "youtube-cn",
+    "name" : "YouTube",
+    "url" : "https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/loon/YouTube_CN.lpx"
+  },
+  {
+    "enabled" : true,
+    "id" : "zhihu",
+    "name" : "知乎去广告",
+    "url" : "https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/loon/Zhihu.lpx"
+  },
+  {
+    "enabled" : true,
+    "id" : "rednote",
+    "name" : "小红书",
+    "url" : "https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/loon/RedNote.lpx"
+  },
+  {
+    "enabled" : true,
+    "id" : "meetyou",
+    "name" : "美柚",
+    "url" : "https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/loon/MeetYou.lpx"
+  },
+  {
+    "enabled" : true,
+    "id" : "hupu",
+    "name" : "虎扑",
+    "url" : "https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/loon/HUPU.lpx"
+  },
+  {
+    "enabled" : true,
+    "id" : "damai",
+    "name" : "大麦去广告",
+    "url" : "https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/loon/Damai.lpx"
+  },
+  {
+    "enabled" : true,
+    "id" : "dianping",
+    "name" : "大众点评去广告",
+    "url" : "https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/loon/Dianping.lpx"
+  },
+  {
+    "enabled" : true,
+    "id" : "wyy",
+    "name" : "网易云音乐去广告",
+    "url" : "https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/loon/wyy.lpx"
+  },
+  {
+    "enabled" : true,
+    "id" : "qqmusic-remove-ads",
+    "name" : "QQ音乐去广告",
+    "url" : "https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/loon/QQMusic_remove_ads.lpx"
+  },
+  {
+    "enabled" : true,
+    "id" : "pddpure",
+    "name" : "Hey拼多多！",
+    "url" : "https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/loon/PDDPure.lpx"
+  },
+  {
+    "enabled" : true,
+    "id" : "jdpure",
+    "name" : "Hey京东！",
+    "url" : "https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/loon/JDPure.lpx"
+  },
+  {
+    "enabled" : true,
+    "id" : "xianyupure",
+    "name" : "Hey闲鱼！",
+    "url" : "https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/loon/XianyuPure.lpx"
+  },
+  {
+    "enabled" : true,
+    "id" : "iqiyi",
+    "name" : "爱奇艺",
+    "url" : "https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/loon/IQIYI.lpx"
+  },
+  {
+    "enabled" : true,
+    "id" : "youku",
+    "name" : "优酷去广告",
+    "url" : "https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/loon/Youku.lpx"
+  },
+  {
+    "enabled" : true,
+    "id" : "mgtvad",
+    "name" : "芒果TV去广告",
+    "url" : "https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/loon/MgtvAd.lpx"
+  },
+  {
+    "enabled" : true,
+    "id" : "startupads",
+    "name" : "墨鱼去开屏2.0",
+    "url" : "https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/loon/StartUpAds.lpx"
+  },
+  {
+    "enabled" : true,
+    "id" : "cadreader",
+    "name" : "CAD快速看图",
+    "url" : "https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/loon/CADReader.lpx"
+  },
+  {
+    "enabled" : true,
+    "id" : "colorfulcloudsweatherpro",
+    "name" : "彩云天气Pro",
+    "url" : "https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/loon/ColorfulCloudsWeatherPro.lpx"
+  },
+  {
+    "enabled" : true,
+    "id" : "boxjs",
+    "name" : "boxjs",
+    "url" : "https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/qx/boxjs.rewrite.quanx.conf"
+  },
+  {
+    "enabled" : true,
+    "id" : "tencentvideo-adblock",
+    "name" : "Hey腾讯视频！",
+    "url" : "https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/loon/TencentVideoAdBlock.lpx"
+  },
+  {
+    "enabled" : true,
+    "id" : "tieba-lite",
+    "name" : "百度贴吧去广告（贴吧 Lite）",
+    "url" : "https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/loon/Tieba.Lite.lpx"
+  }
+]

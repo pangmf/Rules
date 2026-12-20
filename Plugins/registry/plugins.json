@@ -713,11 +713,10 @@
     "ref": "loon"
    },
    "qx": {
-    "kind": "converted",
-    "path": "Plugins/qx/ChinaMobile.conf",
-    "source_url": "https://raw.githubusercontent.com/Yuheng0101/X/main/Scripts/ChinaMobile/NoAds.js",
-    "upstream_sha256": "26d560b8c5fa038bc0f8f0ac751b1739e72b3c9d228a1bee064c420bfb5c76dd",
-    "manifest_type": "extracted"
+    "kind": "native",
+    "path": "Plugins/qx/cmcc-ad-clean.conf",
+    "source_url": "https://raw.githubusercontent.com/ZenmoFeiShi/Qx/main/cmcc-ad-clean.snippet",
+    "upstream_sha256": "fe8e0971a1f12fb9d60979e7293bebb750c81c7a78a87c5143018b31faadbd8b"
    },
    "exclusive": null
   },

@@ -445,5 +445,10 @@
   "path": "Plugins/scripts/shared/Hey-sayiwanna/TaobaoGlobal.v9.js",
   "bytes": 40000,
   "sha256": "24a5d20b9ca45aaa19402f2a6d8ab78594b4c22c766857e407cafb3a77816c0c"
+ },
+ "https://raw.githubusercontent.com/ZenmoFeiShi/Qx/main/cmcc-ad-clean.js": {
+  "path": "Plugins/scripts/shared/ZenmoFeiShi/cmcc-ad-clean.js",
+  "bytes": 19278,
+  "sha256": "ad63457a3c424d590ec55d592b712302690835d64b84112d4f6501ad93ca5a31"
  }
 }

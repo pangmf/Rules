@@ -1332,33 +1332,28 @@
   },
   {
    "id": "chinamobile",
-   "name": "ChinaMobile",
-   "author": "Yuheng0101",
-   "type": "extracted",
-   "source_url": "https://raw.githubusercontent.com/Yuheng0101/X/main/Scripts/ChinaMobile/NoAds.js",
+   "name": "cmcc-ad-clean",
+   "author": "ZenmoFeiShi",
+   "type": "native",
+   "source_url": "https://raw.githubusercontent.com/ZenmoFeiShi/Qx/main/cmcc-ad-clean.snippet",
    "source_format": "conf",
-   "resolved_url": "https://raw.githubusercontent.com/Yuheng0101/X/main/Scripts/ChinaMobile/NoAds.js",
-   "local_path": "Plugins/qx/ChinaMobile.conf",
+   "resolved_url": "https://raw.githubusercontent.com/ZenmoFeiShi/Qx/main/cmcc-ad-clean.snippet",
+   "local_path": "Plugins/qx/cmcc-ad-clean.conf",
    "egern_module": true,
    "enabled_in_conf": true,
    "conf_section": "rewrite_remote",
-   "conf_tag": "中国移动去广告@Yuheng0101",
+   "conf_tag": "中国移动App净化@ZenmoFeiShi",
    "update_interval": 2592000,
    "fetch_ua": null,
    "script_subdir": null,
-   "upstream_sha256": "26d560b8c5fa038bc0f8f0ac751b1739e72b3c9d228a1bee064c420bfb5c76dd",
-   "local_sha256": "e2389e87acc6465e1620f241829dc67b42b580f3544a1ec5f1596dc90c1e98c0",
-   "bytes": 1774,
-   "fetched_at": "2026-12-11T05:13:36.868820+00:00",
+   "upstream_sha256": "fe8e0971a1f12fb9d60979e7293bebb750c81c7a78a87c5143018b31faadbd8b",
+   "local_sha256": "b900c50a357fbed13edbae4767c088198048c6a97651b09d8748a385d36dd71f",
+   "bytes": 1116,
+   "fetched_at": "2026-12-20T15:06:41.606282+00:00",
    "scripts": [
-    "https://raw.githubusercontent.com/Yuheng0101/X/main/Scripts/ChinaMobile/NoAds.js"
+    "https://raw.githubusercontent.com/ZenmoFeiShi/Qx/main/cmcc-ad-clean.js"
    ],
-   "notes": "提取段，无自定义开关",
-   "extract": {
-    "start": "hostname = client",
-    "end": "^..*/",
-    "header": "#!name=中国移动\n#!desc=广告移不动（提取自 Yuheng0101/X NoAds.js 头部段）\n#!author=@Yuheng0101\n"
-   },
+   "notes": "ZenmoFeiShi 原生 QX 版，仅 QX",
    "script_records": [
     {
      "source_url": "https://raw.githubusercontent.com/Yuheng0101/X/main/Scripts/ChinaMobile/NoAds.js",

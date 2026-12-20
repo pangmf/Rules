@@ -3623,7 +3623,7 @@
     "kind": "native",
     "path": "Plugins/loon/Taobao.lpx",
     "source_url": "https://raw.githubusercontent.com/xingjiu29/Taobao/refs/heads/main/Taobao.plugin",
-    "upstream_sha256": "79c1a7a413d420769e8a83afcf65644f80796a2079ee1fca9c0f280ec78f35b1"
+    "upstream_sha256": "5dad1343e0b2f03adbffd8edf663fe8c2f1378908e96f0c17c4bd2e7447020ce"
    },
    "egern": {
     "kind": "reference",
@@ -3633,7 +3633,7 @@
     "kind": "converted",
     "path": "Plugins/qx/Taobao.conf",
     "source_url": null,
-    "upstream_sha256": "71153a176f022c390aade73459989d31ef14abc138b69086987985d3e88fe7f3",
+    "upstream_sha256": "5dad1343e0b2f03adbffd8edf663fe8c2f1378908e96f0c17c4bd2e7447020ce",
     "note": "手工转写自 Loon 版；30 条规则，未转换 4 条，未承载 34 条；默认不进主配置"
    },
    "exclusive": null

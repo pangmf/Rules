@@ -1367,5 +1367,27 @@
     return;
   }
 
+  if (lowerUrl.includes("mtop.trade.receipt.rendersimplepaysuccess")) {
+    if (processSingleJson((root) => {
+      if (!root || !root.data || typeof root.data !== "object") return false;
+      let changed = false;
+      if (root.data.recommend && typeof root.data.recommend === "object") {
+        const rec = root.data.recommend;
+        const nextShield = typeof rec.shield === "string" ? "true" : true;
+        if (rec.shield !== nextShield) {
+          rec.shield = nextShield;
+          changed = true;
+        }
+        if (rec.params && typeof rec.params === "object") {
+          rec.params = {};
+          changed = true;
+        }
+      }
+      return changed;
+    })) return;
+    $done({});
+    return;
+  }
+
   $done({});
 })();

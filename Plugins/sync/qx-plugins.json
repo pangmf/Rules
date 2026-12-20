@@ -1405,12 +1405,12 @@
   },
   {
    "id": "zhihu",
-   "name": "ZhiHu",
-   "author": "fmz200",
-   "type": "same",
-   "source_url": "https://raw.githubusercontent.com/fmz200/wool_scripts/main/QuantumultX/rewrite/split/partZ/Zhihu.snippet",
+   "name": "知乎去广告",
+   "author": "杏九",
+   "type": "native",
+   "source_url": "https://raw.githubusercontent.com/xingjiu29/Zhihu/refs/heads/main/Zhihu.snippet",
    "source_format": "snippet",
-   "resolved_url": "https://raw.githubusercontent.com/fmz200/wool_scripts/main/QuantumultX/rewrite/split/partZ/Zhihu.snippet",
+   "resolved_url": "https://raw.githubusercontent.com/xingjiu29/Zhihu/refs/heads/main/Zhihu.snippet",
    "local_path": "Plugins/qx/Zhihu.conf",
    "egern_module": true,
    "enabled_in_conf": true,
@@ -1419,21 +1419,21 @@
    "update_interval": 2592000,
    "fetch_ua": null,
    "script_subdir": null,
-   "upstream_sha256": "e63d18cdf460f5a12c12a8ab03c5c44a4f1510ff0b09c42705974ca9a375f53e",
-   "local_sha256": "be32ee95748710688c10476c98077ae92e5abcda09b3e06d175ec85aae1cb614",
-   "bytes": 5512,
-   "fetched_at": "2026-12-11T05:13:39.852033+00:00",
+   "upstream_sha256": "5b57289529595706041b11f64c06f1fda44dd68a3b275f96e2e0ea25b68fdb35",
+   "local_sha256": "a2593884bf40f8faa4ca5e01a05860419040ff7047510db1ad474c2430f5c12a",
+   "bytes": 3283,
+   "fetched_at": "2026-12-20T01:37:54.580256+00:00",
    "scripts": [
-    "https://raw.githubusercontent.com/fmz200/wool_scripts/main/Scripts/zhihu/zhihu.js"
+    "https://raw.githubusercontent.com/xingjiu29/Zhihu/refs/heads/main/Zhihu.js"
    ],
-   "notes": "同功能版",
+   "notes": "上游原生 snippet，脚本镜像 shared/xingjiu29/Zhihu.js",
    "script_records": [
     {
-     "source_url": "https://raw.githubusercontent.com/fmz200/wool_scripts/main/Scripts/zhihu/zhihu.js",
-     "local_path": "Plugins/scripts/shared/fmz200/zhihu.js",
-     "author": "fmz200",
-     "sha256": "544fd88207b9d7005bb5cf427a1994028f91a95a65fde3db72a501983bff99f4",
-     "bytes": 7358
+     "source_url": "https://raw.githubusercontent.com/xingjiu29/Zhihu/refs/heads/main/Zhihu.js",
+     "local_path": "Plugins/scripts/shared/xingjiu29/Zhihu.js",
+     "author": "xingjiu29",
+     "sha256": "9e558f7b378e627738177b176a2bbc7918293b6d845f96ec7066c8c23e1145ae",
+     "bytes": 55623
     }
    ]
   },

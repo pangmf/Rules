@@ -405,5 +405,10 @@
   "path": "Plugins/scripts/egern/nekosayax/tieba-lite-settings.js",
   "bytes": 12169,
   "sha256": "cbd3035bdf2b6e451a352e399485bad9a947f7ff72258efca72dc3cdf10a98e7"
+ },
+ "https://raw.githubusercontent.com/xingjiu29/Zhihu/refs/heads/main/Zhihu.js": {
+  "path": "Plugins/scripts/shared/xingjiu29/Zhihu.js",
+  "bytes": 55623,
+  "sha256": "9e558f7b378e627738177b176a2bbc7918293b6d845f96ec7066c8c23e1145ae"
  }
 }

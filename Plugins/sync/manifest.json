@@ -2,7 +2,7 @@
  "source": "https://loonlab.103516.xyz/Plugin/",
  "last_updated": "2026-12-02 21:07",
  "synced_at": "2026-12-02 15:52:49",
- "count": 136,
+ "count": 115,
  "plugins": [
   {
    "name": "1.1.1.1 with WARP",
@@ -2790,37 +2790,6 @@
    "local_path": "Plugins/loon/YouTube_CN.lpx",
    "bytes": 11279,
    "sha256": "a6e5cd98f1714dadb06e68d6dd4be91bd925227db046ed78d0b1cf4f7718a731"
-  },
-  {
-   "name": "知乎",
-   "desc": "过滤知乎广告",
-   "icon": "https://raw.githubusercontent.com/sooyaaabo/IconLibrary/main/App/ZhiHu.png",
-   "date": "2026-11-02 21:00",
-   "tags": [
-    "去广告"
-   ],
-   "authors": [
-    {
-     "name": "RuCu6",
-     "url": "https://github.com/RuCu6",
-     "avatar": "https://github.com/RuCu6.png"
-    },
-    {
-     "name": "blackmatrix7",
-     "url": "https://github.com/blackmatrix7",
-     "avatar": "https://github.com/blackmatrix7.png"
-    },
-    {
-     "name": "可莉🅥",
-     "url": "https://github.com/luestr/ProxyResource/blob/main/README.md",
-     "avatar": "https://github.com/luestr.png"
-    }
-   ],
-   "url": "https://loon.103516.xyz/Plugin/ZhiHu.lpx",
-   "filename": "ZhiHu.lpx",
-   "local_path": "Plugins/loon/ZhiHu.lpx",
-   "bytes": 13157,
-   "sha256": "813f8bf518c2986a6031de0229728ac8af784987672020524481642c2134a757"
   },
   {
    "name": "转转",

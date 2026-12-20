@@ -3598,7 +3598,7 @@
     "kind": "native",
     "path": "Plugins/loon/Taobao.lpx",
     "source_url": "https://raw.githubusercontent.com/xingjiu29/Taobao/refs/heads/main/Taobao.plugin",
-    "upstream_sha256": "11318cf6503c38104c22f5320b1cb1f942288faed18d0b42a004d3e5bfb21e0f"
+    "upstream_sha256": "79c1a7a413d420769e8a83afcf65644f80796a2079ee1fca9c0f280ec78f35b1"
    },
    "egern": {
     "kind": "reference",

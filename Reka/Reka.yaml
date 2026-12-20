@@ -1,6 +1,6 @@
 # @ConfigName      pangmf 的 Reka 配置文件
 # @Author          pangmf
-# @UpdateTime      2026/12/20 20:30UTC/GMT +8
+# @UpdateTime      2026/12/20 20:59UTC/GMT +8
 # @ConfigURL       https://raw.githubusercontent.com/pangmf/Rules/refs/heads/master/Reka/Reka.yaml
 # @Function        去开屏广告、应用净化、超级VIP、智能分流、自动优选
 # @Tips            请参考对应的注释或Tag，注释行默认不生效，去掉开头注释符后生效
@@ -844,11 +844,11 @@ modules:
   enabled: true
   format: loon
 - id: weiboenhanced
-  url: https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/loon/WeiboEnhanced.lpx
+  url: https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/loon/WeiboPure.lpx
   enabled: true
   format: loon
 - id: mt
-  url: https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/loon/MT.lpx
+  url: https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/loon/Meituan.lpx
   enabled: true
   format: loon
 - id: coolapk
@@ -872,7 +872,7 @@ modules:
   enabled: true
   format: loon
 - id: amap
-  url: https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/loon/Amap.lpx
+  url: https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/loon/AmapPure.lpx
   enabled: true
   format: loon
 - id: youtube-cn
@@ -880,7 +880,7 @@ modules:
   enabled: true
   format: loon
 - id: zhihu
-  url: https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/loon/ZhiHu.lpx
+  url: https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/loon/Zhihu.lpx
   enabled: true
   format: loon
 - id: rednote
@@ -896,7 +896,7 @@ modules:
   enabled: true
   format: loon
 - id: damai-xingjiu
-  url: https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/loon/Damai_xingjiu.lpx
+  url: https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/loon/Damai.lpx
   enabled: true
   format: loon
 - id: dianping
@@ -912,7 +912,7 @@ modules:
   enabled: true
   format: loon
 - id: pinduoduo
-  url: https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/loon/PinDuoDuo.lpx
+  url: https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/loon/PDDPure.lpx
   enabled: true
   format: loon
 - id: jdpure
@@ -920,7 +920,7 @@ modules:
   enabled: true
   format: loon
 - id: goofish
-  url: https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/loon/Goofish.lpx
+  url: https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/loon/XianyuPure.lpx
   enabled: true
   format: loon
 - id: iqiyi
@@ -928,7 +928,7 @@ modules:
   enabled: true
   format: loon
 - id: youkuvideo
-  url: https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/loon/YoukuVideo.lpx
+  url: https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/loon/Youku.lpx
   enabled: true
   format: loon
 - id: mgtvad
@@ -948,11 +948,11 @@ modules:
   enabled: true
   format: loon
 - id: boxjs
-  url: https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/qx/BoxJS.conf
+  url: https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/qx/boxjs.rewrite.quanx.conf
   enabled: true
   format: quantumultx
 - id: txvideoad
-  url: https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/loon/TxVideoAD.lpx
+  url: https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/loon/TencentVideoAdBlock.lpx
   enabled: true
   format: loon
 - id: scripthub-egern
@@ -960,6 +960,6 @@ modules:
   enabled: true
   format: surge
 - id: tieba-nekosayax
-  url: https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/loon/Tieba_nekosayax.lpx
+  url: https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/loon/Tieba.Lite.lpx
   enabled: true
   format: loon

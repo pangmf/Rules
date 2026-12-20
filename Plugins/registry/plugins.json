@@ -127,7 +127,7 @@
    "category": [],
    "loon": {
     "kind": "native",
-    "path": "Plugins/loon/Amap.lpx",
+    "path": "Plugins/loon/AmapPure.lpx",
     "source_url": "https://raw.githubusercontent.com/Hey-sayiwanna/Surge-Modules/main/Amap/AmapPure.plugin",
     "upstream_sha256": "764c20405a72e07e938057f81feb3aa2402edb5eaa874a1c91bd377d62375c6f"
    },
@@ -137,7 +137,7 @@
    },
    "qx": {
     "kind": "native",
-    "path": "Plugins/qx/amap.conf",
+    "path": "Plugins/qx/AmapPure.qx.conf",
     "source_url": "https://raw.githubusercontent.com/Hey-sayiwanna/Surge-Modules/main/Amap/AmapPure.qx.conf",
     "upstream_sha256": "91f3143e4abd45206414a5b6efdfffabb7f74a0a2d1aac5fded9b951e07027f1",
     "manifest_type": "native"
@@ -496,7 +496,7 @@
    },
    "qx": {
     "kind": "native",
-    "path": "Plugins/qx/BoxJS.conf",
+    "path": "Plugins/qx/boxjs.rewrite.quanx.conf",
     "source_url": "https://raw.githubusercontent.com/chavyleung/scripts/master/box/rewrite/boxjs.rewrite.quanx.conf",
     "upstream_sha256": "39bbc01168931bc67f333468c743b8022d770e240d41b36847bc96a2aa5510f5",
     "manifest_type": "unique"
@@ -883,7 +883,7 @@
    },
    "qx": {
     "kind": "native",
-    "path": "Plugins/qx/DiDi.conf",
+    "path": "Plugins/qx/Didichuxing.conf",
     "source_url": "https://raw.githubusercontent.com/ZenmoFeiShi/Qx/main/Didichuxing.snippet",
     "upstream_sha256": "41471a7c954565de19ae544a09474122aa737c33250d86bfba6a960a28ae2a34",
     "note": "上游 QX 原版（2026-12-14 多端原版同步替换转写版）"
@@ -931,7 +931,7 @@
    },
    "qx": {
     "kind": "native",
-    "path": "Plugins/qx/DouBan.conf",
+    "path": "Plugins/qx/Douban.conf",
     "source_url": "https://raw.githubusercontent.com/fmz200/wool_scripts/main/QuantumultX/rewrite/split/partD/Douban.snippet",
     "upstream_sha256": "f5fb74753c9f0aec58dbada524e2594b8788872202ac54e3fe586d77b777275a",
     "note": "fmz200 QX 原版（2026-12-14 逐条比对后替换转写版）"
@@ -1138,7 +1138,7 @@
    "category": [],
    "loon": {
     "kind": "native",
-    "path": "Plugins/loon/Goofish.lpx",
+    "path": "Plugins/loon/XianyuPure.lpx",
     "source_url": "https://raw.githubusercontent.com/Hey-sayiwanna/Surge-Modules/main/Xianyu/XianyuPure.plugin",
     "upstream_sha256": "47bf4be9162158df4677c709d7a60cc9a1de02a51e97449147e45b12036ea1a8"
    },
@@ -1148,7 +1148,7 @@
    },
    "qx": {
     "kind": "native",
-    "path": "Plugins/qx/goofish.conf",
+    "path": "Plugins/qx/XianyuPure.qx.conf",
     "source_url": "https://raw.githubusercontent.com/Hey-sayiwanna/Surge-Modules/main/Xianyu/XianyuPure.qx.conf",
     "upstream_sha256": "2f2453f8119f30688a744254eaa4c8c87aee4c6f99c1915d15dac56c88aa06a8",
     "manifest_type": "native"
@@ -1270,7 +1270,7 @@
    },
    "qx": {
     "kind": "native",
-    "path": "Plugins/qx/HimalayaFM.conf",
+    "path": "Plugins/qx/Ximalaya.conf",
     "source_url": "https://raw.githubusercontent.com/ddgksf2013/Rewrite/master/AdBlock/Ximalaya.conf",
     "upstream_sha256": "b8f2f7b8b5de969969de29f9a41dfc94bd7bd1dee34f7225bc9b7db47fa41974",
     "note": "上游 QX 原版（2026-12-14 多端原版同步替换转写版）"
@@ -1463,7 +1463,7 @@
    },
    "qx": {
     "kind": "native",
-    "path": "Plugins/qx/Keep.conf",
+    "path": "Plugins/qx/KeepAds.conf",
     "source_url": "https://raw.githubusercontent.com/ddgksf2013/Rewrite/master/AdBlock/KeepAds.conf",
     "upstream_sha256": "a9d5ec743aed3d7fedc2874d3cefd2d623b7fcd290647f70cf7fec7ff83aa41e",
     "note": "上游 QX 原版（2026-12-14 多端原版同步替换转写版）"
@@ -1621,7 +1621,7 @@
    "category": [],
    "loon": {
     "kind": "native",
-    "path": "Plugins/loon/MT.lpx",
+    "path": "Plugins/loon/Meituan.lpx",
     "source_url": "https://raw.githubusercontent.com/aoomee/Loon-Adblock/main/plugins/Meituan.lpx",
     "upstream_sha256": "9217983c61d70caeed14b876e1d289d2ff2c1a3be1824e42bc121205527458cb"
    },
@@ -1631,7 +1631,7 @@
    },
    "qx": {
     "kind": "converted",
-    "path": "Plugins/qx/MT.conf",
+    "path": "Plugins/qx/Meituan.conf",
     "source_url": "https://raw.githubusercontent.com/aoomee/Loon-Adblock/main/plugins/Meituan.lpx",
     "note": "由 aoomee Loon 版转写；AND 逻辑规则未承载"
    },
@@ -1654,7 +1654,7 @@
    },
    "qx": {
     "kind": "native",
-    "path": "Plugins/qx/MaFengWo.conf",
+    "path": "Plugins/qx/Mafengwo.conf",
     "source_url": "https://raw.githubusercontent.com/fmz200/wool_scripts/main/QuantumultX/rewrite/split/partM/Mafengwo.snippet",
     "upstream_sha256": "145a4a20201b506d98852feb2490b743a461f04506f4662906b05dc4dc8786eb",
     "note": "fmz200 QX 原版（2026-12-14 逐条比对后替换转写版）"
@@ -1725,7 +1725,7 @@
    },
    "qx": {
     "kind": "native",
-    "path": "Plugins/qx/MgtvAd.conf",
+    "path": "Plugins/qx/mgtv.quanx.conf",
     "source_url": "https://raw.githubusercontent.com/Yu9191/MgtvAd/main/mgtv.quanx.conf",
     "upstream_sha256": "2a7568fdc2b7135e1bf8abe08c604a83d32437417937370c51e9a47c5b7ff03e",
     "note": "Yu9191 QX 原版（2026-12-14 替换手工转写版）；上游含 [rewrite_local]/[filter_local]/[mitm] 分区头，镜像时去除分区头、脚本引用改本仓库；14 条重写+16 条 host 拒绝+hostname 15 个"
@@ -1911,7 +1911,7 @@
    "category": [],
    "loon": {
     "kind": "native",
-    "path": "Plugins/loon/PinDuoDuo.lpx",
+    "path": "Plugins/loon/PDDPure.lpx",
     "source_url": "https://raw.githubusercontent.com/Hey-sayiwanna/Surge-Modules/main/PDDPure.plugin",
     "upstream_sha256": "94b7f382a8968294e093b7d845ddd91ea75b5dd55a940162f783e3a1a70ce9a1"
    },
@@ -1937,7 +1937,7 @@
    ],
    "loon": {
     "kind": "converted",
-    "path": "Plugins/loon/Pdddk.lpx",
+    "path": "Plugins/loon/pdddk.lpx",
     "source_url": "https://raw.githubusercontent.com/ZenmoFeiShi/Qx/main/docs/qx/pdddk.snippet",
     "upstream_sha256": "e8a0e8f763c2e33399ae3f553714e73c3ce6bdfc2586e23a7ed4fce77d7a3e0e"
    },
@@ -1947,7 +1947,7 @@
    },
    "qx": {
     "kind": "native",
-    "path": "Plugins/qx/Pdddk.conf",
+    "path": "Plugins/qx/pdddk.conf",
     "source_url": "https://raw.githubusercontent.com/ZenmoFeiShi/Qx/main/docs/qx/pdddk.snippet",
     "upstream_sha256": "e8a0e8f763c2e33399ae3f553714e73c3ce6bdfc2586e23a7ed4fce77d7a3e0e",
     "manifest_type": "native"
@@ -2019,7 +2019,7 @@
    },
    "qx": {
     "kind": "native",
-    "path": "Plugins/qx/QQMusic_remove_ads.conf",
+    "path": "Plugins/qx/QQMusic.conf",
     "source_url": "https://raw.githubusercontent.com/fmz200/wool_scripts/main/QuantumultX/rewrite/split/partQ/QQMusic.snippet",
     "upstream_sha256": "95cf9284e240f54ee64425de5ea8c6c69cea705cf1c948ea042380f54547e1bc",
     "manifest_type": "manual",
@@ -2164,7 +2164,7 @@
    },
    "qx": {
     "kind": "native",
-    "path": "Plugins/qx/Reddit.conf",
+    "path": "Plugins/qx/RedditAds.conf",
     "source_url": "https://raw.githubusercontent.com/ddgksf2013/Rewrite/master/AdBlock/RedditAds.conf",
     "upstream_sha256": "15a17fb23d210144cc3530af925fb20116d89cbfbaf96abd9f2a140a8d24f595",
     "note": "上游 QX 原版（2026-12-14 多端原版同步替换转写版）"
@@ -2236,7 +2236,7 @@
    },
    "qx": {
     "kind": "native",
-    "path": "Plugins/qx/SF-Express.conf",
+    "path": "Plugins/qx/SF.conf",
     "source_url": "https://raw.githubusercontent.com/ZenmoFeiShi/Qx/main/SF.snippet",
     "upstream_sha256": "95445739907818f7513044a0e9f14c2bed502784cfae74c7d9cc75ccef8a09f0",
     "note": "上游 QX 原版（2026-12-14 多端原版同步替换转写版）"
@@ -2260,7 +2260,7 @@
    },
    "qx": {
     "kind": "native",
-    "path": "Plugins/qx/script-hub.conf",
+    "path": "Plugins/qx/script-hub.qx.conf",
     "source_url": "https://raw.githubusercontent.com/Script-Hub-Org/Script-Hub/main/modules/script-hub.qx.conf",
     "upstream_sha256": "17d34fbcde31ba3b4d79bbdb3a5a10a5ce82227881dea22eae42fdf884d7d638",
     "manifest_type": "native"
@@ -2274,7 +2274,7 @@
    "category": [],
    "loon": {
     "kind": "native",
-    "path": "Plugins/loon/ScriptHub_ddgksf.lpx",
+    "path": "Plugins/loon/ScriptHub.Loon.lpx",
     "source_url": "https://ddgksf2013.top/module/ScriptHub.Loon.plugin",
     "upstream_sha256": "e0587a78c61416a1d7644ff49abd420779e34d0025032555fe110adacf0e3c49"
    },
@@ -2329,7 +2329,7 @@
    },
    "qx": {
     "kind": "native",
-    "path": "Plugins/qx/SodaMusic.conf",
+    "path": "Plugins/qx/QiShuiMusicAds.conf",
     "source_url": "https://raw.githubusercontent.com/ddgksf2013/Rewrite/master/AdBlock/QiShuiMusicAds.conf",
     "upstream_sha256": "4754b7eeffc2c73b61b8abc23e4a2c3a51c3fdf63f1c374277c97625c6f0a150",
     "note": "上游 QX 原版（2026-12-14 多端原版同步替换转写版）"
@@ -2498,7 +2498,7 @@
    },
    "qx": {
     "kind": "native",
-    "path": "Plugins/qx/TaoPiaoPiao.conf",
+    "path": "Plugins/qx/TaoPiaoPiaoAds.conf",
     "source_url": "https://raw.githubusercontent.com/ddgksf2013/Rewrite/master/AdBlock/TaoPiaoPiaoAds.conf",
     "upstream_sha256": "c53eeb2abc507bf998e7823efa5547138d00665e44a6bd425ac245e2679830c8",
     "note": "上游 QX 原版（2026-12-14 多端原版同步替换转写版）"
@@ -2657,7 +2657,7 @@
    "category": [],
    "loon": {
     "kind": "native",
-    "path": "Plugins/loon/TxVideoAD.lpx",
+    "path": "Plugins/loon/TencentVideoAdBlock.lpx",
     "source_url": "https://raw.githubusercontent.com/Hey-sayiwanna/Surge-Modules/main/TencentVideoAdBlock.plugin",
     "upstream_sha256": "0547e74cc15f47d61a169143c4c97304a60eb62c193af70029c93348d4d045b7"
    },
@@ -2899,7 +2899,7 @@
    "category": [],
    "loon": {
     "kind": "native",
-    "path": "Plugins/loon/WeiboEnhanced.lpx",
+    "path": "Plugins/loon/WeiboPure.lpx",
     "source_url": "https://raw.githubusercontent.com/Hey-sayiwanna/Surge-Modules/main/WeiboPure.plugin",
     "upstream_sha256": "bda5148faa8b412e2c270a7d8ae18d44e286be0df348a921e0bdcd2028c93cc6"
    },
@@ -2909,7 +2909,7 @@
    },
    "qx": {
     "kind": "native",
-    "path": "Plugins/qx/WeiboEnhanced.conf",
+    "path": "Plugins/qx/WeiboPure.qx.conf",
     "source_url": "https://raw.githubusercontent.com/Hey-sayiwanna/Surge-Modules/main/WeiboPure.qx.conf",
     "upstream_sha256": "2f0fbeac5de834e5091734e7cc982abe003b308785494ad05fc2845ec7c54a6d",
     "manifest_type": "native"
@@ -2923,7 +2923,7 @@
    "category": [],
    "loon": {
     "kind": "native",
-    "path": "Plugins/loon/WeiboEnhanced_ddgksf.lpx",
+    "path": "Plugins/loon/WeiboEnhanced.lpx",
     "source_url": "https://ddgksf2013.top/rewrite/WeiboEnhanced.conf",
     "upstream_sha256": "04292535a10e6589371709a77480831fc42bc3ef6d4b212e4942050440953ac6",
     "note": "ddgksf2013 上游 WeiboEnhanced 转 Loon 版；源站按 UA 放行，探测/同步须带 Quantumult X/Loon UA"
@@ -2934,7 +2934,7 @@
    },
    "qx": {
     "kind": "native",
-    "path": "Plugins/qx/WeiboEnhanced_ddgksf.conf",
+    "path": "Plugins/qx/WeiboEnhanced.conf",
     "source_url": "https://ddgksf2013.top/rewrite/WeiboEnhanced.conf",
     "upstream_sha256": "04292535a10e6589371709a77480831fc42bc3ef6d4b212e4942050440953ac6",
     "manifest_type": "native",
@@ -3025,7 +3025,7 @@
    "category": [],
    "loon": {
     "kind": "native",
-    "path": "Plugins/loon/XiaoCan.lpx",
+    "path": "Plugins/loon/XiaocanPure.lpx",
     "source_url": "https://raw.githubusercontent.com/Hey-sayiwanna/Surge-Modules/main/Xiaocan/XiaocanPure.plugin",
     "upstream_sha256": "d499f57bd524d22bb938865517ac7d1c853f14960f87750393225e96f3fb4af5"
    },
@@ -3035,7 +3035,7 @@
    },
    "qx": {
     "kind": "native",
-    "path": "Plugins/qx/XiaoCan.conf",
+    "path": "Plugins/qx/XiaocanPure.qx.conf",
     "source_url": "https://raw.githubusercontent.com/Hey-sayiwanna/Surge-Modules/main/Xiaocan/XiaocanPure.qx.conf",
     "upstream_sha256": "75394306a8162db9a4171029dc2f2ba837fcd026b6c5836b2c2c4ff5feccb427",
     "manifest_type": "native"
@@ -3131,7 +3131,7 @@
    },
    "qx": {
     "kind": "native",
-    "path": "Plugins/qx/YouTube_CN.conf",
+    "path": "Plugins/qx/YoutubeAds.conf",
     "source_url": "https://raw.githubusercontent.com/ddgksf2013/Rewrite/master/AdBlock/YoutubeAds.conf",
     "upstream_sha256": "480335f6327cd3a8e3c8dab4194bd7783f465dcc6f218a7b32c3aec89782b2b4",
     "note": "上游 QX 原版（2026-12-14 多端原版同步替换转写版）",
@@ -3148,7 +3148,7 @@
    ],
    "loon": {
     "kind": "native",
-    "path": "Plugins/loon/YoukuVideo.lpx",
+    "path": "Plugins/loon/Youku.lpx",
     "source_url": "https://raw.githubusercontent.com/xingjiu29/Youku/refs/heads/main/Youku.plugin",
     "upstream_sha256": "8e3220bfd24b780d6aa4d224149e00d37a644604dbd440a721215c856486cc38"
    },
@@ -3174,7 +3174,7 @@
    ],
    "loon": {
     "kind": "native",
-    "path": "Plugins/loon/ZhiHu.lpx",
+    "path": "Plugins/loon/Zhihu.lpx",
     "source_url": "https://raw.githubusercontent.com/xingjiu29/Zhihu/refs/heads/main/Zhihu.plugin",
     "upstream_sha256": "6ddec34b77d70ccdf9a21fc4b3e0c5684e5bd12e55da005e2a3789ff454afcb0"
    },
@@ -3424,7 +3424,7 @@
    },
    "qx": {
     "kind": "native",
-    "path": "Plugins/qx/wyy.conf",
+    "path": "Plugins/qx/wyy.quanx.conf",
     "source_url": "https://raw.githubusercontent.com/Yu9191/NeteasemusicAd/main/wyy.quanx.conf",
     "upstream_sha256": "379aab1ce2b734ce255c162276ba08feeb5c73a74be485e9ca2dcbf6b0026214",
     "manifest_type": "native"
@@ -3595,7 +3595,7 @@
    ],
    "loon": {
     "kind": "native",
-    "path": "Plugins/loon/Damai_xingjiu.lpx",
+    "path": "Plugins/loon/Damai.lpx",
     "source_url": "https://raw.githubusercontent.com/xingjiu29/Damai/refs/heads/main/Damai.plugin",
     "upstream_sha256": "5a19e7ecc3de7dfc78f51db8373af027a553acd790d1e19d3faeaa7b9e557977"
    },
@@ -3682,7 +3682,7 @@
    },
    "qx": {
     "kind": "native",
-    "path": "Plugins/qx/JDPure.conf",
+    "path": "Plugins/qx/JDPure.qx.conf",
     "source_url": "https://raw.githubusercontent.com/Hey-sayiwanna/Surge-Modules/main/JDPure.qx.conf",
     "upstream_sha256": "13e38ba8b8bb2805f2679053af1c78434b6681dab76e05c51cde34803f57ce41"
    },
@@ -3697,21 +3697,21 @@
    ],
    "loon": {
     "kind": "native",
-    "path": "Plugins/loon/Tieba_nekosayax.lpx",
+    "path": "Plugins/loon/Tieba.Lite.lpx",
     "source_url": "https://raw.githubusercontent.com/nekosayax/TiebaLite/main/Tieba.Lite.lpx",
     "upstream_sha256": "91f9c39958cfc47dfc02e89c893fbde07e729a6eaf0442bdf2d75faf013dfaf8",
     "note": "上游原生 Loon 版（贴吧 Lite），脚本镜像至 Plugins/scripts/loon/nekosayax/；默认不进主配置，与 BaiduTieba 两版并存二选一"
    },
    "egern": {
     "kind": "native",
-    "path": "Plugins/egern/module/Tieba_nekosayax.yaml",
+    "path": "Plugins/egern/module/Tieba.Lite.yaml",
     "source_url": "https://raw.githubusercontent.com/nekosayax/TiebaLite/main/Tieba.Lite.yaml",
     "upstream_sha256": "437336aaecfb5e6f5d58090b00e126732dfad859e396799982c14aa65e5fa22a",
     "note": "上游原生 Egern module（贴吧 Lite），脚本镜像至 Plugins/scripts/egern/nekosayax/"
    },
    "qx": {
     "kind": "converted",
-    "path": "Plugins/qx/Tieba_nekosayax.conf",
+    "path": "Plugins/qx/Tieba.Lite.conf",
     "source_url": "https://raw.githubusercontent.com/nekosayax/TiebaLite/main/Tieba.Lite.lpx",
     "upstream_sha256": "91f9c39958cfc47dfc02e89c893fbde07e729a6eaf0442bdf2d75faf013dfaf8",
     "note": "手工转写自上游 Loon 版；9 条 jq 用 jsonjq-response-body，settings/proto 脚本加 QX 垫片，18 参数取默认值 true；未承载 2 条 REJECT-DROP 分流规则；默认不进主配置"

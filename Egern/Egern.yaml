@@ -1,6 +1,6 @@
 # @ConfigName      pangmf 的 Egern 配置文件
 # @Author          pangmf
-# @UpdateTime      2026/12/19 22:07UTC/GMT +8
+# @UpdateTime      2026/12/20 20:59UTC/GMT +8
 # @ConfigURL       https://raw.githubusercontent.com/pangmf/Rules/refs/heads/master/Egern/Egern.yaml
 # @Function        去开屏广告、应用净化、超级VIP、智能分流、自动优选
 # @Tips            请参考对应的注释或Tag，注释行默认不生效，去掉开头注释符后生效
@@ -739,10 +739,10 @@ modules:
   - url: https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/loon/BiliBili.ADBlock.lpx
     update_interval: 0
     enabled: true
-  - url: https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/loon/WeiboEnhanced.lpx
+  - url: https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/loon/WeiboPure.lpx
     update_interval: 0
     enabled: true
-  - url: https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/loon/MT.lpx
+  - url: https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/loon/Meituan.lpx
     update_interval: 0
     enabled: true
   - url: https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/loon/ColorfulCloudsWeatherPro.lpx
@@ -788,13 +788,13 @@ modules:
       HideMyLifeServices: 'true'
     update_interval: 0
     enabled: true
-  - url: https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/loon/Amap.lpx
+  - url: https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/loon/AmapPure.lpx
     update_interval: 0
     enabled: true
   - url: https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/loon/YouTube_CN.lpx
     update_interval: 0
     enabled: true
-  - url: https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/loon/ZhiHu.lpx
+  - url: https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/loon/Zhihu.lpx
     update_interval: 0
     enabled: true
   - url: https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/loon/RedNote.lpx
@@ -806,10 +806,10 @@ modules:
   - url: https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/loon/HUPU.lpx
     update_interval: 0
     enabled: true
-  - url: https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/egern/module/Tieba_nekosayax.yaml
+  - url: https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/egern/module/Tieba.Lite.yaml
     update_interval: 0
     enabled: true
-  - url: https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/loon/Damai_xingjiu.lpx
+  - url: https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/loon/Damai.lpx
     update_interval: 0
     enabled: true
   - url: https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/loon/Dianping.lpx
@@ -821,22 +821,22 @@ modules:
   - url: https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/loon/QQMusic_remove_ads.lpx
     update_interval: 0
     enabled: true
-  - url: https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/loon/PinDuoDuo.lpx
+  - url: https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/loon/PDDPure.lpx
     update_interval: 0
     enabled: true
   - url: https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/loon/JDPure.lpx
     update_interval: 0
     enabled: true
-  - url: https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/loon/Goofish.lpx
+  - url: https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/loon/XianyuPure.lpx
     update_interval: 0
     enabled: true
   - url: https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/loon/IQIYI.lpx
     update_interval: 0
     enabled: true
-  - url: https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/loon/YoukuVideo.lpx
+  - url: https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/loon/Youku.lpx
     update_interval: 0
     enabled: true
-  - url: https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/loon/TxVideoAD.lpx
+  - url: https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/loon/TencentVideoAdBlock.lpx
     update_interval: 0
     enabled: true
   - url: https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/loon/MgtvAd.lpx

@@ -1,7 +1,7 @@
 #!name = 大众点评去广告
 #!desc = 移除开屏广告、精简首页、支持自定义首页、精简我的页、支持自定义我的页、精简搜索页、移除搜索框填充词
 #!author = @SummerSun @杏九
-#!date = 2026-12-13
+#!date = 2026-12-20
 #!tag = 去广告
 #!icon = https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/dc/f3/c5/dcf3c59c-ad17-7bea-5972-ccd8a164deb9/AppIcon-0-0-1x_U007epad-0-1-0-sRGB-85-220.jpeg/512x512bb.jpg
 #!loon_version = 3.5.3(1014)
@@ -13,6 +13,9 @@ hide_tab_hottopic = switch,true,tag=隐藏热点频道,desc=默认隐藏首页�
 hide_tab_nearby = switch,true,tag=隐藏附近频道,desc=默认隐藏首页顶部「附近」频道
 hide_tab_follow = switch,true,tag=隐藏关注频道,desc=默认隐藏首页顶部「关注」频道
 my_hide_wallet_row = switch,true,tag=我的页隐藏「卡券/钱包」行,desc=隐藏卡券、钱包、免费试、大众评审等
+
+[Rule]
+AND,((DOMAIN,mapi.dianping.com),(PROTOCOL,QUIC)),REJECT
 
 [Rewrite]
 request if ${url} ~= /^https?:\/\/mapi\.dianping\.com\/mapi\/operating\/loadsplashconfig\.bin/i then reject(404)

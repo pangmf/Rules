@@ -886,7 +886,7 @@
     "kind": "native",
     "path": "Plugins/qx/DiDi.conf",
     "source_url": "https://raw.githubusercontent.com/ZenmoFeiShi/Qx/main/Didichuxing.snippet",
-    "upstream_sha256": "6fb275fdac5599c88c1bda47ee7f43dab25429fc1a9678b4013835436b1d2a40",
+    "upstream_sha256": "41471a7c954565de19ae544a09474122aa737c33250d86bfba6a960a28ae2a34",
     "note": "上游 QX 原版（2026-12-14 多端原版同步替换转写版）"
    },
    "exclusive": null
@@ -3546,7 +3546,7 @@
     "kind": "native",
     "path": "Plugins/loon/Dianping.lpx",
     "source_url": "https://raw.githubusercontent.com/xingjiu29/Dianping/refs/heads/main/Dianping.plugin",
-    "upstream_sha256": "c6ae9336b6e251ccb7ef5b5a925974db0ae942976d209e4f4332ea15ee23b8e8"
+    "upstream_sha256": "65372fa494fb6d4ea14f69a22e0636f3fb9a5f5e861035d7775ad21e61d6a78d"
    },
    "egern": {
     "kind": "reference",
@@ -3625,7 +3625,7 @@
     "path": "Plugins/loon/JDPure.lpx",
     "source_url": "https://raw.githubusercontent.com/Hey-sayiwanna/Surge-Modules/main/JDPure.plugin",
     "note": "上游 Loon 原版 JDPure.plugin",
-    "upstream_sha256": "3b2d00c93041f1c3a3a1677284afaddf6c13d9fa2a2f56e6d5ffd9518442677b"
+    "upstream_sha256": "f7b612bc30fc93a4d1905cccab31c58c2a1b04bee98701084f10646bdd6959b7"
    },
    "egern": {
     "kind": "reference",
@@ -3635,7 +3635,7 @@
     "kind": "native",
     "path": "Plugins/qx/JDPure.conf",
     "source_url": "https://raw.githubusercontent.com/Hey-sayiwanna/Surge-Modules/main/JDPure.qx.conf",
-    "upstream_sha256": "a10447b616f7f6f360a5a90fb8eb158bfb6857d63e823a86cd8a4dc78e584767"
+    "upstream_sha256": "13e38ba8b8bb2805f2679053af1c78434b6681dab76e05c51cde34803f57ce41"
    },
    "exclusive": null
   },

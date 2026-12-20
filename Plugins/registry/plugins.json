@@ -3639,30 +3639,30 @@
   {
    "id": "tieba_nekosayax",
    "name": "百度贴吧去广告",
-   "author": "nekosayax, app2smile, ZenmoFeiShi",
+   "author": "nekosayax",
    "category": [
     "去广告"
    ],
    "loon": {
-    "kind": "converted",
+    "kind": "native",
     "path": "Plugins/loon/Tieba_nekosayax.lpx",
-    "source_url": "https://codeberg.org/nekosayax/neko.hub/raw/branch/modules/Egern/Tieba.AdBlock.yaml",
-    "upstream_sha256": "153ab8f041e006296c17b645dee2471da3e8cfc53bf1fa35db50a0e498ccd351",
-    "note": "手工转写自 Egern module；11 条 response_jq 用 response.json.jq 承载，个人页 1 条走脚本（带参数），Protobuf 脚本包装适配；默认不进主配置，与 BaiduTieba 两版并存二选一"
+    "source_url": "https://raw.githubusercontent.com/nekosayax/TiebaLite/main/Tieba.Lite.lpx",
+    "upstream_sha256": "91f9c39958cfc47dfc02e89c893fbde07e729a6eaf0442bdf2d75faf013dfaf8",
+    "note": "上游原生 Loon 版（贴吧 Lite），脚本镜像至 Plugins/scripts/loon/nekosayax/；默认不进主配置，与 BaiduTieba 两版并存二选一"
    },
    "egern": {
     "kind": "native",
     "path": "Plugins/egern/module/Tieba_nekosayax.yaml",
-    "source_url": "https://codeberg.org/nekosayax/neko.hub/raw/branch/modules/Egern/Tieba.AdBlock.yaml",
-    "upstream_sha256": "153ab8f041e006296c17b645dee2471da3e8cfc53bf1fa35db50a0e498ccd351",
-    "note": "Egern 原生 module 同步镜像，脚本镜像至 Plugins/scripts/shared/nekosayax/tieba-proto-egern.js，图标换 App Store 144px"
+    "source_url": "https://raw.githubusercontent.com/nekosayax/TiebaLite/main/Tieba.Lite.yaml",
+    "upstream_sha256": "437336aaecfb5e6f5d58090b00e126732dfad859e396799982c14aa65e5fa22a",
+    "note": "上游原生 Egern module（贴吧 Lite），脚本镜像至 Plugins/scripts/egern/nekosayax/"
    },
    "qx": {
     "kind": "converted",
     "path": "Plugins/qx/Tieba_nekosayax.conf",
-    "source_url": "https://codeberg.org/nekosayax/neko.hub/raw/branch/modules/Egern/Tieba.AdBlock.yaml",
-    "upstream_sha256": "153ab8f041e006296c17b645dee2471da3e8cfc53bf1fa35db50a0e498ccd351",
-    "note": "手工转写自 Egern module；QX 无 jq，12 条 response_jq 用 JS 逐条实现，参数取默认值 false；未承载 2 条 REJECT 分流规则；默认不进主配置"
+    "source_url": "https://raw.githubusercontent.com/nekosayax/TiebaLite/main/Tieba.Lite.lpx",
+    "upstream_sha256": "91f9c39958cfc47dfc02e89c893fbde07e729a6eaf0442bdf2d75faf013dfaf8",
+    "note": "手工转写自上游 Loon 版；9 条 jq 用 jsonjq-response-body，settings/proto 脚本加 QX 垫片，18 参数取默认值 true；未承载 2 条 REJECT-DROP 分流规则；默认不进主配置"
    },
    "exclusive": null
   },

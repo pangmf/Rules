@@ -385,5 +385,25 @@
   "path": "Plugins/scripts/shared/MaYIHEI/youzan.js",
   "bytes": 16357,
   "sha256": "00ce23705d719135dc084b1f65e2f42ff9632882d97c0206bfa634e73e5834a8"
+ },
+ "https://raw.githubusercontent.com/nekosayax/TiebaLite/main/scripts/loon/proto.js": {
+  "path": "Plugins/scripts/loon/nekosayax/tieba-lite-proto.js",
+  "bytes": 96102,
+  "sha256": "5473b36370f77523e35d8e6aac7d23103feaba3a3f4bc21efe10c9cd658c9b1a"
+ },
+ "https://raw.githubusercontent.com/nekosayax/TiebaLite/main/scripts/loon/settings.js": {
+  "path": "Plugins/scripts/loon/nekosayax/tieba-lite-settings.js",
+  "bytes": 13291,
+  "sha256": "7b8464323a992c441348772ffb5449ddea4b2a4ba7ef79a90159242e93c9a1dd"
+ },
+ "https://raw.githubusercontent.com/nekosayax/TiebaLite/main/scripts/egern/proto.js": {
+  "path": "Plugins/scripts/egern/nekosayax/tieba-lite-proto.js",
+  "bytes": 78217,
+  "sha256": "22bb1a86bc57423d62dca49d7eaa344bb4deb56f4600d29448247af2f29e4ada"
+ },
+ "https://raw.githubusercontent.com/nekosayax/TiebaLite/main/scripts/egern/settings.js": {
+  "path": "Plugins/scripts/egern/nekosayax/tieba-lite-settings.js",
+  "bytes": 12169,
+  "sha256": "cbd3035bdf2b6e451a352e399485bad9a947f7ff72258efca72dc3cdf10a98e7"
  }
 }

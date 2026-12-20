@@ -1,6 +1,6 @@
 # Reka 使用手册
 
-`Reka.yaml` 含分流规则、策略组、DNS、42 个模块（40 个启用、2 个 Cookie 合集关闭）与 4 个外部订阅，适用于 Reka（iOS），分流参考 Egern 配置。
+`Reka.yaml` 含分流规则、策略组、DNS、42 个模块（38 个启用、2 个 Cookie 合集与 2 个签到合集关闭）与 4 个外部订阅，适用于 Reka（iOS），分流参考 Egern 配置。
 
 ## 快速导入
 

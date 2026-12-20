@@ -1,6 +1,6 @@
 # @ConfigName      pangmf 的 Reka 配置文件
 # @Author          pangmf
-# @UpdateTime      2026/12/20 20:29UTC/GMT +8
+# @UpdateTime      2026/12/20 20:30UTC/GMT +8
 # @ConfigURL       https://raw.githubusercontent.com/pangmf/Rules/refs/heads/master/Reka/Reka.yaml
 # @Function        去开屏广告、应用净化、超级VIP、智能分流、自动优选
 # @Tips            请参考对应的注释或Tag，注释行默认不生效，去掉开头注释符后生效
@@ -801,7 +801,7 @@ modules:
   format: loon
 - id: checkin
   url: https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/loon/Checkin.lpx
-  enabled: true
+  enabled: false
   format: loon
 - id: paperclip-cookie
   url: https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/loon/paperclip-cookie.lpx
@@ -809,7 +809,7 @@ modules:
   format: loon
 - id: paperclip-checkin
   url: https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/loon/paperclip-checkin.lpx
-  enabled: true
+  enabled: false
   format: loon
 - id: google-redirect
   url: https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/loon/Google-Redirect.lpx

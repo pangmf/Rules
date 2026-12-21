@@ -63,13 +63,13 @@
     "enabled" : true,
     "id" : "biliverse-enhanced",
     "name" : "🪐 Biliverse: ⚙️ Enhanced",
-    "url" : "https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/loon/Biliverse.Enhanced.lpx"
+    "url" : "https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/surge/Biliverse.Enhanced.sgmodule"
   },
   {
     "enabled" : true,
     "id" : "bilibili-adblock",
     "name" : "📺 BiliBili: 🛡️ ADBlock",
-    "url" : "https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/loon/BiliBili.ADBlock.lpx"
+    "url" : "https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/surge/BiliBili.ADBlock.sgmodule"
   },
   {
     "enabled" : true,

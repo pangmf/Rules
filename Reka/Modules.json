@@ -15,13 +15,13 @@
     "enabled" : false,
     "id" : "paperclip-cookie",
     "name" : "Paperclip · Cookie 抓取合集",
-    "url" : "https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/loon/paperclip-cookie.lpx"
+    "url" : "https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/surge/paperclip-cookie.sgmodule"
   },
   {
     "enabled" : false,
     "id" : "paperclip-checkin",
     "name" : "Paperclip · 签到合集",
-    "url" : "https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/loon/paperclip-checkin.lpx"
+    "url" : "https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/surge/paperclip-checkin.sgmodule"
   },
   {
     "enabled" : true,

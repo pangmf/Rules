@@ -1910,8 +1910,7 @@
     "kind": "native",
     "path": "Plugins/loon/PDDPure.lpx",
     "source_url": "https://raw.githubusercontent.com/Hey-sayiwanna/Surge-Modules/main/PDDPure.plugin",
-    "upstream_sha256": "94b7f382a8968294e093b7d845ddd91ea75b5dd55a940162f783e3a1a70ce9a1",
-    "note": "Hey 版为底合并 loonlab 独有规则（2026-12-21），同步上游时须保留文件内标注的合并段"
+    "upstream_sha256": "94b7f382a8968294e093b7d845ddd91ea75b5dd55a940162f783e3a1a70ce9a1"
    },
    "egern": {
     "kind": "reference",

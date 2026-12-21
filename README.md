@@ -37,7 +37,7 @@ Quantumult X 签到任务仓库一键导入：
 
 ## 仓库现状
 
-- **插件镜像**：`Plugins/loon/` 159 个 Loon 插件、`Plugins/qx/` 161 个 QX 文件，引用脚本 419 个（shared 361 + Loon 专属 49 + QX 专属 7 + Egern 专属 2）已镜像到 `Plugins/scripts/` 并改指本仓库，上游删库不影响运行；计数总览与源地址见 [插件列表](Plugins/README.md)。
+- **插件镜像**：`Plugins/loon/` 159 个 Loon 插件、`Plugins/qx/` 161 个 QX 文件、`Plugins/surge/` 19 个 Surge 模块，引用脚本 424 个（shared 366 + Loon 专属 49 + QX 专属 7 + Egern 专属 2）已镜像到 `Plugins/scripts/` 并改指本仓库，上游删库不影响运行；计数总览与源地址见 [插件列表](Plugins/README.md)。
 - **QX 主配置引用**：`QuantumultX.conf` 的 `[rewrite_remote]` 47 条（外部源地址 30 + 本仓库镜像 17）；`[task_local]` 只保留流媒体解锁查询 1 条，签到走两个任务仓库订阅（见快速入口）。分流规则仍引用外部规则集，见 QX 手册「引用说明」。
 - **签到任务仓库**：自用签到合集 6 条、Paperclip 签到合集 46 条（全部默认禁用，启用 Paperclip 签到须同时启用其汇总），细节见 [插件列表](Plugins/README.md)。
 - **loonlab 源站无法访问（历史记录，2026-12-11 核查）**：loon.103516.xyz / loonlab.103516.xyz 普通请求与 Loon 客户端 UA 均为空响应，无法区分删库与源站故障；本仓库镜像不受影响。

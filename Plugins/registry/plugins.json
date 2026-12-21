@@ -1926,6 +1926,30 @@
    "exclusive": null
   },
   {
+   "id": "pinduoduo_loonlab",
+   "name": "拼多多（loonlab 版）",
+   "author": "sooyaaabo 等",
+   "category": [],
+   "loon": {
+    "kind": "native",
+    "path": "Plugins/loon/PinDuoDuo.lpx",
+    "source_url": "https://loon.103516.xyz/Plugin/PinDuoDuo.lpx",
+    "upstream_sha256": "05bf78d0717760a096b0dcc1242c8f8517d853092bb60faee3150b293d2c8e29"
+   },
+   "egern": {
+    "kind": "reference",
+    "ref": "loon"
+   },
+   "qx": {
+    "kind": "native",
+    "path": "Plugins/qx/PinDuoDuo.conf",
+    "source_url": null,
+    "upstream_sha256": "581a6fbe3e5b8084326f5bab44ec6d89c799a51749c38429bd16766fbccafc93",
+    "note": "旧版与 Hey 版共存，勿同时启用"
+   },
+   "exclusive": null
+  },
+  {
    "id": "pdddk",
    "name": "拼多多打卡",
    "author": "TG@ZenMoFiShi",

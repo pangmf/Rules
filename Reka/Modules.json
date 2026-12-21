@@ -51,7 +51,7 @@
     "enabled" : true,
     "id" : "iringo-weatherkit",
     "name" : " iRingo: 🌤 WeatherKit",
-    "url" : "https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/loon/iRingo.WeatherKit.lpx"
+    "url" : "https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/surge/iRingo.WeatherKit.Rewrite.sgmodule"
   },
   {
     "enabled" : true,
@@ -75,7 +75,7 @@
     "enabled" : true,
     "id" : "weibopure",
     "name" : "Hey微博！",
-    "url" : "https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/loon/WeiboPure.lpx"
+    "url" : "https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/surge/WeiboPure.sgmodule"
   },
   {
     "enabled" : true,
@@ -105,7 +105,7 @@
     "enabled" : true,
     "id" : "baidunetdisk",
     "name" : "百度网盘",
-    "url" : "https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/loon/BaiduNetDisk.lpx"
+    "url" : "https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/surge/BaiduNetdisk.sgmodule"
   },
   {
     "enabled" : true,
@@ -117,13 +117,13 @@
     "enabled" : true,
     "id" : "amappure",
     "name" : "Hey高德地图！",
-    "url" : "https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/loon/AmapPure.lpx"
+    "url" : "https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/surge/AmapPure.sgmodule"
   },
   {
     "enabled" : true,
     "id" : "youtube-cn",
     "name" : "YouTube",
-    "url" : "https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/loon/YouTube_CN.lpx"
+    "url" : "https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/surge/YouTube.sgmodule"
   },
   {
     "enabled" : true,
@@ -135,13 +135,13 @@
     "enabled" : true,
     "id" : "rednote",
     "name" : "小红书",
-    "url" : "https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/loon/RedNote.lpx"
+    "url" : "https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/surge/Xiaohongshu.sgmodule"
   },
   {
     "enabled" : true,
     "id" : "meetyou",
     "name" : "美柚",
-    "url" : "https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/loon/MeetYou.lpx"
+    "url" : "https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/surge/Meiyou.sgmodule"
   },
   {
     "enabled" : true,
@@ -171,31 +171,31 @@
     "enabled" : true,
     "id" : "qqmusic-remove-ads",
     "name" : "QQ音乐去广告",
-    "url" : "https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/loon/QQMusic_remove_ads.lpx"
+    "url" : "https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/surge/QQMusic.sgmodule"
   },
   {
     "enabled" : true,
     "id" : "pddpure",
     "name" : "Hey拼多多！",
-    "url" : "https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/loon/PDDPure.lpx"
+    "url" : "https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/surge/PDDPure.sgmodule"
   },
   {
     "enabled" : true,
     "id" : "jdpure",
     "name" : "Hey京东！",
-    "url" : "https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/loon/JDPure.lpx"
+    "url" : "https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/surge/JDPure.sgmodule"
   },
   {
     "enabled" : true,
     "id" : "xianyupure",
     "name" : "Hey闲鱼！",
-    "url" : "https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/loon/XianyuPure.lpx"
+    "url" : "https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/surge/XianyuPure.sgmodule"
   },
   {
     "enabled" : true,
     "id" : "iqiyi",
     "name" : "爱奇艺",
-    "url" : "https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/loon/IQIYI.lpx"
+    "url" : "https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/surge/iQIYI.sgmodule"
   },
   {
     "enabled" : true,
@@ -213,7 +213,7 @@
     "enabled" : true,
     "id" : "tencentvideo-adblock",
     "name" : "Hey腾讯视频！",
-    "url" : "https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/loon/TencentVideoAdBlock.lpx"
+    "url" : "https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/surge/TencentVideoAdBlock.sgmodule"
   },
   {
     "enabled" : true,

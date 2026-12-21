@@ -211,12 +211,6 @@
   },
   {
     "enabled" : true,
-    "id" : "startupads",
-    "name" : "墨鱼去开屏2.0",
-    "url" : "https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/loon/StartUpAds.lpx"
-  },
-  {
-    "enabled" : true,
     "id" : "cadreader",
     "name" : "CAD快速看图",
     "url" : "https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/loon/CADReader.lpx"
@@ -244,5 +238,11 @@
     "id" : "tieba-lite",
     "name" : "百度贴吧去广告（贴吧 Lite）",
     "url" : "https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/loon/Tieba.Lite.lpx"
+  },
+  {
+    "enabled" : true,
+    "id" : "startupads",
+    "name" : "墨鱼去开屏2.0",
+    "url" : "https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/loon/StartUpAds.lpx"
   }
 ]

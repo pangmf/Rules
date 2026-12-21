@@ -98,6 +98,14 @@ DOMAIN-SUFFIX,yangkeduo.com,DIRECT
 DOMAIN-SUFFIX,pddpic.com,DIRECT
 DOMAIN-SUFFIX,pddugc.com,DIRECT
 
+# loonlab 版独有域名拦截（合并补入）
+DOMAIN,sdk.1rtb.net,REJECT-NO-DROP
+DOMAIN,ta-a.pinduoduo.com,REJECT-NO-DROP
+DOMAIN,ta.pinduoduo.com,REJECT-NO-DROP
+DOMAIN,th-a.pinduoduo.com,REJECT-NO-DROP
+DOMAIN,th-b.pinduoduo.com,REJECT-NO-DROP
+DOMAIN,th.pinduoduo.com,REJECT-NO-DROP
+
 [Rewrite]
 # 明文 HTTPDNS、/d5 与 /ngrtt/ 在 Rewrite 层直接断开连接（防 404 状态码引发高频重试）
 ^http:\/\/(?:[0-9]+\.){3}[0-9]+(?::[0-9]+)?\/(?:v[0-9]+\/)?d[0-9]+(?:\?|$) reject
@@ -109,6 +117,12 @@ DOMAIN-SUFFIX,pddugc.com,DIRECT
 ^https?:\/\/(?:api\.(?:pinduoduo|yangkeduo)\.com|(?:mobile\.yangkeduo\.com|m\.pinduoduo\.net)\/proxy\/api)\/api\/cappuccino\/splash(?:\?|$) reject-dict
 ^https?:\/\/m\.pinduoduo\.net\/(?:vlayer_tab_popup\.html|mhu_lucky_prefetch\.json) reject-dict
 ^https?:\/\/(?:api\.(?:pinduoduo|yangkeduo)\.com|(?:mobile\.yangkeduo\.com|m\.pinduoduo\.net)\/proxy\/api)\/(?:search_hotquery|api\/(?:zaire_biz\/chat\/resource\/get_list_data|caterham\/v\d+\/query\/(?:new_chat_group|personal|my_order_group|order_detail_group|likes)(?:_elder)?|aristotle\/(?:unrated_order_for_unreceived_tab|query_order_list_tabs_element)|engels\/(?:reviews\/require\/append|wait\/receive\/review)|brand-olay\/goods_detail\/bybt_guide|oak\/integration\/render\/banner_popup|goods_detail_lego_pages\/get_config\/banner_popup|buffon\/nasus\/recommend|alexa\/goods\/back_up|phantom\/gbdbpdv\/extra|manufacturer\/cross\/shortcut\/list|tyrion\/arec_list|dunkirk\/liveactivity\/push\/create\/url\/report))(?:\?|$) reject-dict
+
+# loonlab 版独有接口（合并补入，Hey 版未覆盖）
+^https?:\/\/api\.pinduoduo\.com\/api\/social\/mall\/follow\/hot\/recommend(?:\?|$) reject-dict
+^https?:\/\/api\.pinduoduo\.com\/api\/leporis\/notification\/clear_tab_red_dot(?:\?|$) reject-dict
+^https?:\/\/api\.pinduoduo\.com\/api\/caterham\/v2\/query\/goods_detail_with_tags(?:\?|$) reject-dict
+^https?:\/\/api\.pinduoduo\.com\/api\/xrec\/goods_rec\/pay_after_use_v2(?:\?|$) reject-dict
 
 [Script]
 # 一、全屏弹窗层、首页底部悬浮领券条与多多视频红点轮询：请求阶段本地 0ms 秒回（内容与 Surge 版 Map Local 完全一致）

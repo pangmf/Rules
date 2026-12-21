@@ -1,4 +1,5 @@
 #!name=Hey闲鱼！
+#!icon = https://raw.githubusercontent.com/sooyaaabo/IconLibrary/main/App/Goofish.png
 #!desc=v7：支持闲鱼 7.29.60。优化：撤除全部大网段拦截以恢复全机图片刷新与启动速度，仅精准拦截抓包实锤的单点裸 IP 与 AMDC 调度。自定义：我的 → 去广告设置。
 #!author=Hey-sayiwanna
 #!homepage=https://github.com/Hey-sayiwanna/Surge-Modules

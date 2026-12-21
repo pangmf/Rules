@@ -1,4 +1,5 @@
 #!name=Hey腾讯视频！
+#!icon = https://raw.githubusercontent.com/sooyaaabo/IconLibrary/main/App/TencentVideo.png
 #!desc=v1.35：支持腾讯视频 9.05.06（兼容 9.04.66），基于 TG@ZenMoFiShi 的腾讯视频去广告修改。修复：接管 GetTabToggle 关闭开屏裸 IP QUIC 旁路与 Mosaic 互动引擎，封堵 pbaccess 与单点裸 IP QUIC 漏出互动广告。自定义：模块参数 tabbar。
 #!arguments=tabbar:自动
 #!arguments-desc=tabbar＝底栏：\n· 自动（默认）：按腾讯视频版本自动选——9.04.66 及以前冷启动两次后，底栏只有「首页 · 会员 · 我的」三个图标，之后的版本把「好物」换成「好片」；\n· 好片：只把「好物」换成「好片」；\n· 首页+会员+我的：底栏只有这三个图标（只在 9.04.66 及以前有效）；\n· 全部：底栏原样。\n（参数名只能用英文，这是 Surge 的规定，值照样写中文。）

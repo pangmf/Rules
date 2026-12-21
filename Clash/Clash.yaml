@@ -1,6 +1,6 @@
 # @ConfigName      pangmf 的 Clash 配置文件
 # @Author          pangmf
-# @UpdateTime      2026/12/19 21:34UTC/GMT +8
+# @UpdateTime      2026/12/21 22:27UTC/GMT +8
 # @ConfigURL       https://raw.githubusercontent.com/pangmf/Rules/refs/heads/master/Clash/Clash.yaml
 # @Function        通用配置（iOS / Android / Windows 客户端通用，Mihomo 内核），智能分流、自动优选
 # @Tips            请参考对应的注释或Tag，注释行默认不生效，去掉开头注释符后生效
@@ -141,17 +141,6 @@ proxy-providers:
     type: http
     url: "https://m1.tohno-0.top/oosaka/b5e1573fa71c38b1808cd8c19c1a9960"
     path: ./providers/kitty.yaml
-    interval: 2592000
-    health-check:
-      enable: true
-      url: http://www.gstatic.com/generate_204
-      interval: 300
-      lazy: true
-
-  橘色云:
-    type: http
-    url: "https://makabaka.jusesub.com/makabaka/c723c73198bb154fc5700ceed587efea"
-    path: ./providers/juse.yaml
     interval: 2592000
     health-check:
       enable: true

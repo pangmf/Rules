@@ -235,7 +235,7 @@ function pmHeaders(account) {
   const h = {};
   Object.keys(account.headers || {}).forEach(k => {
     const lower = k.toLowerCase();
-    if (['content-length', 'host', ':authority', ':method', ':path', ':scheme', 'cookie'].indexOf(lower) < 0) h[k] = account.headers[k];
+    if (['content-length', 'host', ':authority', ':method', ':path', ':scheme', 'cookie', 'accept-encoding'].indexOf(lower) < 0) h[k] = account.headers[k];
   });
   h.Host = 'api.pingmeapp.net';
   h.Accept = 'application/json';

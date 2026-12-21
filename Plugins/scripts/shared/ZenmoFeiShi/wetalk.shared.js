@@ -235,7 +235,7 @@ function wtHeaders(account) {
   const h = {};
   Object.keys(account.headers || {}).forEach(k => {
     const lower = k.toLowerCase();
-    if (['content-length', 'host', ':authority', ':method', ':path', ':scheme', 'cookie'].indexOf(lower) < 0) h[k] = account.headers[k];
+    if (['content-length', 'host', ':authority', ':method', ':path', ':scheme', 'cookie', 'accept-encoding'].indexOf(lower) < 0) h[k] = account.headers[k];
   });
   h.Host = 'api.wetalkapp.com';
   h.Accept = 'application/json';

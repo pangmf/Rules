@@ -211,24 +211,6 @@
   },
   {
     "enabled" : true,
-    "id" : "cadreader",
-    "name" : "CAD快速看图",
-    "url" : "https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/loon/CADReader.lpx"
-  },
-  {
-    "enabled" : true,
-    "id" : "colorfulcloudsweatherpro",
-    "name" : "彩云天气Pro",
-    "url" : "https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/loon/ColorfulCloudsWeatherPro.lpx"
-  },
-  {
-    "enabled" : true,
-    "id" : "boxjs",
-    "name" : "boxjs",
-    "url" : "https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/qx/boxjs.rewrite.quanx.conf"
-  },
-  {
-    "enabled" : true,
     "id" : "tencentvideo-adblock",
     "name" : "Hey腾讯视频！",
     "url" : "https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/loon/TencentVideoAdBlock.lpx"

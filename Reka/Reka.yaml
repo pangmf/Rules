@@ -1,6 +1,6 @@
 # @ConfigName      pangmf 的 Reka 配置文件
 # @Author          pangmf
-# @UpdateTime      2026/12/21 22:03UTC/GMT +8
+# @UpdateTime      2026/12/21 23:57UTC/GMT +8
 # @ConfigURL       https://raw.githubusercontent.com/pangmf/Rules/refs/heads/master/Reka/Reka.yaml
 # @Function        去开屏广告、应用净化、超级VIP、智能分流、自动优选
 # @Tips            请参考对应的注释或Tag，注释行默认不生效，去掉开头注释符后生效
@@ -23,6 +23,8 @@ dns:
   ipv6: false
   use-system-hosts: true
   respect-rules: true
+  cache-size: 512
+  direct-nameserver-follow-policy: true
   default-nameserver:
     - 223.5.5.5
     - 119.29.29.29
@@ -38,9 +40,10 @@ dns:
     - https://dns.alidns.com/dns-query
     - https://cloudflare-dns.com/dns-query
   nameserver:
-    - https://1.1.1.1/dns-query#global
-    - https://dns.google/dns-query#global
-    - https://cloudflare-dns.com/dns-query#global
+    - 180.76.76.76
+    - 2400:da00::6666
+    - https://doh.pub/dns-query
+    - https://dns.alidns.com/dns-query
   nameserver-policy:
     - pattern: rule-set:wechat
       servers:

@@ -17,20 +17,20 @@ AND,((DOMAIN-SUFFIX,yangkeduo.com),(PROTOCOL,QUIC)),REJECT-NO-DROP
 AND,((DOMAIN-SUFFIX,pinduoduo.net),(PROTOCOL,QUIC)),REJECT-NO-DROP
 
 # 阻断 Titan 私有长连接 / WebSocket 隧道与 IPv6 旁路域名（一律用 REJECT-NO-DROP 防 Loon 自动降级成静默丢包干等）
-DOMAIN,titan.pinduoduo.com,REJECT-NO-DROP
-DOMAIN,titan-mt.pinduoduo.com,REJECT-NO-DROP
-DOMAIN,titan.yangkeduo.com,REJECT-NO-DROP
-DOMAIN,titan-a.pinduoduo.com,REJECT-NO-DROP
-DOMAIN,titan-b.pinduoduo.com,REJECT-NO-DROP
-DOMAIN,titan-c.pinduoduo.com,REJECT-NO-DROP
-DOMAIN,titan-d.pinduoduo.com,REJECT-NO-DROP
-DOMAIN,titan-im.pinduoduo.com,REJECT-NO-DROP
-DOMAIN,titan-v2.pinduoduo.com,REJECT-NO-DROP
-DOMAIN,titan-ws.pinduoduo.com,REJECT-NO-DROP
-DOMAIN,titan-im.yangkeduo.com,REJECT-NO-DROP
-DOMAIN,titan-mt.yangkeduo.com,REJECT-NO-DROP
-DOMAIN,longlink.pinduoduo.com,REJECT-NO-DROP
-DOMAIN,longlink.yangkeduo.com,REJECT-NO-DROP
+# DOMAIN,titan.pinduoduo.com,REJECT-NO-DROP  # 2026-12-21 停用测试：取件信息网络错误
+# DOMAIN,titan-mt.pinduoduo.com,REJECT-NO-DROP  # 2026-12-21 停用测试：取件信息网络错误
+# DOMAIN,titan.yangkeduo.com,REJECT-NO-DROP  # 2026-12-21 停用测试：取件信息网络错误
+# DOMAIN,titan-a.pinduoduo.com,REJECT-NO-DROP  # 2026-12-21 停用测试：取件信息网络错误
+# DOMAIN,titan-b.pinduoduo.com,REJECT-NO-DROP  # 2026-12-21 停用测试：取件信息网络错误
+# DOMAIN,titan-c.pinduoduo.com,REJECT-NO-DROP  # 2026-12-21 停用测试：取件信息网络错误
+# DOMAIN,titan-d.pinduoduo.com,REJECT-NO-DROP  # 2026-12-21 停用测试：取件信息网络错误
+# DOMAIN,titan-im.pinduoduo.com,REJECT-NO-DROP  # 2026-12-21 停用测试：取件信息网络错误
+# DOMAIN,titan-v2.pinduoduo.com,REJECT-NO-DROP  # 2026-12-21 停用测试：取件信息网络错误
+# DOMAIN,titan-ws.pinduoduo.com,REJECT-NO-DROP  # 2026-12-21 停用测试：取件信息网络错误
+# DOMAIN,titan-im.yangkeduo.com,REJECT-NO-DROP  # 2026-12-21 停用测试：取件信息网络错误
+# DOMAIN,titan-mt.yangkeduo.com,REJECT-NO-DROP  # 2026-12-21 停用测试：取件信息网络错误
+# DOMAIN,longlink.pinduoduo.com,REJECT-NO-DROP  # 2026-12-21 停用测试：取件信息网络错误
+# DOMAIN,longlink.yangkeduo.com,REJECT-NO-DROP  # 2026-12-21 停用测试：取件信息网络错误
 DOMAIN,quic.pinduoduo.com,REJECT-NO-DROP
 DOMAIN,api-ipv6.pinduoduo.com,REJECT-NO-DROP
 DOMAIN,api-ipv6.yangkeduo.com,REJECT-NO-DROP
@@ -39,11 +39,11 @@ DOMAIN,xg.yangkeduo.com,REJECT-NO-DROP
 
 # 拼多多私有 HTTPDNS 与裸 IP 加密调度通道（http://IP/d5、/ngrtt/，按 Loon 规范用双引号包裹 URL-REGEX）
 # IP-CIDR,114.110.96.0/23,REJECT-NO-DROP,no-resolve  # 2026-12-21 停用：Egern 取件信息打不开，疑似宽段误伤
-IP-CIDR,101.35.204.35/32,REJECT-NO-DROP,no-resolve
-IP-CIDR,101.35.212.35/32,REJECT-NO-DROP,no-resolve
-IP-CIDR,81.69.130.131/32,REJECT-NO-DROP,no-resolve
-IP-CIDR,81.69.130.121/32,REJECT-NO-DROP,no-resolve
-IP-CIDR,121.5.84.85/32,REJECT-NO-DROP,no-resolve
+# IP-CIDR,101.35.204.35/32,REJECT-NO-DROP,no-resolve  # 2026-12-21 停用测试：取件信息网络错误
+# IP-CIDR,101.35.212.35/32,REJECT-NO-DROP,no-resolve  # 2026-12-21 停用测试：取件信息网络错误
+# IP-CIDR,81.69.130.131/32,REJECT-NO-DROP,no-resolve  # 2026-12-21 停用测试：取件信息网络错误
+# IP-CIDR,81.69.130.121/32,REJECT-NO-DROP,no-resolve  # 2026-12-21 停用测试：取件信息网络错误
+# IP-CIDR,121.5.84.85/32,REJECT-NO-DROP,no-resolve  # 2026-12-21 停用测试：取件信息网络错误
 URL-REGEX,"^http:\/\/(?:[0-9]+\.){3}[0-9]+(?::[0-9]+)?\/(?:ngrtt\/|(?:v[0-9]+\/)?d[0-9]+(?:\?|$))",REJECT-NO-DROP
 URL-REGEX,"^http:\/\/\[[0-9a-fA-F:]+\](?::[0-9]+)?\/(?:ngrtt\/|(?:v[0-9]+\/)?d[0-9]+(?:\?|$))",REJECT-NO-DROP
 
@@ -55,19 +55,19 @@ URL-REGEX,"^http:\/\/\[[0-9a-fA-F:]+\](?::[0-9]+)?\/(?:ngrtt\/|(?:v[0-9]+\/)?d[0
 # IP-CIDR,114.110.98.0/23,REJECT-NO-DROP,no-resolve  # 2026-12-21 停用：Egern 取件信息打不开，疑似宽段误伤
 # IP-CIDR,49.235.102.0/24,REJECT-NO-DROP,no-resolve  # 2026-12-21 停用：Egern 取件信息打不开，疑似宽段误伤
 # titan.pinduoduo.com 解析出的腾讯云单机长连接服务器（逐个 /32 IP）
-IP-CIDR,81.69.104.17/32,REJECT-NO-DROP,no-resolve
-IP-CIDR,81.69.104.33/32,REJECT-NO-DROP,no-resolve
-IP-CIDR,81.69.105.47/32,REJECT-NO-DROP,no-resolve
-IP-CIDR,81.69.105.56/32,REJECT-NO-DROP,no-resolve
-IP-CIDR,81.69.116.33/32,REJECT-NO-DROP,no-resolve
-IP-CIDR,81.69.204.21/32,REJECT-NO-DROP,no-resolve
-IP-CIDR,111.231.95.17/32,REJECT-NO-DROP,no-resolve
-IP-CIDR,111.231.130.223/32,REJECT-NO-DROP,no-resolve
-IP-CIDR,212.129.232.162/32,REJECT-NO-DROP,no-resolve
-IP-CIDR,81.69.208.23/32,REJECT-NO-DROP,no-resolve
+# IP-CIDR,81.69.104.17/32,REJECT-NO-DROP,no-resolve  # 2026-12-21 停用测试：取件信息网络错误
+# IP-CIDR,81.69.104.33/32,REJECT-NO-DROP,no-resolve  # 2026-12-21 停用测试：取件信息网络错误
+# IP-CIDR,81.69.105.47/32,REJECT-NO-DROP,no-resolve  # 2026-12-21 停用测试：取件信息网络错误
+# IP-CIDR,81.69.105.56/32,REJECT-NO-DROP,no-resolve  # 2026-12-21 停用测试：取件信息网络错误
+# IP-CIDR,81.69.116.33/32,REJECT-NO-DROP,no-resolve  # 2026-12-21 停用测试：取件信息网络错误
+# IP-CIDR,81.69.204.21/32,REJECT-NO-DROP,no-resolve  # 2026-12-21 停用测试：取件信息网络错误
+# IP-CIDR,111.231.95.17/32,REJECT-NO-DROP,no-resolve  # 2026-12-21 停用测试：取件信息网络错误
+# IP-CIDR,111.231.130.223/32,REJECT-NO-DROP,no-resolve  # 2026-12-21 停用测试：取件信息网络错误
+# IP-CIDR,212.129.232.162/32,REJECT-NO-DROP,no-resolve  # 2026-12-21 停用测试：取件信息网络错误
+# IP-CIDR,81.69.208.23/32,REJECT-NO-DROP,no-resolve  # 2026-12-21 停用测试：取件信息网络错误
 # 移动宽带（Wi-Fi）长连接单机服务器
-IP-CIDR,49.234.252.81/32,REJECT-NO-DROP,no-resolve
-IP-CIDR,175.24.144.100/32,REJECT-NO-DROP,no-resolve
+# IP-CIDR,49.234.252.81/32,REJECT-NO-DROP,no-resolve  # 2026-12-21 停用测试：取件信息网络错误
+# IP-CIDR,175.24.144.100/32,REJECT-NO-DROP,no-resolve  # 2026-12-21 停用测试：取件信息网络错误
 # 电信与联通网络下的拼多多裸 IP 长连接网关（带域名的正常 api / meta / m.pinduoduo 在 Loon 第一步即命中下方 DOMAIN-SUFFIX 直连，不受影响）
 # IP-CIDR,101.226.73.0/24,REJECT-NO-DROP,no-resolve  # 2026-12-21 停用：Egern 取件信息打不开，疑似宽段误伤
 # IP-CIDR,101.226.147.0/24,REJECT-NO-DROP,no-resolve  # 2026-12-21 停用：Egern 取件信息打不开，疑似宽段误伤

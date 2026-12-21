@@ -38,3 +38,13 @@ request if ${url} ~= /^http:\/\/1\.1\.1\.1\/checkin\/pingme(\?|$)/i then script(
 request if ${url} ~= /^http:\/\/1\.1\.1\.1\/checkin\/wetalk(\?|$)/i then script("https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/scripts/shared/ZenmoFeiShi/wetalk.shared.js", {${merge}}) with tag="小组件 · WeTalk", timeout=600, enable=${wetalk}
 
 request if ${url} ~= /^http:\/\/1\.1\.1\.1\/checkin\/pdddk(\?|$)/i then script("https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/scripts/shared/ZenmoFeiShi/pdddk.shared.js", {${merge}}) with tag="小组件 · 拼多多打卡", timeout=60, enable=${pdddk}
+
+# Cookie 抓取（与签到同模块）：Reka 的脚本存储按模块隔离，Cookie 合集抓的 PingMe/WeTalk 签到合集读不到，
+# 故抓取规则在本模块再放一份，进 App 停留即可自动更新 CK；Loon/Egern 全局存储不受影响
+request if ${url} ~= /^https:\/\/api\.wetalkapp\.com\/app\/(?:queryBalanceAndBonus|getProfile|getInviteCode|queryInviteInfo)(?:\?.*)?$/i then script("https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/scripts/shared/ZenmoFeiShi/wetalk.shared.js") with tag="WeTalk Cookie", timeout=60, enable=${wetalk}
+request if ${url} ~= /^https:\/\/api\.pingmeapp\.net\/app\/(?:queryBalanceAndBonus|getProfile|getInviteCode|queryInviteInfo)(?:\?.*)?$/i then script("https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/scripts/shared/ZenmoFeiShi/pingme.shared.js") with tag="PingMe Cookie", timeout=60, enable=${pingme}
+response if ${url} ~= /^https:\/\/api\.wetalkapp\.com\/app\/getInviteCode(?:\?.*)?$/i then script("https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/scripts/shared/ZenmoFeiShi/wetalk.shared.js") with tag="WeTalk 邀请码", timeout=60, requires_body=true, enable=${wetalk}
+response if ${url} ~= /^https:\/\/api\.pingmeapp\.net\/app\/getInviteCode(?:\?.*)?$/i then script("https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/scripts/shared/ZenmoFeiShi/pingme.shared.js") with tag="PingMe 邀请码", timeout=60, requires_body=true, enable=${pingme}
+
+[MITM]
+hostname = api.wetalkapp.com, api.pingmeapp.net

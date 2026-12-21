@@ -317,6 +317,7 @@ function gains(msg) {
     const g = {}, put = (u, n) => { g[u] = (g[u] || 0) + Number(n); return " "; };
     const unit = "([A-Za-z\\u4e00-\\u9fa5]{1,6})", num = "(\\d+(?:\\.\\d+)?)";
     String(msg || "")
+        .replace(new RegExp(`${unit}[:：]\\s*[\\d.]+\\s*→\\s*[\\d.]+[（(]\\+\\s*${num}[）)]`, "g"), (_, u, n) => put(u, n))
         .replace(new RegExp(`\\+\\s*${num}\\s*${unit}`, "g"), (_, n, u) => put(u, n))
         .replace(new RegExp(`${unit}\\s*\\+\\s*${num}(?![\\d.])`, "g"), (_, u, n) => put(u, n));
     return g;

@@ -17,7 +17,7 @@ https://raw.githubusercontent.com/pangmf/Rules/master/Reka/Reka.yaml
 ```
 Reka/
 ├── Reka.yaml    # Reka 当前设备配置（分流规则、策略组、DNS）
-├── Modules.json  # 模块列表（41 个）
+├── Modules.json  # 模块列表（38 个）
 └── README.md    # 本手册
 ```
 

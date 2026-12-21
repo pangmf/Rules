@@ -97,31 +97,31 @@ icon: https://github.com/Biliverse/Enhanced/raw/main/src/assets/icon_rounded.png
 dns: {}
 map_locals:
 - match: ^https:\/\/app\.bilibili\.com\/settings\/(?:\?[^#]*)?$
-  to: https://github.com/NSNanoCat/PreferencePanes/releases/latest/download/home.html
+  to: https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/scripts/shared/NSNanoCat/home.html
   status_code: 200
   headers:
     Content-Type: text/html
     Cache-Control: no-store
 - match: ^https:\/\/app\.bilibili\.com\/settings\/theme\.css(?:\?[^#]*)?$
-  to: https://biliverse.github.io/settings/theme.css
+  to: https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/scripts/shared/Biliverse/theme.css
   status_code: 200
   headers:
     Content-Type: text/css
     Cache-Control: no-store
 - match: ^https:\/\/app\.bilibili\.com\/settings\/home\.json(?:\?[^#]*)?$
-  to: https://biliverse.github.io/settings/home.json
+  to: https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/scripts/shared/Biliverse/home.json
   status_code: 200
   headers:
     Content-Type: application/json
     Cache-Control: no-store
 - match: ^https:\/\/app\.bilibili\.com\/settings\/bridge\.mjs(?:\?[^#]*)?$
-  to: https://biliverse.github.io/settings/bridge.mjs
+  to: https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/scripts/shared/Biliverse/bridge.mjs
   status_code: 200
   headers:
     Content-Type: text/javascript
     Cache-Control: no-store
 - match: ^https:\/\/(?:biliverse\.github\.io|app\.bilibili\.com)\/api\/Enhanced(?:\?.*)?$
-  to: https://github.com/Biliverse/Enhanced/releases/download/v0.6.4/Biliverse.Enhanced.PreferencePanes.json
+  to: https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/scripts/shared/Biliverse/Biliverse.Enhanced.PreferencePanes.json
   status_code: 200
   headers:
     Content-Type: application/json; charset=utf-8
@@ -131,20 +131,20 @@ scriptings:
 - http_request:
     name: PreferencePanes.API
     match: ^https:\/\/(?:biliverse\.github\.io|app\.bilibili\.com)\/api\/(?:get|set|delete)(?:\?.*)?$
-    script_url: https://github.com/NSNanoCat/PreferencePanes/releases/latest/download/api.js
+    script_url: https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/scripts/shared/NSNanoCat/api.js
     max_size: 65536
     body_required: true
 - http_response:
     name: 📺 Biliverse.Enhanced.x.resource.show.tab.v2
     match: ^https?:\/\/app\.bili(bili\.com|api\.net)\/x\/resource\/show\/tab\/v2\?
-    script_url: https://github.com/Biliverse/Enhanced/releases/download/v0.6.4/response.bundle.js
+    script_url: https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/scripts/shared/Biliverse/response.bundle.Enhanced.js
     env:
       _compat.$argument: Home.Switch="{{{Home.Switch}}}"&Home.Tab="{{{Home.Tab}}}"&Home.Tab_default="{{{Home.Tab_default}}}"&Home.Top_left="{{{Home.Top_left}}}"&Home.Top="{{{Home.Top}}}"&Home.Top_more="{{{Home.Top_more}}}"&Bottom="{{{Bottom}}}"&Region.Switch="{{{Region.Switch}}}"&Mine.Switch="{{{Mine.Switch}}}"&Mine.iPad.Switch="{{{Mine.iPad.Switch}}}"&Storage="{{{Storage}}}"&LogLevel="{{{LogLevel}}}"
     body_required: true
 - http_request:
     name: 📺 Biliverse.Enhanced.show.v1.Mixture.RegionShortcut.request.grpc
     match: ^https?:\/\/(grpc|app)\.bili(bili\.com|api\.net)\/bilibili\.app\.show\.v1\.Mixture\/RegionShortcut$
-    script_url: https://github.com/Biliverse/Enhanced/releases/download/v0.6.4/request.bundle.js
+    script_url: https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/scripts/shared/Biliverse/request.bundle.Enhanced.js
     env:
       _compat.$argument: Home.Switch="{{{Home.Switch}}}"&Home.Tab="{{{Home.Tab}}}"&Home.Tab_default="{{{Home.Tab_default}}}"&Home.Top_left="{{{Home.Top_left}}}"&Home.Top="{{{Home.Top}}}"&Home.Top_more="{{{Home.Top_more}}}"&Bottom="{{{Bottom}}}"&Region.Switch="{{{Region.Switch}}}"&Mine.Switch="{{{Mine.Switch}}}"&Mine.iPad.Switch="{{{Mine.iPad.Switch}}}"&Storage="{{{Storage}}}"&LogLevel="{{{LogLevel}}}"
     body_required: true
@@ -152,7 +152,7 @@ scriptings:
 - http_response:
     name: 📺 Biliverse.Enhanced.show.v1.Mixture.RegionList.response.grpc
     match: ^https?:\/\/(grpc|app)\.bili(bili\.com|api\.net)\/bilibili\.app\.show\.v1\.Mixture\/RegionList$
-    script_url: https://github.com/Biliverse/Enhanced/releases/download/v0.6.4/response.bundle.js
+    script_url: https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/scripts/shared/Biliverse/response.bundle.Enhanced.js
     env:
       _compat.$argument: Home.Switch="{{{Home.Switch}}}"&Home.Tab="{{{Home.Tab}}}"&Home.Tab_default="{{{Home.Tab_default}}}"&Home.Top_left="{{{Home.Top_left}}}"&Home.Top="{{{Home.Top}}}"&Home.Top_more="{{{Home.Top_more}}}"&Bottom="{{{Bottom}}}"&Region.Switch="{{{Region.Switch}}}"&Mine.Switch="{{{Mine.Switch}}}"&Mine.iPad.Switch="{{{Mine.iPad.Switch}}}"&Storage="{{{Storage}}}"&LogLevel="{{{LogLevel}}}"
     max_size: 262144
@@ -161,21 +161,21 @@ scriptings:
 - http_response:
     name: 📺 Biliverse.Enhanced.x.v2.account.mine
     match: ^https?:\/\/app\.bili(bili\.com|api\.net)\/x\/v2\/account\/mine(\/ipad)?\?
-    script_url: https://github.com/Biliverse/Enhanced/releases/download/v0.6.4/response.bundle.js
+    script_url: https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/scripts/shared/Biliverse/response.bundle.Enhanced.js
     env:
       _compat.$argument: Home.Switch="{{{Home.Switch}}}"&Home.Tab="{{{Home.Tab}}}"&Home.Tab_default="{{{Home.Tab_default}}}"&Home.Top_left="{{{Home.Top_left}}}"&Home.Top="{{{Home.Top}}}"&Home.Top_more="{{{Home.Top_more}}}"&Bottom="{{{Bottom}}}"&Region.Switch="{{{Region.Switch}}}"&Mine.Switch="{{{Mine.Switch}}}"&Mine.iPad.Switch="{{{Mine.iPad.Switch}}}"&Storage="{{{Storage}}}"&LogLevel="{{{LogLevel}}}"
     body_required: true
 - http_response:
     name: 📺 Biliverse.Enhanced.x.v2.region.index
     match: ^https?:\/\/app\.bili(bili\.com|api\.net)\/x\/v2\/region\/index\?
-    script_url: https://github.com/Biliverse/Enhanced/releases/download/v0.6.4/response.bundle.js
+    script_url: https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/scripts/shared/Biliverse/response.bundle.Enhanced.js
     env:
       _compat.$argument: Home.Switch="{{{Home.Switch}}}"&Home.Tab="{{{Home.Tab}}}"&Home.Tab_default="{{{Home.Tab_default}}}"&Home.Top_left="{{{Home.Top_left}}}"&Home.Top="{{{Home.Top}}}"&Home.Top_more="{{{Home.Top_more}}}"&Bottom="{{{Bottom}}}"&Region.Switch="{{{Region.Switch}}}"&Mine.Switch="{{{Mine.Switch}}}"&Mine.iPad.Switch="{{{Mine.iPad.Switch}}}"&Storage="{{{Storage}}}"&LogLevel="{{{LogLevel}}}"
     body_required: true
 - http_response:
     name: 📺 Biliverse.Enhanced.x.v2.channel.region.list
     match: ^https?:\/\/app\.bili(bili\.com|api\.net)\/x\/v2\/channel\/region\/list\?
-    script_url: https://github.com/Biliverse/Enhanced/releases/download/v0.6.4/response.bundle.js
+    script_url: https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/scripts/shared/Biliverse/response.bundle.Enhanced.js
     env:
       _compat.$argument: Home.Switch="{{{Home.Switch}}}"&Home.Tab="{{{Home.Tab}}}"&Home.Tab_default="{{{Home.Tab_default}}}"&Home.Top_left="{{{Home.Top_left}}}"&Home.Top="{{{Home.Top}}}"&Home.Top_more="{{{Home.Top_more}}}"&Bottom="{{{Bottom}}}"&Region.Switch="{{{Region.Switch}}}"&Mine.Switch="{{{Mine.Switch}}}"&Mine.iPad.Switch="{{{Mine.iPad.Switch}}}"&Storage="{{{Storage}}}"&LogLevel="{{{LogLevel}}}"
     body_required: true

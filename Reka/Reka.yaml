@@ -1,6 +1,6 @@
 # @ConfigName      pangmf 的 Reka 配置文件
 # @Author          pangmf
-# @UpdateTime      2026/12/21 23:57UTC/GMT +8
+# @UpdateTime      2026/12/22 01:42UTC/GMT +8
 # @ConfigURL       https://raw.githubusercontent.com/pangmf/Rules/refs/heads/master/Reka/Reka.yaml
 # @Function        去开屏广告、应用净化、超级VIP、智能分流、自动优选
 # @Tips            请参考对应的注释或Tag，注释行默认不生效，去掉开头注释符后生效
@@ -134,14 +134,18 @@ groups:
   - id: ads
     name: ADs
     type: select
-    members: [reject, direct]
     card:
       icon:
         image: https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Advertising.png
+    members: [reject, direct]
+    category: 策略组
 
   - id: global
     name: Global
     type: select
+    card:
+      icon:
+        image: https://raw.githubusercontent.com/Orz-3/mini/master/Color/Global.png
     members:
       - auto
       - manual
@@ -153,13 +157,14 @@ groups:
       - sg
       - eu
       - other
-    card:
-      icon:
-        image: https://raw.githubusercontent.com/Orz-3/mini/master/Color/Global.png
+    category: 策略组
 
   - id: appleai
     name: AppleAI
     type: select
+    card:
+      icon:
+        image: https://raw.githubusercontent.com/fmz200/wool_scripts/main/icons/apps/Apple_GameCenter.png
     members:
       - direct
       - hk
@@ -170,13 +175,14 @@ groups:
       - sg
       - eu
       - other
-    card:
-      icon:
-        image: https://raw.githubusercontent.com/fmz200/wool_scripts/main/icons/apps/Apple_GameCenter.png
+    category: 策略组
 
   - id: apple
     name: Apple
     type: select
+    card:
+      icon:
+        image: https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Apple.png
     members:
       - direct
       - hk
@@ -187,13 +193,14 @@ groups:
       - sg
       - eu
       - other
-    card:
-      icon:
-        image: https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Apple.png
+    category: 策略组
 
   - id: microsoft
     name: Microsoft
     type: select
+    card:
+      icon:
+        image: https://raw.githubusercontent.com/Orz-3/mini/master/Color/Microsoft.png
     members:
       - direct
       - manual
@@ -205,13 +212,14 @@ groups:
       - sg
       - eu
       - other
-    card:
-      icon:
-        image: https://raw.githubusercontent.com/Orz-3/mini/master/Color/Microsoft.png
+    category: 策略组
 
   - id: ai
     name: AI
     type: select
+    card:
+      icon:
+        image: https://raw.githubusercontent.com/fmz200/wool_scripts/main/icons/apps/ChatGPT4.png
     members:
       - hk
       - tw
@@ -221,13 +229,14 @@ groups:
       - sg
       - eu
       - other
-    card:
-      icon:
-        image: https://raw.githubusercontent.com/fmz200/wool_scripts/main/icons/apps/ChatGPT4.png
+    category: 策略组
 
   - id: paypal
     name: PayPal
     type: select
+    card:
+      icon:
+        image: https://raw.githubusercontent.com/Orz-3/mini/master/Color/Paypal.png
     members:
       - direct
       - hk
@@ -238,13 +247,14 @@ groups:
       - sg
       - eu
       - other
-    card:
-      icon:
-        image: https://raw.githubusercontent.com/Orz-3/mini/master/Color/Paypal.png
+    category: 策略组
 
   - id: spotify
     name: Spotify
     type: select
+    card:
+      icon:
+        image: https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Spotify.png
     members:
       - hk
       - tw
@@ -254,13 +264,14 @@ groups:
       - sg
       - eu
       - other
-    card:
-      icon:
-        image: https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Spotify.png
+    category: 策略组
 
   - id: tiktok
     name: TikTok
     type: select
+    card:
+      icon:
+        image: https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/TikTok_1.png
     members:
       - hk
       - tw
@@ -270,13 +281,14 @@ groups:
       - sg
       - eu
       - other
-    card:
-      icon:
-        image: https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/TikTok_1.png
+    category: 策略组
 
   - id: youtube
     name: YouTube
     type: select
+    card:
+      icon:
+        image: https://raw.githubusercontent.com/Orz-3/mini/master/Color/YouTube.png
     members:
       - hk
       - tw
@@ -286,13 +298,14 @@ groups:
       - sg
       - eu
       - other
-    card:
-      icon:
-        image: https://raw.githubusercontent.com/Orz-3/mini/master/Color/YouTube.png
+    category: 策略组
 
   - id: globalmedia
     name: GlobalMedia
     type: select
+    card:
+      icon:
+        image: https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Netflix.png
     members:
       - hk
       - tw
@@ -302,29 +315,32 @@ groups:
       - sg
       - eu
       - other
-    card:
-      icon:
-        image: https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Netflix.png
+    category: 策略组
 
   - id: globalgame
     name: GlobalGame
     type: select
-    members: [direct, manual]
     card:
       icon:
         image: https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Game.png
+    members: [direct, manual]
+    category: 策略组
 
   - id: asianmedia
     name: AsianMedia
     type: select
-    members: [direct, hk, tw]
     card:
       icon:
         image: https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/bilibili.png
+    members: [direct, hk, tw]
+    category: 策略组
 
   - id: final
     name: Final
     type: select
+    card:
+      icon:
+        image: https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Final.png
     members:
       - direct
       - global
@@ -336,370 +352,378 @@ groups:
       - sg
       - eu
       - other
-    card:
-      icon:
-        image: https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Final.png
+    category: 策略组
 
   - id: manual
     name: 手动选择
     type: select
-    include-all: true
-    exclude-filter: (?i)(群|邀请|返利|循环|官网|客服|网站|网址|获取|订阅|流量|到期|机场|下次|版本|官址|发布|备用|过期|已用|联系|邮箱|工单|贩卖|通知|倒卖|防止|国内|地址|频道|无法|说明|使用|提示|特别|访问|支持|教程|关注|更新|作者|加入|超时|收藏|福利|邀请|好友|(\b(USE|USED|TOTAL|EXPIRE|EMAIL|Panel|Game|Channel|Author|Traffic)(\d+)?\b|(\d{4}-\d{2}-\d{2}|\dG)))
     hidden: false
     card:
       icon:
         image: https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Global.png
+    include-all: true
+    exclude-filter: (?i)(群|邀请|返利|循环|官网|客服|网站|网址|获取|订阅|流量|到期|机场|下次|版本|官址|发布|备用|过期|已用|联系|邮箱|工单|贩卖|通知|倒卖|防止|国内|地址|频道|无法|说明|使用|提示|特别|访问|支持|教程|关注|更新|作者|加入|超时|收藏|福利|邀请|好友|(\b(USE|USED|TOTAL|EXPIRE|EMAIL|Panel|Game|Channel|Author|Traffic)(\d+)?\b|(\d{4}-\d{2}-\d{2}|\dG)))
+    category: 节点组
 
   - id: auto
     name: 自动选择
     type: smart
-    include-all: true
-    exclude-filter: (?i)(群|邀请|返利|循环|官网|客服|网站|网址|获取|订阅|流量|到期|机场|下次|版本|官址|发布|备用|过期|已用|联系|邮箱|工单|贩卖|通知|倒卖|防止|国内|地址|频道|无法|说明|使用|提示|特别|访问|支持|教程|关注|更新|作者|加入|超时|收藏|福利|邀请|好友|(\b(USE|USED|TOTAL|EXPIRE|EMAIL|Panel|Game|Channel|Author|Traffic)(\d+)?\b|(\d{4}-\d{2}-\d{2}|\dG)))
-    url: http://www.gstatic.com/generate_204
     hidden: false
     card:
       icon:
         image: https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/SSID_1.png
+    include-all: true
+    exclude-filter: (?i)(群|邀请|返利|循环|官网|客服|网站|网址|获取|订阅|流量|到期|机场|下次|版本|官址|发布|备用|过期|已用|联系|邮箱|工单|贩卖|通知|倒卖|防止|国内|地址|频道|无法|说明|使用|提示|特别|访问|支持|教程|关注|更新|作者|加入|超时|收藏|福利|邀请|好友|(\b(USE|USED|TOTAL|EXPIRE|EMAIL|Panel|Game|Channel|Author|Traffic)(\d+)?\b|(\d{4}-\d{2}-\d{2}|\dG)))
+    url: http://www.gstatic.com/generate_204
+    category: 节点组
 
   - id: hk
     name: 香港节点
     type: smart
-    include-all: true
-    filter: (?i)(🇭🇰|HK|HKG|Hong\s*Kong|香港)
-    exclude-filter: (?i)(群|邀请|返利|循环|官网|客服|网站|网址|获取|订阅|流量|到期|机场|下次|版本|官址|发布|备用|过期|已用|联系|邮箱|工单|贩卖|通知|倒卖|防止|国内|地址|频道|无法|说明|使用|提示|特别|访问|支持|教程|关注|更新|作者|加入|超时|收藏|福利|邀请|好友|(\b(USE|USED|TOTAL|EXPIRE|EMAIL|Panel|Game|Channel|Author|Traffic)(\d+)?\b|(\d{4}-\d{2}-\d{2}|\dG)))
-    url: http://www.gstatic.com/generate_204
     hidden: false
     card:
       icon:
         image: https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Hong_Kong.png
+    include-all: true
+    filter: (?i)(🇭🇰|HK|HKG|Hong\s*Kong|香港)
+    exclude-filter: (?i)(群|邀请|返利|循环|官网|客服|网站|网址|获取|订阅|流量|到期|机场|下次|版本|官址|发布|备用|过期|已用|联系|邮箱|工单|贩卖|通知|倒卖|防止|国内|地址|频道|无法|说明|使用|提示|特别|访问|支持|教程|关注|更新|作者|加入|超时|收藏|福利|邀请|好友|(\b(USE|USED|TOTAL|EXPIRE|EMAIL|Panel|Game|Channel|Author|Traffic)(\d+)?\b|(\d{4}-\d{2}-\d{2}|\dG)))
+    url: http://www.gstatic.com/generate_204
+    category: 节点组
 
   - id: tw
     name: 台湾节点
     type: smart
-    include-all: true
-    filter: (?i)(🇹🇼|TW|TPE|Taiwan|台湾|台灣)
-    exclude-filter: (?i)(群|邀请|返利|循环|官网|客服|网站|网址|获取|订阅|流量|到期|机场|下次|版本|官址|发布|备用|过期|已用|联系|邮箱|工单|贩卖|通知|倒卖|防止|国内|地址|频道|无法|说明|使用|提示|特别|访问|支持|教程|关注|更新|作者|加入|超时|收藏|福利|邀请|好友|(\b(USE|USED|TOTAL|EXPIRE|EMAIL|Panel|Game|Channel|Author|Traffic)(\d+)?\b|(\d{4}-\d{2}-\d{2}|\dG)))
-    url: http://www.gstatic.com/generate_204
     hidden: false
     card:
       icon:
         image: https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Taiwan.png
+    include-all: true
+    filter: (?i)(🇹🇼|TW|TPE|Taiwan|台湾|台灣)
+    exclude-filter: (?i)(群|邀请|返利|循环|官网|客服|网站|网址|获取|订阅|流量|到期|机场|下次|版本|官址|发布|备用|过期|已用|联系|邮箱|工单|贩卖|通知|倒卖|防止|国内|地址|频道|无法|说明|使用|提示|特别|访问|支持|教程|关注|更新|作者|加入|超时|收藏|福利|邀请|好友|(\b(USE|USED|TOTAL|EXPIRE|EMAIL|Panel|Game|Channel|Author|Traffic)(\d+)?\b|(\d{4}-\d{2}-\d{2}|\dG)))
+    url: http://www.gstatic.com/generate_204
+    category: 节点组
 
   - id: us
     name: 美国节点
     type: smart
-    include-all: true
-    filter: (?i)(🇺🇸|USA|LAX|SJC|SEA|NYC|JFK|EWR|DAL|ORD|ATL|SFO|United States|美国|美國)
-    exclude-filter: (?i)(群|邀请|返利|循环|官网|客服|网站|网址|获取|订阅|流量|到期|机场|下次|版本|官址|发布|备用|过期|已用|联系|邮箱|工单|贩卖|通知|倒卖|防止|国内|地址|频道|无法|说明|使用|提示|特别|访问|支持|教程|关注|更新|作者|加入|超时|收藏|福利|邀请|好友|(\b(USE|USED|TOTAL|EXPIRE|EMAIL|Panel|Game|Channel|Author|Traffic)(\d+)?\b|(\d{4}-\d{2}-\d{2}|\dG)))
-    url: http://www.gstatic.com/generate_204
     hidden: false
     card:
       icon:
         image: https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/United_States.png
+    include-all: true
+    filter: (?i)(🇺🇸|USA|LAX|SJC|SEA|NYC|JFK|EWR|DAL|ORD|ATL|SFO|United States|美国|美國)
+    exclude-filter: (?i)(群|邀请|返利|循环|官网|客服|网站|网址|获取|订阅|流量|到期|机场|下次|版本|官址|发布|备用|过期|已用|联系|邮箱|工单|贩卖|通知|倒卖|防止|国内|地址|频道|无法|说明|使用|提示|特别|访问|支持|教程|关注|更新|作者|加入|超时|收藏|福利|邀请|好友|(\b(USE|USED|TOTAL|EXPIRE|EMAIL|Panel|Game|Channel|Author|Traffic)(\d+)?\b|(\d{4}-\d{2}-\d{2}|\dG)))
+    url: http://www.gstatic.com/generate_204
+    category: 节点组
 
   - id: jp
     name: 日本节点
     type: smart
-    include-all: true
-    filter: (?i)(🇯🇵|JP|TYO|OSA|NRT|HND|KIX|Japan|日本|东京|大阪)
-    exclude-filter: (?i)(群|邀请|返利|循环|官网|客服|网站|网址|获取|订阅|流量|到期|机场|下次|版本|官址|发布|备用|过期|已用|联系|邮箱|工单|贩卖|通知|倒卖|防止|国内|地址|频道|无法|说明|使用|提示|特别|访问|支持|教程|关注|更新|作者|加入|超时|收藏|福利|邀请|好友|(\b(USE|USED|TOTAL|EXPIRE|EMAIL|Panel|Game|Channel|Author|Traffic)(\d+)?\b|(\d{4}-\d{2}-\d{2}|\dG)))
-    url: http://www.gstatic.com/generate_204
     hidden: false
     card:
       icon:
         image: https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Japan.png
+    include-all: true
+    filter: (?i)(🇯🇵|JP|TYO|OSA|NRT|HND|KIX|Japan|日本|东京|大阪)
+    exclude-filter: (?i)(群|邀请|返利|循环|官网|客服|网站|网址|获取|订阅|流量|到期|机场|下次|版本|官址|发布|备用|过期|已用|联系|邮箱|工单|贩卖|通知|倒卖|防止|国内|地址|频道|无法|说明|使用|提示|特别|访问|支持|教程|关注|更新|作者|加入|超时|收藏|福利|邀请|好友|(\b(USE|USED|TOTAL|EXPIRE|EMAIL|Panel|Game|Channel|Author|Traffic)(\d+)?\b|(\d{4}-\d{2}-\d{2}|\dG)))
+    url: http://www.gstatic.com/generate_204
+    category: 节点组
 
   - id: sg
     name: 新加坡节点
     type: smart
-    include-all: true
-    filter: (?i)(🇸🇬|SG|SIN|Singapore|新加坡|狮城)
-    exclude-filter: (?i)(群|邀请|返利|循环|官网|客服|网站|网址|获取|订阅|流量|到期|机场|下次|版本|官址|发布|备用|过期|已用|联系|邮箱|工单|贩卖|通知|倒卖|防止|国内|地址|频道|无法|说明|使用|提示|特别|访问|支持|教程|关注|更新|作者|加入|超时|收藏|福利|邀请|好友|(\b(USE|USED|TOTAL|EXPIRE|EMAIL|Panel|Game|Channel|Author|Traffic)(\d+)?\b|(\d{4}-\d{2}-\d{2}|\dG)))
-    url: http://www.gstatic.com/generate_204
     hidden: false
     card:
       icon:
         image: https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Singapore.png
+    include-all: true
+    filter: (?i)(🇸🇬|SG|SIN|Singapore|新加坡|狮城)
+    exclude-filter: (?i)(群|邀请|返利|循环|官网|客服|网站|网址|获取|订阅|流量|到期|机场|下次|版本|官址|发布|备用|过期|已用|联系|邮箱|工单|贩卖|通知|倒卖|防止|国内|地址|频道|无法|说明|使用|提示|特别|访问|支持|教程|关注|更新|作者|加入|超时|收藏|福利|邀请|好友|(\b(USE|USED|TOTAL|EXPIRE|EMAIL|Panel|Game|Channel|Author|Traffic)(\d+)?\b|(\d{4}-\d{2}-\d{2}|\dG)))
+    url: http://www.gstatic.com/generate_204
+    category: 节点组
 
   - id: kr
     name: 韩国节点
     type: smart
-    include-all: true
-    filter: (?i)(🇰🇷|KR|ICN|SEL|Korea|Seoul|韩国|韓國)
-    exclude-filter: (?i)(群|邀请|返利|循环|官网|客服|网站|网址|获取|订阅|流量|到期|机场|下次|版本|官址|发布|备用|过期|已用|联系|邮箱|工单|贩卖|通知|倒卖|防止|国内|地址|频道|无法|说明|使用|提示|特别|访问|支持|教程|关注|更新|作者|加入|超时|收藏|福利|邀请|好友|(\b(USE|USED|TOTAL|EXPIRE|EMAIL|Panel|Game|Channel|Author|Traffic)(\d+)?\b|(\d{4}-\d{2}-\d{2}|\dG)))
-    url: http://www.gstatic.com/generate_204
     hidden: false
     card:
       icon:
         image: https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Korea.png
+    include-all: true
+    filter: (?i)(🇰🇷|KR|ICN|SEL|Korea|Seoul|韩国|韓國)
+    exclude-filter: (?i)(群|邀请|返利|循环|官网|客服|网站|网址|获取|订阅|流量|到期|机场|下次|版本|官址|发布|备用|过期|已用|联系|邮箱|工单|贩卖|通知|倒卖|防止|国内|地址|频道|无法|说明|使用|提示|特别|访问|支持|教程|关注|更新|作者|加入|超时|收藏|福利|邀请|好友|(\b(USE|USED|TOTAL|EXPIRE|EMAIL|Panel|Game|Channel|Author|Traffic)(\d+)?\b|(\d{4}-\d{2}-\d{2}|\dG)))
+    url: http://www.gstatic.com/generate_204
+    category: 节点组
 
   - id: eu
     name: 欧洲节点
     type: select
-    include-all: true
-    filter: (?i)(🇪🇺|UK|DE|FR|NL|CH|GE|PT|SE|NO|DK|LON|FRA|AMS|PAR|欧洲|欧盟|英国|德国|法国|荷兰)
-    exclude-filter: (?i)(群|邀请|返利|循环|官网|客服|网站|网址|获取|订阅|流量|到期|机场|下次|版本|官址|发布|备用|过期|已用|联系|邮箱|工单|贩卖|通知|倒卖|防止|国内|地址|频道|无法|说明|使用|提示|特别|访问|支持|教程|关注|更新|作者|加入|超时|收藏|福利|邀请|好友|(\b(USE|USED|TOTAL|EXPIRE|EMAIL|Panel|Game|Channel|Author|Traffic)(\d+)?\b|(\d{4}-\d{2}-\d{2}|\dG)))
     hidden: false
     card:
       icon:
         image: https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/EU.png
+    include-all: true
+    filter: (?i)(🇪🇺|UK|DE|FR|NL|CH|GE|PT|SE|NO|DK|LON|FRA|AMS|PAR|欧洲|欧盟|英国|德国|法国|荷兰)
+    exclude-filter: (?i)(群|邀请|返利|循环|官网|客服|网站|网址|获取|订阅|流量|到期|机场|下次|版本|官址|发布|备用|过期|已用|联系|邮箱|工单|贩卖|通知|倒卖|防止|国内|地址|频道|无法|说明|使用|提示|特别|访问|支持|教程|关注|更新|作者|加入|超时|收藏|福利|邀请|好友|(\b(USE|USED|TOTAL|EXPIRE|EMAIL|Panel|Game|Channel|Author|Traffic)(\d+)?\b|(\d{4}-\d{2}-\d{2}|\dG)))
+    category: 节点组
 
   - id: other
     name: 其他节点
     type: select
-    include-all: true
-    exclude-filter: (?i)(🇭🇰|HK|HKG|香港|🇹🇼|TW|TPE|台湾|台灣|🇯🇵|JP|TYO|OSA|NRT|HND|日本|🇸🇬|SG|SIN|新加坡|🇺🇸|USA|LAX|SFO|NYC|JFK|United States|美国|美國|🇰🇷|KR|ICN|SEL|韩国|韓國|🇪🇺|UK|GB|DE|FR|NL|CH|ES|IT|GE|欧洲|欧盟|英国|德国|法国|官网|Music|Game|地址|机场|重置|到期|套餐|发布|流量|导航|专用)
     hidden: false
     card:
       icon:
         image: https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/European_Union.png
+    include-all: true
+    exclude-filter: (?i)(🇭🇰|HK|HKG|香港|🇹🇼|TW|TPE|台湾|台灣|🇯🇵|JP|TYO|OSA|NRT|HND|日本|🇸🇬|SG|SIN|新加坡|🇺🇸|USA|LAX|SFO|NYC|JFK|United States|美国|美國|🇰🇷|KR|ICN|SEL|韩国|韓國|🇪🇺|UK|GB|DE|FR|NL|CH|ES|IT|GE|欧洲|欧盟|英国|德国|法国|官网|Music|Game|地址|机场|重置|到期|套餐|发布|流量|导航|专用)
+    category: 节点组
 
 rule-sets:
   lan:
     name: Lan
     behavior: classical
-    url: https://raw.githubusercontent.com/Valiumlove/MultiClientProxyCore/refs/heads/main/rules/Surge/Lan.list
-    format: text
+    url: https://raw.githubusercontent.com/Valiumlove/MultiClientProxyCore/refs/heads/main/rules/Egern/Lan.yaml
+    format: egern
     interval: 86400
   advertisinglite:
     name: AdvertisingLite
     behavior: classical
-    url: https://raw.githubusercontent.com/Valiumlove/MultiClientProxyCore/refs/heads/main/rules/Surge/AdvertisingLite.list
-    format: text
+    url: https://raw.githubusercontent.com/Valiumlove/MultiClientProxyCore/refs/heads/main/rules/Egern/AdvertisingLite.yaml
+    format: egern
     interval: 86400
   wechat:
     name: WeChat
     behavior: classical
-    url: https://raw.githubusercontent.com/Valiumlove/MultiClientProxyCore/refs/heads/main/rules/Surge/WeChat.list
-    format: text
+    url: https://raw.githubusercontent.com/Valiumlove/MultiClientProxyCore/refs/heads/main/rules/Egern/WeChat.yaml
+    format: egern
     interval: 86400
   direct:
     name: Direct
     behavior: classical
-    url: https://raw.githubusercontent.com/Valiumlove/MultiClientProxyCore/refs/heads/main/rules/Surge/Direct.list
-    format: text
+    url: https://raw.githubusercontent.com/Valiumlove/MultiClientProxyCore/refs/heads/main/rules/Egern/Direct.yaml
+    format: egern
     interval: 86400
   china:
     name: China
     behavior: classical
-    url: https://raw.githubusercontent.com/Valiumlove/MultiClientProxyCore/refs/heads/main/rules/Surge/China.list
-    format: text
+    url: https://raw.githubusercontent.com/Valiumlove/MultiClientProxyCore/refs/heads/main/rules/Egern/China.yaml
+    format: egern
     interval: 86400
   chinamedia:
     name: ChinaMedia
     behavior: classical
-    url: https://raw.githubusercontent.com/Valiumlove/MultiClientProxyCore/refs/heads/main/rules/Surge/ChinaMedia.list
-    format: text
+    url: https://raw.githubusercontent.com/Valiumlove/MultiClientProxyCore/refs/heads/main/rules/Egern/ChinaMedia.yaml
+    format: egern
     interval: 86400
   appleintelligence:
     name: AppleIntelligence
     behavior: classical
-    url: https://raw.githubusercontent.com/Valiumlove/MultiClientProxyCore/refs/heads/main/rules/Surge/AppleIntelligence.list
-    format: text
+    url: https://raw.githubusercontent.com/Valiumlove/MultiClientProxyCore/refs/heads/main/rules/Egern/AppleIntelligence.yaml
+    format: egern
     interval: 86400
   appledirect:
     name: AppleDirect
     behavior: classical
-    url: https://raw.githubusercontent.com/Valiumlove/MultiClientProxyCore/refs/heads/main/rules/Surge/AppleDirect.list
-    format: text
+    url: https://raw.githubusercontent.com/Valiumlove/MultiClientProxyCore/refs/heads/main/rules/Egern/AppleDirect.yaml
+    format: egern
     interval: 86400
   apple:
     name: Apple
     behavior: classical
-    url: https://raw.githubusercontent.com/Valiumlove/MultiClientProxyCore/refs/heads/main/rules/Surge/Apple.list
-    format: text
+    url: https://raw.githubusercontent.com/Valiumlove/MultiClientProxyCore/refs/heads/main/rules/Egern/Apple.yaml
+    format: egern
     interval: 86400
   globalai:
     name: GlobalAI
     behavior: classical
-    url: https://raw.githubusercontent.com/Valiumlove/MultiClientProxyCore/refs/heads/main/rules/Surge/GlobalAI.list
-    format: text
+    url: https://raw.githubusercontent.com/Valiumlove/MultiClientProxyCore/refs/heads/main/rules/Egern/GlobalAI.yaml
+    format: egern
     interval: 86400
   paypal:
     name: PayPal
     behavior: classical
-    url: https://raw.githubusercontent.com/Valiumlove/MultiClientProxyCore/refs/heads/main/rules/Surge/PayPal.list
-    format: text
+    url: https://raw.githubusercontent.com/Valiumlove/MultiClientProxyCore/refs/heads/main/rules/Egern/PayPal.yaml
+    format: egern
     interval: 86400
   youtube:
     name: YouTube
     behavior: classical
-    url: https://raw.githubusercontent.com/Valiumlove/MultiClientProxyCore/refs/heads/main/rules/Surge/YouTube.list
-    format: text
+    url: https://raw.githubusercontent.com/Valiumlove/MultiClientProxyCore/refs/heads/main/rules/Egern/YouTube.yaml
+    format: egern
     interval: 86400
   youtubemusic:
     name: YouTubeMusic
     behavior: classical
-    url: https://raw.githubusercontent.com/Valiumlove/MultiClientProxyCore/refs/heads/main/rules/Surge/YouTubeMusic.list
-    format: text
+    url: https://raw.githubusercontent.com/Valiumlove/MultiClientProxyCore/refs/heads/main/rules/Egern/YouTubeMusic.yaml
+    format: egern
     interval: 86400
   spotify:
     name: Spotify
     behavior: classical
-    url: https://raw.githubusercontent.com/Valiumlove/MultiClientProxyCore/refs/heads/main/rules/Surge/Spotify.list
-    format: text
+    url: https://raw.githubusercontent.com/Valiumlove/MultiClientProxyCore/refs/heads/main/rules/Egern/Spotify.yaml
+    format: egern
     interval: 86400
   tiktok:
     name: TikTok
     behavior: classical
-    url: https://raw.githubusercontent.com/Valiumlove/MultiClientProxyCore/refs/heads/main/rules/Surge/TikTok.list
-    format: text
+    url: https://raw.githubusercontent.com/Valiumlove/MultiClientProxyCore/refs/heads/main/rules/Egern/TikTok.yaml
+    format: egern
     interval: 86400
   asianmedia:
     name: AsianMedia
     behavior: classical
-    url: https://raw.githubusercontent.com/Valiumlove/MultiClientProxyCore/refs/heads/main/rules/Surge/AsianMedia.list
-    format: text
+    url: https://raw.githubusercontent.com/Valiumlove/MultiClientProxyCore/refs/heads/main/rules/Egern/AsianMedia.yaml
+    format: egern
     interval: 86400
   netflix:
     name: Netflix
     behavior: classical
-    url: https://raw.githubusercontent.com/Valiumlove/MultiClientProxyCore/refs/heads/main/rules/Surge/Netflix.list
-    format: text
+    url: https://raw.githubusercontent.com/Valiumlove/MultiClientProxyCore/refs/heads/main/rules/Egern/Netflix.yaml
+    format: egern
     interval: 86400
   disney:
     name: Disney
     behavior: classical
-    url: https://raw.githubusercontent.com/Valiumlove/MultiClientProxyCore/refs/heads/main/rules/Surge/Disney.list
-    format: text
+    url: https://raw.githubusercontent.com/Valiumlove/MultiClientProxyCore/refs/heads/main/rules/Egern/Disney.yaml
+    format: egern
     interval: 86400
   hbo:
     name: HBO
     behavior: classical
-    url: https://raw.githubusercontent.com/Valiumlove/MultiClientProxyCore/refs/heads/main/rules/Surge/HBO.list
-    format: text
+    url: https://raw.githubusercontent.com/Valiumlove/MultiClientProxyCore/refs/heads/main/rules/Egern/HBO.yaml
+    format: egern
     interval: 86400
   amazonprimevideo:
     name: AmazonPrimeVideo
     behavior: classical
-    url: https://raw.githubusercontent.com/Valiumlove/MultiClientProxyCore/refs/heads/main/rules/Surge/AmazonPrimeVideo.list
-    format: text
+    url: https://raw.githubusercontent.com/Valiumlove/MultiClientProxyCore/refs/heads/main/rules/Egern/AmazonPrimeVideo.yaml
+    format: egern
     interval: 86400
   telegram:
     name: Telegram
     behavior: classical
-    url: https://raw.githubusercontent.com/Valiumlove/MultiClientProxyCore/refs/heads/main/rules/Surge/Telegram.list
-    format: text
+    url: https://raw.githubusercontent.com/Valiumlove/MultiClientProxyCore/refs/heads/main/rules/Egern/Telegram.yaml
+    format: egern
     interval: 86400
   twitter:
     name: Twitter
     behavior: classical
-    url: https://raw.githubusercontent.com/Valiumlove/MultiClientProxyCore/refs/heads/main/rules/Surge/Twitter.list
-    format: text
+    url: https://raw.githubusercontent.com/Valiumlove/MultiClientProxyCore/refs/heads/main/rules/Egern/Twitter.yaml
+    format: egern
     interval: 86400
   facebook:
     name: Facebook
     behavior: classical
-    url: https://raw.githubusercontent.com/Valiumlove/MultiClientProxyCore/refs/heads/main/rules/Surge/Facebook.list
-    format: text
+    url: https://raw.githubusercontent.com/Valiumlove/MultiClientProxyCore/refs/heads/main/rules/Egern/Facebook.yaml
+    format: egern
     interval: 86400
   whatsapp:
     name: Whatsapp
     behavior: classical
-    url: https://raw.githubusercontent.com/Valiumlove/MultiClientProxyCore/refs/heads/main/rules/Surge/Whatsapp.list
-    format: text
+    url: https://raw.githubusercontent.com/Valiumlove/MultiClientProxyCore/refs/heads/main/rules/Egern/Whatsapp.yaml
+    format: egern
     interval: 86400
   line:
     name: Line
     behavior: classical
-    url: https://raw.githubusercontent.com/Valiumlove/MultiClientProxyCore/refs/heads/main/rules/Surge/Line.list
-    format: text
+    url: https://raw.githubusercontent.com/Valiumlove/MultiClientProxyCore/refs/heads/main/rules/Egern/Line.yaml
+    format: egern
     interval: 86400
   naver:
     name: Naver
     behavior: classical
-    url: https://raw.githubusercontent.com/Valiumlove/MultiClientProxyCore/refs/heads/main/rules/Surge/Naver.list
-    format: text
+    url: https://raw.githubusercontent.com/Valiumlove/MultiClientProxyCore/refs/heads/main/rules/Egern/Naver.yaml
+    format: egern
     interval: 86400
   socialmediaglobal:
     name: SocialMediaGlobal
     behavior: classical
-    url: https://raw.githubusercontent.com/Valiumlove/MultiClientProxyCore/refs/heads/main/rules/Surge/SocialMediaGlobal.list
-    format: text
+    url: https://raw.githubusercontent.com/Valiumlove/MultiClientProxyCore/refs/heads/main/rules/Egern/SocialMediaGlobal.yaml
+    format: egern
     interval: 86400
   github:
     name: GitHub
     behavior: classical
-    url: https://raw.githubusercontent.com/Valiumlove/MultiClientProxyCore/refs/heads/main/rules/Surge/GitHub.list
-    format: text
+    url: https://raw.githubusercontent.com/Valiumlove/MultiClientProxyCore/refs/heads/main/rules/Egern/GitHub.yaml
+    format: egern
     interval: 86400
   google:
     name: Google
     behavior: classical
-    url: https://raw.githubusercontent.com/Valiumlove/MultiClientProxyCore/refs/heads/main/rules/Surge/Google.list
-    format: text
+    url: https://raw.githubusercontent.com/Valiumlove/MultiClientProxyCore/refs/heads/main/rules/Egern/Google.yaml
+    format: egern
     interval: 86400
   googlevoice:
     name: GoogleVoice
     behavior: classical
-    url: https://raw.githubusercontent.com/Valiumlove/MultiClientProxyCore/refs/heads/main/rules/Surge/GoogleVoice.list
-    format: text
+    url: https://raw.githubusercontent.com/Valiumlove/MultiClientProxyCore/refs/heads/main/rules/Egern/GoogleVoice.yaml
+    format: egern
     interval: 86400
   microsoft:
     name: Microsoft
     behavior: classical
-    url: https://raw.githubusercontent.com/Valiumlove/MultiClientProxyCore/refs/heads/main/rules/Surge/Microsoft.list
-    format: text
+    url: https://raw.githubusercontent.com/Valiumlove/MultiClientProxyCore/refs/heads/main/rules/Egern/Microsoft.yaml
+    format: egern
     interval: 86400
   steamcn:
     name: SteamCN
     behavior: classical
-    url: https://raw.githubusercontent.com/Valiumlove/MultiClientProxyCore/refs/heads/main/rules/Surge/SteamCN.list
-    format: text
+    url: https://raw.githubusercontent.com/Valiumlove/MultiClientProxyCore/refs/heads/main/rules/Egern/SteamCN.yaml
+    format: egern
     interval: 86400
   chinagame:
     name: ChinaGame
     behavior: classical
-    url: https://raw.githubusercontent.com/Valiumlove/MultiClientProxyCore/refs/heads/main/rules/Surge/ChinaGame.list
-    format: text
+    url: https://raw.githubusercontent.com/Valiumlove/MultiClientProxyCore/refs/heads/main/rules/Egern/ChinaGame.yaml
+    format: egern
     interval: 86400
   steam:
     name: Steam
     behavior: classical
-    url: https://raw.githubusercontent.com/Valiumlove/MultiClientProxyCore/refs/heads/main/rules/Surge/Steam.list
-    format: text
+    url: https://raw.githubusercontent.com/Valiumlove/MultiClientProxyCore/refs/heads/main/rules/Egern/Steam.yaml
+    format: egern
     interval: 86400
   globalgame:
     name: GlobalGame
     behavior: classical
-    url: https://raw.githubusercontent.com/Valiumlove/MultiClientProxyCore/refs/heads/main/rules/Surge/GlobalGame.list
-    format: text
+    url: https://raw.githubusercontent.com/Valiumlove/MultiClientProxyCore/refs/heads/main/rules/Egern/GlobalGame.yaml
+    format: egern
     interval: 86400
   amazoncloud:
     name: AmazonCloud
     behavior: classical
-    url: https://raw.githubusercontent.com/Valiumlove/MultiClientProxyCore/refs/heads/main/rules/Surge/AmazonCloud.list
-    format: text
+    url: https://raw.githubusercontent.com/Valiumlove/MultiClientProxyCore/refs/heads/main/rules/Egern/AmazonCloud.yaml
+    format: egern
     interval: 86400
   global:
     name: Global
     behavior: classical
-    url: https://raw.githubusercontent.com/Valiumlove/MultiClientProxyCore/refs/heads/main/rules/Surge/Global.list
-    format: text
+    url: https://raw.githubusercontent.com/Valiumlove/MultiClientProxyCore/refs/heads/main/rules/Egern/Global.yaml
+    format: egern
     interval: 86400
   download:
     name: Download
     behavior: classical
-    url: https://raw.githubusercontent.com/Valiumlove/MultiClientProxyCore/refs/heads/main/rules/Surge/Download.list
-    format: text
+    url: https://raw.githubusercontent.com/Valiumlove/MultiClientProxyCore/refs/heads/main/rules/Egern/Download.yaml
+    format: egern
     interval: 86400
   chinaips:
     name: ChinaIPs
     behavior: classical
-    url: https://raw.githubusercontent.com/Valiumlove/MultiClientProxyCore/refs/heads/main/rules/Surge/ChinaIPs.list
-    format: text
+    url: https://raw.githubusercontent.com/Valiumlove/MultiClientProxyCore/refs/heads/main/rules/Egern/ChinaIPs.yaml
+    format: egern
     interval: 86400
   cloudflare:
     name: Cloudflare
     behavior: classical
-    url: https://raw.githubusercontent.com/Valiumlove/MultiClientProxyCore/refs/heads/main/rules/Surge/Cloudflare.list
-    format: text
+    url: https://raw.githubusercontent.com/Valiumlove/MultiClientProxyCore/refs/heads/main/rules/Egern/Cloudflare.yaml
+    format: egern
     interval: 86400
   globalmedia:
     name: GlobalMedia
     behavior: classical
-    url: https://raw.githubusercontent.com/Valiumlove/MultiClientProxyCore/refs/heads/main/rules/Surge/GlobalMedia.list
-    format: text
+    url: https://raw.githubusercontent.com/Valiumlove/MultiClientProxyCore/refs/heads/main/rules/Egern/GlobalMedia.yaml
+    format: egern
     interval: 86400
 
 rules:

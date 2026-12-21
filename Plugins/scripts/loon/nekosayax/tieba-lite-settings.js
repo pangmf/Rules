@@ -78,7 +78,7 @@ if (url.includes("/tbpure/")) {
   }
 } else if (typeof $response !== "undefined" && ($response.body || $response.bodyString)) {
   let obj = null;
-  try { const rawBody = $response.bodyString || $response.body; obj = JSON.parse(typeof rawBody === "string" ? rawBody : new TextDecoder().decode(rawBody)); } catch (e) { console.log("tieba-settings parse fail: " + e); }
+  try { const rawBody = $response.bodyString || $response.body; obj = JSON.parse(typeof rawBody === "string" ? rawBody : new TextDecoder().decode(rawBody)); } catch (e) {}
   if (!obj) { $done({}); }
   else if (url.includes("/c/s/sync")) {
     if (obj.floating_icon) obj.floating_icon = null;
@@ -111,14 +111,14 @@ if (url.includes("/tbpure/")) {
     }
     if (cur.hideProfilePromo) {
       delete obj.duxiaoman_entry; delete obj.duxiaoman; delete obj.finance_tab;
-      if (Array.isArray(obj.custom_grid)) obj.custom_grid = obj.custom_grid.filter(g => g.title !== "游戏大厅");
+      if (Array.isArray(obj.custom_grid)) obj.custom_grid = obj.custom_grid.filter(g => g.type !== 58);
     }
     if (Array.isArray(obj.zone_info)) {
       obj.zone_info = obj.zone_info.filter(z => !(cur.hideProfilePromo && (z.type === "game" || z.type === "commerce" || z.type === "banner")) && !(cur.hideAux && z.type === "auxiliary_func") && !(cur.hideCommonFunc && z.type === "common_func"));
       if (cur.hideProfilePromo) for (const z of obj.zone_info) {
         if (z.common_func) {
           for (const key of ["common_func_other", "common_func_other_new"]) {
-            if (Array.isArray(z.common_func[key])) z.common_func[key] = z.common_func[key].filter(f => f.name !== "兑换商城" && f.name !== "印记中心" && !(f.name || "").includes("贴贝"));
+            if (Array.isArray(z.common_func[key])) z.common_func[key] = z.common_func[key].filter(f => !["tiebei", "icon", "user_task", "user_task_new"].includes(f.type));
           }
         }
       }

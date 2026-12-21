@@ -4,6 +4,7 @@ class FrsPageResIdl$Type extends MessageType{constructor(){super("FrsPageResIdl"
 export default async (ctx) => {
     if (ctx.response.status !== 200) return;
     const url = ctx.request.url;
+    const utf8Decoder = new TextDecoder();
     let savedCfg = {}; try { savedCfg = JSON.parse(ctx.storage.get("TiebaConfig") || "{}"); } catch (e) {}
     const hideRecForum = ("hideRecForum" in savedCfg ? savedCfg.hideRecForum : ctx.env.hideRecForum === "true") ? true : false;
     const hideHotTopic = ("hideHotTopic" in savedCfg ? savedCfg.hideHotTopic : ctx.env.hideHotTopic === "true") ? true : false;
@@ -11,7 +12,7 @@ export default async (ctx) => {
     const hideVideoPost = ("hideVideoPost" in savedCfg ? savedCfg.hideVideoPost : ctx.env.hideVideoPost === "true") ? true : false;
     const hideDailyTopic = ("hideDailyTopic" in savedCfg ? savedCfg.hideDailyTopic : ctx.env.hideDailyTopic === "true") ? true : false;
     const binaryBody = new Uint8Array(await ctx.response.arrayBuffer());
-    let body;
+    let body = binaryBody;
 
     if (url.includes("frs/page")) {
         const frsPageResIdlObj = FrsPageResIdl.fromBinary(binaryBody,{readUnknownField: true});
@@ -29,11 +30,10 @@ export default async (ctx) => {
 
         if(frsPageResIdlObj.data.pageData?.feedList?.length){
             frsPageResIdlObj.data.pageData.feedList = frsPageResIdlObj.data.pageData.feedList.filter(item => {
-                const unknownText = (item[Symbol.for('protobuf-ts/unknown')] || []).map(f => { try { return new TextDecoder().decode(f.data); } catch (e) { return ''; } }).join('');
+                const unknownText = (hideRecForum || hideHotTopic || hideDailyTopic) ? (item[Symbol.for('protobuf-ts/unknown')] || []).map(f => { try { return utf8Decoder.decode(f.data); } catch (e) { return ''; } }).join('') : '';
                 if (hideRecForum && unknownText.includes('recommend_forum')) return false;
                 if (hideHotTopic && unknownText.includes('hot_topic_card')) return false;
                 if (hideDailyTopic && unknownText.includes('daily_topic_card')) return false;
-                if (hideHotDiscuss && item.feed?.businessInfo?.some(el => el.key === 'card_type' && el.value === 'comment_live_card')) return false;
                 if(item.feed == null || item.feed.businessInfo == null){
                     return true;
                 }
@@ -51,11 +51,11 @@ export default async (ctx) => {
     } else if (url.includes("ad/getFeedAd")) {
         const getFeedAdResIdlObj = GetFeedAdResIdl.fromBinary(binaryBody,{readUnknownField: true});
 
-        const appArr = [getFeedAdResIdlObj.data?.recom, getFeedAdResIdlObj.data?.frs, getFeedAdResIdlObj.data?.pbBanner,
-            getFeedAdResIdlObj.data?.pbComment]
-            .filter(arr => arr?.length > 0);
-        if(appArr.length){
-            appArr.forEach(arr => removeGoodsInfo(arr));
+        if(getFeedAdResIdlObj.data){
+            getFeedAdResIdlObj.data.recom = [];
+            getFeedAdResIdlObj.data.frs = [];
+            getFeedAdResIdlObj.data.pbBanner = [];
+            getFeedAdResIdlObj.data.pbComment = [];
             body = GetFeedAdResIdl.toBinary(getFeedAdResIdlObj);
         } else {
             body = binaryBody;

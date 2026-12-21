@@ -1,10 +1,3 @@
-/* QX 垫片：上游 Loon 版脚本，映射 $persistentStore/$argument（参数取上游默认值 true）。 */
-if (typeof $persistentStore === 'undefined' && typeof $prefs !== 'undefined') {
-  globalThis.$persistentStore = { read: (k) => $prefs.valueForKey(k), write: (v, k) => $prefs.setValueForKey(v, k) };
-}
-if (typeof $argument === 'undefined' || typeof $argument !== 'object' || !$argument || !Object.keys($argument).length) {
-  globalThis.$argument = {"屏蔽推荐页视频帖":true,"隐藏首页顶栏有料":true,"隐藏首页顶栏直播":true,"隐藏搜索框热词":true,"隐藏搜索页热榜":true,"隐藏搜索页快捷访问":true,"隐藏搜索结果页实时热点":true,"隐藏搜索结果页猜你还想搜":true,"隐藏搜索结果页相关用户":true,"隐藏进吧页吧单来袭":true,"隐藏吧主页聊天频道与标签":true,"隐藏吧内热门吧推荐":true,"隐藏吧内热点":true,"隐藏吧内吧友热议":true,"隐藏吧内每日话题":true,"隐藏我的页辅助功能":true,"隐藏我的页推广入口":true,"隐藏我的页常用功能":true};
-}
 const ITEMS = [
   { k: "hideVideoPost", n: "屏蔽推荐页视频帖" },
   { k: "hideTopMaterial", n: "隐藏首页顶栏有料" },
@@ -27,18 +20,25 @@ const ITEMS = [
 ];
 const SETTINGS_KEY = "TiebaConfig";
 const url = $request.url;
-let args = {};
-try { const a = $argument || {}; args = { hideVideoPost: a["屏蔽推荐页视频帖"], hideTopMaterial: a["隐藏首页顶栏有料"], hideTopLive: a["隐藏首页顶栏直播"], hideSearchWord: a["隐藏搜索框热词"], hideRank: a["隐藏搜索页热榜"], hideQuickAccess: a["隐藏搜索页快捷访问"], hideSearchHot: a["隐藏搜索结果页实时热点"], hideGuessLike: a["隐藏搜索结果页猜你还想搜"], hideRelatedUser: a["隐藏搜索结果页相关用户"], hideBang: a["隐藏进吧页吧单来袭"], hideForumHead: a["隐藏吧主页聊天频道与标签"], hideRecForum: a["隐藏吧内热门吧推荐"], hideHotTopic: a["隐藏吧内热点"], hideHotDiscuss: a["隐藏吧内吧友热议"], hideDailyTopic: a["隐藏吧内每日话题"], hideAux: a["隐藏我的页辅助功能"], hideProfilePromo: a["隐藏我的页推广入口"], hideCommonFunc: a["隐藏我的页常用功能"] }; } catch (e) {}
 let saved = {};
-try { const raw = $persistentStore.read(SETTINGS_KEY); if (raw) saved = JSON.parse(raw); } catch (e) {}
+try { const raw = $prefs.valueForKey(SETTINGS_KEY); if (raw) saved = JSON.parse(raw); } catch (e) {}
 const cur = {};
-for (const it of ITEMS) cur[it.k] = (it.k in saved ? saved[it.k] : args[it.k]) ? 1 : 0;
+for (const it of ITEMS) cur[it.k] = (it.k in saved ? saved[it.k] : 1) ? 1 : 0;
 
 function reply(status, type, body) {
-  $done({ response: { status, headers: { "Content-Type": type }, body } });
+  const text = { 200: "OK", 400: "Bad Request" }[status] || "OK";
+  $done({ status: "HTTP/1.1 " + status + " " + text, headers: { "Content-Type": type }, body });
 }
 
-if (url.includes("/tbpure/")) {
+if (url.includes("/c/f/forum/gethistoryforum") && (typeof $response === "undefined" || !$response.body)) {
+  if (/(?:^|&)subapp_type=tieba(?:&|$)/.test($request.body || "") && $request.sessionIndex != null) {
+    let ids = [];
+    try { ids = JSON.parse($prefs.valueForKey("TiebaHistorySearchIds") || "[]"); } catch (e) {}
+    ids.push($request.sessionIndex);
+    $prefs.setValueForKey(JSON.stringify(ids.slice(-20)), "TiebaHistorySearchIds");
+  }
+  $done({});
+} else if (url.includes("/tbpure/")) {
   if (url.includes("/tbpure/save")) {
     const inc = {};
     const q = url.split("?")[1] || "";
@@ -51,11 +51,11 @@ if (url.includes("/tbpure/")) {
     for (const it of ITEMS) if (it.k in inc) clean[it.k] = inc[it.k];
     if (!Object.keys(clean).length) { reply(400, "application/json", '{"ok":false}'); }
     else {
-      $persistentStore.write(JSON.stringify(clean), SETTINGS_KEY);
+      $prefs.setValueForKey(JSON.stringify(clean), SETTINGS_KEY);
       reply(200, "application/json", JSON.stringify({ ok: true, cur: clean }));
     }
   } else if (url.includes("/tbpure/reset")) {
-    $persistentStore.write(undefined, SETTINGS_KEY);
+    $prefs.removeValueForKey(SETTINGS_KEY);
     reply(200, "application/json", '{"ok":true}');
   } else {
     const data = JSON.stringify({ items: ITEMS, cur }).replace(/</g, "\\u003c");
@@ -83,9 +83,9 @@ if (url.includes("/tbpure/")) {
       '</script></body></html>';
     reply(200, "text/html; charset=utf-8", html);
   }
-} else if (typeof $response !== "undefined" && ($response.body || $response.bodyString)) {
+} else if (typeof $response !== "undefined" && $response.body) {
   let obj = null;
-  try { const rawBody = $response.bodyString || $response.body; obj = JSON.parse(typeof rawBody === "string" ? rawBody : new TextDecoder().decode(rawBody)); } catch (e) { console.log("tieba-settings parse fail: " + e); }
+  try { obj = JSON.parse($response.body); } catch (e) {}
   if (!obj) { $done({}); }
   else if (url.includes("/c/s/sync")) {
     if (obj.floating_icon) obj.floating_icon = null;
@@ -118,17 +118,27 @@ if (url.includes("/tbpure/")) {
     }
     if (cur.hideProfilePromo) {
       delete obj.duxiaoman_entry; delete obj.duxiaoman; delete obj.finance_tab;
-      if (Array.isArray(obj.custom_grid)) obj.custom_grid = obj.custom_grid.filter(g => g.title !== "游戏大厅");
+      if (Array.isArray(obj.custom_grid)) obj.custom_grid = obj.custom_grid.filter(g => g.type !== 58);
     }
     if (Array.isArray(obj.zone_info)) {
       obj.zone_info = obj.zone_info.filter(z => !(cur.hideProfilePromo && (z.type === "game" || z.type === "commerce" || z.type === "banner")) && !(cur.hideAux && z.type === "auxiliary_func") && !(cur.hideCommonFunc && z.type === "common_func"));
       if (cur.hideProfilePromo) for (const z of obj.zone_info) {
         if (z.common_func) {
           for (const key of ["common_func_other", "common_func_other_new"]) {
-            if (Array.isArray(z.common_func[key])) z.common_func[key] = z.common_func[key].filter(f => f.name !== "兑换商城" && f.name !== "印记中心" && !(f.name || "").includes("贴贝"));
+            if (Array.isArray(z.common_func[key])) z.common_func[key] = z.common_func[key].filter(f => !["tiebei", "icon", "user_task", "user_task_new"].includes(f.type));
           }
         }
       }
+    }
+    $done({ body: JSON.stringify(obj) });
+  } else if (url.includes("/c/f/frs/frsBottom")) {
+    delete obj.card_activity;
+    delete obj.friend_forum;
+    if (obj.business_promot?.is_ad) delete obj.business_promot;
+    if (obj.activityhead?.is_ad) delete obj.activityhead;
+    if (Array.isArray(obj.area_data)) obj.area_data = obj.area_data.filter(a => a.area_type !== "activity-card" && a.area_type !== "core-card" && !(cur.hideForumHead && (a.area_type === "chat-channel-card" || a.area_type === "forum-bang-card")));
+    if (cur.hideForumHead) {
+      if (obj.frs_bottom) delete obj.frs_bottom.frs_chatroom;
     }
     $done({ body: JSON.stringify(obj) });
   } else if (url.includes("/c/f/forum/forumGuide")) {
@@ -138,21 +148,15 @@ if (url.includes("/tbpure/")) {
     if (cur.hideBang) obj.forum_album = [];
     $done({ body: JSON.stringify(obj) });
   } else if (url.includes("/c/f/forum/gethistoryforum")) {
-    if (cur.hideQuickAccess && /(?:^|&)subapp_type=tieba(?:&|$)/.test($request.body || "")) obj.history_forum = [];
+    let historyIds = [];
+    try { historyIds = JSON.parse($prefs.valueForKey("TiebaHistorySearchIds") || "[]"); } catch (e) {}
+    if (cur.hideQuickAccess && $response.sessionIndex != null && historyIds.includes($response.sessionIndex)) obj.history_forum = [];
     $done({ body: JSON.stringify(obj) });
   } else if (url.includes("/mo/q/search/multsearch")) {
     if ((cur.hideSearchHot || cur.hideGuessLike || cur.hideRelatedUser) && obj.data && Array.isArray(obj.data.card_list)) obj.data.card_list = obj.data.card_list.filter(c => !(cur.hideSearchHot && c.cardInfo === "hot_topic") && !(cur.hideGuessLike && c.cardInfo === "guesslikecard") && !(cur.hideRelatedUser && c.cardInfo === "related_user"));
     $done({ body: JSON.stringify(obj) });
   } else if (url.includes("/mo/q/search/startPage")) {
     if (cur.hideRank && obj.data) { obj.data.rank_tab_conf = []; obj.data.list = []; }
-    $done({ body: JSON.stringify(obj) });
-  } else if (url.includes("/c/f/frs/frsBottom")) {
-    delete obj.card_activity;
-    delete obj.friend_forum;
-    if (obj.business_promot?.is_ad) delete obj.business_promot;
-    if (obj.activityhead?.is_ad) delete obj.activityhead;
-    if (Array.isArray(obj.area_data)) obj.area_data = obj.area_data.filter(a => a.area_type !== "activity-card" && a.area_type !== "core-card" && !(cur.hideForumHead && (a.area_type === "chat-channel-card" || a.area_type === "forum-bang-card")));
-    if (cur.hideForumHead && obj.frs_bottom) delete obj.frs_bottom.frs_chatroom;
     $done({ body: JSON.stringify(obj) });
   } else if (url.includes("/c/f/search/discover")) {
     if (cur.hideSearchWord && obj.data) obj.data.discover_list = [];

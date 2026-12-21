@@ -20,6 +20,15 @@ const ITEMS = [
 ];
 export default async function (ctx) {
   const url = ctx.request.url;
+  if (!ctx.response && url.includes("/c/f/forum/gethistoryforum")) {
+    let reqText = "";
+    try { reqText = await ctx.request.text(); } catch (e) {}
+    if (/(?:^|&)subapp_type=tieba(?:&|$)/.test(reqText)) {
+      ctx.request.headers.set("X-TiebaLite-Quick", "1");
+      return { headers: ctx.request.headers, body: reqText };
+    }
+    return { body: reqText };
+  }
   let saved = {};
   try { const raw = ctx.storage.get("TiebaConfig"); if (raw) saved = JSON.parse(raw); } catch (e) {}
   const cur = {};
@@ -71,23 +80,23 @@ export default async function (ctx) {
   if (!obj) return;
   if (url.includes("/c/s/sync")) {
     if (obj.floating_icon) obj.floating_icon = null;
-  if (obj.advertisement_config && obj.advertisement_config.advertisement_str) obj.advertisement_config = null;
-  if (obj.cloud_control_data_info && obj.cloud_control_data_info.common_config && obj.cloud_control_data_info.common_config.external_abtest_switch) obj.cloud_control_data_info.common_config.external_abtest_switch = null;
-  if (obj.config && Array.isArray(obj.config.switch)) for (const s of obj.config.switch) if (["platform_csj_init", "platform_ks_init", "platform_gdt_init", "platform_baidu_bqt_init", "platform_jy_init", "platform_ubix_init", "platform_hw_init", "ad_baichuan_open"].includes(s.name) && s.type !== "0") s.type = "0";
-  if (obj.screen_fill_data_result) {
-    if (obj.screen_fill_data_result.screen_fill_advertisement_bear_switch === "1") obj.screen_fill_data_result.screen_fill_advertisement_bear_switch = "0";
-    if (obj.screen_fill_data_result.screen_fill_advertisement_plj_cpc_switch === "1") obj.screen_fill_data_result.screen_fill_advertisement_plj_cpc_switch = "0";
-    if (obj.screen_fill_data_result.screen_fill_advertisement_plj_switch === "1") obj.screen_fill_data_result.screen_fill_advertisement_plj_switch = "0";
-  }
-  if (obj.ad_stlog_switch === "1") obj.ad_stlog_switch = "0";
-  if (obj.lcs_strategy && obj.lcs_strategy.conn_conf === "0") obj.lcs_strategy.conn_conf = "1";
-  if (Array.isArray(obj.index_tab_info)) obj.index_tab_info = obj.index_tab_info.filter(t => t.show_type !== "1" && t.activity_scene_id == null);
-  if (Array.isArray(obj.new_index_tab_info)) obj.new_index_tab_info = obj.new_index_tab_info.filter(t => t.show_type !== "1");
-  for (const key of ["index_tab_info", "new_index_tab_info"]) if (Array.isArray(obj[key])) for (const t of obj[key]) {
+    if (obj.advertisement_config && obj.advertisement_config.advertisement_str) obj.advertisement_config = null;
+    if (obj.cloud_control_data_info && obj.cloud_control_data_info.common_config && obj.cloud_control_data_info.common_config.external_abtest_switch) obj.cloud_control_data_info.common_config.external_abtest_switch = null;
+    if (obj.config && Array.isArray(obj.config.switch)) for (const s of obj.config.switch) if (["platform_csj_init", "platform_ks_init", "platform_gdt_init", "platform_baidu_bqt_init", "platform_jy_init", "platform_ubix_init", "platform_hw_init", "ad_baichuan_open"].includes(s.name) && s.type !== "0") s.type = "0";
+    if (obj.screen_fill_data_result) {
+      if (obj.screen_fill_data_result.screen_fill_advertisement_bear_switch === "1") obj.screen_fill_data_result.screen_fill_advertisement_bear_switch = "0";
+      if (obj.screen_fill_data_result.screen_fill_advertisement_plj_cpc_switch === "1") obj.screen_fill_data_result.screen_fill_advertisement_plj_cpc_switch = "0";
+      if (obj.screen_fill_data_result.screen_fill_advertisement_plj_switch === "1") obj.screen_fill_data_result.screen_fill_advertisement_plj_switch = "0";
+    }
+    if (obj.ad_stlog_switch === "1") obj.ad_stlog_switch = "0";
+    if (obj.lcs_strategy && obj.lcs_strategy.conn_conf === "0") obj.lcs_strategy.conn_conf = "1";
+    if (Array.isArray(obj.index_tab_info)) obj.index_tab_info = obj.index_tab_info.filter(t => t.show_type !== "1" && t.activity_scene_id == null);
+    if (Array.isArray(obj.new_index_tab_info)) obj.new_index_tab_info = obj.new_index_tab_info.filter(t => t.show_type !== "1");
+    for (const key of ["index_tab_info", "new_index_tab_info"]) if (Array.isArray(obj[key])) for (const t of obj[key]) {
     if (cur.hideTopMaterial && t.tab_code === "material") t.tab_name = " ";
     if (cur.hideTopLive && t.tab_code === "live") t.tab_name = " ";
-  }
-  return { body: JSON.stringify(obj) };
+    }
+    return { body: JSON.stringify(obj) };
   }
   if (url.includes("/c/u/user/profile")) {
     if (obj.vip_banner && typeof obj.vip_banner === "object") {
@@ -101,14 +110,14 @@ export default async function (ctx) {
     }
     if (cur.hideProfilePromo) {
       delete obj.duxiaoman_entry; delete obj.duxiaoman; delete obj.finance_tab;
-      if (Array.isArray(obj.custom_grid)) obj.custom_grid = obj.custom_grid.filter(g => g.title !== "游戏大厅");
+      if (Array.isArray(obj.custom_grid)) obj.custom_grid = obj.custom_grid.filter(g => g.type !== 58);
     }
     if (Array.isArray(obj.zone_info)) {
       obj.zone_info = obj.zone_info.filter(z => !(cur.hideProfilePromo && (z.type === "game" || z.type === "commerce" || z.type === "banner")) && !(cur.hideAux && z.type === "auxiliary_func") && !(cur.hideCommonFunc && z.type === "common_func"));
       if (cur.hideProfilePromo) for (const z of obj.zone_info) {
         if (z.common_func) {
           for (const key of ["common_func_other", "common_func_other_new"]) {
-            if (Array.isArray(z.common_func[key])) z.common_func[key] = z.common_func[key].filter(f => f.name !== "兑换商城" && f.name !== "印记中心" && !(f.name || "").includes("贴贝"));
+            if (Array.isArray(z.common_func[key])) z.common_func[key] = z.common_func[key].filter(f => !["tiebei", "icon", "user_task", "user_task_new"].includes(f.type));
           }
         }
       }
@@ -126,7 +135,7 @@ export default async function (ctx) {
   if (url.includes("/c/f/forum/gethistoryforum")) {
     let reqText = "";
     try { reqText = await ctx.request.text(); } catch (e) {}
-    if (cur.hideQuickAccess && /(?:^|&)subapp_type=tieba(?:&|$)/.test(reqText)) obj.history_forum = [];
+    if (cur.hideQuickAccess && (ctx.request.headers.get("X-TiebaLite-Quick") === "1" || /(?:^|&)subapp_type=tieba(?:&|$)/.test(reqText))) obj.history_forum = [];
     return { body: JSON.stringify(obj) };
   }
   if (url.includes("/mo/q/search/multsearch")) {

@@ -1427,8 +1427,8 @@
      "source_url": "https://raw.githubusercontent.com/xingjiu29/Zhihu/refs/heads/main/Zhihu.js",
      "local_path": "Plugins/scripts/shared/xingjiu29/Zhihu.js",
      "author": "xingjiu29",
-     "sha256": "9e558f7b378e627738177b176a2bbc7918293b6d845f96ec7066c8c23e1145ae",
-     "bytes": 55623
+     "sha256": "0cf5db09e43e932a33618f7e6e7a6d1d8208f8a9a5850b740c61036bb5ae2af4",
+     "bytes": 58396
     }
    ]
   },
@@ -1703,8 +1703,8 @@
      "source_url": "https://raw.githubusercontent.com/xingjiu29/Youku/refs/heads/main/Youku.js",
      "local_path": "Plugins/scripts/shared/xingjiu29/Youku.js",
      "author": "xingjiu29",
-     "sha256": "e14c6fcdc781c9fdd1d926b11b01401eb2005aad5d00bdf0e6209c10ea9aeec8",
-     "bytes": 49057
+     "sha256": "778427bbdb0ba91d86a44d9f0247beb8be69da9bba8385725797a4fc73a71e99",
+     "bytes": 52514
     }
    ]
   },

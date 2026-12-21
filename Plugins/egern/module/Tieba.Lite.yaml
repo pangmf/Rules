@@ -1,4 +1,4 @@
-name: 百度贴吧去广告（贴吧 Lite）
+name: 贴吧 Lite
 description: 贴吧 Lite！by nekosayax
 author: nekosayax
 homepage: https://github.com/nekosayax/TiebaLite
@@ -166,7 +166,6 @@ body_rewrites:
   - response_jq:
       match: '^https?://(?:tiebac|c\.tieba)\.baidu\.com/c/f/frs/generalTabList$'
       filter: 'if (.app_list | type) == "array" then .app_list |= map(if (.goods_info | type) == "array" and (.goods_info | length) > 0 then .goods_info = [] end) end'
-
   - response_jq:
       match: '^https?://tiebac\.baidu\.com/c/f/sidebar/home$'
       filter: 'del(.game_center, .task_list, .vip_banner, .aiapps)'
@@ -195,11 +194,18 @@ scriptings:
         hideAux: "{{{隐藏我的页辅助功能}}}"
         hideProfilePromo: "{{{隐藏我的页推广入口}}}"
         hideCommonFunc: "{{{隐藏我的页常用功能}}}"
-  - http_response:
-      name: Tieba Settings Response
-      match: '^https?://(?:(?:tiebac|c\.tieba)\.baidu\.com/c/s/sync$|tiebac\.baidu\.com/(?:c/u/user/profile|c/(?:f/(?:search/discover|frs/frsBottom|forum/forumGuide)))|tieba\.baidu\.com/(?:mo/q/search/(?:startPage|getRankList|multsearch)\?|c/f/forum/(?:gethistoryforum|getForumAlbum)))'
+  - http_request:
+      name: Tieba History Request
+      match: '^https?://tieba\.baidu\.com/c/f/forum/gethistoryforum'
       script_url: https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/scripts/egern/nekosayax/tieba-lite-settings.js
       body_required: true
+      max_size: 0
+  - http_response:
+      name: Tieba Settings Response
+      match: '^https?://(?:(?:tiebac|c\.tieba)\.baidu\.com/c/s/sync$|tiebac\.baidu\.com/(?:c/u/user/profile|c/(?:f/(?:search/discover|frs/frsBottom|forum/forumGuide)))|tieba\.baidu\.com/(?:mo/q/search/(?:startPage|getRankList|multsearch)\?|c/f/(?:forum/(?:gethistoryforum|getForumAlbum)|search/discover)))'
+      script_url: https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/scripts/egern/nekosayax/tieba-lite-settings.js
+      body_required: true
+      max_size: 0
       env:
         hideVideoPost: "{{{屏蔽推荐页视频帖}}}"
         hideTopMaterial: "{{{隐藏首页顶栏有料}}}"
@@ -225,8 +231,6 @@ scriptings:
       script_url: https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/scripts/egern/nekosayax/tieba-lite-proto.js
       env:
         hideVideoPost: "{{{屏蔽推荐页视频帖}}}"
-        hideTopMaterial: "{{{隐藏首页顶栏有料}}}"
-        hideTopLive: "{{{隐藏首页顶栏直播}}}"
         hideRecForum: "{{{隐藏吧内热门吧推荐}}}"
         hideHotTopic: "{{{隐藏吧内热点}}}"
         hideHotDiscuss: "{{{隐藏吧内吧友热议}}}"

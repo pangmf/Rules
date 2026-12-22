@@ -3,7 +3,7 @@
 #!author=pangmf
 #!homepage=https://github.com/pangmf/rules
 #!icon=https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/43/a2/ab/43a2ab42-0f91-3ecc-dee7-90d54bf26b1f/ZeekrAppIcon-0-0-1x_U007emarketing-0-11-0-85-220.png/512x512bb.png
-#!tag=签到, Cookie
+#!tag = 签到, Cookie
 
 [Argument]
 zeekr = switch,false,tag=极氪汽车获取Token,desc=打开极氪app自动触发

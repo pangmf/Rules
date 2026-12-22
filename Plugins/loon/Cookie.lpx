@@ -4,7 +4,7 @@
 #!homepage=https://github.com/pangmf/rules
 #!icon=https://raw.githubusercontent.com/sooyaaabo/IconLibrary/main/App/Notifyman.png
 #!loon_version = 3.5.1(983)
-#!tag=签到, Cookie
+#!tag = 签到, Cookie
 
 [Argument]
 zeekr = switch,true,tag=极氪汽车,desc=极氪 App 任意页面自动触发

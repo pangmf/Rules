@@ -2,7 +2,7 @@
 #!desc=在节点或策略组页面手动检测节点出口、本机网络与节点服务器的远端 TCP 可达性，辅助判断节点离线或疑似被阻断。
 #!author=RavelloH, MaYIHEI
 #!homepage=https://github.com/RavelloH
-#!tag=节点, 检测
+#!tag = 节点, 检测
 #!loon_version = 3.5.1(983)
 
 [Script]

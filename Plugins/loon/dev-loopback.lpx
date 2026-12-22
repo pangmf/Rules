@@ -4,7 +4,7 @@
 #!author=bb
 #!homepage=https://nsloon.app/docs/General/#include-tun
 #!loon_version=3.5.3(1007)
-#!tag=工具
+#!tag = 工具
 
 [General]
 ipv6-vif = off

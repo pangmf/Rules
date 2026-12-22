@@ -4,7 +4,7 @@
 #!homepage=https://github.com/ZenmoFeiShi/Qx
 #!icon=https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/3c/03/4a/3c034a9a-a45a-ec32-815f-9eb6e254b31a/AppIcon-0-0-1x_U007emarketing-0-8-0-85-220.png/120x120bb.jpg
 #!system=ios
-#!tag=去广告
+#!tag = 去广告
 
 [Rule]
 # ===== 广告与埋点拦截 =====

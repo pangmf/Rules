@@ -3,7 +3,7 @@
 #!author=pangmf
 #!homepage=https://github.com/pangmf/rules
 #!icon=https://raw.githubusercontent.com/axhani/icon/refs/heads/main/pingme&wetalk.png
-#!tag=签到, Cookie
+#!tag = 签到, Cookie
 
 [Argument]
 wetalk = switch,false,tag=WeTalk抓包,desc=打开WeTalk停留1秒后自动抓包账号，收到通知即成功。

@@ -4,7 +4,7 @@
 #!homepage=https://github.com/MaYIHEI/paperclip/tree/main/loon/paperclip-checkin
 #!icon=https://raw.githubusercontent.com/MaYIHEI/pin/refs/heads/main/app/paperclip-checkin.png
 #!loon_version = 3.5.1(983)
-#!tag=签到
+#!tag = 签到
 
 [Argument]
 merge = switch,true,tag=【统一通知】每天一条汇总,desc=打开后各脚本不再单独弹通知，到汇总时间发一条汇总；关闭则各自通知

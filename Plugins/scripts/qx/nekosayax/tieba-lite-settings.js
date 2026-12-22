@@ -8,6 +8,7 @@ const ITEMS = [
   { k: "hideSearchHot", n: "隐藏搜索结果页实时热点" },
   { k: "hideGuessLike", n: "隐藏搜索结果页猜你还想搜" },
   { k: "hideRelatedUser", n: "隐藏搜索结果页相关用户" },
+  { k: "hideSearchMiniApp", n: "隐藏搜索结果页小应用" },
   { k: "hideBang", n: "隐藏进吧页吧单来袭" },
   { k: "hideForumHead", n: "隐藏吧主页聊天频道与标签" },
   { k: "hideRecForum", n: "隐藏吧内热门吧推荐" },
@@ -16,7 +17,11 @@ const ITEMS = [
   { k: "hideDailyTopic", n: "隐藏吧内每日话题" },
   { k: "hideAux", n: "隐藏我的页辅助功能" },
   { k: "hideProfilePromo", n: "隐藏我的页推广入口" },
-  { k: "hideCommonFunc", n: "隐藏我的页常用功能" }
+  { k: "hideCommonFunc", n: "隐藏我的页常用功能" },
+  { k: "hideSidebarPromo", n: "隐藏侧栏推广入口" },
+  { k: "hideSidebarTools", n: "隐藏侧栏社区工具" },
+  { k: "hideSidebarAssets", n: "隐藏侧栏社区资产" },
+  { k: "hideSidebarLeisure", n: "隐藏侧栏休闲娱乐" }
 ];
 const SETTINGS_KEY = "TiebaConfig";
 const url = $request.url;
@@ -78,8 +83,8 @@ if (url.includes("/c/f/forum/gethistoryforum") && (typeof $response === "undefin
       'var l=document.createElement("label");l.className="sw";var cb=document.createElement("input");cb.type="checkbox";cb.checked=!!V[it.k];CBS[it.k]=cb;cb.onchange=function(){V[it.k]=cb.checked?1:0};' +
       'l.appendChild(cb);l.appendChild(document.createElement("i"));r.appendChild(l);app.appendChild(r)});' +
       'function toast(m){var t=document.getElementById("toast");t.textContent=m;t.style.display="block";setTimeout(function(){t.style.display="none"},1600)}' +
-      'document.getElementById("save").onclick=function(){D.items.forEach(function(it){if(CBS[it.k])V[it.k]=CBS[it.k].checked?1:0});var qs=D.items.map(function(it){return encodeURIComponent(it.k)+"="+(V[it.k]?1:0)}).join("&")+"&_t="+Date.now();fetch("/tbpure/save?"+qs,{method:"POST"}).then(function(r){return r.json()}).then(function(j){toast(j&&j.ok?"已保存，刷新页面生效":"保存失败")}).catch(function(){toast("保存失败：代理软件没接住请求")})};' +
-      'var armed=0;document.getElementById("reset").onclick=function(){var b=this;if(!armed){armed=1;b.textContent="再点一次确认";setTimeout(function(){armed=0;b.textContent="恢复默认"},2500);return}fetch("/tbpure/reset?_t="+Date.now()).then(function(r){return r.json()}).then(function(j){if(j&&j.ok){toast("已恢复默认，刷新页面生效");setTimeout(function(){location.replace("/tbpure/settings?_t="+Date.now())},700)}else{toast("恢复默认失败")}}).catch(function(){toast("恢复默认失败：代理软件没接住请求")})};' +
+      'document.getElementById("save").onclick=function(){D.items.forEach(function(it){if(CBS[it.k])V[it.k]=CBS[it.k].checked?1:0});var qs=D.items.map(function(it){return encodeURIComponent(it.k)+"="+(V[it.k]?1:0)}).join("&")+"&_t="+Date.now();fetch("/tbpure/save?"+qs,{method:"POST"}).then(function(r){return r.json()}).then(function(j){toast(j&&j.ok?"已保存":"保存失败")}).catch(function(){toast("保存失败：代理软件没接住请求")})};' +
+      'var armed=0;document.getElementById("reset").onclick=function(){var b=this;if(!armed){armed=1;b.textContent="再点一次确认";setTimeout(function(){armed=0;b.textContent="恢复默认"},2500);return}fetch("/tbpure/reset?_t="+Date.now()).then(function(r){return r.json()}).then(function(j){if(j&&j.ok){toast("已恢复默认");setTimeout(function(){location.replace("/tbpure/settings?_t="+Date.now())},700)}else{toast("恢复默认失败")}}).catch(function(){toast("恢复默认失败：代理软件没接住请求")})};' +
       '</script></body></html>';
     reply(200, "text/html; charset=utf-8", html);
   }
@@ -117,7 +122,7 @@ if (url.includes("/c/f/forum/gethistoryforum") && (typeof $response === "undefin
       obj.vip_banner.button_url = entry;
     }
     if (cur.hideProfilePromo) {
-      delete obj.duxiaoman_entry; delete obj.duxiaoman; delete obj.finance_tab;
+      delete obj.duxiaoman_entry; delete obj.duxiaoman; delete obj.finance_tab; delete obj.namoaixud_entry; delete obj.recom_naws_list;
       if (Array.isArray(obj.custom_grid)) obj.custom_grid = obj.custom_grid.filter(g => g.type !== 58);
     }
     if (Array.isArray(obj.zone_info)) {
@@ -128,6 +133,23 @@ if (url.includes("/c/f/forum/gethistoryforum") && (typeof $response === "undefin
             if (Array.isArray(z.common_func[key])) z.common_func[key] = z.common_func[key].filter(f => !["tiebei", "icon", "user_task", "user_task_new"].includes(f.type));
           }
         }
+      }
+    }
+    $done({ body: JSON.stringify(obj) });
+  } else if (url.includes("/c/f/sidebar/home")) {
+    if (cur.hideSidebarPromo) { delete obj.game_center; delete obj.task_list; delete obj.vip_banner; delete obj.aiapps; }
+    if (obj.tools && typeof obj.tools === "object") {
+      const promoTitles = ["小卖部步行街", "度小满钱包", "语音频道", "装扮中心"];
+      const hiddenClasses = [];
+      if (cur.hideSidebarTools) hiddenClasses.push("社区工具");
+      if (cur.hideSidebarAssets) hiddenClasses.push("社区资产");
+      if (cur.hideSidebarLeisure) hiddenClasses.push("休闲娱乐");
+      const dropTool = t => hiddenClasses.includes(t.class_name) || (cur.hideSidebarPromo && promoTitles.includes(t.title));
+      for (const key of ["all_tools_list", "yunying_tools_list"]) if (Array.isArray(obj.tools[key])) obj.tools[key] = obj.tools[key].filter(t => !dropTool(t));
+      if (Array.isArray(obj.tools.show_tools_list)) {
+        obj.tools.show_tools_list = obj.tools.show_tools_list.filter(g => !hiddenClasses.includes(g.class_name));
+        for (const g of obj.tools.show_tools_list) if (Array.isArray(g.tools_list)) g.tools_list = g.tools_list.filter(t => !dropTool(t));
+        obj.tools.show_tools_list = obj.tools.show_tools_list.filter(g => !Array.isArray(g.tools_list) || g.tools_list.length);
       }
     }
     $done({ body: JSON.stringify(obj) });
@@ -153,7 +175,8 @@ if (url.includes("/c/f/forum/gethistoryforum") && (typeof $response === "undefin
     if (cur.hideQuickAccess && $response.sessionIndex != null && historyIds.includes($response.sessionIndex)) obj.history_forum = [];
     $done({ body: JSON.stringify(obj) });
   } else if (url.includes("/mo/q/search/multsearch")) {
-    if ((cur.hideSearchHot || cur.hideGuessLike || cur.hideRelatedUser) && obj.data && Array.isArray(obj.data.card_list)) obj.data.card_list = obj.data.card_list.filter(c => !(cur.hideSearchHot && c.cardInfo === "hot_topic") && !(cur.hideGuessLike && c.cardInfo === "guesslikecard") && !(cur.hideRelatedUser && c.cardInfo === "related_user"));
+    if ((cur.hideSearchHot || cur.hideGuessLike || cur.hideRelatedUser || cur.hideSearchMiniApp) && obj.data && Array.isArray(obj.data.card_list)) obj.data.card_list = obj.data.card_list.filter(c => !(cur.hideSearchHot && c.cardInfo === "hot_topic") && !(cur.hideGuessLike && c.cardInfo === "guesslikecard") && !(cur.hideRelatedUser && c.cardInfo === "related_user") && !(cur.hideSearchMiniApp && c.cardInfo === "aiapps"));
+    if (cur.hideSearchMiniApp && obj.data && Array.isArray(obj.data.card_list)) for (const c of obj.data.card_list) { const em = c.data && c.data.exactMatch; if (em) { delete em.aiapps_list; delete em.shop_info; } }
     $done({ body: JSON.stringify(obj) });
   } else if (url.includes("/mo/q/search/startPage")) {
     if (cur.hideRank && obj.data) { obj.data.rank_tab_conf = []; obj.data.list = []; }

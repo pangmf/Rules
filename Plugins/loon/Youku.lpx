@@ -1,8 +1,9 @@
 #!name = 优酷去广告
 #!desc = 移除优酷全场景广告（开屏、前贴片、暂停、悬浮弹窗、搜索、我的页、播放页与讨论区广告） 内置 46 项精细独立开关 并在 App「我的 → 资产 · 服务 → Youku」内置开关面板 卸载重装后冷启动至少2次后生效
 #!author = 杏九
+#!homepage = https://t.me/XinG9102
 #!tag = 去广告
-#!icon = https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/14/f1/87/14f187ba-ac46-bfea-5b8a-19c36a8ac072/AppIcon-0-0-1x_U007emarketing-0-9-0-85-220.png/144x144bb.png
+#!icon = https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/14/f1/87/14f187ba-ac46-bfea-5b8a-19c36a8ac072/AppIcon-0-0-1x_U007emarketing-0-9-0-85-220.png/512x512bb.jpg
 #!loon_version = 3.5.3(1014)
 
 [Argument]
@@ -24,8 +25,8 @@ sRankList = switch, true, tag = 搜索-榜单, desc = 隐藏搜索主页热搜/�
 sFilterMovie = switch, true, tag = 搜索-筛选找片, desc = 隐藏搜索主页筛选找片入口块
 sShortVideoTab = switch, true, tag = 搜索-短视频Tab, desc = 隐藏搜索结果顶部短视频分类标签
 sRelSearch = switch, true, tag = 搜索-相关搜索, desc = 隐藏搜索结果信息流中的相关搜索词卡
-sRelWorks = switch, true, tag = 搜索-相关作品, desc = 隐藏搜索结果中的相关作品推荐块
-sRelShortVideo = switch, true, tag = 搜索-相关短视频, desc = 隐藏搜索结果中的相关短视频横滑块
+sRelWorks = switch, false, tag = 搜索-相关作品, desc = 隐藏搜索结果中的相关作品推荐块（默认保留）
+sRelShortVideo = switch, true, tag = 搜索-短视频, desc = 隐藏搜索结果中的相关短视频与底部短视频块
 sMoreWorks = switch, true, tag = 搜索-更多影视作品, desc = 隐藏搜索结果底部更多影视作品推荐流
 mineHot = switch, true, tag = 我的-畅享热播好内容, desc = 隐藏我的页热播剧集横滑卡片
 minePromo = switch, true, tag = 我的-会员特惠横条, desc = 隐藏我的页会员特惠与现金红包引导条

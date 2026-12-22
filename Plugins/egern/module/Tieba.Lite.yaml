@@ -13,6 +13,7 @@ compat_arguments:
   隐藏搜索结果页实时热点: 'true'
   隐藏搜索结果页猜你还想搜: 'true'
   隐藏搜索结果页相关用户: 'true'
+  隐藏搜索结果页小应用: 'true'
   隐藏进吧页吧单来袭: 'true'
   隐藏吧主页聊天频道与标签: 'true'
   隐藏吧内热门吧推荐: 'true'
@@ -22,6 +23,10 @@ compat_arguments:
   隐藏我的页辅助功能: 'true'
   隐藏我的页推广入口: 'true'
   隐藏我的页常用功能: 'true'
+  隐藏侧栏推广入口: 'true'
+  隐藏侧栏社区工具: 'true'
+  隐藏侧栏社区资产: 'true'
+  隐藏侧栏休闲娱乐: 'true'
 compat_arguments_schema:
   屏蔽推荐页视频帖:
     name: "屏蔽推荐页视频帖"
@@ -73,6 +78,12 @@ compat_arguments_schema:
       - 'false'
   隐藏搜索结果页相关用户:
     name: "隐藏搜索结果页相关用户"
+    default_value: 'true'
+    options:
+      - 'true'
+      - 'false'
+  隐藏搜索结果页小应用:
+    name: "隐藏搜索结果页小应用"
     default_value: 'true'
     options:
       - 'true'
@@ -131,6 +142,30 @@ compat_arguments_schema:
     options:
       - 'true'
       - 'false'
+  隐藏侧栏推广入口:
+    name: "隐藏侧栏推广入口"
+    default_value: 'true'
+    options:
+      - 'true'
+      - 'false'
+  隐藏侧栏社区工具:
+    name: "隐藏侧栏社区工具"
+    default_value: 'true'
+    options:
+      - 'true'
+      - 'false'
+  隐藏侧栏社区资产:
+    name: "隐藏侧栏社区资产"
+    default_value: 'true'
+    options:
+      - 'true'
+      - 'false'
+  隐藏侧栏休闲娱乐:
+    name: "隐藏侧栏休闲娱乐"
+    default_value: 'true'
+    options:
+      - 'true'
+      - 'false'
 
 rules:
   - domain:
@@ -166,9 +201,6 @@ body_rewrites:
   - response_jq:
       match: '^https?://(?:tiebac|c\.tieba)\.baidu\.com/c/f/frs/generalTabList$'
       filter: 'if (.app_list | type) == "array" then .app_list |= map(if (.goods_info | type) == "array" and (.goods_info | length) > 0 then .goods_info = [] end) end'
-  - response_jq:
-      match: '^https?://tiebac\.baidu\.com/c/f/sidebar/home$'
-      filter: 'del(.game_center, .task_list, .vip_banner, .aiapps)'
 
 scriptings:
   - http_request:
@@ -185,6 +217,7 @@ scriptings:
         hideSearchHot: "{{{隐藏搜索结果页实时热点}}}"
         hideGuessLike: "{{{隐藏搜索结果页猜你还想搜}}}"
         hideRelatedUser: "{{{隐藏搜索结果页相关用户}}}"
+        hideSearchMiniApp: "{{{隐藏搜索结果页小应用}}}"
         hideBang: "{{{隐藏进吧页吧单来袭}}}"
         hideForumHead: "{{{隐藏吧主页聊天频道与标签}}}"
         hideRecForum: "{{{隐藏吧内热门吧推荐}}}"
@@ -194,6 +227,10 @@ scriptings:
         hideAux: "{{{隐藏我的页辅助功能}}}"
         hideProfilePromo: "{{{隐藏我的页推广入口}}}"
         hideCommonFunc: "{{{隐藏我的页常用功能}}}"
+        hideSidebarPromo: "{{{隐藏侧栏推广入口}}}"
+        hideSidebarTools: "{{{隐藏侧栏社区工具}}}"
+        hideSidebarAssets: "{{{隐藏侧栏社区资产}}}"
+        hideSidebarLeisure: "{{{隐藏侧栏休闲娱乐}}}"
   - http_request:
       name: Tieba History Request
       match: '^https?://tieba\.baidu\.com/c/f/forum/gethistoryforum'
@@ -202,7 +239,7 @@ scriptings:
       max_size: 0
   - http_response:
       name: Tieba Settings Response
-      match: '^https?://(?:(?:tiebac|c\.tieba)\.baidu\.com/c/s/sync$|tiebac\.baidu\.com/(?:c/u/user/profile|c/(?:f/(?:search/discover|frs/frsBottom|forum/forumGuide)))|tieba\.baidu\.com/(?:mo/q/search/(?:startPage|getRankList|multsearch)\?|c/f/(?:forum/(?:gethistoryforum|getForumAlbum)|search/discover)))'
+      match: '^https?://(?:(?:tiebac|c\.tieba)\.baidu\.com/c/s/sync$|tiebac\.baidu\.com/(?:c/u/user/profile|c/f/sidebar/home|c/(?:f/(?:search/discover|frs/frsBottom|forum/forumGuide)))|tieba\.baidu\.com/(?:mo/q/search/(?:startPage|getRankList|multsearch)\?|c/f/(?:forum/(?:gethistoryforum|getForumAlbum)|search/discover)))'
       script_url: https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/scripts/egern/nekosayax/tieba-lite-settings.js
       body_required: true
       max_size: 0
@@ -216,6 +253,7 @@ scriptings:
         hideSearchHot: "{{{隐藏搜索结果页实时热点}}}"
         hideGuessLike: "{{{隐藏搜索结果页猜你还想搜}}}"
         hideRelatedUser: "{{{隐藏搜索结果页相关用户}}}"
+        hideSearchMiniApp: "{{{隐藏搜索结果页小应用}}}"
         hideBang: "{{{隐藏进吧页吧单来袭}}}"
         hideForumHead: "{{{隐藏吧主页聊天频道与标签}}}"
         hideRecForum: "{{{隐藏吧内热门吧推荐}}}"
@@ -225,6 +263,10 @@ scriptings:
         hideAux: "{{{隐藏我的页辅助功能}}}"
         hideProfilePromo: "{{{隐藏我的页推广入口}}}"
         hideCommonFunc: "{{{隐藏我的页常用功能}}}"
+        hideSidebarPromo: "{{{隐藏侧栏推广入口}}}"
+        hideSidebarTools: "{{{隐藏侧栏社区工具}}}"
+        hideSidebarAssets: "{{{隐藏侧栏社区资产}}}"
+        hideSidebarLeisure: "{{{隐藏侧栏休闲娱乐}}}"
   - http_response:
       name: Tieba Protobuf Ad Filter
       match: '^https?://(?:tiebac|c\.tieba)\.baidu\.com/c/(?:b/ad/adBid|f/(?:frs/(?:page|threadlist|generalTabList)|ad/getFeedAd|pb/page|excellent/personalized))\?cmd'

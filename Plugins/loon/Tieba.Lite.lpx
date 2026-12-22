@@ -1,9 +1,9 @@
-#!name=百度贴吧去广告（贴吧 Lite）
+#!name = 贴吧 Lite
 #!desc=贴吧 Lite！by nekosayax
 #!author=nekosayax
 #!icon=https://raw.githubusercontent.com/nekosayax/TiebaLite/main/icon/tieba.png
 #!loon_version=3.5.1(983)
-#!date=2026-12-21
+#!date=2026-12-22
 #!tag=去广告
 #!homepage=https://github.com/nekosayax/TiebaLite
 
@@ -17,6 +17,7 @@
 隐藏搜索结果页实时热点 = switch,true,tag=隐藏搜索结果页实时热点
 隐藏搜索结果页猜你还想搜 = switch,true,tag=隐藏搜索结果页猜你还想搜
 隐藏搜索结果页相关用户 = switch,true,tag=隐藏搜索结果页相关用户
+隐藏搜索结果页小应用 = switch,true,tag=隐藏搜索结果页小应用
 隐藏进吧页吧单来袭 = switch,true,tag=隐藏进吧页吧单来袭
 隐藏吧主页聊天频道与标签 = switch,true,tag=隐藏吧主页聊天频道与标签
 隐藏吧内热门吧推荐 = switch,true,tag=隐藏吧内热门吧推荐
@@ -26,6 +27,10 @@
 隐藏我的页辅助功能 = switch,true,tag=隐藏我的页辅助功能
 隐藏我的页推广入口 = switch,true,tag=隐藏我的页推广入口
 隐藏我的页常用功能 = switch,true,tag=隐藏我的页常用功能
+隐藏侧栏推广入口 = switch,true,tag=隐藏侧栏推广入口
+隐藏侧栏社区工具 = switch,true,tag=隐藏侧栏社区工具
+隐藏侧栏社区资产 = switch,true,tag=隐藏侧栏社区资产
+隐藏侧栏休闲娱乐 = switch,true,tag=隐藏侧栏休闲娱乐
 
 [Rule]
 DOMAIN,180.76.76.200,REJECT-DROP
@@ -40,11 +45,10 @@ response if ${url} ~= /^https?:\/\/(?:tiebac|c\.tieba)\.baidu\.com\/c\/f\/frs\/t
 response if ${url} ~= /^https?:\/\/(?:tiebac|c\.tieba)\.baidu\.com\/c\/f\/pb\/page$/ then response.json.jq("(if .recom_ala_info.live_id then .recom_ala_info = null end) | (if (.post_list | type) == \"array\" and (.post_list | length) > 0 then .post_list |= map(if .outer_item then .outer_item = null end) end) | (if (.banner_list.app | type) == \"array\" then .banner_list.app |= map(if (.goods_info | type) == \"array\" and (.goods_info | length) > 0 then .goods_info = [] end) end) | (if (.banner_list.pb_banner_ad.goods_info | type) == \"array\" and (.banner_list.pb_banner_ad.goods_info | length) > 0 then .banner_list.pb_banner_ad.goods_info = [] end)")
 response if ${url} ~= /^https?:\/\/(?:tiebac|c\.tieba)\.baidu\.com\/c\/f\/excellent\/personalized$/ then response.json.jq("(if (.banner_list.app | type) == \"array\" then .banner_list.app |= map(if (.goods_info | type) == \"array\" and (.goods_info | length) > 0 then .goods_info = [] end) end) | (if (.thread_list | type) == \"array\" and (.thread_list | length) > 0 then .thread_list |= map(select(.ala_info? == null)) end) | (if .live_answer then .live_answer = null end)")
 response if ${url} ~= /^https?:\/\/(?:tiebac|c\.tieba)\.baidu\.com\/c\/f\/frs\/generalTabList$/ then response.json.jq("if (.app_list | type) == \"array\" then .app_list |= map(if (.goods_info | type) == \"array\" and (.goods_info | length) > 0 then .goods_info = [] end) end")
-response if ${url} ~= /^https?:\/\/tiebac\.baidu\.com\/c\/f\/sidebar\/home$/ then response.json.jq("del(.game_center, .task_list, .vip_banner, .aiapps)")
 
 [Script]
-request if ${url} ~= /^https?:\/\/tieba\.baidu\.com\/tbpure\// then script("https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/scripts/loon/nekosayax/tieba-lite-settings.js", {${屏蔽推荐页视频帖}, ${隐藏首页顶栏有料}, ${隐藏首页顶栏直播}, ${隐藏搜索框热词}, ${隐藏搜索页热榜}, ${隐藏搜索页快捷访问}, ${隐藏搜索结果页实时热点}, ${隐藏搜索结果页猜你还想搜}, ${隐藏搜索结果页相关用户}, ${隐藏进吧页吧单来袭}, ${隐藏吧主页聊天频道与标签}, ${隐藏吧内热门吧推荐}, ${隐藏吧内热点}, ${隐藏吧内吧友热议}, ${隐藏吧内每日话题}, ${隐藏我的页辅助功能}, ${隐藏我的页推广入口}, ${隐藏我的页常用功能}}) with tag="tieba-settings"
-response if ${url} ~= /^https?:\/\/(?:(?:tiebac|c\.tieba)\.baidu\.com\/c\/s\/sync$|tiebac\.baidu\.com\/(?:c\/u\/user\/profile|c\/(?:f\/(?:search\/discover|frs\/frsBottom|forum\/forumGuide)))|tieba\.baidu\.com\/(?:mo\/q\/search\/(?:startPage|getRankList|multsearch)\?|c\/f\/(?:forum\/(?:gethistoryforum|getForumAlbum)|search\/discover)))/ then script("https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/scripts/loon/nekosayax/tieba-lite-settings.js", {${屏蔽推荐页视频帖}, ${隐藏首页顶栏有料}, ${隐藏首页顶栏直播}, ${隐藏搜索框热词}, ${隐藏搜索页热榜}, ${隐藏搜索页快捷访问}, ${隐藏搜索结果页实时热点}, ${隐藏搜索结果页猜你还想搜}, ${隐藏搜索结果页相关用户}, ${隐藏进吧页吧单来袭}, ${隐藏吧主页聊天频道与标签}, ${隐藏吧内热门吧推荐}, ${隐藏吧内热点}, ${隐藏吧内吧友热议}, ${隐藏吧内每日话题}, ${隐藏我的页辅助功能}, ${隐藏我的页推广入口}, ${隐藏我的页常用功能}}) with tag="tieba-settings-resp", requires_body=true
+request if ${url} ~= /^https?:\/\/tieba\.baidu\.com\/tbpure\// then script("https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/scripts/loon/nekosayax/tieba-lite-settings.js", {${屏蔽推荐页视频帖}, ${隐藏首页顶栏有料}, ${隐藏首页顶栏直播}, ${隐藏搜索框热词}, ${隐藏搜索页热榜}, ${隐藏搜索页快捷访问}, ${隐藏搜索结果页实时热点}, ${隐藏搜索结果页猜你还想搜}, ${隐藏搜索结果页相关用户}, ${隐藏搜索结果页小应用}, ${隐藏进吧页吧单来袭}, ${隐藏吧主页聊天频道与标签}, ${隐藏吧内热门吧推荐}, ${隐藏吧内热点}, ${隐藏吧内吧友热议}, ${隐藏吧内每日话题}, ${隐藏我的页辅助功能}, ${隐藏我的页推广入口}, ${隐藏我的页常用功能}, ${隐藏侧栏推广入口}, ${隐藏侧栏社区工具}, ${隐藏侧栏社区资产}, ${隐藏侧栏休闲娱乐}}) with tag="tieba-settings"
+response if ${url} ~= /^https?:\/\/(?:(?:tiebac|c\.tieba)\.baidu\.com\/c\/s\/sync$|tiebac\.baidu\.com\/(?:c\/u\/user\/profile|c\/f\/sidebar\/home|c\/(?:f\/(?:search\/discover|frs\/frsBottom|forum\/forumGuide)))|tieba\.baidu\.com\/(?:mo\/q\/search\/(?:startPage|getRankList|multsearch)\?|c\/f\/(?:forum\/(?:gethistoryforum|getForumAlbum)|search\/discover)))/ then script("https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/scripts/loon/nekosayax/tieba-lite-settings.js", {${屏蔽推荐页视频帖}, ${隐藏首页顶栏有料}, ${隐藏首页顶栏直播}, ${隐藏搜索框热词}, ${隐藏搜索页热榜}, ${隐藏搜索页快捷访问}, ${隐藏搜索结果页实时热点}, ${隐藏搜索结果页猜你还想搜}, ${隐藏搜索结果页相关用户}, ${隐藏搜索结果页小应用}, ${隐藏进吧页吧单来袭}, ${隐藏吧主页聊天频道与标签}, ${隐藏吧内热门吧推荐}, ${隐藏吧内热点}, ${隐藏吧内吧友热议}, ${隐藏吧内每日话题}, ${隐藏我的页辅助功能}, ${隐藏我的页推广入口}, ${隐藏我的页常用功能}, ${隐藏侧栏推广入口}, ${隐藏侧栏社区工具}, ${隐藏侧栏社区资产}, ${隐藏侧栏休闲娱乐}}) with tag="tieba-settings-resp", requires_body=true
 response if ${url} ~= /^https?:\/\/(?:tiebac|c\.tieba)\.baidu\.com\/c\/(?:b\/ad\/adBid|f\/(?:frs\/(?:page|threadlist|generalTabList)|ad\/getFeedAd|pb\/page|excellent\/personalized))\?cmd/ then script("https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/scripts/loon/nekosayax/tieba-lite-proto.js", {${屏蔽推荐页视频帖}, ${隐藏吧内热门吧推荐}, ${隐藏吧内热点}, ${隐藏吧内吧友热议}, ${隐藏吧内每日话题}}) with tag="tieba-proto", requires_body=true, binary_body_mode=true
 
 [MitM]

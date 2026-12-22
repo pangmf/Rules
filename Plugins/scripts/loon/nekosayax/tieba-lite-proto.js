@@ -4,11 +4,11 @@ class FrsPageResIdl$Type extends MessageType{constructor(){super("FrsPageResIdl"
 
 const utf8Decoder = new TextDecoder();
 let savedCfg = {}; try { savedCfg = JSON.parse($persistentStore.read("TiebaConfig") || "{}"); } catch (e) {}
-const hideRecForum = ("hideRecForum" in savedCfg ? savedCfg.hideRecForum : (typeof $argument !== "undefined" && $argument["隐藏吧内热门吧推荐"] === true)) ? true : false;
-const hideHotTopic = ("hideHotTopic" in savedCfg ? savedCfg.hideHotTopic : (typeof $argument !== "undefined" && $argument["隐藏吧内热点"] === true)) ? true : false;
-const hideHotDiscuss = ("hideHotDiscuss" in savedCfg ? savedCfg.hideHotDiscuss : (typeof $argument !== "undefined" && $argument["隐藏吧内吧友热议"] === true)) ? true : false;
-const hideVideoPost = ("hideVideoPost" in savedCfg ? savedCfg.hideVideoPost : (typeof $argument !== "undefined" && $argument["屏蔽推荐页视频帖"] === true)) ? true : false;
-const hideDailyTopic = ("hideDailyTopic" in savedCfg ? savedCfg.hideDailyTopic : (typeof $argument !== "undefined" && $argument["隐藏吧内每日话题"] === true)) ? true : false;
+const hideRecForum = ("hideRecForum" in savedCfg ? savedCfg.hideRecForum : (typeof $argument === "undefined" || $argument["隐藏吧内热门吧推荐"] === undefined || $argument["隐藏吧内热门吧推荐"] === true)) ? true : false;
+const hideHotTopic = ("hideHotTopic" in savedCfg ? savedCfg.hideHotTopic : (typeof $argument === "undefined" || $argument["隐藏吧内热点"] === undefined || $argument["隐藏吧内热点"] === true)) ? true : false;
+const hideHotDiscuss = ("hideHotDiscuss" in savedCfg ? savedCfg.hideHotDiscuss : (typeof $argument === "undefined" || $argument["隐藏吧内吧友热议"] === undefined || $argument["隐藏吧内吧友热议"] === true)) ? true : false;
+const hideVideoPost = ("hideVideoPost" in savedCfg ? savedCfg.hideVideoPost : (typeof $argument === "undefined" || $argument["屏蔽推荐页视频帖"] === undefined || $argument["屏蔽推荐页视频帖"] === true)) ? true : false;
+const hideDailyTopic = ("hideDailyTopic" in savedCfg ? savedCfg.hideDailyTopic : (typeof $argument === "undefined" || $argument["隐藏吧内每日话题"] === undefined || $argument["隐藏吧内每日话题"] === true)) ? true : false;
 const resStatus = $response.status;
 if(resStatus !== 200) {
     $done({});
@@ -30,6 +30,10 @@ if(resStatus !== 200) {
         if(frsPageResIdlObj.data.activityhead?.isAd){
             frsPageResIdlObj.data.activityhead = null;
         }
+
+        const unknownFields = Symbol.for('protobuf-ts/unknown');
+        if (frsPageResIdlObj.data[unknownFields]) frsPageResIdlObj.data[unknownFields] = frsPageResIdlObj.data[unknownFields].filter(f => f.no !== 99 && f.no !== 100);
+        if (frsPageResIdlObj.data.forum?.[unknownFields]) frsPageResIdlObj.data.forum[unknownFields] = frsPageResIdlObj.data.forum[unknownFields].filter(f => f.no !== 32);
 
         if(frsPageResIdlObj.data.pageData?.feedList?.length){
             frsPageResIdlObj.data.pageData.feedList = frsPageResIdlObj.data.pageData.feedList.filter(item => {

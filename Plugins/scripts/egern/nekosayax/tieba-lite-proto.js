@@ -6,11 +6,11 @@ export default async (ctx) => {
     const url = ctx.request.url;
     const utf8Decoder = new TextDecoder();
     let savedCfg = {}; try { savedCfg = JSON.parse(ctx.storage.get("TiebaConfig") || "{}"); } catch (e) {}
-    const hideRecForum = ("hideRecForum" in savedCfg ? savedCfg.hideRecForum : ctx.env.hideRecForum === "true") ? true : false;
-    const hideHotTopic = ("hideHotTopic" in savedCfg ? savedCfg.hideHotTopic : ctx.env.hideHotTopic === "true") ? true : false;
-    const hideHotDiscuss = ("hideHotDiscuss" in savedCfg ? savedCfg.hideHotDiscuss : ctx.env.hideHotDiscuss === "true") ? true : false;
-    const hideVideoPost = ("hideVideoPost" in savedCfg ? savedCfg.hideVideoPost : ctx.env.hideVideoPost === "true") ? true : false;
-    const hideDailyTopic = ("hideDailyTopic" in savedCfg ? savedCfg.hideDailyTopic : ctx.env.hideDailyTopic === "true") ? true : false;
+    const hideRecForum = ("hideRecForum" in savedCfg ? savedCfg.hideRecForum : (ctx.env.hideRecForum === undefined || ctx.env.hideRecForum === "true")) ? true : false;
+    const hideHotTopic = ("hideHotTopic" in savedCfg ? savedCfg.hideHotTopic : (ctx.env.hideHotTopic === undefined || ctx.env.hideHotTopic === "true")) ? true : false;
+    const hideHotDiscuss = ("hideHotDiscuss" in savedCfg ? savedCfg.hideHotDiscuss : (ctx.env.hideHotDiscuss === undefined || ctx.env.hideHotDiscuss === "true")) ? true : false;
+    const hideVideoPost = ("hideVideoPost" in savedCfg ? savedCfg.hideVideoPost : (ctx.env.hideVideoPost === undefined || ctx.env.hideVideoPost === "true")) ? true : false;
+    const hideDailyTopic = ("hideDailyTopic" in savedCfg ? savedCfg.hideDailyTopic : (ctx.env.hideDailyTopic === undefined || ctx.env.hideDailyTopic === "true")) ? true : false;
     const binaryBody = new Uint8Array(await ctx.response.arrayBuffer());
     let body = binaryBody;
 
@@ -27,6 +27,10 @@ export default async (ctx) => {
         if(frsPageResIdlObj.data.activityhead?.isAd){
             frsPageResIdlObj.data.activityhead = null;
         }
+
+        const unknownFields = Symbol.for('protobuf-ts/unknown');
+        if (frsPageResIdlObj.data[unknownFields]) frsPageResIdlObj.data[unknownFields] = frsPageResIdlObj.data[unknownFields].filter(f => f.no !== 99 && f.no !== 100);
+        if (frsPageResIdlObj.data.forum?.[unknownFields]) frsPageResIdlObj.data.forum[unknownFields] = frsPageResIdlObj.data.forum[unknownFields].filter(f => f.no !== 32);
 
         if(frsPageResIdlObj.data.pageData?.feedList?.length){
             frsPageResIdlObj.data.pageData.feedList = frsPageResIdlObj.data.pageData.feedList.filter(item => {

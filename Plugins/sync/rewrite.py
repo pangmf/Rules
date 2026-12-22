@@ -40,6 +40,8 @@ def rewrite_text(text, stats):
     # 先把已有的自家链接还原成源地址，保证幂等（防止二次改写自我嵌套）
     out = []
     for line in text.splitlines(keepends=True):
+        # tag 格式归一化（2026-12-22 统一为 '#!tag = 分类'，同步上游后自动套用）
+        line = re.sub(r"^#!tag\s*=\s*", "#!tag = ", line)
         if not line.lstrip().startswith("#"):
             # Loon 新语法脚本行不支持 img_url，同步时剥掉避免警告
             line = re.sub(r',\s*img_url="[^"]*"', "", line)

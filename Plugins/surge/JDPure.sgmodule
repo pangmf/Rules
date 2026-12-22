@@ -2,7 +2,7 @@
 #!icon = https://raw.githubusercontent.com/sooyaaabo/IconLibrary/main/App/JingDong.png
 #!desc=v22：支持京东 16.2.0、京东外卖 16.1.83。主要功能：去除开屏广告及各类弹窗广告，精简首页、商品页、订单页、外卖页和我的页面。自定义：京东「我的 → 设置 → 去广告设置」（秒送页按钮和超级补贴的开关只在这里），或模块参数。
 #!author=Hey-sayiwanna
-#!category=Surge去广告
+#!category = 去广告
 #!date=2026-12-17
 #!version=22
 #!arguments=顶栏保留特价:1,顶栏保留新品:0,我的保留钱包:0

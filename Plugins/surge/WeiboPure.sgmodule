@@ -2,7 +2,7 @@
 #!icon = https://raw.githubusercontent.com/sooyaaabo/IconLibrary/main/App/WeiBo.png
 #!desc=v28：支持微博 16.12.0、微博轻享版 7.2.9。主要功能：去除开屏广告及点赞领钱等各类弹窗广告，去信息流、评论区广告，封掉任务中心，精简首页和我的页面。自定义：模块参数（隐藏顶栏推荐、屏蔽投票微博、精简评论区等）；轻享版另在「我 → 设置 → 极简模式」。
 #!author=Hey-sayiwanna
-#!category=Surge去广告
+#!category = 去广告
 #!date=2026-12-15
 #!version=28
 #!arguments=隐藏顶栏推荐:0,锁定推荐频道:0,屏蔽投票微博:1,热搜改单列:0,精简评论区:1,我的页宫格:8,精简我的页:1,精简消息页:1,去除AI智搜:1,轻享消息动态:1,脚本引擎:jsc

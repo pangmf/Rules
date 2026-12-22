@@ -3,7 +3,7 @@
 #!desc=v12：支持小蚕霸王餐 3.23.8。修复：放行开屏聚合初始化消除广告拦截器引发的早撤幕布掉登录与 0.2 秒切游客，修正日志空串导致倍孜闪退并切回 jsc 引擎。自定义：模块参数「去掉首页金刚区」「金刚区保留」。
 #!author=Hey-sayiwanna
 #!homepage=https://github.com/Hey-sayiwanna/Surge-Modules
-#!category=Surge去广告
+#!category = 去广告
 #!date=2026-12-20
 #!version=12
 #!arguments=去掉首页金刚区:1,金刚区保留:美团红包/淘宝红包/京东红包

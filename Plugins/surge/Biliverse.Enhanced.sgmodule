@@ -4,7 +4,7 @@
 #!author = VirgilClyne[https://github.com/VirgilClyne]
 #!homepage = https://biliverse.github.io/guide/enhanced
 #!icon = https://github.com/Biliverse/Enhanced/raw/main/src/assets/icon_rounded.png
-#!category = 🪐 Biliverse
+#!category = 去广告
 #!date = 2026-11-16 01:57:49
 #!version = 0.6.4
 #!arguments = Home.Switch:true,Home.Tab:"2036,2037,780,545,151",Home.Tab_default:"2037",Home.Top_left:"mine",Home.Top:"messages",Home.Top_more:"categories,search",Bottom:"home,dynamic,ogv,mall,mine",Region.Switch:true,Mine.Switch:true,Mine.iPad.Switch:true,Storage:"PersistentStore",LogLevel:"WARN"

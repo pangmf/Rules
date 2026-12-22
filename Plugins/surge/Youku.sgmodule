@@ -1,4 +1,5 @@
 #!name=优酷去广告
+#!category = 去广告
 #!desc=移除优酷全场景广告（开屏、前贴片、暂停、悬浮弹窗、搜索、我的页、播放页与讨论区广告） 内置 46 项精细独立开关 并在 App「我的 → 资产 · 服务 → Youku」内置开关面板 卸载重装后冷启动至少2次后生效
 #!author=杏九
 #!homepage=https://github.com/xingjiu29/Youku

@@ -3,7 +3,7 @@
 #!desc=v5：支持高德地图 17.06.0。主要功能：去除开屏广告及各类弹窗广告，精简首页、打车页和我的页面；探索页和导航、打车等正常功能不动。
 #!author=Hey-sayiwanna
 #!homepage=https://github.com/Hey-sayiwanna/Surge-Modules
-#!category=Surge去广告
+#!category = 去广告
 #!date=2026-12-13
 #!version=4
 

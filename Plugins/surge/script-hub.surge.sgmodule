@@ -2,7 +2,7 @@
 #!icon = https://raw.githubusercontent.com/sooyaaabo/IconLibrary/main/App/Script-Hub-Dark.png
 #!desc=https://script.hub
 #!author=@小白脸 @xream @keywos @ckyb
-#!category=工具
+#!category = 工具
 #!arguments=Notify:开启通知
 #!arguments-desc=Notify:\nScriptHub通知设置, 可选 开启通知, 关闭通知, 跟随链接
 

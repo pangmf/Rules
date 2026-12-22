@@ -146,8 +146,8 @@
   {
     "enabled" : true,
     "id" : "hupu",
-    "name" : "虎扑",
-    "url" : "https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/loon/HUPU.lpx"
+    "name" : "虎扑去广告·纯净版",
+    "url" : "https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/surge/HUPU.sgmodule"
   },
   {
     "enabled" : true,

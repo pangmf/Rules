@@ -1228,13 +1228,13 @@
   },
   {
    "id": "hupu",
-   "name": "虎扑",
-   "author": "ishowshu[https://github.com/ishowshu]",
+   "name": "虎扑去广告",
+   "author": "LHC",
    "category": [],
    "loon": {
     "kind": "native",
     "path": "Plugins/loon/HUPU.lpx",
-    "source_url": "https://loon.103516.xyz/Plugin/HUPU.lpx",
+    "source_url": "https://raw.githubusercontent.com/Masamisuki/Tool/refs/heads/main/Sgmodule/%E8%99%8E%E6%89%91%E5%8E%BB%E5%B9%BF%E5%91%8A.sgmodule",
     "upstream_sha256": null
    },
    "egern": {
@@ -1244,7 +1244,7 @@
    "qx": {
     "kind": "native",
     "path": "Plugins/qx/hupu.conf",
-    "source_url": "https://raw.githubusercontent.com/ishowshu/qx/main/rewrite/hupu.snippet",
+    "source_url": "https://raw.githubusercontent.com/Masamisuki/Tool/refs/heads/main/Sgmodule/%E8%99%8E%E6%89%91%E5%8E%BB%E5%B9%BF%E5%91%8A.sgmodule",
     "upstream_sha256": "8ad149ddd1a3f6b2ccda3a3ffd1bdf7aed20e4e3cbf0492474e01ed68d3a9b91",
     "manifest_type": "native"
    },

@@ -2,7 +2,7 @@
 #!desc = 纯 jq 原生净化（无外部脚本）：清理开屏、搜索热词、购物车横幅/推荐流，支持开关隐藏底部视频、小团 AI 及我的页钱包与工具栏，强制回退 HTTPS 防止 QUIC / Shark 绕过。
 #!author = ZenmoFeiShi, nono, aoomee
 #!homepage = https://github.com/aoomee/Loon-Adblock
-#!icon = https://raw.githubusercontent.com/ishowshu/loon/main/icon/meituan.png
+#!icon = https://raw.githubusercontent.com/fmz200/wool_scripts/main/icons/apps/meituan.png
 #!tag = 去广告
 #!system = iOS,iPadOS
 #!date = 2026-12-13

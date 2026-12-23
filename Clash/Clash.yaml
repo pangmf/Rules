@@ -1,6 +1,6 @@
 # @ConfigName      pangmf 的 Clash 配置文件
 # @Author          pangmf
-# @UpdateTime      2026/12/23 15:52UTC/GMT +8
+# @UpdateTime      2026/12/23 15:53UTC/GMT +8
 # @ConfigURL       https://raw.githubusercontent.com/pangmf/Rules/refs/heads/master/Clash/Clash.yaml
 # @Function        通用配置（iOS / Android / Windows 客户端通用，Mihomo 内核），智能分流、自动优选
 # @Tips            请参考对应的注释或Tag，注释行默认不生效，去掉开头注释符后生效
@@ -444,13 +444,6 @@ proxy-groups:
 
 # ==================== 规则集 ====================
 rule-providers:
-  lan:
-    type: http
-    behavior: classical
-    format: yaml
-    url: "https://raw.githubusercontent.com/Valiumlove/MultiClientProxyCore/refs/heads/main/rules/Mihomo/Lan.yaml"
-    path: ./ruleset/lan.yaml
-    interval: 2592000
   advertisinglite:
     type: http
     behavior: classical
@@ -735,7 +728,6 @@ rule-providers:
 # ==================== 分流规则 ====================
 rules:
   # 顺序同 Egern：国内优先，AmazonCloud 在 Global 之前
-  - RULE-SET,lan,DIRECT,no-resolve
   - RULE-SET,advertisinglite,ADs,no-resolve
   - RULE-SET,wechat,DIRECT,no-resolve
   - RULE-SET,direct,DIRECT,no-resolve

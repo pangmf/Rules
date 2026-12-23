@@ -85,10 +85,14 @@ request if ${url} ~= /^https?:\/\/(?:httpdns|httpdnsvip|httpdnsmultiapi|httpdnsm
 request if ${url} ~= /^http:\/\/103\.37\.155\.60\/fetch/i then reject(404)
 
 # 剥离关键配置接口缓存协商头，避免返回 304 跳过响应体净化
-request if ${url} ~= /^https?:\/\/apimobile\.meituan\.com\/(?:aggroup\/indexTab|group\/v1\/deal\/searchpage\/)/i then request.header.del("If-None-Match") | request.header.del("If-Modified-Since")
-request if ${url} ~= /^https?:\/\/mop\.meituan\.com\/(?:api\/entryModule\/startupPicture|mop\/entry\/shoppingCartEntry)/i then request.header.del("If-None-Match") | request.header.del("If-Modified-Since")
-request if ${url} ~= /^https?:\/\/mt-personalcenter\.meituan\.com\/usercenter\//i then request.header.del("If-None-Match") | request.header.del("If-Modified-Since")
-request if ${url} ~= /^https?:\/\/assistify\.meituan\.com\/assistant\/getAppClientHornConfig/i then request.header.del("If-None-Match") | request.header.del("If-Modified-Since")
+request if ${url} ~= /^https?:\/\/apimobile\.meituan\.com\/(?:aggroup\/indexTab|group\/v1\/deal\/searchpage\/)/i then request.header.del("If-None-Match")
+request if ${url} ~= /^https?:\/\/apimobile\.meituan\.com\/(?:aggroup\/indexTab|group\/v1\/deal\/searchpage\/)/i then request.header.del("If-Modified-Since")
+request if ${url} ~= /^https?:\/\/mop\.meituan\.com\/(?:api\/entryModule\/startupPicture|mop\/entry\/shoppingCartEntry)/i then request.header.del("If-None-Match")
+request if ${url} ~= /^https?:\/\/mop\.meituan\.com\/(?:api\/entryModule\/startupPicture|mop\/entry\/shoppingCartEntry)/i then request.header.del("If-Modified-Since")
+request if ${url} ~= /^https?:\/\/mt-personalcenter\.meituan\.com\/usercenter\//i then request.header.del("If-None-Match")
+request if ${url} ~= /^https?:\/\/mt-personalcenter\.meituan\.com\/usercenter\//i then request.header.del("If-Modified-Since")
+request if ${url} ~= /^https?:\/\/assistify\.meituan\.com\/assistant\/getAppClientHornConfig/i then request.header.del("If-None-Match")
+request if ${url} ~= /^https?:\/\/assistify\.meituan\.com\/assistant\/getAppClientHornConfig/i then request.header.del("If-Modified-Since")
 
 # 开屏广告
 response if ${url} ~= /^https?:\/\/mop\.meituan\.com\/api\/entryModule\/startupPicture/i then response.json.jq("def cleararea($k): if type==\"object\" then (if (.resourcesMap|type)==\"object\" and (.resourcesMap[$k]|type)==\"array\" then .resourcesMap[$k]=[] else . end) | (if (.resource|type)==\"object\" and (.resource[$k]|type)==\"array\" then .resource[$k]=[] else . end) else . end; cleararea(\"startupPicArea\") | (if type==\"object\" and (.data|type)==\"object\" then .data |= cleararea(\"startupPicArea\") else . end)")

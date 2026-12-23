@@ -18,6 +18,8 @@
   W3 裸 raw URL 后紧跟右括号，自动链接可能吞括号（README 导入链接）
   E11 scripts-mapping 指向已删文件（CryptoJS/城市网格被当孤儿删，脚本运行时 fetch 404）
   E12 Loon #!tag 格式不统一 / Surge #!category 不是功能分类（2026-12-22 手工统一，同步覆盖会回退）
+  E13 registry 未登记 Surge/Egern 原生文件，或登记路径不存在（原生版入仓后 registry/校验双盲区）
+  E14 Reka Modules.json 引用不存在的文件/id 重复，或 Surge/Egern 原生脚本指上游未本地化
 """
 import json
 import re
@@ -179,6 +181,71 @@ def check_tag_category(root: Path, out: list) -> None:
             if not m or m.group(1).strip() not in SURGE_CATEGORIES:
                 out.append(("E12", str(f.relative_to(root)), 0,
                             f"Surge category 应为功能分类 {sorted(SURGE_CATEGORIES)}: {line.strip()}"))
+def check_registry_coverage(root: Path, out: list) -> None:
+    """E13: Surge/Egern 原生文件必须在 registry 登记，登记路径必须存在。
+
+    2026-12-21 Surge 21 个、Egern 原生 6 个入仓时 registry 无 surge 字段、
+    egern 只登记 1 个，校验器零覆盖，同步上游时这批文件没有护栏。
+    """
+    f = root / "Plugins/registry/plugins.json"
+    if not f.exists():
+        return
+    plugins = json.loads(f.read_text(encoding="utf-8")).get("plugins", [])
+    registered = {"surge": {}, "egern": {}}
+    for entry in plugins:
+        for client in ("surge", "egern"):
+            rec = entry.get(client) or {}
+            paths = [rec.get("path")] + list(rec.get("variants") or [])
+            for rel in paths:
+                if not rel:
+                    continue
+                if rel in registered[client]:
+                    out.append(("E13", "Plugins/registry/plugins.json", 0,
+                                f"{rel} 被 {registered[client][rel]} 与 {entry.get('id')} 重复登记"))
+                registered[client][rel] = entry.get("id")
+                if not (root / rel).exists():
+                    out.append(("E13", "Plugins/registry/plugins.json", 0,
+                                f"{entry.get('id')} 登记的 {client} 路径不存在 {rel}"))
+    on_disk = {
+        "surge": {str(x.relative_to(root)) for x in (root / "Plugins/surge").glob("*.sgmodule")},
+        "egern": {str(x.relative_to(root)) for x in (root / "Plugins/egern/module").glob("*.yaml")},
+    }
+    for client, files in on_disk.items():
+        for rel in sorted(files - set(registered[client])):
+            out.append(("E13", rel, 0, f"{client} 原生文件未在 registry 登记"))
+
+
+def check_reka_modules_and_localization(root: Path, out: list) -> None:
+    """E14: Modules.json 引用闭合；Surge/Egern 原生脚本一律指本仓库镜像。"""
+    f = root / "Reka/Modules.json"
+    if f.exists():
+        try:
+            modules = json.loads(f.read_text(encoding="utf-8"))
+        except ValueError as e:
+            out.append(("E14", "Reka/Modules.json", 0, f"JSON 解析失败 {e}"))
+            modules = []
+        seen = set()
+        for m in modules if isinstance(modules, list) else []:
+            mid, url = m.get("id"), m.get("url", "")
+            if mid in seen:
+                out.append(("E14", "Reka/Modules.json", 0, f"模块 id 重复 {mid}"))
+            seen.add(mid)
+            marker = "raw.githubusercontent.com/pangmf/Rules/master/"
+            if marker in url:
+                rel = url.split(marker, 1)[1]
+                if not (root / rel).exists():
+                    out.append(("E14", "Reka/Modules.json", 0,
+                                f"模块 {m.get('name')} 引用不存在的文件 {rel}"))
+    for pattern in ("Plugins/surge/*.sgmodule", "Plugins/egern/module/*.yaml"):
+        for path in sorted(root.glob(pattern)):
+            rel = str(path.relative_to(root))
+            for n, line in enumerate(path.read_text(errors="replace").splitlines(), 1):
+                if "script-path" not in line:
+                    continue
+                for url in re.findall(r"https?://[^\s,]+", line):
+                    if "raw.githubusercontent.com/pangmf/Rules/" not in url:
+                        out.append(("E14", rel, n,
+                                    f"脚本未本地化，仍指上游 {url[:80]}"))
 
 
 def main(root: Path) -> int:
@@ -197,6 +264,8 @@ def main(root: Path) -> int:
     check_scripts_mapping(root, findings)
     check_regex_flags(root, findings)
     check_tag_category(root, findings)
+    check_registry_coverage(root, findings)
+    check_reka_modules_and_localization(root, findings)
     errors = [f for f in findings if f[0].startswith("E")]
     for code, rel, n, msg in findings:
         print(f"{code} {rel}:{n} {msg}")

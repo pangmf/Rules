@@ -1,6 +1,6 @@
 # @ConfigName      pangmf 的 Egern 配置文件
 # @Author          pangmf
-# @UpdateTime      2026/12/22 08:46UTC/GMT +8
+# @UpdateTime      2026/12/23 15:52UTC/GMT +8
 # @ConfigURL       https://raw.githubusercontent.com/pangmf/Rules/refs/heads/master/Egern/Egern.yaml
 # @Function        去开屏广告、应用净化、超级VIP、智能分流、自动优选
 # @Tips            请参考对应的注释或Tag，注释行默认不生效，去掉开头注释符后生效
@@ -65,7 +65,6 @@ include_local_networks: false
 # 虚拟接口排除的路由。默认值是空数组
 vif_excluded_routes:
 - 10.0.0.0/8
-- 100.64.0.0/10
 - 127.0.0.0/8
 - 169.254.0.0/16
 - 172.16.0.0/12
@@ -372,7 +371,6 @@ bypass_tunnel_proxy:
 - 172.16.0.0/12
 - localhost
 - '*.local'
-- 100.64.0.0/10
 - captive.apple.com
 
 # 代理列表。

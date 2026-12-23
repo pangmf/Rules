@@ -10,10 +10,10 @@
 http-response-jq ^https?://goblin\.hupu\.com/.*/interfaceAd/getOther '.ads = [] | .ad_code = -41'
 
 # 激励免广告弹窗
-http-response-jq ^https?://goblin\.hupu\.com/.*/reward-free-ad/popup '.data.showPopup = false | .data.adpid = 0 | .data.hours = 0'
+http-response-jq ^https?://goblin\.hupu\.com/.*/reward-free-ad/popup 'if (.data|type)=="object" then .data.showPopup=false | .data.adpid=0 | .data.hours=0 else . end'
 
 # 推荐信息流广告位
-http-response-jq ^https?://bbs\.mobileapi\.hupu\.com/.*/bbsallapi/recommend/v2/getRecommendList '.result.ad_flow = [] | .result.ad_poster |= (.is_ad = 0) | .result.ad_inside_pop |= (.is_ad = 0)'
+http-response-jq ^https?://bbs\.mobileapi\.hupu\.com/.*/bbsallapi/recommend/v2/getRecommendList 'if (.result|type)=="object" then .result.ad_flow=[] | (if (.result.ad_poster|type)=="object" then .result.ad_poster.is_ad=0 else . end) | (if (.result.ad_inside_pop|type)=="object" then .result.ad_inside_pop.is_ad=0 else . end) else . end'
 
 # 帖子列表/专区广场/关注：保持 null 类型，替换成 [] 会导致 App 解码失败
 http-response-jq ^https?://bbs\.mobileapi\.hupu\.com/.*/topics/getTopicThreads '.data.ad_flow = null'

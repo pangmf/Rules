@@ -7,7 +7,7 @@
 
 [Body Rewrite]
 # 开屏/插屏/批量广告位
-http-response-jq ^https?://goblin\.hupu\.com/.*/interfaceAd/getOther '.ads = [] | .ad_code = -41'
+http-response-jq ^https?://goblin\.hupu\.com/.*/interfaceAd/getOther 'if type=="object" then .ads=[] | .ad_code=-41 else . end'
 
 # 激励免广告弹窗
 http-response-jq ^https?://goblin\.hupu\.com/.*/reward-free-ad/popup 'if (.data|type)=="object" then .data.showPopup=false | .data.adpid=0 | .data.hours=0 else . end'
@@ -16,34 +16,34 @@ http-response-jq ^https?://goblin\.hupu\.com/.*/reward-free-ad/popup 'if (.data|
 http-response-jq ^https?://bbs\.mobileapi\.hupu\.com/.*/bbsallapi/recommend/v2/getRecommendList 'if (.result|type)=="object" then .result.ad_flow=[] | (if (.result.ad_poster|type)=="object" then .result.ad_poster.is_ad=0 else . end) | (if (.result.ad_inside_pop|type)=="object" then .result.ad_inside_pop.is_ad=0 else . end) else . end'
 
 # 帖子列表/专区广场/关注：保持 null 类型，替换成 [] 会导致 App 解码失败
-http-response-jq ^https?://bbs\.mobileapi\.hupu\.com/.*/topics/getTopicThreads '.data.ad_flow = null'
+http-response-jq ^https?://bbs\.mobileapi\.hupu\.com/.*/topics/getTopicThreads 'if type=="object" and (.data|type)=="object" then .data.ad_flow=null else . end'
 
 # 所有专区顶部运营横幅（含超迷足球游戏推广）：topicResources 在 data 层，已修正路径并通配全部专区
-http-response-jq ^https?://bbs\.mobileapi\.hupu\.com/.*/topics/[0-9]+(\?|$) '.data.topicResources = [] | .data.operatingBanner = null | .operatingBanner = null'
+http-response-jq ^https?://bbs\.mobileapi\.hupu\.com/.*/topics/[0-9]+(\?|$) '(if type=="object" and (.data|type)=="object" then .data.topicResources=[] | .data.operatingBanner=null else . end) | (if type=="object" then .operatingBanner=null else . end)'
 
 # 我的应用九宫格的数据源：清空游戏/达人/活动列表
-http-response-jq ^https?://fairy\.mobileapi\.hupu\.com/gallery/getmod2 '.data.game_mod.game_list = [] | .data.mang_mod.expert_list = [] | .data.zaowu_mod.play_list = []'
+http-response-jq ^https?://fairy\.mobileapi\.hupu\.com/gallery/getmod2 '(if type=="object" and (.data|type)=="object" and (.data.game_mod|type)=="object" then .data.game_mod.game_list=[] else . end) | (if type=="object" and (.data|type)=="object" and (.data.mang_mod|type)=="object" then .data.mang_mod.expert_list=[] else . end) | (if type=="object" and (.data|type)=="object" and (.data.zaowu_mod|type)=="object" then .data.zaowu_mod.play_list=[] else . end)'
 
 # 我的页：删除广告卡、推广九宫格、订阅容器卡片
-http-response-jq ^https?://bbs\.mobileapi\.hupu\.com/.*/bbsallapi/lego/data '.data.cards |= map(select(.code != "advertisement" and .code != "multiIcon" and .code != "subscribe"))'
+http-response-jq ^https?://bbs\.mobileapi\.hupu\.com/.*/bbsallapi/lego/data 'if type=="object" and (.data|type)=="object" and (.data.cards|type)=="array" then .data.cards |= map(select(type!="object" or (.code!="advertisement" and .code!="multiIcon" and .code!="subscribe"))) else . end'
 
 # 评分插眼 / 播客订阅：删除整个字段（已实测生效）
-http-response-jq ^https?://games\.mobileapi\.hupu\.com/.*/bplcommentapi/bpl/user/score/userspace/score/v2/detail 'del(.data.subscribeModuleList)'
+http-response-jq ^https?://games\.mobileapi\.hupu\.com/.*/bplcommentapi/bpl/user/score/userspace/score/v2/detail 'if type=="object" and (.data|type)=="object" then del(.data.subscribeModuleList) else . end'
 
 # 新闻流「AI工坊」伪装帖：按来源标注与跳转特征精确过滤，保留正常新闻
-http-response-jq ^https?://games\.mobileapi\.hupu\.com/.*/basketballapi/news/(recommendNewsCommonList|newsCommonList) '.result.newsCommonItems |= map(select((.data.newsDescribeInfo.describeInfo // "") != "AI工坊" and ((.data.linkUrl // "") | contains("activity-static.hupu.com/shaper") | not) and ((.data.newsContentLabel // "") | contains("drj_aigame_id") | not)))'
+http-response-jq ^https?://games\.mobileapi\.hupu\.com/.*/basketballapi/news/(recommendNewsCommonList|newsCommonList) 'if type=="object" and (.result|type)=="object" and (.result.newsCommonItems|type)=="array" then .result.newsCommonItems |= map(select(type!="object" or (.data|type)!="object" or (((if (.data.newsDescribeInfo.describeInfo|type)=="string" then .data.newsDescribeInfo.describeInfo else "" end) != "AI工坊") and ((if (.data.linkUrl|type)=="string" then .data.linkUrl else "" end) | contains("activity-static.hupu.com/shaper") | not) and ((if (.data.newsContentLabel|type)=="string" then .data.newsContentLabel else "" end) | contains("drj_aigame_id") | not)))) else . end'
 
 # 比赛详情页 tab：删除「比赛预测/情报/指数/游戏」及所有 live_custom_ 自定义游戏 tab（曼巴挑战/保级挑战等），并修正默认 tab 避免打开空页
-http-response-jq ^https?://match-api\.hupu\.com/.*/matchallapi/liveTabList '.result.categoryList |= map(select(.categoryId != "live_lottery" and .categoryId != "live_insight" and .categoryId != "live_odds" and .categoryId != "live_game" and (.categoryId | startswith("live_custom_") | not))) | .result.defaultCategoryId = (if .result.defaultCategoryId == "live_lottery" or .result.defaultCategoryId == "live_insight" or .result.defaultCategoryId == "live_odds" or .result.defaultCategoryId == "live_game" or (.result.defaultCategoryId | startswith("live_custom_")) then (.result.categoryList[0].categoryId // null) else .result.defaultCategoryId end)'
+http-response-jq ^https?://match-api\.hupu\.com/.*/matchallapi/liveTabList 'if type=="object" and (.result|type)=="object" then (if (.result.categoryList|type)=="array" then .result.categoryList |= map(select(type!="object" or (.categoryId|type)!="string" or (.categoryId!="live_lottery" and .categoryId!="live_insight" and .categoryId!="live_odds" and .categoryId!="live_game" and (.categoryId | startswith("live_custom_") | not)))) else . end) | .result.defaultCategoryId = (if (.result.defaultCategoryId|type)=="string" and (.result.defaultCategoryId=="live_lottery" or .result.defaultCategoryId=="live_insight" or .result.defaultCategoryId=="live_odds" or .result.defaultCategoryId=="live_game" or (.result.defaultCategoryId | startswith("live_custom_"))) then (if (.result.categoryList|type)=="array" and (.result.categoryList[0]|type)=="object" then (.result.categoryList[0].categoryId // null) else null end) else .result.defaultCategoryId end) else . end'
 
 # 首页频道图标运营位：1) 清空 match 的 eventInfo（皮卡丘/球星卡）；2) 删除 prominentSlot 游戏推广入口（电竞工坊/冠军经理/足球游戏/AI工坊/NBA游戏）；3) 将「主队」移到「数据/积分榜」之前（NBA: 赛程/主队/数据，国际足球: 赛程/主队/积分榜）
-http-response-jq ^https?://games\.mobileapi\.hupu\.com/.*/bplbffapi/device/v1/nav/content '.result.components |= map(if .code == "match" and (.data.eventInfo | type == "array") then (.data.eventInfo |= map(select(((.jumpLink // "") | test("shaper|activity-static")) | not))) elif .code == "prominentSlot" then (.data.configs |= (map(select(.title != "电竞工坊" and .title != "冠军经理" and .title != "足球游戏" and .title != "AI工坊" and .title != "NBA游戏")) | sort_by(if .title == "赛程" then 0 elif .title == "主队" then 1 elif .title == "数据" or .title == "积分榜" then 2 else 10 end))) else . end)'
+http-response-jq ^https?://games\.mobileapi\.hupu\.com/.*/bplbffapi/device/v1/nav/content 'if type=="object" and (.result|type)=="object" and (.result.components|type)=="array" then .result.components |= map(if type=="object" and .code=="match" and (.data|type)=="object" and (.data.eventInfo|type)=="array" then (.data.eventInfo |= map(select(type!="object" or (((if (.jumpLink|type)=="string" then .jumpLink else "" end) | test("shaper|activity-static")) | not)))) elif type=="object" and .code=="prominentSlot" and (.data|type)=="object" and (.data.configs|type)=="array" then (.data.configs |= (map(select(type!="object" or (.title!="电竞工坊" and .title!="冠军经理" and .title!="足球游戏" and .title!="AI工坊" and .title!="NBA游戏"))) | sort_by(if .title=="赛程" then 0 elif .title=="主队" then 1 elif .title=="数据" or .title=="积分榜" then 2 else 10 end))) else . end) else . end'
 
 # 搜索栏提示词「大家都在搜：杜兰特」：清空 hintkeylist 列表与广告 banner
-http-response-jq ^https?://games\.mobileapi\.hupu\.com/.*/search/v2/hintkeylist '.result.list = [] | .result.banner = null'
+http-response-jq ^https?://games\.mobileapi\.hupu\.com/.*/search/v2/hintkeylist 'if type=="object" and (.result|type)=="object" then .result.list=[] | .result.banner=null else . end'
 
 # 搜索页榜单（影视榜/游戏榜/动漫榜等）：清空全部 ratingItems（保留「大家都在搜」热词与话题榜）
-http-response-jq ^https?://bbs\.mobileapi\.hupu\.com/.*/bbsrankapi/bff/v1/rating/list '.data.ratingItems = []'
+http-response-jq ^https?://bbs\.mobileapi\.hupu\.com/.*/bbsrankapi/bff/v1/rating/list 'if type=="object" and (.data|type)=="object" then .data.ratingItems=[] else . end'
 
 [Rule]
 # 拦截第三方广告与统计 SDK

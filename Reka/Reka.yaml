@@ -1,6 +1,6 @@
 # @ConfigName      pangmf 的 Reka 配置文件
 # @Author          pangmf
-# @UpdateTime      2026/12/24 09:15UTC/GMT +8
+# @UpdateTime      2026/12/24 12:14UTC/GMT +8
 # @ConfigURL       https://raw.githubusercontent.com/pangmf/Rules/refs/heads/master/Reka/Reka.yaml
 # @Function        去开屏广告、应用净化、超级VIP、智能分流、自动优选
 # @Tips            请参考对应的注释或Tag，注释行默认不生效，去掉开头注释符后生效
@@ -251,72 +251,72 @@ groups:
     category: 节点组
     hidden: false
     include-all: true
-    filter: (?i)(🇭🇰|HK|HKG|Hong\s*Kong|香港)
     exclude-filter: (?i)(群|邀请|返利|循环|官网|客服|网站|网址|获取|订阅|流量|到期|机场|下次|版本|官址|发布|备用|过期|已用|联系|邮箱|工单|贩卖|通知|倒卖|防止|国内|地址|频道|无法|说明|使用|提示|特别|访问|支持|教程|关注|更新|作者|加入|超时|收藏|福利|邀请|好友|(\b(USE|USED|TOTAL|EXPIRE|EMAIL|Panel|Game|Channel|Author|Traffic)(\d+)?\b|(\d{4}-\d{2}-\d{2}|\dG)))
     url: http://www.gstatic.com/generate_204
     card:
       icon:
         image: https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Hong_Kong.png
+    region: HK
   tw:
     name: 台湾节点
     type: smart
     category: 节点组
     hidden: false
     include-all: true
-    filter: (?i)(🇹🇼|TW|TPE|Taiwan|台湾|台灣)
     exclude-filter: (?i)(群|邀请|返利|循环|官网|客服|网站|网址|获取|订阅|流量|到期|机场|下次|版本|官址|发布|备用|过期|已用|联系|邮箱|工单|贩卖|通知|倒卖|防止|国内|地址|频道|无法|说明|使用|提示|特别|访问|支持|教程|关注|更新|作者|加入|超时|收藏|福利|邀请|好友|(\b(USE|USED|TOTAL|EXPIRE|EMAIL|Panel|Game|Channel|Author|Traffic)(\d+)?\b|(\d{4}-\d{2}-\d{2}|\dG)))
     url: http://www.gstatic.com/generate_204
     card:
       icon:
         image: https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Taiwan.png
+    region: TW
   us:
     name: 美国节点
     type: smart
     category: 节点组
     hidden: false
     include-all: true
-    filter: (?i)(🇺🇸|USA|LAX|SJC|SEA|NYC|JFK|EWR|DAL|ORD|ATL|SFO|United States|美国|美國)
     exclude-filter: (?i)(群|邀请|返利|循环|官网|客服|网站|网址|获取|订阅|流量|到期|机场|下次|版本|官址|发布|备用|过期|已用|联系|邮箱|工单|贩卖|通知|倒卖|防止|国内|地址|频道|无法|说明|使用|提示|特别|访问|支持|教程|关注|更新|作者|加入|超时|收藏|福利|邀请|好友|(\b(USE|USED|TOTAL|EXPIRE|EMAIL|Panel|Game|Channel|Author|Traffic)(\d+)?\b|(\d{4}-\d{2}-\d{2}|\dG)))
     url: http://www.gstatic.com/generate_204
     card:
       icon:
         image: https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/United_States.png
+    region: US
   jp:
     name: 日本节点
     type: smart
     category: 节点组
     hidden: false
     include-all: true
-    filter: (?i)(🇯🇵|JP|TYO|OSA|NRT|HND|KIX|Japan|日本|东京|大阪)
     exclude-filter: (?i)(群|邀请|返利|循环|官网|客服|网站|网址|获取|订阅|流量|到期|机场|下次|版本|官址|发布|备用|过期|已用|联系|邮箱|工单|贩卖|通知|倒卖|防止|国内|地址|频道|无法|说明|使用|提示|特别|访问|支持|教程|关注|更新|作者|加入|超时|收藏|福利|邀请|好友|(\b(USE|USED|TOTAL|EXPIRE|EMAIL|Panel|Game|Channel|Author|Traffic)(\d+)?\b|(\d{4}-\d{2}-\d{2}|\dG)))
     url: http://www.gstatic.com/generate_204
     card:
       icon:
         image: https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Japan.png
+    region: JP
   sg:
     name: 新加坡节点
     type: smart
     category: 节点组
     hidden: false
     include-all: true
-    filter: (?i)(🇸🇬|SG|SIN|Singapore|新加坡|狮城)
     exclude-filter: (?i)(群|邀请|返利|循环|官网|客服|网站|网址|获取|订阅|流量|到期|机场|下次|版本|官址|发布|备用|过期|已用|联系|邮箱|工单|贩卖|通知|倒卖|防止|国内|地址|频道|无法|说明|使用|提示|特别|访问|支持|教程|关注|更新|作者|加入|超时|收藏|福利|邀请|好友|(\b(USE|USED|TOTAL|EXPIRE|EMAIL|Panel|Game|Channel|Author|Traffic)(\d+)?\b|(\d{4}-\d{2}-\d{2}|\dG)))
     url: http://www.gstatic.com/generate_204
     card:
       icon:
         image: https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Singapore.png
+    region: SG
   kr:
     name: 韩国节点
     type: smart
     category: 节点组
     hidden: false
     include-all: true
-    filter: (?i)(🇰🇷|KR|ICN|SEL|Korea|Seoul|韩国|韓國)
     exclude-filter: (?i)(群|邀请|返利|循环|官网|客服|网站|网址|获取|订阅|流量|到期|机场|下次|版本|官址|发布|备用|过期|已用|联系|邮箱|工单|贩卖|通知|倒卖|防止|国内|地址|频道|无法|说明|使用|提示|特别|访问|支持|教程|关注|更新|作者|加入|超时|收藏|福利|邀请|好友|(\b(USE|USED|TOTAL|EXPIRE|EMAIL|Panel|Game|Channel|Author|Traffic)(\d+)?\b|(\d{4}-\d{2}-\d{2}|\dG)))
     url: http://www.gstatic.com/generate_204
     card:
       icon:
         image: https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Korea.png
+    region: KR
   eu:
     name: 欧洲节点
     type: select

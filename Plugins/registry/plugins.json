@@ -3,24 +3,24 @@
  "generated_from": "master a986e0b",
  "note": "阶段1注册表：四端对照（Loon/Egern/QX/Surge），kind 判定见 README",
  "counts": {
-  "entries": 163,
+  "entries": 162,
   "loon": {
-   "native": 158,
+   "native": 157,
    "converted": 2,
    "none": 3
   },
   "qx": {
-   "converted": 106,
+   "converted": 105,
    "native": 45,
    "none": 12
   },
   "egern": {
-   "reference": 155,
+   "reference": 154,
    "native": 5,
    "exclusive": 3
   },
   "surge": {
-   "none": 139,
+   "none": 138,
    "native": 24
   }
  },
@@ -4273,35 +4273,6 @@
    "surge": {
     "kind": "none",
     "note": "上游无 Surge 原版"
-   },
-   "exclusive": null
-  },
-  {
-   "id": "taobao_lite",
-   "name": "淘宝去广告·低风险版",
-   "author": "pangmf",
-   "category": [
-    "去广告"
-   ],
-   "loon": {
-    "kind": "native",
-    "path": "Plugins/loon/TaobaoLite.lpx",
-    "source_url": null,
-    "note": "本地自制低风险版：只拦纯广告域名，无 MITM/不改接口/不拦埋点；与杏九版二选一勿同开；默认不进主配置"
-   },
-   "egern": {
-    "kind": "reference",
-    "note": "引用 Loon .lpx"
-   },
-   "qx": {
-    "kind": "converted",
-    "path": "Plugins/qx/TaobaoLite.conf",
-    "source_url": null,
-    "note": "本地自制低风险版；默认不进主配置"
-   },
-   "surge": {
-    "kind": "none",
-    "note": "无 Surge 版"
    },
    "exclusive": null
   },

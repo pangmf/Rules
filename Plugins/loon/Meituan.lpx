@@ -1,5 +1,5 @@
 #!name = 美团去广告
-#!desc = 纯 jq 原生净化（无外部脚本）：清理开屏、搜索热词、购物车横幅/推荐流，支持开关隐藏底部视频、小团 AI 及我的页钱包与工具栏，强制回退 HTTPS 防止 QUIC / Shark 绕过。
+#!desc = jq 净化 + 缓存头剥离脚本：清理开屏、搜索热词、购物车横幅/推荐流，支持开关隐藏底部视频、小团 AI 及我的页钱包与工具栏，强制回退 HTTPS 防止 QUIC / Shark 绕过。
 #!author = ZenmoFeiShi, nono, aoomee
 #!homepage = https://github.com/aoomee/Loon-Adblock
 #!icon = https://raw.githubusercontent.com/fmz200/wool_scripts/main/icons/apps/meituan.png
@@ -84,15 +84,7 @@ IP-CIDR6,2402:4e00:40:40::2:373/128,REJECT,no-resolve
 request if ${url} ~= /^https?:\/\/(?:httpdns|httpdnsvip|httpdnsmultiapi|httpdnsmultiapivip)\.meituan\.com\//i then reject(404)
 request if ${url} ~= /^http:\/\/103\.37\.155\.60\/fetch/i then reject(404)
 
-# 剥离关键配置接口缓存协商头，避免返回 304 跳过响应体净化
-request if ${url} ~= /^https?:\/\/apimobile\.meituan\.com\/(?:aggroup\/indexTab|group\/v1\/deal\/searchpage\/)/i then request.header.del("If-None-Match")
-request if ${url} ~= /^https?:\/\/apimobile\.meituan\.com\/(?:aggroup\/indexTab|group\/v1\/deal\/searchpage\/)/i then request.header.del("If-Modified-Since")
-request if ${url} ~= /^https?:\/\/mop\.meituan\.com\/(?:api\/entryModule\/startupPicture|mop\/entry\/shoppingCartEntry)/i then request.header.del("If-None-Match")
-request if ${url} ~= /^https?:\/\/mop\.meituan\.com\/(?:api\/entryModule\/startupPicture|mop\/entry\/shoppingCartEntry)/i then request.header.del("If-Modified-Since")
-request if ${url} ~= /^https?:\/\/mt-personalcenter\.meituan\.com\/usercenter\//i then request.header.del("If-None-Match")
-request if ${url} ~= /^https?:\/\/mt-personalcenter\.meituan\.com\/usercenter\//i then request.header.del("If-Modified-Since")
-request if ${url} ~= /^https?:\/\/assistify\.meituan\.com\/assistant\/getAppClientHornConfig/i then request.header.del("If-None-Match")
-request if ${url} ~= /^https?:\/\/assistify\.meituan\.com\/assistant\/getAppClientHornConfig/i then request.header.del("If-Modified-Since")
+# 剥离关键配置接口缓存协商头见下方 [Script]（meituan-cache.js），避免返回 304 跳过响应体净化
 
 # 开屏广告
 response if ${url} ~= /^https?:\/\/mop\.meituan\.com\/api\/entryModule\/startupPicture/i then response.json.jq("def cleararea($k): if type==\"object\" then (if (.resourcesMap|type)==\"object\" and (.resourcesMap[$k]|type)==\"array\" then .resourcesMap[$k]=[] else . end) | (if (.resource|type)==\"object\" and (.resource[$k]|type)==\"array\" then .resource[$k]=[] else . end) else . end; cleararea(\"startupPicArea\") | (if type==\"object\" and (.data|type)==\"object\" then .data |= cleararea(\"startupPicArea\") else . end)")
@@ -114,6 +106,10 @@ response if ${url} ~= /^https?:\/\/mt-personalcenter\.meituan\.com\/usercenter\/
 # 搜索默认词、热词、热搜推荐与 AI 气泡
 response if ${url} ~= /^https?:\/\/apimobile\.meituan\.com\/group\/v1\/deal\/searchpage\/defaultword/i then response.json.jq("if type==\"object\" and (.searchIntroduceResponse|type)==\"object\" then .searchIntroduceResponse |= ((if (.defaultWordRes|type)==\"object\" and (.defaultWordRes.defaultWordItems|type)==\"array\" then .defaultWordRes.defaultWordItems=[] else . end) | (if (.HotWordInfos|type)==\"array\" then .HotWordInfos=[] else . end)) else . end")
 response if ${url} ~= /^https?:\/\/apimobile\.meituan\.com\/group\/v1\/deal\/searchpage\/hotword\/city\/divide\/hotrecommend\//i then response.json.jq("if type==\"object\" and (.data|type)==\"object\" then .data |= ((if (.segmentsV2|type)==\"array\" then .segmentsV2 |= map(if (type==\"object\") and (.hotwordSegments|type)==\"array\" then ((.hotwordSegments|length) as $before | (.hotwordSegments |= map(select((type!=\"object\") or ((.pageName as $n | [\"EntranceHotwordsV2Hotwords\",\"EntranceHotwordsV2ContentCard\"] | index($n))==null)))) | if (.hotwordSegments|length)==$before or (.hotwordSegments|length)>0 then . else empty end) else . end) else . end) | (if (.aiSearchBubble|type)==\"object\" and (.aiSearchBubble.bubbleTexts|type)==\"array\" then .aiSearchBubble.bubbleTexts=[] else . end)) else . end")
+
+[Script]
+# 剥离缓存协商头（If-None-Match / If-Modified-Since），避免 304 缓存使 jq 净化不执行；Reka 不支持 request.header.del 表达式，三端统一用脚本
+http-request ^https?:\/\/(?:apimobile\.meituan\.com\/(?:aggroup\/indexTab|group\/v1\/deal\/searchpage\/)|mop\.meituan\.com\/(?:api\/entryModule\/startupPicture|mop\/entry\/shoppingCartEntry)|mt-personalcenter\.meituan\.com\/usercenter\/|assistify\.meituan\.com\/assistant\/getAppClientHornConfig) script-path=https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/scripts/shared/pangmf/meituan-cache.js, requires-body=false, timeout=5, tag=美团剥缓存头
 
 [MitM]
 hostname = apimobile.meituan.com, feedguess.meituan.com, mop.meituan.com, mt-personalcenter.meituan.com, assistify.meituan.com, httpdns.meituan.com, httpdnsmultiapi.meituan.com, httpdnsvip.meituan.com, httpdnsmultiapivip.meituan.com

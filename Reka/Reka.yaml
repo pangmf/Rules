@@ -1,789 +1,692 @@
 # @ConfigName      pangmf 的 Reka 配置文件
 # @Author          pangmf
-# @UpdateTime      2026/12/23 15:53UTC/GMT +8
+# @UpdateTime      2026/12/24 09:15UTC/GMT +8
 # @ConfigURL       https://raw.githubusercontent.com/pangmf/Rules/refs/heads/master/Reka/Reka.yaml
 # @Function        去开屏广告、应用净化、超级VIP、智能分流、自动优选
 # @Tips            请参考对应的注释或Tag，注释行默认不生效，去掉开头注释符后生效
 
 schema-version: 1
-
-routing:
-  mode: rule
-  block-quic: all
-
-sniff:
-  enabled: true
-  override-destination: true
-  protocols: [http, tls, quic]
-  skip-domains: [Mijia Cloud, +.apple.com, +.icloud.com]
-
 dns:
+  cache-size: 512
+  default-nameserver:
+  - 223.5.5.5
+  - 119.29.29.29
+  - 180.76.76.76
+  - 2400:da00::6666
+  direct-nameserver:
+  - 180.76.76.76
+  - 2400:da00::6666
+  - https://doh.pub/dns-query
+  - https://dns.alidns.com/dns-query
+  direct-nameserver-follow-policy: true
   enhanced-mode: fake-ip
+  fake-ip-filter:
+  - +.lan
+  - +.local
+  - +.localdomain
+  - +.home.arpa
+  - +.msftconnecttest.com
+  - +.msftncsi.com
+  - time.*.com
+  - time.*.gov
+  - time.*.apple.com
+  - ntp.*.com
+  - +.pool.ntp.org
+  - stun.*.*
+  - stun.*.*.*
+  - +.stun.*.*
+  - +.stun.*.*.*
+  - +.stun.*.*.*.*
+  - localhost.ptlogin2.qq.com
+  - +.music.163.com
+  - +.126.net
+  - +.srv.nintendo.net
+  - +.stun.playstation.net
+  - xbox.*.microsoft.com
+  - +.xboxlive.com
   fake-ip-range: 198.18.0.1/16
   ipv6: false
-  use-system-hosts: true
-  respect-rules: true
-  cache-size: 512
-  direct-nameserver-follow-policy: true
-  default-nameserver:
-    - 223.5.5.5
-    - 119.29.29.29
-    - 180.76.76.76
-    - 2400:da00::6666
-  direct-nameserver:
-    - 180.76.76.76
-    - 2400:da00::6666
-    - https://doh.pub/dns-query
-    - https://dns.alidns.com/dns-query
-  proxy-server-nameserver:
-    - https://doh.pub/dns-query
-    - https://dns.alidns.com/dns-query
-    - https://cloudflare-dns.com/dns-query
+  max-concurrent-upstreams: 2
   nameserver:
+  - 180.76.76.76
+  - 2400:da00::6666
+  - https://doh.pub/dns-query
+  - https://dns.alidns.com/dns-query
+  nameserver-policy:
+    rule-set:wechat:
     - 180.76.76.76
     - 2400:da00::6666
     - https://doh.pub/dns-query
     - https://dns.alidns.com/dns-query
-  nameserver-policy:
-    - pattern: rule-set:wechat
-      servers:
-        - 180.76.76.76
-        - 2400:da00::6666
-        - https://doh.pub/dns-query
-        - https://dns.alidns.com/dns-query
-    - pattern: rule-set:appledirect
-      servers:
-        - 180.76.76.76
-        - 2400:da00::6666
-        - https://doh.pub/dns-query
-        - https://dns.alidns.com/dns-query
-    - pattern: rule-set:china
-      servers:
-        - 180.76.76.76
-        - 2400:da00::6666
-        - https://doh.pub/dns-query
-        - https://dns.alidns.com/dns-query
-    - pattern: rule-set:chinamedia
-      servers:
-        - 180.76.76.76
-        - 2400:da00::6666
-        - https://doh.pub/dns-query
-        - https://dns.alidns.com/dns-query
-    - pattern: rule-set:apple
-      servers:
-        - 180.76.76.76
-        - 2400:da00::6666
-        - https://doh.pub/dns-query
-        - https://dns.alidns.com/dns-query
-    - pattern: rule-set:telegram
-      servers:
-        - https://1.1.1.1/dns-query#global
-        - https://dns.google/dns-query#global
-        - https://cloudflare-dns.com/dns-query#global
-    - pattern: rule-set:twitter
-      servers:
-        - https://1.1.1.1/dns-query#global
-        - https://dns.google/dns-query#global
-        - https://cloudflare-dns.com/dns-query#global
-    - pattern: rule-set:github
-      servers:
-        - https://1.1.1.1/dns-query#global
-        - https://dns.google/dns-query#global
-        - https://cloudflare-dns.com/dns-query#global
-    - pattern: rule-set:cloudflare
-      servers:
-        - https://1.1.1.1/dns-query#global
-        - https://dns.google/dns-query#global
-        - https://cloudflare-dns.com/dns-query#global
-    - pattern: rule-set:globalmedia
-      servers:
-        - https://1.1.1.1/dns-query#global
-        - https://dns.google/dns-query#global
-        - https://cloudflare-dns.com/dns-query#global
-    - pattern: rule-set:global
-      servers:
-        - https://1.1.1.1/dns-query#global
-        - https://dns.google/dns-query#global
-        - https://cloudflare-dns.com/dns-query#global
-  fake-ip-filter:
-    - +.lan
-    - +.local
-    - +.localdomain
-    - +.home.arpa
-    - +.msftconnecttest.com
-    - +.msftncsi.com
-    - time.*.com
-    - time.*.gov
-    - time.*.apple.com
-    - ntp.*.com
-    - +.pool.ntp.org
-    - stun.*.*
-    - stun.*.*.*
-    - +.stun.*.*
-    - +.stun.*.*.*
-    - +.stun.*.*.*.*
-    - localhost.ptlogin2.qq.com
-    - +.music.163.com
-    - +.126.net
-    - +.srv.nintendo.net
-    - +.stun.playstation.net
-    - xbox.*.microsoft.com
-    - +.xboxlive.com
-
+    rule-set:appledirect:
+    - 180.76.76.76
+    - 2400:da00::6666
+    - https://doh.pub/dns-query
+    - https://dns.alidns.com/dns-query
+    rule-set:china:
+    - 180.76.76.76
+    - 2400:da00::6666
+    - https://doh.pub/dns-query
+    - https://dns.alidns.com/dns-query
+    rule-set:chinamedia:
+    - 180.76.76.76
+    - 2400:da00::6666
+    - https://doh.pub/dns-query
+    - https://dns.alidns.com/dns-query
+    rule-set:apple:
+    - 180.76.76.76
+    - 2400:da00::6666
+    - https://doh.pub/dns-query
+    - https://dns.alidns.com/dns-query
+    rule-set:telegram:
+    - https://1.1.1.1/dns-query#global
+    - https://dns.google/dns-query#global
+    - https://cloudflare-dns.com/dns-query#global
+    rule-set:twitter:
+    - https://1.1.1.1/dns-query#global
+    - https://dns.google/dns-query#global
+    - https://cloudflare-dns.com/dns-query#global
+    rule-set:github:
+    - https://1.1.1.1/dns-query#global
+    - https://dns.google/dns-query#global
+    - https://cloudflare-dns.com/dns-query#global
+    rule-set:cloudflare:
+    - https://1.1.1.1/dns-query#global
+    - https://dns.google/dns-query#global
+    - https://cloudflare-dns.com/dns-query#global
+    rule-set:globalmedia:
+    - https://1.1.1.1/dns-query#global
+    - https://dns.google/dns-query#global
+    - https://cloudflare-dns.com/dns-query#global
+    rule-set:global:
+    - https://1.1.1.1/dns-query#global
+    - https://dns.google/dns-query#global
+    - https://cloudflare-dns.com/dns-query#global
+  proxy-server-nameserver:
+  - https://doh.pub/dns-query
+  - https://dns.alidns.com/dns-query
+  - https://cloudflare-dns.com/dns-query
+  respect-rules: true
+  use-system-hosts: true
+  fallback:
+  - system
 groups:
-  - id: ads
-    name: ADs
-    type: select
-    card:
-      icon:
-        image: https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Advertising.png
-    members: [reject, direct]
-    category: 策略组
-
-  - id: global
+  ads: select, reject, direct, name=ADs, category=策略组, card-image=https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Advertising.png
+  global:
     name: Global
     type: select
+    category: 策略组
+    members:
+    - auto
+    - manual
+    - hk
+    - tw
+    - jp
+    - kr
+    - us
+    - sg
+    - eu
+    - other
     card:
       icon:
         image: https://raw.githubusercontent.com/Orz-3/mini/master/Color/Global.png
-    members:
-      - auto
-      - manual
-      - hk
-      - tw
-      - jp
-      - kr
-      - us
-      - sg
-      - eu
-      - other
-    category: 策略组
-
-  - id: appleai
+  appleai:
     name: AppleAI
     type: select
+    category: 策略组
+    members:
+    - direct
+    - hk
+    - tw
+    - jp
+    - kr
+    - us
+    - sg
+    - eu
+    - other
     card:
       icon:
         image: https://raw.githubusercontent.com/fmz200/wool_scripts/main/icons/apps/Apple_GameCenter.png
-    members:
-      - direct
-      - hk
-      - tw
-      - jp
-      - kr
-      - us
-      - sg
-      - eu
-      - other
-    category: 策略组
-
-  - id: apple
+  apple:
     name: Apple
     type: select
+    category: 策略组
+    members:
+    - direct
+    - hk
+    - tw
+    - jp
+    - kr
+    - us
+    - sg
+    - eu
+    - other
     card:
       icon:
         image: https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Apple.png
-    members:
-      - direct
-      - hk
-      - tw
-      - jp
-      - kr
-      - us
-      - sg
-      - eu
-      - other
-    category: 策略组
-
-  - id: microsoft
+  microsoft:
     name: Microsoft
     type: select
+    category: 策略组
+    members:
+    - direct
+    - manual
+    - hk
+    - tw
+    - jp
+    - kr
+    - us
+    - sg
+    - eu
+    - other
     card:
       icon:
         image: https://raw.githubusercontent.com/Orz-3/mini/master/Color/Microsoft.png
-    members:
-      - direct
-      - manual
-      - hk
-      - tw
-      - jp
-      - kr
-      - us
-      - sg
-      - eu
-      - other
-    category: 策略组
-
-  - id: ai
-    name: AI
-    type: select
-    card:
-      icon:
-        image: https://raw.githubusercontent.com/fmz200/wool_scripts/main/icons/apps/ChatGPT4.png
-    members:
-      - hk
-      - tw
-      - jp
-      - kr
-      - us
-      - sg
-      - eu
-      - other
-    category: 策略组
-
-  - id: paypal
+  ai: select, hk, tw, jp, kr, us, sg, eu, other, name=AI, category=策略组, card-image=https://raw.githubusercontent.com/fmz200/wool_scripts/main/icons/apps/ChatGPT4.png
+  paypal:
     name: PayPal
     type: select
+    category: 策略组
+    members:
+    - direct
+    - hk
+    - tw
+    - jp
+    - kr
+    - us
+    - sg
+    - eu
+    - other
     card:
       icon:
         image: https://raw.githubusercontent.com/Orz-3/mini/master/Color/Paypal.png
-    members:
-      - direct
-      - hk
-      - tw
-      - jp
-      - kr
-      - us
-      - sg
-      - eu
-      - other
-    category: 策略组
-
-  - id: spotify
-    name: Spotify
-    type: select
-    card:
-      icon:
-        image: https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Spotify.png
-    members:
-      - hk
-      - tw
-      - jp
-      - kr
-      - us
-      - sg
-      - eu
-      - other
-    category: 策略组
-
-  - id: tiktok
-    name: TikTok
-    type: select
-    card:
-      icon:
-        image: https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/TikTok_1.png
-    members:
-      - hk
-      - tw
-      - jp
-      - kr
-      - us
-      - sg
-      - eu
-      - other
-    category: 策略组
-
-  - id: youtube
-    name: YouTube
-    type: select
-    card:
-      icon:
-        image: https://raw.githubusercontent.com/Orz-3/mini/master/Color/YouTube.png
-    members:
-      - hk
-      - tw
-      - jp
-      - kr
-      - us
-      - sg
-      - eu
-      - other
-    category: 策略组
-
-  - id: globalmedia
-    name: GlobalMedia
-    type: select
-    card:
-      icon:
-        image: https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Netflix.png
-    members:
-      - hk
-      - tw
-      - jp
-      - kr
-      - us
-      - sg
-      - eu
-      - other
-    category: 策略组
-
-  - id: globalgame
-    name: GlobalGame
-    type: select
-    card:
-      icon:
-        image: https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Game.png
-    members: [direct, manual]
-    category: 策略组
-
-  - id: asianmedia
-    name: AsianMedia
-    type: select
-    card:
-      icon:
-        image: https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/bilibili.png
-    members: [direct, hk, tw]
-    category: 策略组
-
-  - id: final
+  spotify: select, hk, tw, jp, kr, us, sg, eu, other, name=Spotify, category=策略组, card-image=https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Spotify.png
+  tiktok: select, hk, tw, jp, kr, us, sg, eu, other, name=TikTok, category=策略组, card-image=https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/TikTok_1.png
+  youtube: select, hk, tw, jp, kr, us, sg, eu, other, name=YouTube, category=策略组, card-image=https://raw.githubusercontent.com/Orz-3/mini/master/Color/YouTube.png
+  globalmedia: select, hk, tw, jp, kr, us, sg, eu, other, name=GlobalMedia, category=策略组, card-image=https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Netflix.png
+  globalgame: select, direct, manual, name=GlobalGame, category=策略组, card-image=https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Game.png
+  asianmedia: select, direct, hk, tw, name=AsianMedia, category=策略组, card-image=https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/bilibili.png
+  final:
     name: Final
     type: select
+    category: 策略组
+    members:
+    - direct
+    - global
+    - hk
+    - tw
+    - jp
+    - kr
+    - us
+    - sg
+    - eu
+    - other
     card:
       icon:
         image: https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Final.png
-    members:
-      - direct
-      - global
-      - hk
-      - tw
-      - jp
-      - kr
-      - us
-      - sg
-      - eu
-      - other
-    category: 策略组
-
-  - id: manual
+  manual:
     name: 手动选择
     type: select
+    category: 节点组
     hidden: false
+    include-all: true
+    exclude-filter: (?i)(群|邀请|返利|循环|官网|客服|网站|网址|获取|订阅|流量|到期|机场|下次|版本|官址|发布|备用|过期|已用|联系|邮箱|工单|贩卖|通知|倒卖|防止|国内|地址|频道|无法|说明|使用|提示|特别|访问|支持|教程|关注|更新|作者|加入|超时|收藏|福利|邀请|好友|(\b(USE|USED|TOTAL|EXPIRE|EMAIL|Panel|Game|Channel|Author|Traffic)(\d+)?\b|(\d{4}-\d{2}-\d{2}|\dG)))
     card:
       icon:
         image: https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Global.png
-    include-all: true
-    exclude-filter: (?i)(群|邀请|返利|循环|官网|客服|网站|网址|获取|订阅|流量|到期|机场|下次|版本|官址|发布|备用|过期|已用|联系|邮箱|工单|贩卖|通知|倒卖|防止|国内|地址|频道|无法|说明|使用|提示|特别|访问|支持|教程|关注|更新|作者|加入|超时|收藏|福利|邀请|好友|(\b(USE|USED|TOTAL|EXPIRE|EMAIL|Panel|Game|Channel|Author|Traffic)(\d+)?\b|(\d{4}-\d{2}-\d{2}|\dG)))
-    category: 节点组
-
-  - id: auto
+  auto:
     name: 自动选择
     type: smart
+    category: 节点组
     hidden: false
-    card:
-      icon:
-        image: https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/SSID_1.png
     include-all: true
     exclude-filter: (?i)(群|邀请|返利|循环|官网|客服|网站|网址|获取|订阅|流量|到期|机场|下次|版本|官址|发布|备用|过期|已用|联系|邮箱|工单|贩卖|通知|倒卖|防止|国内|地址|频道|无法|说明|使用|提示|特别|访问|支持|教程|关注|更新|作者|加入|超时|收藏|福利|邀请|好友|(\b(USE|USED|TOTAL|EXPIRE|EMAIL|Panel|Game|Channel|Author|Traffic)(\d+)?\b|(\d{4}-\d{2}-\d{2}|\dG)))
     url: http://www.gstatic.com/generate_204
-    category: 节点组
-
-  - id: hk
-    name: 香港节点
-    type: smart
-    hidden: false
     card:
       icon:
-        image: https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Hong_Kong.png
+        image: https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/SSID_1.png
+  hk:
+    name: 香港节点
+    type: smart
+    category: 节点组
+    hidden: false
     include-all: true
     filter: (?i)(🇭🇰|HK|HKG|Hong\s*Kong|香港)
     exclude-filter: (?i)(群|邀请|返利|循环|官网|客服|网站|网址|获取|订阅|流量|到期|机场|下次|版本|官址|发布|备用|过期|已用|联系|邮箱|工单|贩卖|通知|倒卖|防止|国内|地址|频道|无法|说明|使用|提示|特别|访问|支持|教程|关注|更新|作者|加入|超时|收藏|福利|邀请|好友|(\b(USE|USED|TOTAL|EXPIRE|EMAIL|Panel|Game|Channel|Author|Traffic)(\d+)?\b|(\d{4}-\d{2}-\d{2}|\dG)))
     url: http://www.gstatic.com/generate_204
-    category: 节点组
-
-  - id: tw
-    name: 台湾节点
-    type: smart
-    hidden: false
     card:
       icon:
-        image: https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Taiwan.png
+        image: https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Hong_Kong.png
+  tw:
+    name: 台湾节点
+    type: smart
+    category: 节点组
+    hidden: false
     include-all: true
     filter: (?i)(🇹🇼|TW|TPE|Taiwan|台湾|台灣)
     exclude-filter: (?i)(群|邀请|返利|循环|官网|客服|网站|网址|获取|订阅|流量|到期|机场|下次|版本|官址|发布|备用|过期|已用|联系|邮箱|工单|贩卖|通知|倒卖|防止|国内|地址|频道|无法|说明|使用|提示|特别|访问|支持|教程|关注|更新|作者|加入|超时|收藏|福利|邀请|好友|(\b(USE|USED|TOTAL|EXPIRE|EMAIL|Panel|Game|Channel|Author|Traffic)(\d+)?\b|(\d{4}-\d{2}-\d{2}|\dG)))
     url: http://www.gstatic.com/generate_204
-    category: 节点组
-
-  - id: us
-    name: 美国节点
-    type: smart
-    hidden: false
     card:
       icon:
-        image: https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/United_States.png
+        image: https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Taiwan.png
+  us:
+    name: 美国节点
+    type: smart
+    category: 节点组
+    hidden: false
     include-all: true
     filter: (?i)(🇺🇸|USA|LAX|SJC|SEA|NYC|JFK|EWR|DAL|ORD|ATL|SFO|United States|美国|美國)
     exclude-filter: (?i)(群|邀请|返利|循环|官网|客服|网站|网址|获取|订阅|流量|到期|机场|下次|版本|官址|发布|备用|过期|已用|联系|邮箱|工单|贩卖|通知|倒卖|防止|国内|地址|频道|无法|说明|使用|提示|特别|访问|支持|教程|关注|更新|作者|加入|超时|收藏|福利|邀请|好友|(\b(USE|USED|TOTAL|EXPIRE|EMAIL|Panel|Game|Channel|Author|Traffic)(\d+)?\b|(\d{4}-\d{2}-\d{2}|\dG)))
     url: http://www.gstatic.com/generate_204
-    category: 节点组
-
-  - id: jp
-    name: 日本节点
-    type: smart
-    hidden: false
     card:
       icon:
-        image: https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Japan.png
+        image: https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/United_States.png
+  jp:
+    name: 日本节点
+    type: smart
+    category: 节点组
+    hidden: false
     include-all: true
     filter: (?i)(🇯🇵|JP|TYO|OSA|NRT|HND|KIX|Japan|日本|东京|大阪)
     exclude-filter: (?i)(群|邀请|返利|循环|官网|客服|网站|网址|获取|订阅|流量|到期|机场|下次|版本|官址|发布|备用|过期|已用|联系|邮箱|工单|贩卖|通知|倒卖|防止|国内|地址|频道|无法|说明|使用|提示|特别|访问|支持|教程|关注|更新|作者|加入|超时|收藏|福利|邀请|好友|(\b(USE|USED|TOTAL|EXPIRE|EMAIL|Panel|Game|Channel|Author|Traffic)(\d+)?\b|(\d{4}-\d{2}-\d{2}|\dG)))
     url: http://www.gstatic.com/generate_204
-    category: 节点组
-
-  - id: sg
-    name: 新加坡节点
-    type: smart
-    hidden: false
     card:
       icon:
-        image: https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Singapore.png
+        image: https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Japan.png
+  sg:
+    name: 新加坡节点
+    type: smart
+    category: 节点组
+    hidden: false
     include-all: true
     filter: (?i)(🇸🇬|SG|SIN|Singapore|新加坡|狮城)
     exclude-filter: (?i)(群|邀请|返利|循环|官网|客服|网站|网址|获取|订阅|流量|到期|机场|下次|版本|官址|发布|备用|过期|已用|联系|邮箱|工单|贩卖|通知|倒卖|防止|国内|地址|频道|无法|说明|使用|提示|特别|访问|支持|教程|关注|更新|作者|加入|超时|收藏|福利|邀请|好友|(\b(USE|USED|TOTAL|EXPIRE|EMAIL|Panel|Game|Channel|Author|Traffic)(\d+)?\b|(\d{4}-\d{2}-\d{2}|\dG)))
     url: http://www.gstatic.com/generate_204
-    category: 节点组
-
-  - id: kr
-    name: 韩国节点
-    type: smart
-    hidden: false
     card:
       icon:
-        image: https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Korea.png
+        image: https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Singapore.png
+  kr:
+    name: 韩国节点
+    type: smart
+    category: 节点组
+    hidden: false
     include-all: true
     filter: (?i)(🇰🇷|KR|ICN|SEL|Korea|Seoul|韩国|韓國)
     exclude-filter: (?i)(群|邀请|返利|循环|官网|客服|网站|网址|获取|订阅|流量|到期|机场|下次|版本|官址|发布|备用|过期|已用|联系|邮箱|工单|贩卖|通知|倒卖|防止|国内|地址|频道|无法|说明|使用|提示|特别|访问|支持|教程|关注|更新|作者|加入|超时|收藏|福利|邀请|好友|(\b(USE|USED|TOTAL|EXPIRE|EMAIL|Panel|Game|Channel|Author|Traffic)(\d+)?\b|(\d{4}-\d{2}-\d{2}|\dG)))
     url: http://www.gstatic.com/generate_204
-    category: 节点组
-
-  - id: eu
-    name: 欧洲节点
-    type: select
-    hidden: false
     card:
       icon:
-        image: https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/EU.png
+        image: https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Korea.png
+  eu:
+    name: 欧洲节点
+    type: select
+    category: 节点组
+    hidden: false
     include-all: true
     filter: (?i)(🇪🇺|UK|DE|FR|NL|CH|GE|PT|SE|NO|DK|LON|FRA|AMS|PAR|欧洲|欧盟|英国|德国|法国|荷兰)
     exclude-filter: (?i)(群|邀请|返利|循环|官网|客服|网站|网址|获取|订阅|流量|到期|机场|下次|版本|官址|发布|备用|过期|已用|联系|邮箱|工单|贩卖|通知|倒卖|防止|国内|地址|频道|无法|说明|使用|提示|特别|访问|支持|教程|关注|更新|作者|加入|超时|收藏|福利|邀请|好友|(\b(USE|USED|TOTAL|EXPIRE|EMAIL|Panel|Game|Channel|Author|Traffic)(\d+)?\b|(\d{4}-\d{2}-\d{2}|\dG)))
-    category: 节点组
-
-  - id: other
+    card:
+      icon:
+        image: https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/EU.png
+  other:
     name: 其他节点
     type: select
+    category: 节点组
     hidden: false
+    include-all: true
+    exclude-filter: (?i)(🇭🇰|HK|HKG|香港|🇹🇼|TW|TPE|台湾|台灣|🇯🇵|JP|TYO|OSA|NRT|HND|日本|🇸🇬|SG|SIN|新加坡|🇺🇸|USA|LAX|SFO|NYC|JFK|United States|美国|美國|🇰🇷|KR|ICN|SEL|韩国|韓國|🇪🇺|UK|GB|DE|FR|NL|CH|ES|IT|GE|欧洲|欧盟|英国|德国|法国|官网|Music|Game|地址|机场|重置|到期|套餐|发布|流量|导航|专用)
     card:
       icon:
         image: https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/European_Union.png
-    include-all: true
-    exclude-filter: (?i)(🇭🇰|HK|HKG|香港|🇹🇼|TW|TPE|台湾|台灣|🇯🇵|JP|TYO|OSA|NRT|HND|日本|🇸🇬|SG|SIN|新加坡|🇺🇸|USA|LAX|SFO|NYC|JFK|United States|美国|美國|🇰🇷|KR|ICN|SEL|韩国|韓國|🇪🇺|UK|GB|DE|FR|NL|CH|ES|IT|GE|欧洲|欧盟|英国|德国|法国|官网|Music|Game|地址|机场|重置|到期|套餐|发布|流量|导航|专用)
-    category: 节点组
-
 rule-sets:
   advertisinglite:
     name: AdvertisingLite
     behavior: classical
-    url: https://raw.githubusercontent.com/Valiumlove/MultiClientProxyCore/refs/heads/main/rules/Egern/AdvertisingLite.yaml
     format: egern
+    url: https://raw.githubusercontent.com/Valiumlove/MultiClientProxyCore/refs/heads/main/rules/Egern/AdvertisingLite.yaml
     interval: 86400
+    hash: c45e16d8ffdb5885d0698ae8264e10de3d645f404a1c9d53c77fe32141ea71e5
   wechat:
     name: WeChat
     behavior: classical
-    url: https://raw.githubusercontent.com/Valiumlove/MultiClientProxyCore/refs/heads/main/rules/Egern/WeChat.yaml
     format: egern
+    url: https://raw.githubusercontent.com/Valiumlove/MultiClientProxyCore/refs/heads/main/rules/Egern/WeChat.yaml
     interval: 86400
+    hash: 8bd8fb1bb9ca26a5d107cc2946b6f62b8b679f386a7500c118d9da4f79908c2b
   direct:
     name: Direct
     behavior: classical
-    url: https://raw.githubusercontent.com/Valiumlove/MultiClientProxyCore/refs/heads/main/rules/Egern/Direct.yaml
     format: egern
+    url: https://raw.githubusercontent.com/Valiumlove/MultiClientProxyCore/refs/heads/main/rules/Egern/Direct.yaml
     interval: 86400
+    hash: 0031fe3439a2814e5d7df5cdabef0c16a1a38f57848812562d185d46c8de5e0e
   china:
     name: China
     behavior: classical
-    url: https://raw.githubusercontent.com/Valiumlove/MultiClientProxyCore/refs/heads/main/rules/Egern/China.yaml
     format: egern
+    url: https://raw.githubusercontent.com/Valiumlove/MultiClientProxyCore/refs/heads/main/rules/Egern/China.yaml
     interval: 86400
+    hash: 951e2478562ba57e8fd2d452da2e6fe19803deae5163e0fe0b5eb18c270a93e9
   chinamedia:
     name: ChinaMedia
     behavior: classical
-    url: https://raw.githubusercontent.com/Valiumlove/MultiClientProxyCore/refs/heads/main/rules/Egern/ChinaMedia.yaml
     format: egern
+    url: https://raw.githubusercontent.com/Valiumlove/MultiClientProxyCore/refs/heads/main/rules/Egern/ChinaMedia.yaml
     interval: 86400
+    hash: 28e9f0a89ae23b858ccea1fb647c6cd370d78430b804e89ac274d5f59fc1aca9
   appleintelligence:
     name: AppleIntelligence
     behavior: classical
-    url: https://raw.githubusercontent.com/Valiumlove/MultiClientProxyCore/refs/heads/main/rules/Egern/AppleIntelligence.yaml
     format: egern
+    url: https://raw.githubusercontent.com/Valiumlove/MultiClientProxyCore/refs/heads/main/rules/Egern/AppleIntelligence.yaml
     interval: 86400
+    hash: f8e049a04646c64fe095a8360c05f93d1dc76e72b07a15694abc1216e2c187c0
   appledirect:
     name: AppleDirect
     behavior: classical
-    url: https://raw.githubusercontent.com/Valiumlove/MultiClientProxyCore/refs/heads/main/rules/Egern/AppleDirect.yaml
     format: egern
+    url: https://raw.githubusercontent.com/Valiumlove/MultiClientProxyCore/refs/heads/main/rules/Egern/AppleDirect.yaml
     interval: 86400
+    hash: bde895f4904226bc52f1c754e245e03800c9d1f9f80675d820d9ad95a85f8f1c
   apple:
     name: Apple
     behavior: classical
-    url: https://raw.githubusercontent.com/Valiumlove/MultiClientProxyCore/refs/heads/main/rules/Egern/Apple.yaml
     format: egern
+    url: https://raw.githubusercontent.com/Valiumlove/MultiClientProxyCore/refs/heads/main/rules/Egern/Apple.yaml
     interval: 86400
+    hash: 2d445d74f01d22d719d885c04adcb23c660937c2b069842296fc58622cd851cb
   globalai:
     name: GlobalAI
     behavior: classical
-    url: https://raw.githubusercontent.com/Valiumlove/MultiClientProxyCore/refs/heads/main/rules/Egern/GlobalAI.yaml
     format: egern
+    url: https://raw.githubusercontent.com/Valiumlove/MultiClientProxyCore/refs/heads/main/rules/Egern/GlobalAI.yaml
     interval: 86400
+    hash: 86ba9a47135e889d1160897e6abf9d41094a1bbe7351dcf3975f599718379424
   paypal:
     name: PayPal
     behavior: classical
-    url: https://raw.githubusercontent.com/Valiumlove/MultiClientProxyCore/refs/heads/main/rules/Egern/PayPal.yaml
     format: egern
+    url: https://raw.githubusercontent.com/Valiumlove/MultiClientProxyCore/refs/heads/main/rules/Egern/PayPal.yaml
     interval: 86400
+    hash: 107471f0e8fce92b7312bb8f52deb18f199ea5c254f521feb5e7755461669da7
   youtube:
     name: YouTube
     behavior: classical
-    url: https://raw.githubusercontent.com/Valiumlove/MultiClientProxyCore/refs/heads/main/rules/Egern/YouTube.yaml
     format: egern
+    url: https://raw.githubusercontent.com/Valiumlove/MultiClientProxyCore/refs/heads/main/rules/Egern/YouTube.yaml
     interval: 86400
+    hash: fb2c2e9bdaaae1e117351c63d3e72d57ad72ef29337c131e88bbb027f191e66a
   youtubemusic:
     name: YouTubeMusic
     behavior: classical
-    url: https://raw.githubusercontent.com/Valiumlove/MultiClientProxyCore/refs/heads/main/rules/Egern/YouTubeMusic.yaml
     format: egern
+    url: https://raw.githubusercontent.com/Valiumlove/MultiClientProxyCore/refs/heads/main/rules/Egern/YouTubeMusic.yaml
     interval: 86400
+    hash: eca4d91e9f906c9e77eaf219534ef19a279106cadd24b0daa2fd4698333c1779
   spotify:
     name: Spotify
     behavior: classical
-    url: https://raw.githubusercontent.com/Valiumlove/MultiClientProxyCore/refs/heads/main/rules/Egern/Spotify.yaml
     format: egern
+    url: https://raw.githubusercontent.com/Valiumlove/MultiClientProxyCore/refs/heads/main/rules/Egern/Spotify.yaml
     interval: 86400
+    hash: 6967385b4a4fec3046ad462291f3fad2a5bdc420d3451365f620f2a6288f42d9
   tiktok:
     name: TikTok
     behavior: classical
-    url: https://raw.githubusercontent.com/Valiumlove/MultiClientProxyCore/refs/heads/main/rules/Egern/TikTok.yaml
     format: egern
+    url: https://raw.githubusercontent.com/Valiumlove/MultiClientProxyCore/refs/heads/main/rules/Egern/TikTok.yaml
     interval: 86400
+    hash: 0bfe57698761e07611395789fd78d8ee4d00c842a21122118fccb78735a4d30e
   asianmedia:
     name: AsianMedia
     behavior: classical
-    url: https://raw.githubusercontent.com/Valiumlove/MultiClientProxyCore/refs/heads/main/rules/Egern/AsianMedia.yaml
     format: egern
+    url: https://raw.githubusercontent.com/Valiumlove/MultiClientProxyCore/refs/heads/main/rules/Egern/AsianMedia.yaml
     interval: 86400
+    hash: e3b125bd0d007cef6ed1a7c076be3b1b6478a1d12d5b160d22bcedf2d1708b3a
   netflix:
     name: Netflix
     behavior: classical
-    url: https://raw.githubusercontent.com/Valiumlove/MultiClientProxyCore/refs/heads/main/rules/Egern/Netflix.yaml
     format: egern
+    url: https://raw.githubusercontent.com/Valiumlove/MultiClientProxyCore/refs/heads/main/rules/Egern/Netflix.yaml
     interval: 86400
+    hash: 0a737638e74ce003c2bfb42751448f9f64d86f1af311c1a57fa6e80f3aa5d809
   disney:
     name: Disney
     behavior: classical
-    url: https://raw.githubusercontent.com/Valiumlove/MultiClientProxyCore/refs/heads/main/rules/Egern/Disney.yaml
     format: egern
+    url: https://raw.githubusercontent.com/Valiumlove/MultiClientProxyCore/refs/heads/main/rules/Egern/Disney.yaml
     interval: 86400
+    hash: 20a2dd75ad32b5e380174a578f7d2440de005454e7dafee71613f57ce8611711
   hbo:
     name: HBO
     behavior: classical
-    url: https://raw.githubusercontent.com/Valiumlove/MultiClientProxyCore/refs/heads/main/rules/Egern/HBO.yaml
     format: egern
+    url: https://raw.githubusercontent.com/Valiumlove/MultiClientProxyCore/refs/heads/main/rules/Egern/HBO.yaml
     interval: 86400
+    hash: 1147eb154dc51eeb58aa7c46b3a1031d22f1ad59fcb7f70e94cded4d56cbd6e0
   amazonprimevideo:
     name: AmazonPrimeVideo
     behavior: classical
-    url: https://raw.githubusercontent.com/Valiumlove/MultiClientProxyCore/refs/heads/main/rules/Egern/AmazonPrimeVideo.yaml
     format: egern
+    url: https://raw.githubusercontent.com/Valiumlove/MultiClientProxyCore/refs/heads/main/rules/Egern/AmazonPrimeVideo.yaml
     interval: 86400
+    hash: 2bc18ee0584d7be0925796f223d5949893161fdfeec1a87a4309f0c84378eb0d
   telegram:
     name: Telegram
     behavior: classical
-    url: https://raw.githubusercontent.com/Valiumlove/MultiClientProxyCore/refs/heads/main/rules/Egern/Telegram.yaml
     format: egern
+    url: https://raw.githubusercontent.com/Valiumlove/MultiClientProxyCore/refs/heads/main/rules/Egern/Telegram.yaml
     interval: 86400
+    hash: 61d605a786d9138a82590fbf94ddc2e2e4ffb7029915e45705874b6228ab5502
   twitter:
     name: Twitter
     behavior: classical
-    url: https://raw.githubusercontent.com/Valiumlove/MultiClientProxyCore/refs/heads/main/rules/Egern/Twitter.yaml
     format: egern
+    url: https://raw.githubusercontent.com/Valiumlove/MultiClientProxyCore/refs/heads/main/rules/Egern/Twitter.yaml
     interval: 86400
+    hash: 82416458e1058b78de1299e61fec32f84082679caaec4a295e6f5b2adb52b16b
   facebook:
     name: Facebook
     behavior: classical
-    url: https://raw.githubusercontent.com/Valiumlove/MultiClientProxyCore/refs/heads/main/rules/Egern/Facebook.yaml
     format: egern
+    url: https://raw.githubusercontent.com/Valiumlove/MultiClientProxyCore/refs/heads/main/rules/Egern/Facebook.yaml
     interval: 86400
+    hash: ffab35ec7f253fbd915222514e4a1a5d23b86d3be2fd291e0d478ce9144ad8bd
   whatsapp:
     name: Whatsapp
     behavior: classical
-    url: https://raw.githubusercontent.com/Valiumlove/MultiClientProxyCore/refs/heads/main/rules/Egern/Whatsapp.yaml
     format: egern
+    url: https://raw.githubusercontent.com/Valiumlove/MultiClientProxyCore/refs/heads/main/rules/Egern/Whatsapp.yaml
     interval: 86400
+    hash: fe8dc67bacde896b1bd81f847f5c65a03c539b3714589479306e77e3538651d9
   line:
     name: Line
     behavior: classical
-    url: https://raw.githubusercontent.com/Valiumlove/MultiClientProxyCore/refs/heads/main/rules/Egern/Line.yaml
     format: egern
+    url: https://raw.githubusercontent.com/Valiumlove/MultiClientProxyCore/refs/heads/main/rules/Egern/Line.yaml
     interval: 86400
+    hash: 5417bba7fdab08aba60126717a45925d16f2017cba2a1fc3d0bf29b461f214c7
   naver:
     name: Naver
     behavior: classical
-    url: https://raw.githubusercontent.com/Valiumlove/MultiClientProxyCore/refs/heads/main/rules/Egern/Naver.yaml
     format: egern
+    url: https://raw.githubusercontent.com/Valiumlove/MultiClientProxyCore/refs/heads/main/rules/Egern/Naver.yaml
     interval: 86400
+    hash: e5d2b2dd88670b9e5e27cbb3a0c3b004d33181d461c100b7fd20c4ee2fd87961
   socialmediaglobal:
     name: SocialMediaGlobal
     behavior: classical
-    url: https://raw.githubusercontent.com/Valiumlove/MultiClientProxyCore/refs/heads/main/rules/Egern/SocialMediaGlobal.yaml
     format: egern
+    url: https://raw.githubusercontent.com/Valiumlove/MultiClientProxyCore/refs/heads/main/rules/Egern/SocialMediaGlobal.yaml
     interval: 86400
+    hash: 05818146a2db211db39881705050027a7599476a1655b51ea0bed5a17535e471
   github:
     name: GitHub
     behavior: classical
-    url: https://raw.githubusercontent.com/Valiumlove/MultiClientProxyCore/refs/heads/main/rules/Egern/GitHub.yaml
     format: egern
+    url: https://raw.githubusercontent.com/Valiumlove/MultiClientProxyCore/refs/heads/main/rules/Egern/GitHub.yaml
     interval: 86400
+    hash: 58f595a52ed86c3ef7daef57b3ee5feeb655c6b0be16649ec3f928c20d95634b
   google:
     name: Google
     behavior: classical
-    url: https://raw.githubusercontent.com/Valiumlove/MultiClientProxyCore/refs/heads/main/rules/Egern/Google.yaml
     format: egern
+    url: https://raw.githubusercontent.com/Valiumlove/MultiClientProxyCore/refs/heads/main/rules/Egern/Google.yaml
     interval: 86400
+    hash: 74ee7b30b509e5a5d48ac5edbfe4f54802e372b705acbf4147bc441b8cb63894
   googlevoice:
     name: GoogleVoice
     behavior: classical
-    url: https://raw.githubusercontent.com/Valiumlove/MultiClientProxyCore/refs/heads/main/rules/Egern/GoogleVoice.yaml
     format: egern
+    url: https://raw.githubusercontent.com/Valiumlove/MultiClientProxyCore/refs/heads/main/rules/Egern/GoogleVoice.yaml
     interval: 86400
+    hash: d2c51e422f38be58ae5350ddbead643c6bec2389cc0dd8a1e5690bd87639365e
   microsoft:
     name: Microsoft
     behavior: classical
-    url: https://raw.githubusercontent.com/Valiumlove/MultiClientProxyCore/refs/heads/main/rules/Egern/Microsoft.yaml
     format: egern
+    url: https://raw.githubusercontent.com/Valiumlove/MultiClientProxyCore/refs/heads/main/rules/Egern/Microsoft.yaml
     interval: 86400
+    hash: ec65b728ccc99be9c921e589caf8bca3a89038402ad325a703bc3d62555b296e
   steamcn:
     name: SteamCN
     behavior: classical
-    url: https://raw.githubusercontent.com/Valiumlove/MultiClientProxyCore/refs/heads/main/rules/Egern/SteamCN.yaml
     format: egern
+    url: https://raw.githubusercontent.com/Valiumlove/MultiClientProxyCore/refs/heads/main/rules/Egern/SteamCN.yaml
     interval: 86400
+    hash: d27893bfabd58d53b4296c1e42fcbfbf8c9b35f4ada76012a0addd16f5012bec
   chinagame:
     name: ChinaGame
     behavior: classical
-    url: https://raw.githubusercontent.com/Valiumlove/MultiClientProxyCore/refs/heads/main/rules/Egern/ChinaGame.yaml
     format: egern
+    url: https://raw.githubusercontent.com/Valiumlove/MultiClientProxyCore/refs/heads/main/rules/Egern/ChinaGame.yaml
     interval: 86400
+    hash: dfa0559df1a91c752e4b53f65886cc3df2bac1f1202523148b6500f2c9237113
   steam:
     name: Steam
     behavior: classical
-    url: https://raw.githubusercontent.com/Valiumlove/MultiClientProxyCore/refs/heads/main/rules/Egern/Steam.yaml
     format: egern
+    url: https://raw.githubusercontent.com/Valiumlove/MultiClientProxyCore/refs/heads/main/rules/Egern/Steam.yaml
     interval: 86400
+    hash: 649c6be2b568e531ffbca7f0f18d0bef3581b712da433083483e22573a362e73
   globalgame:
     name: GlobalGame
     behavior: classical
-    url: https://raw.githubusercontent.com/Valiumlove/MultiClientProxyCore/refs/heads/main/rules/Egern/GlobalGame.yaml
     format: egern
+    url: https://raw.githubusercontent.com/Valiumlove/MultiClientProxyCore/refs/heads/main/rules/Egern/GlobalGame.yaml
     interval: 86400
+    hash: a9f34aafbdb264ed1e046e8b14b2d4ad7bc0db8c02d4b7ad86bc84d1769b9b21
   amazoncloud:
     name: AmazonCloud
     behavior: classical
-    url: https://raw.githubusercontent.com/Valiumlove/MultiClientProxyCore/refs/heads/main/rules/Egern/AmazonCloud.yaml
     format: egern
+    url: https://raw.githubusercontent.com/Valiumlove/MultiClientProxyCore/refs/heads/main/rules/Egern/AmazonCloud.yaml
     interval: 86400
+    hash: a980a539bb14010f12704f9f8e0ac259bbeafcfa3c44325c992b4c569b13c98d
   global:
     name: Global
     behavior: classical
-    url: https://raw.githubusercontent.com/Valiumlove/MultiClientProxyCore/refs/heads/main/rules/Egern/Global.yaml
     format: egern
+    url: https://raw.githubusercontent.com/Valiumlove/MultiClientProxyCore/refs/heads/main/rules/Egern/Global.yaml
     interval: 86400
+    hash: f25aa8b8fffb6c775e3c1cc30c93d51f43e2b0c33fbb9932df1e4150fb556a00
   download:
     name: Download
     behavior: classical
-    url: https://raw.githubusercontent.com/Valiumlove/MultiClientProxyCore/refs/heads/main/rules/Egern/Download.yaml
     format: egern
+    url: https://raw.githubusercontent.com/Valiumlove/MultiClientProxyCore/refs/heads/main/rules/Egern/Download.yaml
     interval: 86400
+    hash: dfd8b3187762ad912ca01c8b2cc5e139194a921ee872d50526734f8ea845c867
   chinaips:
     name: ChinaIPs
     behavior: classical
-    url: https://raw.githubusercontent.com/Valiumlove/MultiClientProxyCore/refs/heads/main/rules/Egern/ChinaIPs.yaml
     format: egern
+    url: https://raw.githubusercontent.com/Valiumlove/MultiClientProxyCore/refs/heads/main/rules/Egern/ChinaIPs.yaml
     interval: 86400
+    hash: 0ffff2ae4b0ea59b182538f3ce300becf9f2d7eb6c324ecc7874aadfc9ed7ecf
   cloudflare:
     name: Cloudflare
     behavior: classical
-    url: https://raw.githubusercontent.com/Valiumlove/MultiClientProxyCore/refs/heads/main/rules/Egern/Cloudflare.yaml
     format: egern
+    url: https://raw.githubusercontent.com/Valiumlove/MultiClientProxyCore/refs/heads/main/rules/Egern/Cloudflare.yaml
     interval: 86400
+    hash: d042514509ef0de1b902c5e54b22037dce2b57d402278e4dd0cab5dba5b8051e
   globalmedia:
     name: GlobalMedia
     behavior: classical
-    url: https://raw.githubusercontent.com/Valiumlove/MultiClientProxyCore/refs/heads/main/rules/Egern/GlobalMedia.yaml
     format: egern
+    url: https://raw.githubusercontent.com/Valiumlove/MultiClientProxyCore/refs/heads/main/rules/Egern/GlobalMedia.yaml
     interval: 86400
-
+    hash: 7ff5befdb45124f4731b97701f2e4ac199f6a2a3836109a7f08c311aeb3d9b28
 rules:
-  - RULE-SET, advertisinglite, ads
-  - RULE-SET, wechat, direct
-  - RULE-SET, direct, direct
-  - RULE-SET, china, direct
-  - RULE-SET, chinamedia, direct
-  - RULE-SET, appleintelligence, appleai
-  - RULE-SET, appledirect, direct
-  - RULE-SET, apple, apple
-  - RULE-SET, globalai, ai
-  - RULE-SET, paypal, paypal
-  - RULE-SET, youtube, youtube
-  - RULE-SET, youtubemusic, youtube
-  - RULE-SET, spotify, spotify
-  - RULE-SET, tiktok, tiktok
-  - RULE-SET, asianmedia, asianmedia
-  - RULE-SET, netflix, globalmedia
-  - RULE-SET, disney, globalmedia
-  - RULE-SET, hbo, globalmedia
-  - RULE-SET, amazonprimevideo, globalmedia
-  - RULE-SET, globalmedia, globalmedia
-  - RULE-SET, telegram, global
-  - RULE-SET, twitter, global
-  - RULE-SET, facebook, global
-  - RULE-SET, whatsapp, global
-  - RULE-SET, line, global
-  - RULE-SET, naver, global
-  - RULE-SET, socialmediaglobal, global
-  - RULE-SET, github, global
-  - RULE-SET, googlevoice, us
-  - RULE-SET, google, global
-  - RULE-SET, microsoft, microsoft
-  - RULE-SET, steamcn, direct
-  - RULE-SET, chinagame, direct
-  - RULE-SET, steam, globalgame
-  - RULE-SET, globalgame, globalgame
-  - RULE-SET, amazoncloud, global
-  - RULE-SET, download, direct
-  - RULE-SET, chinaips, direct
-  - RULE-SET, global, global
-  - GEOIP, CN, direct
-  - MATCH, final
-
-
+- RULE-SET, advertisinglite, ads
+- RULE-SET, wechat, direct
+- RULE-SET, direct, direct
+- RULE-SET, china, direct
+- RULE-SET, chinamedia, direct
+- RULE-SET, appleintelligence, appleai
+- RULE-SET, appledirect, direct
+- RULE-SET, apple, apple
+- RULE-SET, globalai, ai
+- RULE-SET, paypal, paypal
+- RULE-SET, youtube, youtube
+- RULE-SET, youtubemusic, youtube
+- RULE-SET, spotify, spotify
+- RULE-SET, tiktok, tiktok
+- RULE-SET, asianmedia, asianmedia
+- RULE-SET, netflix, globalmedia
+- RULE-SET, disney, globalmedia
+- RULE-SET, hbo, globalmedia
+- RULE-SET, amazonprimevideo, globalmedia
+- RULE-SET, globalmedia, globalmedia
+- RULE-SET, telegram, global
+- RULE-SET, twitter, global
+- RULE-SET, facebook, global
+- RULE-SET, whatsapp, global
+- RULE-SET, line, global
+- RULE-SET, naver, global
+- RULE-SET, socialmediaglobal, global
+- RULE-SET, github, global
+- RULE-SET, googlevoice, us
+- RULE-SET, google, global
+- RULE-SET, microsoft, microsoft
+- RULE-SET, steamcn, direct
+- RULE-SET, chinagame, direct
+- RULE-SET, steam, globalgame
+- RULE-SET, globalgame, globalgame
+- RULE-SET, amazoncloud, global
+- RULE-SET, download, direct
+- RULE-SET, chinaips, direct
+- RULE-SET, global, global
+- GEOIP, CN, direct
+- MATCH, final
 geodata:
-  - id: geoip
-    format: mmdb
-    download:
-      url: https://raw.githubusercontent.com/Loyalsoldier/geoip/release/Country.mmdb
-      interval: 604800
-      automatic: true
-
-  - id: asn
-    format: mmdb
-    download:
-      url: https://raw.githubusercontent.com/Loyalsoldier/geoip/release/GeoLite2-ASN.mmdb
-      interval: 604800
-      automatic: true
-
+- id: asn
+  format: mmdb
+  hash: f539e23a2dfedeecfafe85b188fe22e647352dd3760f469d709f3ce2e7f2ea8e
+- id: geoip
+  format: dat
+  hash: 521e090bc1d1e52adbe973b0f6a9775ef143a6ff0330ebc085b95cbe31e0382e
+routing:
+  block-quic: all
+  mode: rule
+sniff:
+  enabled: true
+  override-destination: true
+  protocols:
+  - http
+  - tls
+  - quic
+  skip-domains:
+  - Mijia Cloud
+  - +.apple.com
+  - +.icloud.com
 mitm:
   hostnames:
-    - -consumer.fcbox.com
-    - '-*huami.com'
-    - '-*amemv.com'
-    - '-*snssdk.com'
-    - -www.google.com
+  - -consumer.fcbox.com
+  - -*huami.com
+  - -*amemv.com
+  - -*snssdk.com
+  - -www.google.com
   quic-block: true

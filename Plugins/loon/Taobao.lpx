@@ -54,9 +54,15 @@ DOMAIN,mtl.alibaba-inc.com,REJECT
 [Rewrite]
 request if ${url} ~= /https?:\/\/(?:amdc\.(?:m|wapa)\.taobao\.com|\d{1,3}(?:\.\d{1,3}){3}(?::\d+)?)\/amdc\/mobileDispatch\?.*appkey=21380790/ then reject(404)
 request if ${url} ~= /https?:\/\/(?:(?:guide-acs|trade-acs)\.m\.taobao\.com(?:\.[A-Za-z0-9.-]+)?|waimai-guide\.ele\.me)\/gw\// then request.header.set("Accept-Encoding", "gzip")
-request if ${url} ~= /https?:\/\/(?:(?:guide-acs|trade-acs)\.m\.taobao\.com(?:\.[A-Za-z0-9.-]+)?|waimai-guide\.ele\.me)\/gw\// then request.header.del("available-dictionary") | request.header.del("Available-Dictionary") | request.header.del("x-zstd") | request.header.del("X-Zstd")
+request if ${url} ~= /https?:\/\/(?:(?:guide-acs|trade-acs)\.m\.taobao\.com(?:\.[A-Za-z0-9.-]+)?|waimai-guide\.ele\.me)\/gw\// then request.header.del("available-dictionary")
+request if ${url} ~= /https?:\/\/(?:(?:guide-acs|trade-acs)\.m\.taobao\.com(?:\.[A-Za-z0-9.-]+)?|waimai-guide\.ele\.me)\/gw\// then request.header.del("Available-Dictionary")
+request if ${url} ~= /https?:\/\/(?:(?:guide-acs|trade-acs)\.m\.taobao\.com(?:\.[A-Za-z0-9.-]+)?|waimai-guide\.ele\.me)\/gw\// then request.header.del("x-zstd")
+request if ${url} ~= /https?:\/\/(?:(?:guide-acs|trade-acs)\.m\.taobao\.com(?:\.[A-Za-z0-9.-]+)?|waimai-guide\.ele\.me)\/gw\// then request.header.del("X-Zstd")
 request if ${url} ~= /https?:\/\/acs\.m\.taobao\.com(?:\.[A-Za-z0-9.-]+)?\/gw\/mtop\.(?:taobao\.(?!idle)|(?:tmall|alibaba|relationrecommend|trade|cainiao|cnmd|cnt|com\.cainiao|alsc|guge)\.)/ then request.header.set("Accept-Encoding", "gzip")
-request if ${url} ~= /https?:\/\/acs\.m\.taobao\.com(?:\.[A-Za-z0-9.-]+)?\/gw\/mtop\.(?:taobao\.(?!idle)|(?:tmall|alibaba|relationrecommend|trade|cainiao|cnmd|cnt|com\.cainiao|alsc|guge)\.)/ then request.header.del("available-dictionary") | request.header.del("Available-Dictionary") | request.header.del("x-zstd") | request.header.del("X-Zstd")
+request if ${url} ~= /https?:\/\/acs\.m\.taobao\.com(?:\.[A-Za-z0-9.-]+)?\/gw\/mtop\.(?:taobao\.(?!idle)|(?:tmall|alibaba|relationrecommend|trade|cainiao|cnmd|cnt|com\.cainiao|alsc|guge)\.)/ then request.header.del("available-dictionary")
+request if ${url} ~= /https?:\/\/acs\.m\.taobao\.com(?:\.[A-Za-z0-9.-]+)?\/gw\/mtop\.(?:taobao\.(?!idle)|(?:tmall|alibaba|relationrecommend|trade|cainiao|cnmd|cnt|com\.cainiao|alsc|guge)\.)/ then request.header.del("Available-Dictionary")
+request if ${url} ~= /https?:\/\/acs\.m\.taobao\.com(?:\.[A-Za-z0-9.-]+)?\/gw\/mtop\.(?:taobao\.(?!idle)|(?:tmall|alibaba|relationrecommend|trade|cainiao|cnmd|cnt|com\.cainiao|alsc|guge)\.)/ then request.header.del("x-zstd")
+request if ${url} ~= /https?:\/\/acs\.m\.taobao\.com(?:\.[A-Za-z0-9.-]+)?\/gw\/mtop\.(?:taobao\.(?!idle)|(?:tmall|alibaba|relationrecommend|trade|cainiao|cnmd|cnt|com\.cainiao|alsc|guge)\.)/ then request.header.del("X-Zstd")
 ^https?:\/\/poplayer\.template\.alibaba\.com\/ reject-dict
 ^https?:\/\/(?:acs|guide-acs|trade-acs)\.m\.taobao\.com(?:\.[A-Za-z0-9.-]+)?\/gw\/mtop\.taobao\.wireless\.home\.splash\.awesome\.get\/ reject-dict
 ^https?:\/\/(?:acs|guide-acs|trade-acs)\.m\.taobao\.com(?:\.[A-Za-z0-9.-]+)?\/gw\/mtop\.taobao\.homepage\.miniapp\.secondfloor\.getconfig\/ reject-dict

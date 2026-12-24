@@ -662,12 +662,18 @@ rules:
 - GEOIP, CN, direct
 - MATCH, final
 geodata:
+- id: geoip
+  format: mmdb
+  download:
+    url: https://raw.githubusercontent.com/Loyalsoldier/geoip/release/Country.mmdb
+    interval: 604800
+    automatic: true
 - id: asn
   format: mmdb
-  hash: f539e23a2dfedeecfafe85b188fe22e647352dd3760f469d709f3ce2e7f2ea8e
-- id: geoip
-  format: dat
-  hash: 521e090bc1d1e52adbe973b0f6a9775ef143a6ff0330ebc085b95cbe31e0382e
+  download:
+    url: https://raw.githubusercontent.com/Loyalsoldier/geoip/release/GeoLite2-ASN.mmdb
+    interval: 604800
+    automatic: true
 routing:
   block-quic: all
   mode: rule

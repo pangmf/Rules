@@ -20,6 +20,7 @@
   E12 Loon #!tag 格式不统一 / Surge #!category 不是功能分类（2026-12-22 手工统一，同步覆盖会回退）
   E13 registry 未登记 Surge/Egern 原生文件，或登记路径不存在（原生版入仓后 registry/校验双盲区）
   E14 Reka Modules.json 引用不存在的文件/id 重复，或 Surge/Egern 原生脚本指上游未本地化
+  E15 Egern 导入的 .lpx 含 | 串联动作（美团/淘宝，Egern 整条拒绝）
 """
 import json
 import re
@@ -248,6 +249,20 @@ def check_reka_modules_and_localization(root: Path, out: list) -> None:
                                     f"脚本未本地化，仍指上游 {url[:80]}"))
 
 
+def check_egern_pipe(root: Path, out: list) -> None:
+    """E15: Egern 不认 | 串联动作，导入的 .lpx 出现即整条拒绝。"""
+    cfg = root / "Egern/Egern.yaml"
+    if not cfg.exists():
+        return
+    for rel in sorted(set(re.findall(r"Plugins/loon/[\w.-]+\.lpx", cfg.read_text(errors="replace")))):
+        f = root / rel
+        if not f.exists():
+            continue
+        for n, line in enumerate(f.read_text(errors="replace").splitlines(), 1):
+            if " then " in line and re.search(r"\)\s*\|\s*(request|response)\.", line):
+                out.append(("E15", rel, n, "含 | 串联动作，Egern 整条拒绝，拆成每行一个动作"))
+
+
 def main(root: Path) -> int:
     findings: list = []
     for p in sorted(root.rglob("*")):
@@ -266,6 +281,7 @@ def main(root: Path) -> int:
     check_tag_category(root, findings)
     check_registry_coverage(root, findings)
     check_reka_modules_and_localization(root, findings)
+    check_egern_pipe(root, findings)
     errors = [f for f in findings if f[0].startswith("E")]
     for code, rel, n, msg in findings:
         print(f"{code} {rel}:{n} {msg}")

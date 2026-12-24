@@ -1,13 +1,14 @@
-//2026/12/17  15:55
+//2026/12/22  13:26
 /*
 @Name：WeTalk 每日签到与视频奖励
 @Author：TG@ZenMoFiShi
+@Version：1.0.1
 [rewrite_local]
-^https:\/\/api\.wetalkapp\.com\/app\/(queryBalanceAndBonus|getProfile|getInviteCode|queryInviteInfo) url script-request-header https://raw.githubusercontent.com/ZenmoFeiShi/Qx/refs/heads/main/wetalk.js
-^https:\/\/api\.wetalkapp\.com\/app\/getInviteCode url script-response-body https://raw.githubusercontent.com/ZenmoFeiShi/Qx/refs/heads/main/wetalk.js
+^https:\/\/api\.wetalkapp\.com\/app\/(queryBalanceAndBonus|getProfile|getInviteCode|queryInviteInfo) url script-request-header https://raw.githubusercontent.com/ZenmoFeiShi/Qx/refs/heads/main/wetalk.js?v=1.0.1
+^https:\/\/api\.wetalkapp\.com\/app\/getInviteCode url script-response-body https://raw.githubusercontent.com/ZenmoFeiShi/Qx/refs/heads/main/wetalk.js?v=1.0.1
 
 [task_local]
-55 8 * * * https://raw.githubusercontent.com/ZenmoFeiShi/Qx/refs/heads/main/wetalk.js, tag=WeTalk签到与5次视频, enabled=true
+55 8 * * * https://raw.githubusercontent.com/ZenmoFeiShi/Qx/refs/heads/main/wetalk.js?v=1.0.1, tag=WeTalk签到与5次视频, enabled=true
 
 [MITM]
 hostname = api.wetalkapp.com
@@ -15,9 +16,10 @@ hostname = api.wetalkapp.com
 */
 
 /* ══════════ 本地适配（签到合集版）══════════
- * 上游 2026/12/17 版为 QX 原生 API（$prefs/$task.fetch/$notify）。
+ * 上游 v1.0.1（2026/12/22）版为 QX 原生 API（$prefs/$task.fetch/$notify）。
  * Loon/Egern 下把缺失的全局量映射到 $persistentStore/$httpClient/$notification；
- * QX 下原样使用上游逻辑（含 opts.policy 出口选择，Loon 无此概念、按分流规则走）。
+ * QX 下原样使用上游逻辑（opts.policy：用户策略 wetalk_qx_policy/$environment policy，
+ * retcode 100008 时回退 direct；Loon 无此概念、垫片忽略 opts 按分流规则走）。
  * $httpClient 显式 timeout 20s：Loon 默认 5s，videoBonus 响应慢会误判超时重试。
  * merge 打开时不单独弹通知，结果登记到 wetalk_status 供自用签到汇总读取。
  * ══════════════════════════════════════════ */
@@ -245,10 +247,25 @@ function wtHeaders(account) {
 function wtError(err) {
   return (err && (err.error || err.message)) || String(err || '未知错误');
 }
+function wtUserPolicy() {
+  try {
+    const env = (typeof $environment !== 'undefined' && $environment.variables) || {};
+    const value = env.policy || $prefs.valueForKey('wetalk_qx_policy') || '';
+    return String(value || '').trim();
+  } catch (_) { return ''; }
+}
+function wtPolicyLabel(account) {
+  if (account && account.policy === 'direct') return '直连';
+  const policy = wtUserPolicy();
+  return policy ? `策略 ${policy}` : '默认路由';
+}
 function wtRequest(account, path, extra) {
   const p = wtSigned(account, extra);
   const query = Object.keys(p).map(k => `${encodeURIComponent(k)}=${encodeURIComponent(p[k])}`).join('&');
-  return $task.fetch({ url: WT_HOST + path + '?' + query, method: 'GET', headers: wtHeaders(account), opts: { policy: account.policy || '𝑷𝒓𝒐𝒙𝒚', hints: false, redirection: true } }).then(resp => {
+  const opts = { hints: false, redirection: true };
+  const policy = account.policy === 'direct' ? 'direct' : wtUserPolicy();
+  if (policy) opts.policy = policy;
+  return $task.fetch({ url: WT_HOST + path + '?' + query, method: 'GET', headers: wtHeaders(account), opts }).then(resp => {
     let obj;
     try { obj = JSON.parse(resp.body || '{}'); } catch (_) { throw new Error(`HTTP ${resp.statusCode}，响应不是 JSON`); }
     if (resp.statusCode !== 200) throw new Error(`HTTP ${resp.statusCode}`);
@@ -275,28 +292,21 @@ function wtAmount(result, fallback) {
 }
 
 async function wtBalance(id, account, store) {
-  if (account.policy) return wtRequest(account, 'queryBalanceAndBonus');
-  let result;
   try {
-    result = await wtRequest(account, 'queryBalanceAndBonus');
-    account.policy = '𝑷𝒓𝒐𝒙𝒚';
+    return await wtRequest(account, 'queryBalanceAndBonus');
   } catch (e) {
-    if (e.code !== 100008) throw e;
+    if (e.code !== 100008 || account.policy === 'direct') throw e;
     account.policy = 'direct';
-    const result = await wtRequest(account, 'queryBalanceAndBonus');
     store[id].policy = 'direct';
     wtSave(store);
-    return result;
+    return wtRequest(account, 'queryBalanceAndBonus');
   }
-  store[id].policy = account.policy;
-  wtSave(store);
-  return result;
 }
 async function wtExecute(id, account, store) {
   const label = account.label || id;
   const messages = [];
   const before = await wtBalance(id, account, store);
-  messages.push(`出口：${account.policy === 'direct' ? '直连' : '代理'}`);
+  messages.push(`出口：${wtPolicyLabel(account)}`);
   messages.push(`余额：${before.balance} Coins`);
   if (before.isallowcheckin) {
     try {
@@ -340,7 +350,12 @@ async function wtTask() {
   for (let i = 0; i < ids.length; i++) {
     const account = store[ids[i]];
     try { output.push(await wtExecute(ids[i], account, store)); }
-    catch (e) { output.push(`${account.label || ids[i]}\n失败：${wtError(e)}\n请冷启动 App 并重新进入「我的」页更新 CK`); }
+    catch (e) {
+      const reason = e && e.code
+        ? `请求失败（retcode ${e.code}）：${wtError(e)}`
+        : `网络请求失败：${wtError(e)}（检查 QX 运行状态与节点/策略，非 CK 失效）`;
+      output.push(`${account.label || ids[i]}\n出口：${wtPolicyLabel(account)}\n${reason}`);
+    }
     if (i + 1 < ids.length) await wtSleep(3000);
   }
   const _text = output.join('\n——————\n');
@@ -372,10 +387,13 @@ if (wtIsResponse) {
     });
     const store = wtLoad();
     const id = wtAccountId(raw);
-    const isNew = !store[id];
-    store[id] = { raw, headers, ua, label: wtDecode(raw.email), updatedAt: Date.now() };
+    const old = store[id];
+    const account = { raw, headers, ua, label: wtDecode(raw.email), updatedAt: Date.now() };
+    if (old && old.policy) account.policy = old.policy;
+    store[id] = account;
     wtSave(store);
-    wtNotify(isNew ? '新版 CK 已获取' : '新版 CK 已更新', `${store[id].label}\n账号数：${Object.keys(store).length}\n原始请求头：已保存`);
+    if (!old) wtNotify('CK 已获取', `${account.label}\n账号数：${Object.keys(store).length}`);
+    else console.log(`[WeTalk] CK 已静默更新：${account.label}`);
   } catch (e) { wtNotify('CK 获取失败', wtError(e)); }
   $done({});
 } else {

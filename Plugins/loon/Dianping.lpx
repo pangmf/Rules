@@ -1,5 +1,5 @@
 #!name = 大众点评去广告
-#!desc = 移除开屏广告、精简首页、支持自定义首页、精简我的页、支持自定义我的页、精简搜索页、移除搜索框填充词
+#!desc = 此插件需搭配 @Zenmofishi 的美团去广告才可使用；移除开屏广告、精简首页、支持自定义首页、精简我的页、支持自定义我的页、精简搜索页、移除搜索框填充词
 #!author = @SummerSun @杏九
 #!date = 2026-12-20
 #!tag = 去广告
@@ -23,6 +23,7 @@ request if ${url} ~= /^https?:\/\/mapi\.dianping\.com\/mapi\/operating\/loadspla
 [Script]
 http-response ^https?:\/\/mapi\.dianping\.com\/mapi\/dphomepage\/homeframe\.bin script-path=https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/scripts/shared/xingjiu29/Dianping-Home.js, requires-body=true, binary-body-mode=true, argument=[{hide_tab_city},{hide_tab_hottopic},{hide_tab_nearby},{hide_tab_follow}], tag=点评-去首页签到入口与顶部频道开关
 http-response ^https?:\/\/mapi\.dianping\.com\/mapi\/dphomepage\/indexmodules\.bin script-path=https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/scripts/shared/xingjiu29/Dianping-Home.js, requires-body=true, binary-body-mode=true, tag=点评-去点评榜单免费试
+http-response ^https?:\/\/mapi\.dianping\.com\/mapi\/dphomepage\/operationcomponents\.bin script-path=https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/scripts/shared/xingjiu29/Dianping-Home.js, requires-body=true, binary-body-mode=true, tag=点评-去首页侧边栏
 http-response ^https?:\/\/mapi\.dianping\.com\/mapi\/mytabfeedpromotev2\.bin script-path=https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/scripts/shared/xingjiu29/Dianping-Home.js, requires-body=true, binary-body-mode=true, tag=点评-去我的页四宫格
 http-response ^https?:\/\/mapi\.dianping\.com\/mapi\/mytabfeedpromote\.bin script-path=https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/scripts/shared/xingjiu29/Dianping-Home.js, requires-body=true, binary-body-mode=true, tag=点评-去我的页四宫格新版
 http-response ^https?:\/\/mapi\.dianping\.com\/mapi\/getmytabelementsv2\.bin script-path=https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/scripts/shared/xingjiu29/Dianping-Home.js, requires-body=true, binary-body-mode=true, argument=[{my_hide_wallet_row}], tag=点评-我的页工具与笔记

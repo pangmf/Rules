@@ -1,9 +1,9 @@
 #!name = 虎扑去广告
-#!desc = 移除虎扑开屏/插屏/信息流广告、运营横幅、游戏推广与搜索榜单
+#!desc = 移除虎扑开屏/插屏/信息流广告、运营横幅、游戏推广、搜索榜单与首页推荐流AI工坊游戏帖
 #!author = LHC
 #!tag = 去广告
 #!icon = https://raw.githubusercontent.com/sooyaaabo/IconLibrary/main/App/HUPU-01.png
-#!date = 2026-12-22
+#!date = 2026-12-23
 
 [Rule]
 DOMAIN-SUFFIX, pangolin-sdk-toutiao1.com, REJECT
@@ -33,6 +33,8 @@ response if ${url} ~= /^https:\/\/match-api\.hupu\.com\/.*\/matchallapi\/liveTab
 response if ${url} ~= /^https:\/\/games\.mobileapi\.hupu\.com\/.*\/bplbffapi\/device\/v1\/nav\/content/i then response.json.jq("if type==\"object\" and (.result|type)==\"object\" and (.result.components|type)==\"array\" then .result.components |= map(if type==\"object\" and .code==\"match\" and (.data|type)==\"object\" and (.data.eventInfo|type)==\"array\" then (.data.eventInfo |= map(select(type!=\"object\" or (((if (.jumpLink|type)==\"string\" then .jumpLink else \"\" end) | test(\"shaper|activity-static\")) | not)))) elif type==\"object\" and .code==\"prominentSlot\" and (.data|type)==\"object\" and (.data.configs|type)==\"array\" then (.data.configs |= (map(select(type!=\"object\" or (.title!=\"电竞工坊\" and .title!=\"冠军经理\" and .title!=\"足球游戏\" and .title!=\"AI工坊\" and .title!=\"NBA游戏\"))) | sort_by(if .title==\"赛程\" then 0 elif .title==\"主队\" then 1 elif .title==\"数据\" or .title==\"积分榜\" then 2 else 10 end))) else . end) else . end")
 response if ${url} ~= /^https:\/\/games\.mobileapi\.hupu\.com\/.*\/search\/v2\/hintkeylist/i then response.json.jq("if type=="object" and (.result|type)=="object" then .result.list=[] | .result.banner=null else . end")
 response if ${url} ~= /^https:\/\/bbs\.mobileapi\.hupu\.com\/.*\/bbsrankapi\/bff\/v1\/rating\/list/i then response.json.jq("if type=="object" and (.data|type)=="object" then .data.ratingItems=[] else . end")
+# 首页推荐流「AI工坊」游戏帖（如李赔光模拟器，type=aigameforge）：按类型精确删除，保留正常帖子
+response if ${url} ~= /^https:\/\/games\.mobileapi\.hupu\.com\/.*\/buffer\/hotList/i then response.json.jq("if type==\"object\" and (.result|type)==\"object\" and (.result.data|type)==\"array\" then .result.data |= map(select(type!=\"object\" or (.type!=\"aigameforge\" and ((if (.data|type)==\"object\" and (.data.type|type)==\"string\" then .data.type else \"\" end)!=\"aigameforge\") and ((if (.xid|type)==\"string\" then .xid else \"\" end) | startswith(\"aigameforge\") | not)))) else . end")
 # 我的页面VIP推广（旧版保留）
 response if ${url} ~= /^https:\/\/games\.mobileapi\.hupu\.com\/\d\/\d\.\d\.\d+\/bplapi\/user\/v1\/more/i then response.json.jq("if type=="object" and (.result|type)=="object" then del(.result.inviteInfo, .result.vipInfo) else . end")
 # 推荐页横幅广告（旧版保留）

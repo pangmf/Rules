@@ -1,4 +1,5 @@
 const ITEMS = [
+  { k: "signAll", n: "每日自动签到" },
   { k: "hideVideoPost", n: "屏蔽推荐页视频帖" },
   { k: "hideTopMaterial", n: "隐藏首页顶栏有料" },
   { k: "hideTopLive", n: "隐藏首页顶栏直播" },
@@ -25,15 +26,6 @@ const ITEMS = [
 ];
 export default async function (ctx) {
   const url = ctx.request.url;
-  if (!ctx.response && url.includes("/c/f/forum/gethistoryforum")) {
-    let reqText = "";
-    try { reqText = await ctx.request.text(); } catch (e) {}
-    if (/(?:^|&)subapp_type=tieba(?:&|$)/.test(reqText)) {
-      ctx.request.headers.set("X-TiebaLite-Quick", "1");
-      return { headers: ctx.request.headers, body: reqText };
-    }
-    return { body: reqText };
-  }
   let saved = {};
   try { const raw = ctx.storage.get("TiebaConfig"); if (raw) saved = JSON.parse(raw); } catch (e) {}
   const cur = {};
@@ -75,116 +67,9 @@ export default async function (ctx) {
       'var l=document.createElement("label");l.className="sw";var cb=document.createElement("input");cb.type="checkbox";cb.checked=!!V[it.k];CBS[it.k]=cb;cb.onchange=function(){V[it.k]=cb.checked?1:0};' +
       'l.appendChild(cb);l.appendChild(document.createElement("i"));r.appendChild(l);app.appendChild(r)});' +
       'function toast(m){var t=document.getElementById("toast");t.textContent=m;t.style.display="block";setTimeout(function(){t.style.display="none"},1600)}' +
-      'document.getElementById("save").onclick=function(){D.items.forEach(function(it){if(CBS[it.k])V[it.k]=CBS[it.k].checked?1:0});var qs=D.items.map(function(it){return encodeURIComponent(it.k)+"="+(V[it.k]?1:0)}).join("&")+"&_t="+Date.now();fetch("/tbpure/save?"+qs,{method:"POST"}).then(function(r){return r.json()}).then(function(j){toast(j&&j.ok?"已保存":"保存失败")}).catch(function(){toast("保存失败：代理软件没接住请求")})};' +
-      'var armed=0;document.getElementById("reset").onclick=function(){var b=this;if(!armed){armed=1;b.textContent="再点一次确认";setTimeout(function(){armed=0;b.textContent="恢复默认"},2500);return}fetch("/tbpure/reset?_t="+Date.now()).then(function(r){return r.json()}).then(function(j){if(j&&j.ok){toast("已恢复默认");setTimeout(function(){location.replace("/tbpure/settings?_t="+Date.now())},700)}else{toast("恢复默认失败")}}).catch(function(){toast("恢复默认失败：代理软件没接住请求")})};' +
+      'document.getElementById("save").onclick=function(){D.items.forEach(function(it){if(CBS[it.k])V[it.k]=CBS[it.k].checked?1:0});var qs=D.items.map(function(it){return encodeURIComponent(it.k)+"="+(V[it.k]?1:0)}).join("&")+"&_t="+Date.now();fetch("/tbpure/save?"+qs,{method:"POST"}).then(function(r){return r.json()}).then(function(j){toast(j&&j.ok?"已保存":"保存失败")}).catch(function(){toast("保存失败")})};' +
+      'var armed=0;document.getElementById("reset").onclick=function(){var b=this;if(!armed){armed=1;b.textContent="再点一次确认";setTimeout(function(){armed=0;b.textContent="恢复默认"},2500);return}fetch("/tbpure/reset?_t="+Date.now()).then(function(r){return r.json()}).then(function(j){if(j&&j.ok){toast("已恢复默认");setTimeout(function(){location.replace("/tbpure/settings?_t="+Date.now())},700)}else{toast("恢复默认失败")}}).catch(function(){toast("恢复默认失败")})};' +
       '</script></body></html>';
     return ctx.respond({ status: 200, headers: { "Content-Type": "text/html; charset=utf-8" }, body: html });
-  }
-  let obj = null;
-  try { obj = JSON.parse(await ctx.response.text()); } catch (e) {}
-  if (!obj) return;
-  if (url.includes("/c/s/sync")) {
-    if (obj.floating_icon) obj.floating_icon = null;
-    if (obj.advertisement_config && obj.advertisement_config.advertisement_str) obj.advertisement_config = null;
-    if (obj.cloud_control_data_info && obj.cloud_control_data_info.common_config && obj.cloud_control_data_info.common_config.external_abtest_switch) obj.cloud_control_data_info.common_config.external_abtest_switch = null;
-    if (obj.config && Array.isArray(obj.config.switch)) for (const s of obj.config.switch) if (["platform_csj_init", "platform_ks_init", "platform_gdt_init", "platform_baidu_bqt_init", "platform_jy_init", "platform_ubix_init", "platform_hw_init", "ad_baichuan_open"].includes(s.name) && s.type !== "0") s.type = "0";
-    if (obj.screen_fill_data_result) {
-      if (obj.screen_fill_data_result.screen_fill_advertisement_bear_switch === "1") obj.screen_fill_data_result.screen_fill_advertisement_bear_switch = "0";
-      if (obj.screen_fill_data_result.screen_fill_advertisement_plj_cpc_switch === "1") obj.screen_fill_data_result.screen_fill_advertisement_plj_cpc_switch = "0";
-      if (obj.screen_fill_data_result.screen_fill_advertisement_plj_switch === "1") obj.screen_fill_data_result.screen_fill_advertisement_plj_switch = "0";
-    }
-    if (obj.ad_stlog_switch === "1") obj.ad_stlog_switch = "0";
-    if (obj.lcs_strategy && obj.lcs_strategy.conn_conf === "0") obj.lcs_strategy.conn_conf = "1";
-    if (Array.isArray(obj.index_tab_info)) obj.index_tab_info = obj.index_tab_info.filter(t => t.show_type !== "1" && t.activity_scene_id == null);
-    if (Array.isArray(obj.new_index_tab_info)) obj.new_index_tab_info = obj.new_index_tab_info.filter(t => t.show_type !== "1");
-    for (const key of ["index_tab_info", "new_index_tab_info"]) if (Array.isArray(obj[key])) for (const t of obj[key]) {
-    if (cur.hideTopMaterial && t.tab_code === "material") t.tab_name = " ";
-    if (cur.hideTopLive && t.tab_code === "live") t.tab_name = " ";
-    }
-    return { body: JSON.stringify(obj) };
-  }
-  if (url.includes("/c/u/user/profile")) {
-    if (obj.vip_banner && typeof obj.vip_banner === "object") {
-      const entry = "https://tieba.baidu.com/tbpure/settings";
-      obj.vip_banner.title = "贴吧 Lite";
-      obj.vip_banner.sub_title = "点击管理各开关";
-      obj.vip_banner.sub_title_list = ["点击管理各开关"];
-      obj.vip_banner.button_lable = "打开";
-      obj.vip_banner.url = entry;
-      obj.vip_banner.button_url = entry;
-    }
-    if (cur.hideProfilePromo) {
-      delete obj.duxiaoman_entry; delete obj.duxiaoman; delete obj.finance_tab; delete obj.namoaixud_entry; delete obj.recom_naws_list;
-      if (Array.isArray(obj.custom_grid)) obj.custom_grid = obj.custom_grid.filter(g => g.type !== 58);
-    }
-    if (Array.isArray(obj.zone_info)) {
-      obj.zone_info = obj.zone_info.filter(z => !(cur.hideProfilePromo && (z.type === "game" || z.type === "commerce" || z.type === "banner")) && !(cur.hideAux && z.type === "auxiliary_func") && !(cur.hideCommonFunc && z.type === "common_func"));
-      if (cur.hideProfilePromo) for (const z of obj.zone_info) {
-        if (z.common_func) {
-          for (const key of ["common_func_other", "common_func_other_new"]) {
-            if (Array.isArray(z.common_func[key])) z.common_func[key] = z.common_func[key].filter(f => !["tiebei", "icon", "user_task", "user_task_new"].includes(f.type));
-          }
-        }
-      }
-    }
-    return { body: JSON.stringify(obj) };
-  }
-  if (url.includes("/c/f/forum/forumGuide")) {
-    if (cur.hideBang) obj.hot_search = [];
-    return { body: JSON.stringify(obj) };
-  }
-  if (url.includes("/c/f/forum/getForumAlbum")) {
-    if (cur.hideBang) obj.forum_album = [];
-    return { body: JSON.stringify(obj) };
-  }
-  if (url.includes("/c/f/forum/gethistoryforum")) {
-    let reqText = "";
-    try { reqText = await ctx.request.text(); } catch (e) {}
-    if (cur.hideQuickAccess && (ctx.request.headers.get("X-TiebaLite-Quick") === "1" || /(?:^|&)subapp_type=tieba(?:&|$)/.test(reqText))) obj.history_forum = [];
-    return { body: JSON.stringify(obj) };
-  }
-  if (url.includes("/mo/q/search/multsearch")) {
-    if ((cur.hideSearchHot || cur.hideGuessLike || cur.hideRelatedUser || cur.hideSearchMiniApp) && obj.data && Array.isArray(obj.data.card_list)) obj.data.card_list = obj.data.card_list.filter(c => !(cur.hideSearchHot && c.cardInfo === "hot_topic") && !(cur.hideGuessLike && c.cardInfo === "guesslikecard") && !(cur.hideRelatedUser && c.cardInfo === "related_user") && !(cur.hideSearchMiniApp && c.cardInfo === "aiapps"));
-    if (cur.hideSearchMiniApp && obj.data && Array.isArray(obj.data.card_list)) for (const c of obj.data.card_list) { const em = c.data && c.data.exactMatch; if (em) { delete em.aiapps_list; delete em.shop_info; } }
-    return { body: JSON.stringify(obj) };
-  }
-  if (url.includes("/mo/q/search/startPage")) {
-    if (cur.hideRank && obj.data) { obj.data.rank_tab_conf = []; obj.data.list = []; }
-    return { body: JSON.stringify(obj) };
-  }
-  if (url.includes("/c/f/sidebar/home")) {
-    if (cur.hideSidebarPromo) { delete obj.game_center; delete obj.task_list; delete obj.vip_banner; delete obj.aiapps; }
-    if (obj.tools && typeof obj.tools === "object") {
-      const promoTitles = ["小卖部步行街", "度小满钱包", "语音频道", "装扮中心"];
-      const hiddenClasses = [];
-      if (cur.hideSidebarTools) hiddenClasses.push("社区工具");
-      if (cur.hideSidebarAssets) hiddenClasses.push("社区资产");
-      if (cur.hideSidebarLeisure) hiddenClasses.push("休闲娱乐");
-      const dropTool = t => hiddenClasses.includes(t.class_name) || (cur.hideSidebarPromo && promoTitles.includes(t.title));
-      for (const key of ["all_tools_list", "yunying_tools_list"]) if (Array.isArray(obj.tools[key])) obj.tools[key] = obj.tools[key].filter(t => !dropTool(t));
-      if (Array.isArray(obj.tools.show_tools_list)) {
-        obj.tools.show_tools_list = obj.tools.show_tools_list.filter(g => !hiddenClasses.includes(g.class_name));
-        for (const g of obj.tools.show_tools_list) if (Array.isArray(g.tools_list)) g.tools_list = g.tools_list.filter(t => !dropTool(t));
-        obj.tools.show_tools_list = obj.tools.show_tools_list.filter(g => !Array.isArray(g.tools_list) || g.tools_list.length);
-      }
-    }
-    return { body: JSON.stringify(obj) };
-  }
-  if (url.includes("/c/f/frs/frsBottom")) {
-    delete obj.card_activity;
-    delete obj.friend_forum;
-    if (obj.business_promot?.is_ad) delete obj.business_promot;
-    if (obj.activityhead?.is_ad) delete obj.activityhead;
-    if (Array.isArray(obj.area_data)) obj.area_data = obj.area_data.filter(a => a.area_type !== "activity-card" && a.area_type !== "core-card" && !(cur.hideForumHead && (a.area_type === "chat-channel-card" || a.area_type === "forum-bang-card")));
-    if (cur.hideForumHead && obj.frs_bottom) delete obj.frs_bottom.frs_chatroom;
-    return { body: JSON.stringify(obj) };
-  }
-  if (url.includes("/c/f/search/discover")) {
-    if (cur.hideSearchWord && obj.data) obj.data.discover_list = [];
-    return { body: JSON.stringify(obj) };
-  }
-  if (url.includes("/mo/q/search/getRankList")) {
-    if (cur.hideRank && obj.data) obj.data.list = [];
-    return { body: JSON.stringify(obj) };
   }
 }

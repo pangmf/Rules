@@ -4,6 +4,8 @@ author: nekosayax
 homepage: https://github.com/nekosayax/TiebaLite
 icon: https://raw.githubusercontent.com/nekosayax/TiebaLite/main/icon/tieba.png
 compat_arguments:
+  每日自动签到: 'true'
+  自动签到时间: '5 0 * * *'
   屏蔽推荐页视频帖: 'true'
   隐藏首页顶栏有料: 'true'
   隐藏首页顶栏直播: 'true'
@@ -28,6 +30,15 @@ compat_arguments:
   隐藏侧栏社区资产: 'true'
   隐藏侧栏休闲娱乐: 'true'
 compat_arguments_schema:
+  每日自动签到:
+    name: "每日自动签到"
+    default_value: 'true'
+    options:
+      - 'true'
+      - 'false'
+  自动签到时间:
+    name: "自动签到时间"
+    default_value: '5 0 * * *'
   屏蔽推荐页视频帖:
     name: "屏蔽推荐页视频帖"
     default_value: 'true'
@@ -208,6 +219,7 @@ scriptings:
       match: '^https?://tieba\.baidu\.com/tbpure/'
       script_url: https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/scripts/egern/nekosayax/tieba-lite-settings.js
       env:
+        signAll: "{{{每日自动签到}}}"
         hideVideoPost: "{{{屏蔽推荐页视频帖}}}"
         hideTopMaterial: "{{{隐藏首页顶栏有料}}}"
         hideTopLive: "{{{隐藏首页顶栏直播}}}"
@@ -234,16 +246,17 @@ scriptings:
   - http_request:
       name: Tieba History Request
       match: '^https?://tieba\.baidu\.com/c/f/forum/gethistoryforum'
-      script_url: https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/scripts/egern/nekosayax/tieba-lite-settings.js
+      script_url: https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/scripts/egern/nekosayax/tieba-lite-json.js
       body_required: true
       max_size: 0
   - http_response:
-      name: Tieba Settings Response
+      name: Tieba Json Filter
       match: '^https?://(?:(?:tiebac|c\.tieba)\.baidu\.com/c/s/sync$|tiebac\.baidu\.com/(?:c/u/user/profile|c/f/sidebar/home|c/(?:f/(?:search/discover|frs/frsBottom|forum/forumGuide)))|tieba\.baidu\.com/(?:mo/q/search/(?:startPage|getRankList|multsearch)\?|c/f/(?:forum/(?:gethistoryforum|getForumAlbum)|search/discover)))'
-      script_url: https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/scripts/egern/nekosayax/tieba-lite-settings.js
+      script_url: https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/scripts/egern/nekosayax/tieba-lite-json.js
       body_required: true
       max_size: 0
       env:
+        signAll: "{{{每日自动签到}}}"
         hideVideoPost: "{{{屏蔽推荐页视频帖}}}"
         hideTopMaterial: "{{{隐藏首页顶栏有料}}}"
         hideTopLive: "{{{隐藏首页顶栏直播}}}"
@@ -280,6 +293,22 @@ scriptings:
       body_required: true
       binary_body: true
       max_size: 0
+
+  - http_request:
+      name: Tieba Sign Capture
+      match: '^https?://(?:tiebac|c\.tieba)\.baidu\.com/(?:c/f/forum/getforumlist|c/s/sync|c/u/user/profile|c/f/sidebar/home)(?:\?|$)'
+      script_url: https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/scripts/egern/nekosayax/tieba-lite-sign.js
+      body_required: true
+      max_size: 0
+      env:
+        signAll: "{{{每日自动签到}}}"
+  - schedule:
+      name: Tieba Auto Sign
+      cron: "{{{自动签到时间}}}"
+      script_url: https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/scripts/egern/nekosayax/tieba-lite-sign.js
+      timeout: 300
+      env:
+        signAll: "{{{每日自动签到}}}"
 
 mitm:
   hostnames:

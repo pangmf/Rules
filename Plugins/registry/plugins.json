@@ -1454,7 +1454,7 @@
     "kind": "native",
     "path": "Plugins/qx/hupu.conf",
     "source_url": "https://raw.githubusercontent.com/Masamisuki/Tool/refs/heads/main/Sgmodule/%E8%99%8E%E6%89%91%E5%8E%BB%E5%B9%BF%E5%91%8A.sgmodule",
-    "upstream_sha256": "8ad149ddd1a3f6b2ccda3a3ffd1bdf7aed20e4e3cbf0492474e01ed68d3a9b91",
+    "upstream_sha256": "99dc3c812416944e1f2923540dbab712ca50f9b640b687c487497bd309555dea",
     "manifest_type": "native"
    },
    "surge": {
@@ -2290,7 +2290,7 @@
     "kind": "converted",
     "path": "Plugins/loon/pdddk.lpx",
     "source_url": "https://raw.githubusercontent.com/ZenmoFeiShi/Qx/main/docs/qx/pdddk.snippet",
-    "upstream_sha256": "e8a0e8f763c2e33399ae3f553714e73c3ce6bdfc2586e23a7ed4fce77d7a3e0e"
+    "upstream_sha256": "c273bf8d5f67eccaec6e7863002f93837c9e0b050d98ef10c75370e6cdf9480c"
    },
    "egern": {
     "kind": "reference",
@@ -2300,7 +2300,7 @@
     "kind": "native",
     "path": "Plugins/qx/pdddk.conf",
     "source_url": "https://raw.githubusercontent.com/ZenmoFeiShi/Qx/main/docs/qx/pdddk.snippet",
-    "upstream_sha256": "e8a0e8f763c2e33399ae3f553714e73c3ce6bdfc2586e23a7ed4fce77d7a3e0e",
+    "upstream_sha256": "c273bf8d5f67eccaec6e7863002f93837c9e0b050d98ef10c75370e6cdf9480c",
     "manifest_type": "native"
    },
    "surge": {
@@ -2859,7 +2859,7 @@
     "kind": "native",
     "path": "Plugins/qx/StartUpAds.conf",
     "source_url": "https://ddgksf2013.top/rewrite/StartUpAds.conf",
-    "upstream_sha256": "9a3443554fe38d94c1b65d648c89f408c87574c674d4a7f4550c758d5d75639b",
+    "upstream_sha256": "5c64bad846c5a33c12e1262c4607d85b7d1b8209faada0e13bec850c1fbdab57",
     "manifest_type": "native"
    },
    "surge": {
@@ -3702,7 +3702,7 @@
     "kind": "native",
     "path": "Plugins/loon/Youku.lpx",
     "source_url": "https://raw.githubusercontent.com/xingjiu29/Youku/refs/heads/main/Youku.plugin",
-    "upstream_sha256": "8e3220bfd24b780d6aa4d224149e00d37a644604dbd440a721215c856486cc38"
+    "upstream_sha256": "4463262476bd9eb26a326727146410134f608de9b7b7567c5385c37c7aa4e3d5"
    },
    "egern": {
     "kind": "reference",
@@ -3732,7 +3732,7 @@
     "kind": "native",
     "path": "Plugins/loon/Zhihu.lpx",
     "source_url": "https://raw.githubusercontent.com/xingjiu29/Zhihu/refs/heads/main/Zhihu.plugin",
-    "upstream_sha256": "6ddec34b77d70ccdf9a21fc4b3e0c5684e5bd12e55da005e2a3789ff454afcb0"
+    "upstream_sha256": "027f7ae10e2374b148645dd9f6b1fd73e635af64f046b9860bbfe482ece98d06"
    },
    "egern": {
     "kind": "reference",
@@ -4197,7 +4197,7 @@
     "kind": "native",
     "path": "Plugins/loon/Dianping.lpx",
     "source_url": "https://raw.githubusercontent.com/xingjiu29/Dianping/refs/heads/main/Dianping.plugin",
-    "upstream_sha256": "65372fa494fb6d4ea14f69a22e0636f3fb9a5f5e861035d7775ad21e61d6a78d"
+    "upstream_sha256": "2ba4c22541777aa4e6282a486c5252080a21e5194f188e5fc13570be7bdf61cb"
    },
    "egern": {
     "kind": "reference",
@@ -4227,7 +4227,7 @@
     "kind": "native",
     "path": "Plugins/loon/Damai.lpx",
     "source_url": "https://raw.githubusercontent.com/xingjiu29/Damai/refs/heads/main/Damai.plugin",
-    "upstream_sha256": "5a19e7ecc3de7dfc78f51db8373af027a553acd790d1e19d3faeaa7b9e557977"
+    "upstream_sha256": "817ed3d341740aa7f5cc55310b199503add6565f20c63b2499b52cce5071d499"
    },
    "egern": {
     "kind": "reference",
@@ -4257,7 +4257,7 @@
     "kind": "native",
     "path": "Plugins/loon/Taobao.lpx",
     "source_url": "https://raw.githubusercontent.com/xingjiu29/Taobao/refs/heads/main/Taobao.plugin",
-    "upstream_sha256": "5dad1343e0b2f03adbffd8edf663fe8c2f1378908e96f0c17c4bd2e7447020ce"
+    "upstream_sha256": "9e37cce3a3db406b0d703251e69d063808b4835f43163330b29edaa001cba641"
    },
    "egern": {
     "kind": "reference",
@@ -4345,21 +4345,21 @@
     "kind": "native",
     "path": "Plugins/loon/Tieba.Lite.lpx",
     "source_url": "https://raw.githubusercontent.com/nekosayax/TiebaLite/main/Tieba.Lite.lpx",
-    "upstream_sha256": "91f9c39958cfc47dfc02e89c893fbde07e729a6eaf0442bdf2d75faf013dfaf8",
+    "upstream_sha256": "f96345596c248d5fb5ceb820a0efa2965cbb6d8a30cc11293773dfb293f87fd5",
     "note": "上游原生 Loon 版（贴吧 Lite），脚本镜像至 Plugins/scripts/loon/nekosayax/；默认不进主配置，与 BaiduTieba 两版并存二选一"
    },
    "egern": {
     "kind": "native",
     "path": "Plugins/egern/module/Tieba.Lite.yaml",
     "source_url": "https://raw.githubusercontent.com/nekosayax/TiebaLite/main/Tieba.Lite.yaml",
-    "upstream_sha256": "437336aaecfb5e6f5d58090b00e126732dfad859e396799982c14aa65e5fa22a",
+    "upstream_sha256": "c67dc27fcd4593e1957431151de777d06eab3afb867e7a996c7bfc658fabcccb",
     "note": "上游原生 Egern module（贴吧 Lite），脚本镜像至 Plugins/scripts/egern/nekosayax/"
    },
    "qx": {
     "kind": "converted",
     "path": "Plugins/qx/Tieba.Lite.conf",
     "source_url": "https://raw.githubusercontent.com/nekosayax/TiebaLite/main/Tieba.Lite.lpx",
-    "upstream_sha256": "91f9c39958cfc47dfc02e89c893fbde07e729a6eaf0442bdf2d75faf013dfaf8",
+    "upstream_sha256": "f96345596c248d5fb5ceb820a0efa2965cbb6d8a30cc11293773dfb293f87fd5",
     "note": "手工转写自上游 Loon 版；9 条 jq 用 jsonjq-response-body，settings/proto 脚本加 QX 垫片，18 参数取默认值 true；未承载 2 条 REJECT-DROP 分流规则；默认不进主配置"
    },
    "surge": {
@@ -4546,7 +4546,7 @@
     "kind": "native",
     "path": "Plugins/loon/cmcc.lpx",
     "source_url": "https://raw.githubusercontent.com/MaYIHEI/paperclip/refs/heads/main/loon/cmcc/cmcc.lpx",
-    "upstream_sha256": "7a2ea730df841e843293234fb82831e1736c6f5b1387a7dc5d86bfe3d9dc33ff"
+    "upstream_sha256": "d4d4199d6580b66cafa6a3c6e78ca4e81bf09813126dbd4ee035fff38e9222d2"
    },
    "egern": {
     "kind": "reference",

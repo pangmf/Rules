@@ -78,6 +78,7 @@
     "tab_hide_chaowan",
     "mine_hide_coupon_card",
     "tab_hide_shuangdan",
+    "tab_hide_chongwu",
   ];
 
   function parseArgs() {
@@ -222,6 +223,7 @@
     if (CFG.tab_hide_shepin && (tid === "pindao_luxury" || txt === "奢品")) return true;
     if (CFG.tab_hide_chaowan && (tid === "pindao_chaowan" || txt === "潮玩")) return true;
     if (CFG.tab_hide_shuangdan && (txt.includes("双旦") || txt.includes("双旦礼遇"))) return true;
+    if (CFG.tab_hide_chongwu && (tid.includes("chongwu") || tid.includes("pet") || txt === "宠物")) return true;
     return false;
   }
 

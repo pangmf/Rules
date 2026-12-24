@@ -1,8 +1,8 @@
 {
  "https://ddgksf2013.top/": {
   "path": "Plugins/scripts/shared/ddgksf2013/index.js",
-  "bytes": 77816,
-  "sha256": "5faa0e9caac0757125d0d0d855fdc27b70b9044c56f862960155a5cf16bc4ae9"
+  "bytes": 77735,
+  "sha256": "836f5bcdc73f57a5a4bf9db3337c21632e1814982ed120e1d3cee0520960fe50"
  },
  "https://biliverse.github.io/settings/bridge.mjs": {
   "path": "Plugins/scripts/shared/Biliverse/bridge.mjs",
@@ -96,8 +96,8 @@
  },
  "https://raw.githubusercontent.com/MaYIHEI/paperclip/refs/heads/main/app/cmcc/cmcc.js": {
   "path": "Plugins/scripts/shared/MaYIHEI/cmcc.js",
-  "bytes": 499380,
-  "sha256": "aeb78684c9e9e7ddd46e01272be3bdd9fed966fe83b1bf25bd9874be4ee9e020"
+  "bytes": 574322,
+  "sha256": "c984bb4ad5e423bb08935ecf28397966feb0f2755a0cb4c0e39a94b814ed802e"
  },
  "https://raw.githubusercontent.com/MaYIHEI/paperclip/refs/heads/main/app/dreame/dreame.js": {
   "path": "Plugins/scripts/shared/MaYIHEI/dreame.2.js",
@@ -251,8 +251,8 @@
  },
  "https://raw.githubusercontent.com/MaYIHEI/paperclip/refs/heads/main/miniprogram/huisheng/huisheng.js": {
   "path": "Plugins/scripts/shared/MaYIHEI/huisheng.huisheng.js",
-  "bytes": 18801,
-  "sha256": "05face97ff5ab1306c49edbfe2df1b44503098faec69bf217afb445785d3d0fb"
+  "bytes": 381066,
+  "sha256": "0e767d8d17b256a02bc815e878174cf1e8b1e93e99bddcdf910c85eacebdf59e"
  },
  "https://raw.githubusercontent.com/MaYIHEI/paperclip/refs/heads/main/miniprogram/lhtj/lhtj.js": {
   "path": "Plugins/scripts/shared/MaYIHEI/lhtj.lhtj.2.js",
@@ -291,8 +291,8 @@
  },
  "https://raw.githubusercontent.com/Script-Hub-Org/Script-Hub/main/Rewrite-Parser.js": {
   "path": "Plugins/scripts/shared/Script-Hub-Org/Rewrite-Parser.js",
-  "bytes": 224768,
-  "sha256": "bf7a27284a64a62c595ac6d54b55d38a152cb95832839d71de5d1942c590ee9d"
+  "bytes": 225518,
+  "sha256": "11c62b5b34016325bc794b5b7a106f92ceead0cc448c29165a03461546deb21d"
  },
  "https://raw.githubusercontent.com/Yu9191/NeteasemusicAd/main/wyyad.js": {
   "path": "Plugins/scripts/shared/Yu9191/wyyad.js",
@@ -339,7 +339,7 @@
  "https://raw.githubusercontent.com/m20104600/zeekr-checkin/main/dist/zeekr.js": {
   "path": "Plugins/scripts/shared/m20104600/zeekr.js",
   "bytes": 76924,
-  "sha256": "7b95c159d466efa1c6dc92de881e30d901034eb5ef0fc3a374ae20a68be2649d"
+  "sha256": "95c57cece1d825787613a626c0e84440138401bd1903041d8e597e0b0623fabe"
  },
  "https://raw.githubusercontent.com/MaYIHEI/paperclip/refs/heads/main/app/amap/amap.js": {
   "path": "Plugins/scripts/shared/MaYIHEI/amap.js",
@@ -383,33 +383,33 @@
  },
  "https://raw.githubusercontent.com/nekosayax/TiebaLite/main/scripts/loon/proto.js": {
   "path": "Plugins/scripts/loon/nekosayax/tieba-lite-proto.js",
-  "bytes": 96102,
-  "sha256": "5473b36370f77523e35d8e6aac7d23103feaba3a3f4bc21efe10c9cd658c9b1a"
+  "bytes": 78980,
+  "sha256": "1cb06ffdd6533d4635660fd35edf29660a041ee2ef9a1f593aa7edba057a89a9"
  },
  "https://raw.githubusercontent.com/nekosayax/TiebaLite/main/scripts/loon/settings.js": {
   "path": "Plugins/scripts/loon/nekosayax/tieba-lite-settings.js",
-  "bytes": 13291,
-  "sha256": "7b8464323a992c441348772ffb5449ddea4b2a4ba7ef79a90159242e93c9a1dd"
+  "bytes": 7969,
+  "sha256": "9861458cb795d4b3dda60a435cf4c3b7bf71562b6278c9da19f38a37dc3c9ced"
  },
  "https://raw.githubusercontent.com/nekosayax/TiebaLite/main/scripts/egern/proto.js": {
   "path": "Plugins/scripts/egern/nekosayax/tieba-lite-proto.js",
-  "bytes": 78217,
-  "sha256": "22bb1a86bc57423d62dca49d7eaa344bb4deb56f4600d29448247af2f29e4ada"
+  "bytes": 78721,
+  "sha256": "b75ee70aadfd234aab762691f8b1574bf86948b88b73c117c3088114d3c6ae5e"
  },
  "https://raw.githubusercontent.com/nekosayax/TiebaLite/main/scripts/egern/settings.js": {
   "path": "Plugins/scripts/egern/nekosayax/tieba-lite-settings.js",
-  "bytes": 12169,
-  "sha256": "cbd3035bdf2b6e451a352e399485bad9a947f7ff72258efca72dc3cdf10a98e7"
+  "bytes": 6833,
+  "sha256": "1517576bbc4d28695ed3ef17882fe6f5db1ec99b937b61f93a36605feadc2bfa"
  },
  "https://raw.githubusercontent.com/xingjiu29/Zhihu/refs/heads/main/Zhihu.js": {
   "path": "Plugins/scripts/shared/xingjiu29/Zhihu.js",
-  "bytes": 55623,
-  "sha256": "9e558f7b378e627738177b176a2bbc7918293b6d845f96ec7066c8c23e1145ae"
+  "bytes": 59285,
+  "sha256": "fc243685de44930dd28671d411514b21ae8c99773a21e4a2be75f3722b2a4522"
  },
  "https://raw.githubusercontent.com/xingjiu29/Youku/refs/heads/main/Youku.js": {
   "path": "Plugins/scripts/shared/xingjiu29/Youku.js",
-  "bytes": 49057,
-  "sha256": "e14c6fcdc781c9fdd1d926b11b01401eb2005aad5d00bdf0e6209c10ea9aeec8"
+  "bytes": 53038,
+  "sha256": "c5cfead54458daf3809ead106b3d3bd5447a808292c3e4f1a701c2703e074dc1"
  },
  "https://raw.githubusercontent.com/Hey-sayiwanna/Surge-Modules/main/Amap/AmapPure.v6.js": {
   "path": "Plugins/scripts/shared/Hey-sayiwanna/AmapPure.v6.js",

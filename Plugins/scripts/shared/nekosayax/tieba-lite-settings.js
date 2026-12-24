@@ -1,0 +1,85 @@
+const ITEMS = [
+  { k: "signAll", n: "每日自动签到" },
+  { k: "hideVideoPost", n: "屏蔽推荐页视频帖" },
+  { k: "hideTopMaterial", n: "隐藏首页顶栏有料" },
+  { k: "hideTopLive", n: "隐藏首页顶栏直播" },
+  { k: "hideSearchWord", n: "隐藏搜索框热词" },
+  { k: "hideRank", n: "隐藏搜索页热榜" },
+  { k: "hideQuickAccess", n: "隐藏搜索页快捷访问" },
+  { k: "hideSearchHot", n: "隐藏搜索结果页实时热点" },
+  { k: "hideGuessLike", n: "隐藏搜索结果页猜你还想搜" },
+  { k: "hideRelatedUser", n: "隐藏搜索结果页相关用户" },
+  { k: "hideSearchMiniApp", n: "隐藏搜索结果页小应用" },
+  { k: "hideBang", n: "隐藏进吧页吧单来袭" },
+  { k: "hideForumHead", n: "隐藏吧主页聊天频道与标签" },
+  { k: "hideRecForum", n: "隐藏吧内热门吧推荐" },
+  { k: "hideHotTopic", n: "隐藏吧内热点" },
+  { k: "hideHotDiscuss", n: "隐藏吧内吧友热议" },
+  { k: "hideDailyTopic", n: "隐藏吧内每日话题" },
+  { k: "hideAux", n: "隐藏我的页辅助功能" },
+  { k: "hideProfilePromo", n: "隐藏我的页推广入口" },
+  { k: "hideCommonFunc", n: "隐藏我的页常用功能" },
+  { k: "hideSidebarPromo", n: "隐藏侧栏推广入口" },
+  { k: "hideSidebarTools", n: "隐藏侧栏社区工具" },
+  { k: "hideSidebarAssets", n: "隐藏侧栏社区资产" },
+  { k: "hideSidebarLeisure", n: "隐藏侧栏休闲娱乐" }
+];
+const SETTINGS_KEY = "TiebaConfig";
+const url = typeof $request !== "undefined" && $request ? $request.url : "";
+let args = {};
+try { args = JSON.parse($argument); } catch (e) {}
+let saved = {};
+try { const raw = $persistentStore.read(SETTINGS_KEY); if (raw) saved = JSON.parse(raw); } catch (e) {}
+const cur = {};
+for (const it of ITEMS) cur[it.k] = (it.k in saved ? saved[it.k] : (args[it.k] === undefined ? 1 : args[it.k])) ? 1 : 0;
+
+function reply(status, type, body) {
+  $done({ response: { status, headers: { "Content-Type": type }, body } });
+}
+
+if (url.includes("/tbpure/")) {
+  if (url.includes("/tbpure/save")) {
+    const inc = {};
+    const q = url.split("?")[1] || "";
+    for (const pair of q.split("&")) {
+      const eq = pair.indexOf("=");
+      if (eq <= 0) continue;
+      inc[pair.slice(0, eq)] = Number(pair.slice(eq + 1)) ? 1 : 0;
+    }
+    const clean = {};
+    for (const it of ITEMS) if (it.k in inc) clean[it.k] = inc[it.k];
+    if (!Object.keys(clean).length) { reply(400, "application/json", '{"ok":false}'); }
+    else {
+      $persistentStore.write(JSON.stringify(clean), SETTINGS_KEY);
+      reply(200, "application/json", JSON.stringify({ ok: true, cur: clean }));
+    }
+  } else if (url.includes("/tbpure/reset")) {
+    $persistentStore.write(null, SETTINGS_KEY);
+    reply(200, "application/json", '{"ok":true}');
+  } else {
+    const data = JSON.stringify({ items: ITEMS, cur }).replace(/</g, "\\u003c");
+    const html = '<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>贴吧 Lite</title><style>' +
+      ':root{--bg:#f2f2f7;--card:#fff;--fg:#1c1c1e;--line:#e5e5ea;--acc:#3385ff}' +
+      '@media(prefers-color-scheme:dark){:root{--bg:#000;--card:#1c1c1e;--fg:#f2f2f7;--line:#38383a}}' +
+      '*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}body{margin:0;background:var(--bg);color:var(--fg);font:16px -apple-system,"PingFang SC",sans-serif;padding:calc(16px + env(safe-area-inset-top)) 16px calc(96px + env(safe-area-inset-bottom))}' +
+      '.card{background:var(--card);border-radius:12px;overflow:hidden;margin-top:8px}.row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 16px;border-top:1px solid var(--line)}.row:first-child{border-top:0}' +
+      '.sw{position:relative;width:51px;height:31px;flex:none}.sw input{display:none}' +
+      '.sw i{position:absolute;inset:0;border-radius:31px;background:var(--line)}.sw i:after{content:"";position:absolute;left:2px;top:2px;width:27px;height:27px;border-radius:50%;background:#fff;box-shadow:0 2px 4px rgba(0,0,0,.2);transition:transform .15s}' +
+      '.sw input:checked+i{background:#34c759}.sw input:checked+i:after{transform:translateX(20px)}' +
+      '.bar{position:fixed;left:0;right:0;bottom:0;display:flex;gap:10px;padding:10px 16px calc(10px + env(safe-area-inset-bottom));background:var(--bg)}' +
+      '.bar button{flex:1;height:46px;border:0;border-radius:12px;font-size:16px;font-weight:600;white-space:nowrap}.save{background:var(--acc);color:#fff}.reset{background:var(--card);color:var(--fg)}' +
+      '#toast{position:fixed;left:50%;top:40%;transform:translateX(-50%);background:rgba(0,0,0,.8);color:#fff;padding:10px 18px;border-radius:10px;font-size:14px;display:none}' +
+      '</style></head><body><div class="card" id="app"></div>' +
+      '<div class="bar"><button class="reset" id="reset">恢复默认</button><button class="save" id="save">保存</button></div><div id="toast"></div>' +
+      '<script>var D=' + data + ';var V={};var CBS={};D.items.forEach(function(it){V[it.k]=D.cur[it.k]?1:0});' +
+      'var app=document.getElementById("app");D.items.forEach(function(it){var r=document.createElement("div");r.className="row";' +
+      'var t=document.createElement("div");t.textContent=it.n;r.appendChild(t);' +
+      'var l=document.createElement("label");l.className="sw";var cb=document.createElement("input");cb.type="checkbox";cb.checked=!!V[it.k];CBS[it.k]=cb;cb.onchange=function(){V[it.k]=cb.checked?1:0};' +
+      'l.appendChild(cb);l.appendChild(document.createElement("i"));r.appendChild(l);app.appendChild(r)});' +
+      'function toast(m){var t=document.getElementById("toast");t.textContent=m;t.style.display="block";setTimeout(function(){t.style.display="none"},1600)}' +
+      'document.getElementById("save").onclick=function(){D.items.forEach(function(it){if(CBS[it.k])V[it.k]=CBS[it.k].checked?1:0});var qs=D.items.map(function(it){return encodeURIComponent(it.k)+"="+(V[it.k]?1:0)}).join("&")+"&_t="+Date.now();fetch("/tbpure/save?"+qs,{method:"POST"}).then(function(r){return r.json()}).then(function(j){toast(j&&j.ok?"已保存":"保存失败")}).catch(function(){toast("保存失败")})};' +
+      'var armed=0;document.getElementById("reset").onclick=function(){var b=this;if(!armed){armed=1;b.textContent="再点一次确认";setTimeout(function(){armed=0;b.textContent="恢复默认"},2500);return}fetch("/tbpure/reset?_t="+Date.now()).then(function(r){return r.json()}).then(function(j){if(j&&j.ok){toast("已恢复默认");setTimeout(function(){location.replace("/tbpure/settings?_t="+Date.now())},700)}else{toast("恢复默认失败")}}).catch(function(){toast("恢复默认失败")})};' +
+      '</script></body></html>';
+    reply(200, "text/html; charset=utf-8", html);
+  }
+} else $done({});

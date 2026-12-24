@@ -1,6 +1,6 @@
 # @ConfigName      pangmf 的 Reka 配置文件
 # @Author          pangmf
-# @UpdateTime      2026/12/24 20:14UTC/GMT +8
+# @UpdateTime      2026/12/24 21:03UTC/GMT +8
 # @ConfigURL       https://raw.githubusercontent.com/pangmf/Rules/refs/heads/master/Reka/Reka.yaml
 # @Function        去开屏广告、应用净化、超级VIP、智能分流、自动优选
 # @Tips            请参考对应的注释或Tag，注释行默认不生效，去掉开头注释符后生效
@@ -624,23 +624,23 @@ rules:
 - DOMAIN-SUFFIX, ts.net, direct
 - RULE-SET, advertisinglite, ads
 - RULE-SET, wechat, direct
-- RULE-SET, direct, direct
+- RULE-SET, direct, direct, no-resolve
 - RULE-SET, china, direct
 - RULE-SET, chinamedia, direct
-- RULE-SET, appleintelligence, appleai
+- RULE-SET, appleintelligence, appleai, no-resolve
 - RULE-SET, appledirect, direct
 - RULE-SET, apple, apple
 - RULE-SET, globalai, ai
-- RULE-SET, paypal, paypal
+- RULE-SET, paypal, paypal, no-resolve
 - RULE-SET, youtube, youtube
-- RULE-SET, youtubemusic, youtube
+- RULE-SET, youtubemusic, youtube, no-resolve
 - RULE-SET, spotify, spotify
-- RULE-SET, tiktok, tiktok
+- RULE-SET, tiktok, tiktok, no-resolve
 - RULE-SET, asianmedia, asianmedia
 - RULE-SET, netflix, globalmedia
-- RULE-SET, disney, globalmedia
-- RULE-SET, hbo, globalmedia
-- RULE-SET, amazonprimevideo, globalmedia
+- RULE-SET, disney, globalmedia, no-resolve
+- RULE-SET, hbo, globalmedia, no-resolve
+- RULE-SET, amazonprimevideo, globalmedia, no-resolve
 - RULE-SET, globalmedia, globalmedia
 - RULE-SET, telegram, global
 - RULE-SET, twitter, global
@@ -648,17 +648,17 @@ rules:
 - RULE-SET, whatsapp, global
 - RULE-SET, line, global
 - RULE-SET, naver, global
-- RULE-SET, socialmediaglobal, global
-- RULE-SET, github, global
-- RULE-SET, googlevoice, us
+- RULE-SET, socialmediaglobal, global, no-resolve
+- RULE-SET, github, global, no-resolve
+- RULE-SET, googlevoice, us, no-resolve
 - RULE-SET, google, global
-- RULE-SET, microsoft, microsoft
-- RULE-SET, steamcn, direct
-- RULE-SET, chinagame, direct
+- RULE-SET, microsoft, microsoft, no-resolve
+- RULE-SET, steamcn, direct, no-resolve
+- RULE-SET, chinagame, direct, no-resolve
 - RULE-SET, steam, globalgame
-- RULE-SET, globalgame, globalgame
+- RULE-SET, globalgame, globalgame, no-resolve
 - RULE-SET, amazoncloud, global
-- RULE-SET, download, direct
+- RULE-SET, download, direct, no-resolve
 - RULE-SET, chinaips, direct
 - RULE-SET, global, global
 - GEOIP, CN, direct

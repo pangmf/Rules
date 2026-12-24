@@ -1,0 +1,11 @@
+#!name = 淘宝去广告·低风险版
+#!desc = 低风险版：只拦纯广告域名（弹窗模板、阿里广告联盟），无 MITM、不改核心接口、不拦埋点、不拦调度；信息流/金刚区/底栏等净化不包含。与杏九版淘宝去广告二选一，勿同时启用。
+#!author = pangmf
+#!tag = 去广告
+#!icon = https://raw.githubusercontent.com/xingjiu29/Taobao/main/Taobao.png
+
+[Rule]
+# 弹窗广告模板域名
+DOMAIN,poplayer.template.alibaba.com,REJECT
+# 阿里妈妈广告联盟
+DOMAIN-SUFFIX,tanx.com,REJECT

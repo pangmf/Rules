@@ -1,6 +1,6 @@
 # @ConfigName      pangmf 的 Reka 配置文件
 # @Author          pangmf
-# @UpdateTime      2026/12/24 12:25UTC/GMT +8
+# @UpdateTime      2026/12/24 20:14UTC/GMT +8
 # @ConfigURL       https://raw.githubusercontent.com/pangmf/Rules/refs/heads/master/Reka/Reka.yaml
 # @Function        去开屏广告、应用净化、超级VIP、智能分流、自动优选
 # @Tips            请参考对应的注释或Tag，注释行默认不生效，去掉开头注释符后生效
@@ -251,6 +251,7 @@ groups:
     category: 节点组
     hidden: false
     include-all: true
+    exclude-filter: (?i)(群|邀请|返利|循环|官网|客服|网站|网址|获取|订阅|流量|到期|机场|下次|版本|官址|发布|备用|过期|已用|联系|邮箱|工单|贩卖|通知|倒卖|防止|国内|地址|频道|无法|说明|使用|提示|特别|访问|支持|教程|关注|更新|作者|加入|超时|收藏|福利|邀请|好友|(\b(USE|USED|TOTAL|EXPIRE|EMAIL|Panel|Game|Channel|Author|Traffic)(\d+)?\b|(\d{4}-\d{2}-\d{2}|\dG)))
     url: http://www.gstatic.com/generate_204
     card:
       icon:
@@ -262,6 +263,7 @@ groups:
     category: 节点组
     hidden: false
     include-all: true
+    exclude-filter: (?i)(群|邀请|返利|循环|官网|客服|网站|网址|获取|订阅|流量|到期|机场|下次|版本|官址|发布|备用|过期|已用|联系|邮箱|工单|贩卖|通知|倒卖|防止|国内|地址|频道|无法|说明|使用|提示|特别|访问|支持|教程|关注|更新|作者|加入|超时|收藏|福利|邀请|好友|(\b(USE|USED|TOTAL|EXPIRE|EMAIL|Panel|Game|Channel|Author|Traffic)(\d+)?\b|(\d{4}-\d{2}-\d{2}|\dG)))
     url: http://www.gstatic.com/generate_204
     card:
       icon:
@@ -273,6 +275,7 @@ groups:
     category: 节点组
     hidden: false
     include-all: true
+    exclude-filter: (?i)(群|邀请|返利|循环|官网|客服|网站|网址|获取|订阅|流量|到期|机场|下次|版本|官址|发布|备用|过期|已用|联系|邮箱|工单|贩卖|通知|倒卖|防止|国内|地址|频道|无法|说明|使用|提示|特别|访问|支持|教程|关注|更新|作者|加入|超时|收藏|福利|邀请|好友|(\b(USE|USED|TOTAL|EXPIRE|EMAIL|Panel|Game|Channel|Author|Traffic)(\d+)?\b|(\d{4}-\d{2}-\d{2}|\dG)))
     url: http://www.gstatic.com/generate_204
     card:
       icon:
@@ -284,6 +287,7 @@ groups:
     category: 节点组
     hidden: false
     include-all: true
+    exclude-filter: (?i)(群|邀请|返利|循环|官网|客服|网站|网址|获取|订阅|流量|到期|机场|下次|版本|官址|发布|备用|过期|已用|联系|邮箱|工单|贩卖|通知|倒卖|防止|国内|地址|频道|无法|说明|使用|提示|特别|访问|支持|教程|关注|更新|作者|加入|超时|收藏|福利|邀请|好友|(\b(USE|USED|TOTAL|EXPIRE|EMAIL|Panel|Game|Channel|Author|Traffic)(\d+)?\b|(\d{4}-\d{2}-\d{2}|\dG)))
     url: http://www.gstatic.com/generate_204
     card:
       icon:
@@ -295,6 +299,7 @@ groups:
     category: 节点组
     hidden: false
     include-all: true
+    exclude-filter: (?i)(群|邀请|返利|循环|官网|客服|网站|网址|获取|订阅|流量|到期|机场|下次|版本|官址|发布|备用|过期|已用|联系|邮箱|工单|贩卖|通知|倒卖|防止|国内|地址|频道|无法|说明|使用|提示|特别|访问|支持|教程|关注|更新|作者|加入|超时|收藏|福利|邀请|好友|(\b(USE|USED|TOTAL|EXPIRE|EMAIL|Panel|Game|Channel|Author|Traffic)(\d+)?\b|(\d{4}-\d{2}-\d{2}|\dG)))
     url: http://www.gstatic.com/generate_204
     card:
       icon:
@@ -306,6 +311,7 @@ groups:
     category: 节点组
     hidden: false
     include-all: true
+    exclude-filter: (?i)(群|邀请|返利|循环|官网|客服|网站|网址|获取|订阅|流量|到期|机场|下次|版本|官址|发布|备用|过期|已用|联系|邮箱|工单|贩卖|通知|倒卖|防止|国内|地址|频道|无法|说明|使用|提示|特别|访问|支持|教程|关注|更新|作者|加入|超时|收藏|福利|邀请|好友|(\b(USE|USED|TOTAL|EXPIRE|EMAIL|Panel|Game|Channel|Author|Traffic)(\d+)?\b|(\d{4}-\d{2}-\d{2}|\dG)))
     url: http://www.gstatic.com/generate_204
     card:
       icon:
@@ -317,6 +323,7 @@ groups:
     category: 节点组
     hidden: false
     include-all: true
+    exclude-filter: (?i)(群|邀请|返利|循环|官网|客服|网站|网址|获取|订阅|流量|到期|机场|下次|版本|官址|发布|备用|过期|已用|联系|邮箱|工单|贩卖|通知|倒卖|防止|国内|地址|频道|无法|说明|使用|提示|特别|访问|支持|教程|关注|更新|作者|加入|超时|收藏|福利|邀请|好友|(\b(USE|USED|TOTAL|EXPIRE|EMAIL|Panel|Game|Channel|Author|Traffic)(\d+)?\b|(\d{4}-\d{2}-\d{2}|\dG)))
     filter: (?i)(🇬🇧|🇩🇪|🇫🇷|🇳🇱|🇨🇭|🇸🇪|🇳🇴|🇩🇰|🇫🇮|🇮🇹|🇪🇸|🇵🇹|🇵🇱|🇦🇹|🇧🇪|🇮🇪|🇨🇿|🇭🇺|🇬🇷|🇹🇷|🇷🇺|🇺🇦|\b(UK|GB|DE|FR|NL|CH|SE|NO|DK|FI|IT|ES|PT|PL|AT|BE|IE|CZ|HU|GR|TR|RU|UA|LON|FRA|AMS|PAR|ZRH|VIE|WAW|MAD|BCN|MXP|FCO|ARN|OSL|CPH|HEL|DUB|PRG|BUD|ATH|IST)\b|欧洲|欧盟|英国|伦敦|德国|法兰克福|法国|巴黎|荷兰|阿姆斯特丹|瑞士|苏黎世|瑞典|挪威|丹麦|芬兰|意大利|米兰|西班牙|葡萄牙|波兰|奥地利|维也纳|比利时|爱尔兰|捷克|匈牙利|希腊|土耳其|俄罗斯|乌克兰)
     card:
       icon:
@@ -613,6 +620,8 @@ rule-sets:
     interval: 86400
     hash: 7ff5befdb45124f4731b97701f2e4ac199f6a2a3836109a7f08c311aeb3d9b28
 rules:
+- GEOIP, LAN, direct, no-resolve
+- DOMAIN-SUFFIX, ts.net, direct
 - RULE-SET, advertisinglite, ads
 - RULE-SET, wechat, direct
 - RULE-SET, direct, direct

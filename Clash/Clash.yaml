@@ -1,6 +1,6 @@
 # @ConfigName      pangmf 的 Clash 配置文件
 # @Author          pangmf
-# @UpdateTime      2026/12/24 12:26UTC/GMT +8
+# @UpdateTime      2026/12/24 20:17UTC/GMT +8
 # @ConfigURL       https://raw.githubusercontent.com/pangmf/Rules/refs/heads/master/Clash/Clash.yaml
 # @Function        通用配置（iOS / Android / Windows 客户端通用，Mihomo 内核），智能分流、自动优选
 # @Tips            请参考对应的注释或Tag，注释行默认不生效，去掉开头注释符后生效
@@ -364,6 +364,7 @@ proxy-groups:
     type: url-test
     use: []
     filter: '(?i)(🇭🇰|\b(HK|HKG)\b|Hong\s*Kong|香港)'
+    exclude-filter: '(?i)(群|邀请|返利|循环|官网|客服|网站|网址|获取|订阅|流量|到期|机场|下次|版本|官址|发布|备用|过期|已用|联系|邮箱|工单|贩卖|通知|倒卖|防止|国内|地址|频道|无法|说明|使用|提示|特别|访问|支持|教程|关注|更新|作者|加入|超时|收藏|福利|好友|重置|(\b(USE|USED|TOTAL|EXPIRE|EMAIL|Panel|Game|Channel|Author|Traffic)(\d+)?\b|(\d{4}-\d{2}-\d{2}|\d+G)))'
     url: http://www.gstatic.com/generate_204
     interval: 3600
     tolerance: 100
@@ -375,6 +376,7 @@ proxy-groups:
     type: url-test
     use: []
     filter: '(?i)(🇹🇼|\b(TW|TPE|TSA|KHH)\b|Taiwan|台湾|台灣|台北|高雄)'
+    exclude-filter: '(?i)(群|邀请|返利|循环|官网|客服|网站|网址|获取|订阅|流量|到期|机场|下次|版本|官址|发布|备用|过期|已用|联系|邮箱|工单|贩卖|通知|倒卖|防止|国内|地址|频道|无法|说明|使用|提示|特别|访问|支持|教程|关注|更新|作者|加入|超时|收藏|福利|好友|重置|(\b(USE|USED|TOTAL|EXPIRE|EMAIL|Panel|Game|Channel|Author|Traffic)(\d+)?\b|(\d{4}-\d{2}-\d{2}|\d+G)))'
     url: http://www.gstatic.com/generate_204
     interval: 3600
     tolerance: 100
@@ -386,6 +388,7 @@ proxy-groups:
     type: url-test
     use: []
     filter: '(?i)(🇺🇸|\b(US|USA|LAX|SJC|SEA|NYC|JFK|EWR|DAL|DFW|ORD|ATL|SFO|IAD|MIA|BOS|DEN|PHX|LAS|PDX|SLC|IAH|DTW|MSP|CLT|BNA|AUS)\b|United States|America|美国|美國|洛杉矶|洛杉磯|纽约|紐約|旧金山|舊金山|西雅图|西雅圖|芝加哥|达拉斯|達拉斯|亚特兰大|亞特蘭大)'
+    exclude-filter: '(?i)(群|邀请|返利|循环|官网|客服|网站|网址|获取|订阅|流量|到期|机场|下次|版本|官址|发布|备用|过期|已用|联系|邮箱|工单|贩卖|通知|倒卖|防止|国内|地址|频道|无法|说明|使用|提示|特别|访问|支持|教程|关注|更新|作者|加入|超时|收藏|福利|好友|重置|(\b(USE|USED|TOTAL|EXPIRE|EMAIL|Panel|Game|Channel|Author|Traffic)(\d+)?\b|(\d{4}-\d{2}-\d{2}|\d+G)))'
     url: http://www.gstatic.com/generate_204
     interval: 3600
     tolerance: 100
@@ -397,6 +400,7 @@ proxy-groups:
     type: url-test
     use: []
     filter: '(?i)(🇯🇵|\b(JP|TYO|OSA|NRT|HND|KIX|NGO|FUK|CTS)\b|Japan|日本|东京|東京|大阪|名古屋|福冈|福岡|札幌)'
+    exclude-filter: '(?i)(群|邀请|返利|循环|官网|客服|网站|网址|获取|订阅|流量|到期|机场|下次|版本|官址|发布|备用|过期|已用|联系|邮箱|工单|贩卖|通知|倒卖|防止|国内|地址|频道|无法|说明|使用|提示|特别|访问|支持|教程|关注|更新|作者|加入|超时|收藏|福利|好友|重置|(\b(USE|USED|TOTAL|EXPIRE|EMAIL|Panel|Game|Channel|Author|Traffic)(\d+)?\b|(\d{4}-\d{2}-\d{2}|\d+G)))'
     url: http://www.gstatic.com/generate_204
     interval: 3600
     tolerance: 100
@@ -408,6 +412,7 @@ proxy-groups:
     type: url-test
     use: []
     filter: '(?i)(🇸🇬|\b(SG|SIN)\b|Singapore|新加坡|狮城|獅城)'
+    exclude-filter: '(?i)(群|邀请|返利|循环|官网|客服|网站|网址|获取|订阅|流量|到期|机场|下次|版本|官址|发布|备用|过期|已用|联系|邮箱|工单|贩卖|通知|倒卖|防止|国内|地址|频道|无法|说明|使用|提示|特别|访问|支持|教程|关注|更新|作者|加入|超时|收藏|福利|好友|重置|(\b(USE|USED|TOTAL|EXPIRE|EMAIL|Panel|Game|Channel|Author|Traffic)(\d+)?\b|(\d{4}-\d{2}-\d{2}|\d+G)))'
     url: http://www.gstatic.com/generate_204
     interval: 3600
     tolerance: 100
@@ -419,6 +424,7 @@ proxy-groups:
     type: url-test
     use: []
     filter: '(?i)(🇰🇷|\b(KR|ICN|SEL|GMP|PUS)\b|Korea|Seoul|韩国|韓國|首尔|首爾|釜山)'
+    exclude-filter: '(?i)(群|邀请|返利|循环|官网|客服|网站|网址|获取|订阅|流量|到期|机场|下次|版本|官址|发布|备用|过期|已用|联系|邮箱|工单|贩卖|通知|倒卖|防止|国内|地址|频道|无法|说明|使用|提示|特别|访问|支持|教程|关注|更新|作者|加入|超时|收藏|福利|好友|重置|(\b(USE|USED|TOTAL|EXPIRE|EMAIL|Panel|Game|Channel|Author|Traffic)(\d+)?\b|(\d{4}-\d{2}-\d{2}|\d+G)))'
     url: http://www.gstatic.com/generate_204
     interval: 3600
     tolerance: 100
@@ -431,6 +437,7 @@ proxy-groups:
     type: select
     use: []
     filter: '(?i)(🇬🇧|🇩🇪|🇫🇷|🇳🇱|🇨🇭|🇸🇪|🇳🇴|🇩🇰|🇫🇮|🇮🇹|🇪🇸|🇵🇹|🇵🇱|🇦🇹|🇧🇪|🇮🇪|🇨🇿|🇭🇺|🇬🇷|🇹🇷|🇷🇺|🇺🇦|\b(UK|GB|DE|FR|NL|CH|SE|NO|DK|FI|IT|ES|PT|PL|AT|BE|IE|CZ|HU|GR|TR|RU|UA|LON|FRA|AMS|PAR|ZRH|VIE|WAW|MAD|BCN|MXP|FCO|ARN|OSL|CPH|HEL|DUB|PRG|BUD|ATH|IST)\b|欧洲|欧盟|英国|伦敦|德国|法兰克福|法国|巴黎|荷兰|阿姆斯特丹|瑞士|苏黎世|瑞典|挪威|丹麦|芬兰|意大利|米兰|西班牙|葡萄牙|波兰|奥地利|维也纳|比利时|爱尔兰|捷克|匈牙利|希腊|土耳其|俄罗斯|乌克兰)'
+    exclude-filter: '(?i)(群|邀请|返利|循环|官网|客服|网站|网址|获取|订阅|流量|到期|机场|下次|版本|官址|发布|备用|过期|已用|联系|邮箱|工单|贩卖|通知|倒卖|防止|国内|地址|频道|无法|说明|使用|提示|特别|访问|支持|教程|关注|更新|作者|加入|超时|收藏|福利|好友|重置|(\b(USE|USED|TOTAL|EXPIRE|EMAIL|Panel|Game|Channel|Author|Traffic)(\d+)?\b|(\d{4}-\d{2}-\d{2}|\d+G)))'
     icon: https://raw.githubusercontent.com/Koolson/Qure/refs/heads/master/IconSet/Color/EU.png
     include-all: true
     
@@ -727,6 +734,8 @@ rule-providers:
 
 # ==================== 分流规则 ====================
 rules:
+  - GEOIP,LAN,DIRECT,no-resolve
+  - DOMAIN-SUFFIX,ts.net,DIRECT
   # 顺序同 Egern：国内优先，AmazonCloud 在 Global 之前
   - RULE-SET,advertisinglite,ADs,no-resolve
   - RULE-SET,wechat,DIRECT,no-resolve

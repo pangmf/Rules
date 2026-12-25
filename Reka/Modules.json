@@ -24,12 +24,6 @@
     "url" : "https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/loon/paperclip-checkin.lpx"
   },
   {
-    "enabled" : false,
-    "id" : "siri-llm",
-    "name" : "Siri 大模型",
-    "url" : "https://raw.githubusercontent.com/SirilLM/siri-llm/main/Siri.LLM.sgmodule"
-  },
-  {
     "enabled" : true,
     "id" : "google-redirect",
     "name" : "Google区域搜索重定向",

@@ -12,14 +12,9 @@
 
 ## GeoIP 与 ASN 数据源
 
-`Loon.conf` 已内置以下数据源，导入后自动生效：
+`Loon.conf` 不再指定自定义数据源，使用 Loon 内置的 MaxMind 数据库。
 
-- GeoIP：https://raw.githubusercontent.com/Loyalsoldier/geoip/release/Country.mmdb
-- ASN：https://raw.githubusercontent.com/Loyalsoldier/geoip/release/GeoLite2-ASN.mmdb
-
-手动设置：右下角【更多】→【GEOIP】→【使用自定义数据库】，粘贴 GeoIP 链接，自动更新选【每隔 7 天更新】；ASN 同理。
-
-感谢 Loyalsoldier 的 [geoip](https://github.com/Loyalsoldier/geoip) 项目。
+如需自定义：右下角【更多】→【GEOIP】→【使用自定义数据库】，粘贴 GeoIP 链接，自动更新选【每隔 7 天更新】；ASN 同理。可选数据源：[Loyalsoldier/geoip](https://github.com/Loyalsoldier/geoip)。
 
 ## 目录结构
 

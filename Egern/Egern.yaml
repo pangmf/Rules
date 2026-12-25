@@ -1,6 +1,6 @@
 # @ConfigName      pangmf 的 Egern 配置文件
 # @Author          pangmf
-# @UpdateTime      2026/12/24 20:17UTC/GMT +8
+# @UpdateTime      2026/12/25 13:47UTC/GMT +8
 # @ConfigURL       https://raw.githubusercontent.com/pangmf/Rules/refs/heads/master/Egern/Egern.yaml
 # @Function        去开屏广告、应用净化、超级VIP、智能分流、自动优选
 # @Tips            请参考对应的注释或Tag，注释行默认不生效，去掉开头注释符后生效
@@ -33,10 +33,10 @@ vif_only: true
 hide_vpn_icon: false
 
 # 指定自定义的 GeoIP 数据库 URL。Egern 将每周自动更新该数据库。默认值是空
-geoip_db_url: https://raw.githubusercontent.com/Loyalsoldier/geoip/release/Country.mmdb
+geoip_db_url: null
 
 # 指定自定义的 ASN 数据库 URL。Egern 将每周自动更新该数据库。默认值是空
-asn_db_url: https://raw.githubusercontent.com/Loyalsoldier/geoip/release/GeoLite2-ASN.mmdb
+asn_db_url: null
 
 # 自定义的代理延迟测试 URL。默认值是空
 proxy_latency_test_url: http://www.gstatic.com/generate_204

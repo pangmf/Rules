@@ -16,10 +16,7 @@ https://raw.githubusercontent.com/pangmf/Rules/master/Egern/Egern.yaml
 
 ## GeoIP 与 ASN 数据源
 
-配置文件 `Egern.yaml` 已内置以下数据源（`geoip_db_url` / `asn_db_url`），导入配置后自动生效，Egern 每周自动更新：
-
-- GeoIP：https://raw.githubusercontent.com/Loyalsoldier/geoip/release/Country.mmdb
-- ASN：https://raw.githubusercontent.com/Loyalsoldier/geoip/release/GeoLite2-ASN.mmdb
+配置文件 `Egern.yaml` 的 `geoip_db_url` / `asn_db_url` 为空，使用 Egern 内置数据库。如需自定义数据源可自行填入，Egern 会每周自动更新；可选数据源：[Loyalsoldier/geoip](https://github.com/Loyalsoldier/geoip)。
 
 此外分流规则中还有中国 ASN 远程规则集做国内 IP/ASN 兜底，见配置文件注释。
 

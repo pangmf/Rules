@@ -1,7 +1,7 @@
 // 岁时黄历 · Scripting 版（iOS 液态玻璃重构）
 // 间距体系：外边距 16 / 区块 10-12 / 行内 4-6 / 卡内边距 10x12
-// 玻璃：glassEffect + UIGlass.regular().tint()（官方 Liquid Glass API），continuous 圆角
-import { VStack, HStack, ZStack, Text, Image, Spacer, RoundedRectangle, GlassEffectContainer, UIGlass, Widget, Script } from 'scripting'
+// 玻璃：glassEffect + 全局 UIGlass.regular().tint()（勿从 scripting 导入），continuous 圆角
+import { VStack, HStack, ZStack, Text, Image, Spacer, RoundedRectangle, GlassEffectContainer, Widget, Script } from 'scripting'
 
 const param = String(Widget.parameter || '').toLowerCase()
 const classic = param.includes('classic')
@@ -22,10 +22,10 @@ const T = {
   term: { light: '#4F7A68', dark: '#73A491' },
   rim: { light: 'rgba(255,255,255,0.65)', dark: 'rgba(255,255,255,0.22)' },
   bg: { light: '#F2F2F7', dark: '#000000' },
-}
-const tintHex = { yi: '#32D74B', ji: '#FF453A', gold: '#E3B557', term: '#73A491' }
+} as const
+const tintHex = { yi: '#32D74B', ji: '#FF453A', gold: '#E3B557', term: '#73A491' } as const
 const shape = (r: number) => ({ type: 'rect', cornerRadius: r, style: 'continuous' } as const)
-const glass = (r: number, tint?: string) => classic ? undefined : {
+const glass = (r: number, tint?: (typeof tintHex)[keyof typeof tintHex]) => classic ? undefined : {
   glass: tint ? UIGlass.regular().interactive(false).tint(tint) : UIGlass.regular().interactive(false),
   shape: shape(r),
 }

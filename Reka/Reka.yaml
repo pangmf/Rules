@@ -682,7 +682,12 @@ mitm:
   hostnames:
   - -consumer.fcbox.com
   - -*.huami.com
-  - -*.amemv.com
-  - -*.snssdk.com
   - -www.google.com
+  - -*.push.apple.com
+  - -*.icloud.com
+  - -*.alipay.com
+  - -*.tenpay.com
+  - -*.unionpay.com
+  - -*.taobao.com
+  - -*.tmall.com
   quic-block: true

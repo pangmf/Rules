@@ -90,7 +90,7 @@
     "url" : "https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/surge/TencentVideoAdBlock.sgmodule"
   },
   {
-    "enabled" : false,
+    "enabled" : true,
     "id" : "xianyupure",
     "name" : "Hey闲鱼！",
     "url" : "https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/surge/XianyuPure.sgmodule"

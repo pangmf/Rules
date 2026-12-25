@@ -242,7 +242,10 @@ function View({ d }: { d: Data }) {
   )
 }
 
-const data = await loadData()
-const nextHour = new Date(); nextHour.setMinutes(0, 0, 0); nextHour.setHours(nextHour.getHours() + 1)
-Widget.present(<View d={data} />, { policy: 'after', date: nextHour })
-Script.exit()
+async function main() {
+  const data = await loadData()
+  const nextHour = new Date(); nextHour.setMinutes(0, 0, 0); nextHour.setHours(nextHour.getHours() + 1)
+  Widget.present(<View d={data} />, { policy: 'after', date: nextHour })
+  Script.exit()
+}
+main()

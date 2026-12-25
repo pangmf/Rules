@@ -1,6 +1,6 @@
 # @ConfigName      pangmf 的 Clash 配置文件
 # @Author          pangmf
-# @UpdateTime      2026/12/25 13:51UTC/GMT +8
+# @UpdateTime      2026/12/25 13:53UTC/GMT +8
 # @ConfigURL       https://raw.githubusercontent.com/pangmf/Rules/refs/heads/master/Clash/Clash.yaml
 # @Function        通用配置（iOS / Android / Windows 客户端通用，Mihomo 内核），智能分流、自动优选
 # @Tips            请参考对应的注释或Tag，注释行默认不生效，去掉开头注释符后生效
@@ -723,13 +723,6 @@ rule-providers:
     url: "https://raw.githubusercontent.com/Valiumlove/MultiClientProxyCore/refs/heads/main/rules/Mihomo/ChinaIPs.yaml"
     path: ./ruleset/chinaips.yaml
     interval: 2592000
-  chinaasn:
-    type: http
-    behavior: classical
-    format: yaml
-    url: "https://raw.githubusercontent.com/Valiumlove/MultiClientProxyCore/refs/heads/main/rules/Mihomo/ChinaASN.yaml"
-    path: ./ruleset/chinaasn.yaml
-    interval: 2592000
 
 # ==================== 分流规则 ====================
 rules:
@@ -775,7 +768,6 @@ rules:
   - RULE-SET,amazoncloud,Global,no-resolve
   - RULE-SET,download,DIRECT,no-resolve
   - RULE-SET,chinaips,DIRECT,no-resolve
-  - RULE-SET,chinaasn,DIRECT,no-resolve
   - RULE-SET,global,Global,no-resolve
   - GEOIP,CN,DIRECT
   - MATCH,Final

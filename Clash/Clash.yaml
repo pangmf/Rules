@@ -1,6 +1,6 @@
 # @ConfigName      pangmf 的 Clash 配置文件
 # @Author          pangmf
-# @UpdateTime      2026/12/24 20:17UTC/GMT +8
+# @UpdateTime      2026/12/25 13:51UTC/GMT +8
 # @ConfigURL       https://raw.githubusercontent.com/pangmf/Rules/refs/heads/master/Clash/Clash.yaml
 # @Function        通用配置（iOS / Android / Windows 客户端通用，Mihomo 内核），智能分流、自动优选
 # @Tips            请参考对应的注释或Tag，注释行默认不生效，去掉开头注释符后生效
@@ -304,7 +304,6 @@ proxy-groups:
       - "新加坡节点"
       - "欧洲节点"
       - "其他节点"
-      - DIRECT
     icon: https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Netflix.png
 
   - name: "GlobalGame"
@@ -736,6 +735,7 @@ rule-providers:
 rules:
   - GEOIP,LAN,DIRECT,no-resolve
   - DOMAIN-SUFFIX,ts.net,DIRECT
+  - AND,((NETWORK,UDP),(DST-PORT,443)),REJECT
   # 顺序同 Egern：国内优先，AmazonCloud 在 Global 之前
   - RULE-SET,advertisinglite,ADs,no-resolve
   - RULE-SET,wechat,DIRECT,no-resolve

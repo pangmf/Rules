@@ -1,0 +1,10 @@
+{
+  "name": "岁时黄历",
+  "version": "2.0.0",
+  "icon": "calendar",
+  "color": "#E3B557",
+  "author": "pangmf",
+  "description": "农历干支节气宜忌冲煞运势小组件，iOS 液态玻璃 UI",
+  "entry": "index.tsx",
+  "runInApp": true
+}

@@ -681,8 +681,8 @@ sniff:
 mitm:
   hostnames:
   - -consumer.fcbox.com
-  - -*huami.com
-  - -*amemv.com
-  - -*snssdk.com
+  - -*.huami.com
+  - -*.amemv.com
+  - -*.snssdk.com
   - -www.google.com
   quic-block: true

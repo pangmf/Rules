@@ -2859,7 +2859,7 @@
     "kind": "native",
     "path": "Plugins/qx/StartUpAds.conf",
     "source_url": "https://ddgksf2013.top/rewrite/StartUpAds.conf",
-    "upstream_sha256": "5c64bad846c5a33c12e1262c4607d85b7d1b8209faada0e13bec850c1fbdab57",
+    "upstream_sha256": "9a3443554fe38d94c1b65d648c89f408c87574c674d4a7f4550c758d5d75639b",
     "manifest_type": "native"
    },
    "surge": {
@@ -3702,7 +3702,7 @@
     "kind": "native",
     "path": "Plugins/loon/Youku.lpx",
     "source_url": "https://raw.githubusercontent.com/xingjiu29/Youku/refs/heads/main/Youku.plugin",
-    "upstream_sha256": "4463262476bd9eb26a326727146410134f608de9b7b7567c5385c37c7aa4e3d5"
+    "upstream_sha256": "aa180ed2f55db81d9f1364b89e3cc6518ab03fb4f8d2dbc6d7a7bec931f99c47"
    },
    "egern": {
     "kind": "reference",
@@ -3732,7 +3732,7 @@
     "kind": "native",
     "path": "Plugins/loon/Zhihu.lpx",
     "source_url": "https://raw.githubusercontent.com/xingjiu29/Zhihu/refs/heads/main/Zhihu.plugin",
-    "upstream_sha256": "027f7ae10e2374b148645dd9f6b1fd73e635af64f046b9860bbfe482ece98d06"
+    "upstream_sha256": "a90bb1803689d83ddcecffe05641f7ffff7e7a57f997cb19c0f532c376def814"
    },
    "egern": {
     "kind": "reference",
@@ -4197,7 +4197,7 @@
     "kind": "native",
     "path": "Plugins/loon/Dianping.lpx",
     "source_url": "https://raw.githubusercontent.com/xingjiu29/Dianping/refs/heads/main/Dianping.plugin",
-    "upstream_sha256": "2ba4c22541777aa4e6282a486c5252080a21e5194f188e5fc13570be7bdf61cb"
+    "upstream_sha256": "679098343cfec25da86cd8b5be09580a7eb5988602ac112e7c00d219edb8e4c8"
    },
    "egern": {
     "kind": "reference",
@@ -4227,7 +4227,7 @@
     "kind": "native",
     "path": "Plugins/loon/Damai.lpx",
     "source_url": "https://raw.githubusercontent.com/xingjiu29/Damai/refs/heads/main/Damai.plugin",
-    "upstream_sha256": "817ed3d341740aa7f5cc55310b199503add6565f20c63b2499b52cce5071d499"
+    "upstream_sha256": "2c2cd9f2aeac72e827850398a6a1ce4ac1f2338f8abe2a793c413df32a58b5a1"
    },
    "egern": {
     "kind": "reference",
@@ -4345,7 +4345,7 @@
     "kind": "native",
     "path": "Plugins/loon/Tieba.Lite.lpx",
     "source_url": "https://raw.githubusercontent.com/nekosayax/TiebaLite/main/Tieba.Lite.lpx",
-    "upstream_sha256": "f96345596c248d5fb5ceb820a0efa2965cbb6d8a30cc11293773dfb293f87fd5",
+    "upstream_sha256": "49c79c477738456e8917e3982a291b9aab4678482d7da87985ebb2aecb01dbb0",
     "note": "上游原生 Loon 版（贴吧 Lite），脚本镜像至 Plugins/scripts/loon/nekosayax/；默认不进主配置，与 BaiduTieba 两版并存二选一"
    },
    "egern": {

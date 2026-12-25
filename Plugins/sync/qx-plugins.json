@@ -129,15 +129,15 @@
      "source_url": "https://raw.githubusercontent.com/ZenmoFeiShi/Qx/refs/heads/main/pingme.js",
      "local_path": "Plugins/scripts/qx/ZenmoFeiShi/pingme.js",
      "author": "ZenmoFeiShi",
-     "sha256": "205668fede9984e0cfed8fb4f72a674fbe15c2cd0bfcab953106b29573539c4c",
-     "bytes": 14650
+     "sha256": "eb698bca65575dbb67d8c7306f734e6d357c5ad46c0863dc9793c42897dcfdeb",
+     "bytes": 15292
     },
     {
      "source_url": "https://raw.githubusercontent.com/ZenmoFeiShi/Qx/refs/heads/main/wetalk.js",
      "local_path": "Plugins/scripts/qx/ZenmoFeiShi/wetalk.js",
      "author": "ZenmoFeiShi",
-     "sha256": "55dd4fbed7e13d3e39a45343100ee5f8840804a94debdfe5c5ef57b8fa147a3c",
-     "bytes": 14650
+     "sha256": "832865a161eb0430ef0676132a473a893bf089d0482665b133077ec7ad14cf35",
+     "bytes": 15292
     },
     {
      "source_url": "https://raw.githubusercontent.com/m20104600/zeekr-checkin/main/dist/zeekr.js",
@@ -1493,16 +1493,16 @@
   {
    "id": "hupu",
    "name": "HUPU",
-   "author": "ishowshu",
+   "author": "LHC",
    "type": "native",
-   "source_url": "https://raw.githubusercontent.com/ishowshu/qx/main/rewrite/hupu.snippet",
+   "source_url": "https://raw.githubusercontent.com/Masamisuki/Tool/refs/heads/main/Sgmodule/%E8%99%8E%E6%89%91%E5%8E%BB%E5%B9%BF%E5%91%8A.sgmodule",
    "source_format": "snippet",
-   "resolved_url": "https://raw.githubusercontent.com/ishowshu/qx/main/rewrite/hupu.snippet",
+   "resolved_url": "https://raw.githubusercontent.com/Masamisuki/Tool/refs/heads/main/Sgmodule/%E8%99%8E%E6%89%91%E5%8E%BB%E5%B9%BF%E5%91%8A.sgmodule",
    "local_path": "Plugins/qx/hupu.conf",
    "egern_module": true,
    "enabled_in_conf": true,
    "conf_section": "rewrite_remote",
-   "conf_tag": "虎扑去广告@ishowshu",
+   "conf_tag": "虎扑去广告@Masamisuki",
    "update_interval": 2592000,
    "fetch_ua": null,
    "script_subdir": null,
@@ -2098,8 +2098,8 @@
      "source_url": "https://raw.githubusercontent.com/chavyleung/scripts/master/box/chavy.boxjs.js",
      "local_path": "Plugins/scripts/shared/chavyleung/chavy.boxjs.js",
      "author": "chavyleung",
-     "sha256": "24ab4513d9b210d3921f87660175ddf408f2c4728a01ecb391082e82d8f8ffa6",
-     "bytes": 52473
+     "sha256": "0718c45f50746b86649cd8b66ac38e560787a69acae7fd173a7d9d24b7a8b7dc",
+     "bytes": 114244
     }
    ]
   },

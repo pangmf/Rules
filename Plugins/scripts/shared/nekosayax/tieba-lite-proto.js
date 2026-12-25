@@ -77,9 +77,42 @@ if(resStatus !== 200) {
             if(url.includes("309751")){
                 const pbListResIdlObj = PbListResIdl.fromBinary(binaryBody,{readUnknownField: true});
                 let isModify = false;
-                if(pbListResIdlObj.data?.firstFloor?.novelRecomCard){
-                    pbListResIdlObj.data.firstFloor.novelRecomCard = null;
+                const stripPostAd = (post) => {
+                    let changed = false;
+                    if(post.outerItem){ post.outerItem = null; changed = true; }
+                    if(post.novelRecomCard){ post.novelRecomCard = null; changed = true; }
+                    const unknownFields = post[Symbol.for('protobuf-ts/unknown')];
+                    if(unknownFields?.some(f => f.no === 55)){
+                        post[Symbol.for('protobuf-ts/unknown')] = unknownFields.filter(f => f.no !== 55);
+                        changed = true;
+                    }
+                    return changed;
+                };
+                if(pbListResIdlObj.data?.firstFloor && stripPostAd(pbListResIdlObj.data.firstFloor)){
                     isModify = true;
+                }
+                const dataUnknown = pbListResIdlObj.data?.[Symbol.for('protobuf-ts/unknown')];
+                if(dataUnknown?.length){
+                    for(const field of dataUnknown){
+                        if(field.no === 7){
+                            let offset = 0;
+                            while(field.data[offset] & 0x80) offset++;
+                            offset++;
+                            const post = Post.fromBinary(field.data.subarray(offset),{readUnknownField: true});
+                            if(stripPostAd(post)){
+                                const postBinary = Post.toBinary(post);
+                                const prefix = [];
+                                let length = postBinary.length;
+                                while(length > 0x7f){ prefix.push((length & 0x7f) | 0x80); length >>= 7; }
+                                prefix.push(length);
+                                const merged = new Uint8Array(prefix.length + postBinary.length);
+                                merged.set(prefix);
+                                merged.set(postBinary, prefix.length);
+                                field.data = merged;
+                                isModify = true;
+                            }
+                        }
+                    }
                 }
                 if(isModify){
                     body = PbListResIdl.toBinary(pbListResIdlObj);
@@ -112,6 +145,10 @@ if(resStatus !== 200) {
                     }
                     if(post.novelRecomCard){
                         post.novelRecomCard = null;
+                    }
+                    const unknownFields = post[Symbol.for('protobuf-ts/unknown')];
+                    if(unknownFields?.length){
+                        post[Symbol.for('protobuf-ts/unknown')] = unknownFields.filter(f => f.no !== 55);
                     }
                 }
             }

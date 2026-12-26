@@ -1932,14 +1932,14 @@
   },
   {
    "id": "xweb",
-   "name": "X（Twitter）",
-   "author": "fmz200[https://github.com/fmz200], sooyaaabo[https://github.com/sooyaaabo]",
+   "name": "X AdBlock",
+   "author": "devchristian1337",
    "category": [],
    "loon": {
     "kind": "native",
     "path": "Plugins/loon/X_Web.lpx",
-    "source_url": "https://loon.103516.xyz/Plugin/X_Web.lpx",
-    "upstream_sha256": null
+    "source_url": "https://raw.githubusercontent.com/devchristian1337/loon-plugins/main/Plugins/X.lpx",
+    "upstream_sha256": "3f4cb6c987bfc5d92d9aae75c724f90fa4bbd06f250cd12b7af3e9a3c267bd0f"
    },
    "egern": {
     "kind": "reference",

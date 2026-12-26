@@ -958,6 +958,18 @@
   },
   {
    "client": "loon",
+   "name": "X AdBlock",
+   "desc": "去除 X（Twitter）网页版（Safari 或添加到主屏幕）首页时间线中的推广帖与广告轮播。可选隐藏「推荐关注」与消息提示模块。X 原生 App 有证书锁定，不支持。",
+   "author": "devchristian1337",
+   "category": "去广告",
+   "icon": "https://raw.githubusercontent.com/sooyaaabo/IconLibrary/main/App/X-01.png",
+   "path": "Plugins/loon/X_Web.lpx",
+   "raw": "https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/loon/X_Web.lpx",
+   "import": "https://www.nsloon.com/openloon/import?plugin=https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/loon/X_Web.lpx",
+   "source": "https://raw.githubusercontent.com/devchristian1337/loon-plugins/main/Plugins/X.lpx"
+  },
+  {
+   "client": "loon",
    "name": "小红书",
    "desc": "过滤小红书广告，去除水印",
    "author": "RuCu6, fmz200, meichiny, 可莉🅥",
@@ -1003,18 +1015,6 @@
    "raw": "https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/loon/XPTV.lpx",
    "import": "https://www.nsloon.com/openloon/import?plugin=https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/loon/XPTV.lpx",
    "source": "https://loon.103516.xyz/Plugin/XPTV.lpx"
-  },
-  {
-   "client": "loon",
-   "name": "X（Twitter）",
-   "desc": "过滤网页版X（Twitter）广告，支持自定义标签。 所有标签：政治, 股票, 商业, 科学, AI, 加密, 新闻, …",
-   "author": "fmz200, sooyaaabo",
-   "category": "去广告",
-   "icon": "https://raw.githubusercontent.com/sooyaaabo/IconLibrary/main/App/X-01.png",
-   "path": "Plugins/loon/X_Web.lpx",
-   "raw": "https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/loon/X_Web.lpx",
-   "import": "https://www.nsloon.com/openloon/import?plugin=https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/loon/X_Web.lpx",
-   "source": "https://loon.103516.xyz/Plugin/X_Web.lpx"
   },
   {
    "client": "loon",

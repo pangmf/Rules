@@ -1,29 +1,24 @@
-#!name = X（Twitter）
-#!desc = 过滤网页版X（Twitter）广告，支持自定义标签。\n所有标签：政治, 股票, 商业, 科学, AI, 加密, 新闻, 金融, 软件, 体育, 科技, 艺术, 电影与电视, 游戏, 橄榄球, 动漫, 旅行, 美食, 棒球, 篮球, 美妆, 拳击, 足球, 职业, 汽车, 宠物, 名人, 音乐, 乡村音乐, 舞蹈, 恋爱, 设计, 教育, 电音, 创业公司, 电子竞技, 家庭, 时尚, 流行音乐, 高尔夫, 韩流音乐, 表情包, 健康, 摔跤, 赛车, 摩托车, 自然, 曲棍球, 奥运会, 照片, 播客, 房地产, 机器人, 摇滚, 橄榄球, 购物, 冰雪运动, 太空, 网球, 首页, 板球, F1, 骑行, J-Pop, 音乐会, 嘻哈, 爵士乐, 犯罪, 选举, 生物技术, 心理健康, 数字艺术
+#!name = X AdBlock
+#!desc = 去除 X（Twitter）网页版（Safari 或添加到主屏幕）首页时间线中的推广帖与广告轮播。可选隐藏「推荐关注」与消息提示模块。X 原生 App 有证书锁定，不支持。
 #!openUrl = https://apps.apple.com/app/id333903271
-#!author = fmz200[https://github.com/fmz200], sooyaaabo[https://github.com/sooyaaabo]
+#!author = devchristian1337[https://github.com/devchristian1337]
 #!tag = 去广告
-#!system = 
-#!system_version = 
-#!loon_version = 3.5.2(1005)
-#!homepage = https://github.com/harmonizr/loon-plugins
+#!system = iOS,iPadOS,macOS
+#!system_version =
+#!loon_version = 3.3.4(898)
+#!homepage = https://github.com/devchristian1337/loon-plugins
 #!icon = https://raw.githubusercontent.com/sooyaaabo/IconLibrary/main/App/X-01.png
-#!date = 2026-10-02 12:00
-
-# 2026-04-26 09:30:00
-# https://raw.githubusercontent.com/fmz200/wool_scripts/main/Loon/plugin/XWebAds.plugin
+#!date = 2026-12-06
 
 [Argument]
-pinned_tags = input, "", tag = X_Web Tags, desc = 输入自定义首页顶部标签
-
-[Rewrite]
-# 首页信息流中的推广
-# response if ${url} ~= /^https?:\/\/x\.com\/i\/api\/graphql\/[^\/]+\/HomeTimeline/i then response.json.jq(".data.home.home_timeline_urt.instructions[]?.entries |= map(select(.content.itemContent.promotedMetadata == null and (.entryId | startswith(\"promoted-tweet-\") | not)))")
+remove_promoted = switch,true,tag=去除推广帖,desc=去除时间线中标记为推广的条目，包括单帖与对话模块内的推广项；id 以 promoted 开头的条目始终去除
+remove_ad_carousels = switch,true,tag=去除广告轮播,desc=去除时间线中的轮播模块，即 X 多卡广告使用的格式
+remove_who_to_follow = switch,false,tag=隐藏「推荐关注」,desc=去除时间线中的「推荐关注」推荐模块
+remove_message_prompt = switch,false,tag=隐藏消息提示,desc=去除时间线中的消息提示与收件箱模块
+debug = switch,false,tag=调试日志,desc=每条时间线响应在 Loon 脚本日志写一行，含各规则去除条目数
 
 [Script]
-response if ${url} ~= /^https?:\/\/x\.com\/i\/api\/graphql\/[^\/]+\/(HomeTimeline|HomeLatestTimeline|TweetDetail)/i then script("https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/scripts/shared/fmz200/X_ads.js") with tag="[X_Web]去除广告", requires_body=true
-
-response if ${url} ~= /^https?:\/\/x\.com\/i\/api\/graphql\/[^\/]+\/PinnedTimelines\?/i then script("https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/scripts/shared/loonlab/XWeb.enhance.js", {${pinned_tags}}) with tag="[X_Web]自定义首页顶部标签", requires_body=true
+http-response ^https:\/\/x\.com\/(i\/api\/)?graphql\/[^/]+\/(HomeTimeline|HomeLatestTimeline) script-path=https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/scripts/shared/devchristian1337/x-adblock.js,requires-body=true,binary-body-mode=false,timeout=10,argument=[{remove_promoted},{remove_ad_carousels},{remove_who_to_follow},{remove_message_prompt},{debug}],tag=X 时间线去广告
 
 [MitM]
 hostname = x.com

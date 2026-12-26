@@ -135,6 +135,8 @@ def check_localization(root: Path, out: list) -> None:
         ("Plugins/scripts/shared/ZenmoFeiShi/pingme.shared.js", "accept-encoding"),
         ("Plugins/scripts/shared/ZenmoFeiShi/wetalk.shared.js", "accept-encoding"),
         ("Plugins/scripts/shared/ZenmoFeiShi/pdddk.shared.js", "pdddk_status"),
+        ("Plugins/scripts/shared/ZenmoFeiShi/alittle_sign.shared.js", "alittle_status"),
+        ("Plugins/scripts/shared/ZenmoFeiShi/alittle_sign.shared.js", "accept-encoding"),
         ("Plugins/scripts/shared/pangmf/mysummary.js", "my_checkin_summary"),
         ("Plugins/loon/paperclip-checkin.lpx", "agentrouter_username"),
         ("Plugins/loon/paperclip-checkin.lpx", "sgcc_phone"),

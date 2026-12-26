@@ -35,7 +35,7 @@
 
 const $ = new Env("自用签到汇总");
 
-const SCRIPT_VERSION = "2026-12-11.r9"; // 改一次 +1,确认拉到最新版
+const SCRIPT_VERSION = "2026-12-26.r10"; // 改一次 +1,确认拉到最新版
 $.log(`[INFO] 脚本版本 ${SCRIPT_VERSION}`);
 
 // 本仓库脚本 [显示名, 状态 key]:登记索引里还没有它们时兜底;没装或从未运行的脚本没有记录,自动跳过
@@ -44,6 +44,7 @@ const SCRIPTS = [
     ["PingMe", "pingme_status"],
     ["WeTalk", "wetalk_status"],
     ["拼多多打卡", "pdddk_status"],
+    ["一点点", "alittle_status"],
 ];
 
 // 一键清除用:各脚本「清除 Cookie」时自己会删的键,照抄各脚本的清除逻辑;AgentRouter 靠账号登录,不在这里清

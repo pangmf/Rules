@@ -4403,11 +4403,11 @@
    ],
    "loon": {
     "kind": "none",
-    "note": "QX 原生，暂无 Loon 版"
+    "note": "无独立 Loon 版；已加入自用签到/Cookie 合集（shared 脚本 alittle_sign.shared.js）"
    },
    "egern": {
     "kind": "none",
-    "note": "QX 原生，暂无 Egern 版"
+    "note": "无独立 Egern 版；经自用签到/Cookie 合集引用 Loon 版运行"
    },
    "qx": {
     "kind": "native",

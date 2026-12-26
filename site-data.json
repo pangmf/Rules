@@ -1,11 +1,11 @@
 {
- "total": 210,
+ "total": 211,
  "registry": 144,
  "counts": {
   "loon": 88,
   "qx": 87,
   "egern": 8,
-  "surge": 25,
+  "surge": 26,
   "reka": 1,
   "scripting": 1
  },
@@ -176,7 +176,7 @@
    "path": "Plugins/loon/BoxJs.lpx",
    "raw": "https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/loon/BoxJs.lpx",
    "import": "https://www.nsloon.com/openloon/import?plugin=https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/loon/BoxJs.lpx",
-   "source": "https://loon.103516.xyz/Plugin/BoxJs.lpx"
+   "source": "https://raw.githubusercontent.com/chavyleung/scripts/master/box/rewrite/boxjs.rewrite.loon.plugin"
   },
   {
    "client": "loon",
@@ -2460,6 +2460,18 @@
   },
   {
    "client": "surge",
+   "name": "Spotify",
+   "desc": "移除Spotify广告并解锁部分高级功能。音质无法设置为“极高（Very High）”。设置中Protobuf脚本只能启用其中一个，不能同时启用。启用插件后，请重新登录以应用完整配…",
+   "author": "devchristian1337",
+   "category": "去广告",
+   "icon": "https://raw.githubusercontent.com/sooyaaabo/IconLibrary/main/App/Spotify.png",
+   "path": "Plugins/surge/Spotify.sgmodule",
+   "raw": "https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/surge/Spotify.sgmodule",
+   "import": "https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/surge/Spotify.sgmodule",
+   "source": "https://raw.githubusercontent.com/app2smile/rules/master/module/spotify.module"
+  },
+  {
+   "client": "surge",
    "name": "小红书",
    "desc": "过滤小红书广告，去除水印",
    "author": "RuCu6, fmz200, meichiny, 可莉🅥",
@@ -2492,7 +2504,7 @@
    "path": "Plugins/surge/YouTube.sgmodule",
    "raw": "https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/surge/YouTube.sgmodule",
    "import": "https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/surge/YouTube.sgmodule",
-   "source": ""
+   "source": "https://raw.githubusercontent.com/Maasea/sgmodule/master/YouTube.Enhance.sgmodule"
   },
   {
    "client": "surge",

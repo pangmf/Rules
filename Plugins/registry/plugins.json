@@ -272,8 +272,8 @@
    "loon": {
     "kind": "native",
     "path": "Plugins/loon/BoxJs.lpx",
-    "source_url": "https://loon.103516.xyz/Plugin/BoxJs.lpx",
-    "upstream_sha256": null
+    "source_url": "https://raw.githubusercontent.com/chavyleung/scripts/master/box/rewrite/boxjs.rewrite.loon.plugin",
+    "upstream_sha256": "635ad59a07360a0747201615ce128193a9072be95fee1dab496d0b1e68386162"
    },
    "egern": {
     "kind": "reference",
@@ -1579,8 +1579,11 @@
     "note": "转写版已删，只留原生 QX 插件"
    },
    "surge": {
-    "kind": "none",
-    "note": "上游无 Surge 原版"
+    "kind": "native",
+    "path": "Plugins/surge/Spotify.sgmodule",
+    "source_url": "https://raw.githubusercontent.com/app2smile/rules/master/module/spotify.module",
+    "note": "app2smile Surge 原版（Maasea 无 Spotify 模块，2026-12-26 核实），脚本镜像本仓库",
+    "upstream_sha256": "f7bd712efdffad37c547d2dd79dd6948d444bb74f95d92f6ec125f7e4c479562"
    },
    "exclusive": null
   },
@@ -2025,7 +2028,9 @@
    },
    "surge": {
     "kind": "native",
-    "path": "Plugins/surge/YouTube.sgmodule"
+    "path": "Plugins/surge/YouTube.sgmodule",
+    "source_url": "https://raw.githubusercontent.com/Maasea/sgmodule/master/YouTube.Enhance.sgmodule",
+    "note": "Maasea Surge 原版，脚本镜像本仓库且与原版一致"
    },
    "exclusive": null
   },

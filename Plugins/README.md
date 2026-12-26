@@ -12,7 +12,7 @@
 
 ## 总览
 
-注册表共 144 条。各端原生：Loon 88 / Quantumult X 87 / Egern 8 / Surge 25 / Reka 1 / Scripting 1。
+注册表共 144 条。各端原生：Loon 88 / Quantumult X 87 / Egern 8 / Surge 26 / Reka 1 / Scripting 1。
 
 ## Loon 原生（88）
 
@@ -33,7 +33,7 @@
 | 哔哩哔哩VIP | 哔哩哔哩大会员 | [导入](https://www.nsloon.com/openloon/import?plugin=https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/loon/Bilibili_VIP.lpx) | https://loon.103516.xyz/Plugin/Bilibili_VIP.lpx |
 | 📺 BiliBili: 🛡️ ADBlock | 哔哩哔哩：去广告 自定义去除APP内界面元素 | [导入](https://www.nsloon.com/openloon/import?plugin=https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/loon/BiliBili.ADBlock.lpx) | https://github.com/Biliverse/ADBlock/releases/latest/download/BiliBili.ADBlock.plugin |
 | 🪐 Biliverse: ⚙️ Enhanced | 哔哩哔哩：增强模式 中国站功能增强及UI自定义 | [导入](https://www.nsloon.com/openloon/import?plugin=https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/loon/Biliverse.Enhanced.lpx) | https://github.com/Biliverse/Enhanced/releases/latest/download/Biliverse.Enhanced.plugin |
-| BoxJs | Data manager，使用前请在本插件的详情页面为[PROXY]项分配代理策略。 | [导入](https://www.nsloon.com/openloon/import?plugin=https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/loon/BoxJs.lpx) | https://loon.103516.xyz/Plugin/BoxJs.lpx |
+| BoxJs | Data manager，使用前请在本插件的详情页面为[PROXY]项分配代理策略。 | [导入](https://www.nsloon.com/openloon/import?plugin=https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/loon/BoxJs.lpx) | https://raw.githubusercontent.com/chavyleung/scripts/master/box/rewrite/boxjs.rewrite.loon.plugin |
 | CAD快速看图 | CAD快速看图解锁会员 | [导入](https://www.nsloon.com/openloon/import?plugin=https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/loon/CADReader.lpx) | https://loon.103516.xyz/Plugin/CADReader.lpx |
 | 财新 | 过滤财新广告 | [导入](https://www.nsloon.com/openloon/import?plugin=https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/loon/CaiXin.lpx) | https://loon.103516.xyz/Plugin/CaiXin.lpx |
 | 彩云天气 | 某些APP要清除缓存或者重新安装拦截广告才会生效！ | [导入](https://www.nsloon.com/openloon/import?plugin=https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/loon/ColorfulCloudsWeatherPro.lpx) | — |
@@ -218,7 +218,7 @@
 | 岁时黄历 | 尺寸支持：适配小号（农历信息全量）、中号（黄历基础布局）、大号（增加节气展示及换行处理）。 | [导入](https://egernapp.com/modules/new?name=Almanac.yaml&url=https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/egern/module/Almanac.yaml) | — |
 | 油价 | 92/95/98/柴油实时油价、调价倒计时进度条、加满一箱花费与本轮涨跌影响、临近调价预测（基于 jnlaoshu GasPrice 改版） | [导入](https://egernapp.com/modules/new?name=Oil_Widget.yaml&url=https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/egern/module/Oil_Widget.yaml) | — |
 
-## Surge 原生（25）
+## Surge 原生（26）
 
 | 名称 | 用途简述 | 导入 | 源地址 |
 |---|---|---|---|
@@ -243,9 +243,10 @@
 | Paperclip · 签到合集 | paperclip 全部在用签到脚本的定时签到，每个脚本一个签到开关（默认全开，没抓 Cookie 的脚本会自动跳过）；… | [raw](https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/surge/paperclip-checkin.sgmodule) | — |
 | QQ音乐去广告 | 过滤QQ音乐广告 | [raw](https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/surge/QQMusic.sgmodule) | — |
 | Script Hub | 重写 & 规则集转换，使用前请在本插件的详情页面为[PROXY]项分配代理策略。 | [raw](https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/surge/script-hub.surge.sgmodule) | — |
+| Spotify | 移除Spotify广告并解锁部分高级功能。音质无法设置为“极高（Very High）”。设置中Protobuf脚本只能启用其中一个，不能同时启用。启用插件后，请重新登录以应用完整配… | [raw](https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/surge/Spotify.sgmodule) | https://raw.githubusercontent.com/app2smile/rules/master/module/spotify.module |
 | 小红书 | 过滤小红书广告，去除水印 | [raw](https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/surge/Xiaohongshu.sgmodule) | — |
 | 优酷去广告 | 移除优酷全场景广告（开屏、前贴片、暂停、悬浮弹窗、搜索、我的页、播放页与讨论区），46项细分开关 | [raw](https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/surge/Youku.sgmodule) | — |
-| YouTube | 移除YouTube应用广告、启用后台播放，并翻译现有字幕轨道（目标语言为zh-CN或en-US；没有字幕的视频无法翻译）… | [raw](https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/surge/YouTube.sgmodule) | — |
+| YouTube | 移除YouTube应用广告、启用后台播放，并翻译现有字幕轨道（目标语言为zh-CN或en-US；没有字幕的视频无法翻译）… | [raw](https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/surge/YouTube.sgmodule) | https://raw.githubusercontent.com/Maasea/sgmodule/master/YouTube.Enhance.sgmodule |
 | 知乎去广告 | 移除开屏/首页Banner/信息流/搜索/回答等全场景广告，59项细分开关 | [raw](https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/surge/Zhihu.sgmodule) | — |
 
 ## Reka 原生（1）

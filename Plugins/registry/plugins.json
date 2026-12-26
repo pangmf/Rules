@@ -3,23 +3,24 @@
  "generated_from": "master a986e0b",
  "note": "阶段1注册表：四端对照（Loon/Egern/QX/Surge），kind 判定见 README",
  "counts": {
-  "entries": 162,
+  "entries": 205,
   "loon": {
    "native": 157,
    "converted": 2,
-   "none": 3
+   "none": 46
   },
   "qx": {
-   "native": 45,
-   "none": 117
+   "none": 110,
+   "native": 95
   },
   "egern": {
    "reference": 154,
    "native": 5,
-   "exclusive": 3
+   "exclusive": 3,
+   "none": 43
   },
   "surge": {
-   "none": 137,
+   "none": 180,
    "native": 25
   }
  },
@@ -864,8 +865,11 @@
     "ref": "loon"
    },
    "qx": {
-    "kind": "none",
-    "note": "转写版已删，只留原生 QX 插件"
+    "kind": "native",
+    "path": "Plugins/qx/KuAn.conf",
+    "source_url": "https://raw.githubusercontent.com/ZenmoFeiShi/Qx/main/KuAn.snippet",
+    "upstream_sha256": "462290777e5cdd56864523a4074bec543c8dda3f7efe12c21d8871423581804b",
+    "note": "ZenmoFeiShi QX 原版（2026-12-26 站点同步），脚本镜像本仓库"
    },
    "surge": {
     "kind": "none",
@@ -1741,8 +1745,11 @@
     "note": "引用 Loon .lpx"
    },
    "qx": {
-    "kind": "none",
-    "note": "转写版已删，只留原生 QX 插件"
+    "kind": "native",
+    "path": "Plugins/qx/MT.conf",
+    "source_url": "https://raw.githubusercontent.com/ZenmoFeiShi/Qx/main/MT.snippet",
+    "upstream_sha256": "e2c72b6676ad026b4f3c67f70614d7c2c7dafe0343c2dae4bb80b2762bf4e07a",
+    "note": "ZenmoFeiShi QX 原版（2026-12-26 站点同步），脚本镜像本仓库"
    },
    "surge": {
     "kind": "none",
@@ -1877,8 +1884,11 @@
     "note": "引用 Loon .lpx"
    },
    "qx": {
-    "kind": "none",
-    "note": "转写版已删，只留原生 QX 插件"
+    "kind": "native",
+    "path": "Plugins/qx/migu_vip_share.conf",
+    "source_url": "https://raw.githubusercontent.com/ZenmoFeiShi/Qx/main/migu_vip_share.snippet",
+    "upstream_sha256": "a3f8740f0d9caea42e7b8974215c7762bb8db8b64310236923f642317d28e83f",
+    "note": "ZenmoFeiShi QX 原版（2026-12-26 站点同步），脚本镜像本仓库"
    },
    "surge": {
     "kind": "none",
@@ -1977,8 +1987,11 @@
     "note": "引用 Loon .lpx"
    },
    "qx": {
-    "kind": "none",
-    "note": "转写版已删，只留原生 QX 插件"
+    "kind": "native",
+    "path": "Plugins/qx/nodeseek.conf",
+    "source_url": "https://raw.githubusercontent.com/ZenmoFeiShi/Qx/main/docs/qx/nodeseek.snippet",
+    "upstream_sha256": "f18d7981ba9b6cf372a6e368d391eed09a2f8b55f7fa24d5395dbd54607a1508",
+    "note": "ZenmoFeiShi QX 原版（2026-12-26 站点同步），脚本镜像本仓库"
    },
    "surge": {
     "kind": "none",
@@ -2895,8 +2908,11 @@
     "ref": "loon"
    },
    "qx": {
-    "kind": "none",
-    "note": "转写版已删，只留原生 QX 插件"
+    "kind": "native",
+    "path": "Plugins/qx/TxvideoAD.conf",
+    "source_url": "https://raw.githubusercontent.com/ZenmoFeiShi/Qx/main/TxvideoAD.snippet",
+    "upstream_sha256": "b7f26fd7e01b50111129a71fb58c8f268289bc504bd8c29c22ad3b38ec1fb0a6",
+    "note": "ZenmoFeiShi QX 原版（2026-12-26 站点同步），脚本镜像本仓库"
    },
    "surge": {
     "kind": "native",
@@ -3584,8 +3600,11 @@
     "note": "引用 Loon .lpx"
    },
    "qx": {
-    "kind": "none",
-    "note": "转写版已删，只留原生 QX 插件"
+    "kind": "native",
+    "path": "Plugins/qx/mgtv_vip.conf",
+    "source_url": "https://raw.githubusercontent.com/ZenmoFeiShi/Qx/main/mgtv_vip.snippet",
+    "upstream_sha256": "6a990666658222e9cf80f5c7f47185560e1feeb452b35110e610525d63f2acd8",
+    "note": "ZenmoFeiShi QX 原版（2026-12-26 站点同步），脚本镜像本仓库"
    },
    "surge": {
     "kind": "none",
@@ -4224,8 +4243,11 @@
     "note": "引用 Loon .lpx"
    },
    "qx": {
-    "kind": "none",
-    "note": "Loon 独有机制（generic/Rewrite v2/插件参数），QX 无法转换"
+    "kind": "native",
+    "path": "Plugins/qx/cmcc-sign.conf",
+    "source_url": "https://raw.githubusercontent.com/ZenmoFeiShi/Qx/main/docs/qx/cmcc-sign.snippet",
+    "upstream_sha256": "872d086bfbcefac12c1e4e68fcb4dc0305102700efdc628d6ca5de058aaedd2b",
+    "note": "ZenmoFeiShi QX 原版（2026-12-26 站点同步），脚本镜像本仓库"
    },
    "surge": {
     "kind": "none",
@@ -4253,6 +4275,1210 @@
    "qx": {
     "kind": "none",
     "note": "Loon 独有机制（generic/Rewrite v2/插件参数），QX 无法转换"
+   },
+   "surge": {
+    "kind": "none",
+    "note": "上游无 Surge 原版"
+   },
+   "exclusive": null
+  },
+  {
+   "id": "ncxs",
+   "name": "奶茶先生",
+   "author": "ZenmoFeiShi[https://github.com/ZenmoFeiShi]",
+   "category": [
+    "签到"
+   ],
+   "loon": {
+    "kind": "none",
+    "note": "QX 原生，暂无 Loon 版"
+   },
+   "egern": {
+    "kind": "none",
+    "note": "QX 原生，暂无 Egern 版"
+   },
+   "qx": {
+    "kind": "native",
+    "path": "Plugins/qx/ncxs.conf",
+    "source_url": "https://raw.githubusercontent.com/ZenmoFeiShi/Qx/main/docs/qx/ncxs.snippet",
+    "upstream_sha256": "f4ef66144fe94a2c88988cad82b74821d6e78fd2a4a24d2550866da35df14199",
+    "note": "ZenmoFeiShi QX 原版（2026-12-26 站点同步），脚本镜像本仓库"
+   },
+   "surge": {
+    "kind": "none",
+    "note": "上游无 Surge 原版"
+   },
+   "exclusive": null
+  },
+  {
+   "id": "mlnb",
+   "name": "茉莉奶白",
+   "author": "ZenmoFeiShi[https://github.com/ZenmoFeiShi]",
+   "category": [
+    "签到"
+   ],
+   "loon": {
+    "kind": "none",
+    "note": "QX 原生，暂无 Loon 版"
+   },
+   "egern": {
+    "kind": "none",
+    "note": "QX 原生，暂无 Egern 版"
+   },
+   "qx": {
+    "kind": "native",
+    "path": "Plugins/qx/mlnb.conf",
+    "source_url": "https://raw.githubusercontent.com/ZenmoFeiShi/Qx/main/docs/qx/mlnb.snippet",
+    "upstream_sha256": "fef4fd20e849c1f3c9170c62bc2ad4d31caad50bf47b736d89e088e79462aa83",
+    "note": "ZenmoFeiShi QX 原版（2026-12-26 站点同步），脚本镜像本仓库"
+   },
+   "surge": {
+    "kind": "none",
+    "note": "上游无 Surge 原版"
+   },
+   "exclusive": null
+  },
+  {
+   "id": "teld",
+   "name": "特来电签到",
+   "author": "ZenmoFeiShi[https://github.com/ZenmoFeiShi]",
+   "category": [
+    "签到"
+   ],
+   "loon": {
+    "kind": "none",
+    "note": "QX 原生，暂无 Loon 版"
+   },
+   "egern": {
+    "kind": "none",
+    "note": "QX 原生，暂无 Egern 版"
+   },
+   "qx": {
+    "kind": "native",
+    "path": "Plugins/qx/teld.conf",
+    "source_url": "https://raw.githubusercontent.com/ZenmoFeiShi/Qx/main/docs/qx/teld.snippet",
+    "upstream_sha256": "03f9a90a0334b610c8c95d1db0cd41baf0e8e5375fb9923459a21ac3d9921ee9",
+    "note": "ZenmoFeiShi QX 原版（2026-12-26 站点同步），脚本镜像本仓库"
+   },
+   "surge": {
+    "kind": "none",
+    "note": "上游无 Surge 原版"
+   },
+   "exclusive": null
+  },
+  {
+   "id": "heiliao",
+   "name": "黑料不打烊净化",
+   "author": "ZenmoFeiShi[https://github.com/ZenmoFeiShi]",
+   "category": [
+    "去广告"
+   ],
+   "loon": {
+    "kind": "none",
+    "note": "QX 原生，暂无 Loon 版"
+   },
+   "egern": {
+    "kind": "none",
+    "note": "QX 原生，暂无 Egern 版"
+   },
+   "qx": {
+    "kind": "native",
+    "path": "Plugins/qx/hlwxx_remove_ads.conf",
+    "source_url": "https://raw.githubusercontent.com/ZenmoFeiShi/Qx/main/hlwxx_remove_ads.snippet",
+    "upstream_sha256": "ecdf3a8869723397e0ffbe6e1df326689d98fb5598e8487b1f6a5d0239dbb5a1",
+    "note": "ZenmoFeiShi QX 原版（2026-12-26 站点同步），脚本镜像本仓库"
+   },
+   "surge": {
+    "kind": "none",
+    "note": "上游无 Surge 原版"
+   },
+   "exclusive": null
+  },
+  {
+   "id": "alittle",
+   "name": "一点点奶茶签到",
+   "author": "ZenmoFeiShi[https://github.com/ZenmoFeiShi]",
+   "category": [
+    "签到"
+   ],
+   "loon": {
+    "kind": "none",
+    "note": "QX 原生，暂无 Loon 版"
+   },
+   "egern": {
+    "kind": "none",
+    "note": "QX 原生，暂无 Egern 版"
+   },
+   "qx": {
+    "kind": "native",
+    "path": "Plugins/qx/alittle.conf",
+    "source_url": "https://raw.githubusercontent.com/ZenmoFeiShi/Qx/main/docs/qx/alittle.snippet",
+    "upstream_sha256": "71fc570e10211ae55d80345e3486b1bfa7dcb2514fe01ea66ad0cb0859f208f9",
+    "note": "ZenmoFeiShi QX 原版（2026-12-26 站点同步），脚本镜像本仓库"
+   },
+   "surge": {
+    "kind": "none",
+    "note": "上游无 Surge 原版"
+   },
+   "exclusive": null
+  },
+  {
+   "id": "wetalk",
+   "name": "WeTalk 签到与视频奖励（ZenmoFeiShi版）",
+   "author": "ZenmoFeiShi[https://github.com/ZenmoFeiShi]",
+   "category": [
+    "签到"
+   ],
+   "loon": {
+    "kind": "none",
+    "note": "QX 原生，暂无 Loon 版"
+   },
+   "egern": {
+    "kind": "none",
+    "note": "QX 原生，暂无 Egern 版"
+   },
+   "qx": {
+    "kind": "native",
+    "path": "Plugins/qx/wetalk.conf",
+    "source_url": "https://raw.githubusercontent.com/ZenmoFeiShi/Qx/main/docs/qx/wetalk.snippet",
+    "upstream_sha256": "e5a2a26c8a689756ffe55e1735d01f7e70b9907ce0742f3a2bb8c93e0337847f",
+    "note": "ZenmoFeiShi QX 原版（2026-12-26 站点同步），脚本镜像本仓库"
+   },
+   "surge": {
+    "kind": "none",
+    "note": "上游无 Surge 原版"
+   },
+   "exclusive": null
+  },
+  {
+   "id": "t3cx",
+   "name": "T3打车 签到与福气任务",
+   "author": "ZenmoFeiShi[https://github.com/ZenmoFeiShi]",
+   "category": [
+    "签到"
+   ],
+   "loon": {
+    "kind": "none",
+    "note": "QX 原生，暂无 Loon 版"
+   },
+   "egern": {
+    "kind": "none",
+    "note": "QX 原生，暂无 Egern 版"
+   },
+   "qx": {
+    "kind": "native",
+    "path": "Plugins/qx/t3cx.conf",
+    "source_url": "https://raw.githubusercontent.com/ZenmoFeiShi/Qx/main/docs/qx/t3cx.snippet",
+    "upstream_sha256": "4418f5079e0cfc40a46ec01c04086d4e46f70a39309e69595771c796e190c75c",
+    "note": "ZenmoFeiShi QX 原版（2026-12-26 站点同步），脚本镜像本仓库"
+   },
+   "surge": {
+    "kind": "none",
+    "note": "上游无 Surge 原版"
+   },
+   "exclusive": null
+  },
+  {
+   "id": "pingme",
+   "name": "PingMe 签到+视频奖励（ZenmoFeiShi版）",
+   "author": "ZenmoFeiShi[https://github.com/ZenmoFeiShi]",
+   "category": [
+    "签到"
+   ],
+   "loon": {
+    "kind": "none",
+    "note": "QX 原生，暂无 Loon 版"
+   },
+   "egern": {
+    "kind": "none",
+    "note": "QX 原生，暂无 Egern 版"
+   },
+   "qx": {
+    "kind": "native",
+    "path": "Plugins/qx/pingme.conf",
+    "source_url": "https://raw.githubusercontent.com/ZenmoFeiShi/Qx/main/docs/qx/pingme.snippet",
+    "upstream_sha256": "dd83f9d7105114e57d9c6c1bf4f20f30553923cc457e3bef556a821b3ea7dd4f",
+    "note": "ZenmoFeiShi QX 原版（2026-12-26 站点同步），脚本镜像本仓库"
+   },
+   "surge": {
+    "kind": "none",
+    "note": "上游无 Surge 原版"
+   },
+   "exclusive": null
+  },
+  {
+   "id": "midea",
+   "name": "美的服务签到",
+   "author": "ZenmoFeiShi[https://github.com/ZenmoFeiShi]",
+   "category": [
+    "签到"
+   ],
+   "loon": {
+    "kind": "none",
+    "note": "QX 原生，暂无 Loon 版"
+   },
+   "egern": {
+    "kind": "none",
+    "note": "QX 原生，暂无 Egern 版"
+   },
+   "qx": {
+    "kind": "native",
+    "path": "Plugins/qx/midea.conf",
+    "source_url": "https://raw.githubusercontent.com/ZenmoFeiShi/Qx/main/docs/qx/midea.snippet",
+    "upstream_sha256": "4b336f4f7bf8e895f75b34b220c65f44227e03656792ac0991b480cfca2d9ed1",
+    "note": "ZenmoFeiShi QX 原版（2026-12-26 站点同步），脚本镜像本仓库"
+   },
+   "surge": {
+    "kind": "none",
+    "note": "上游无 Surge 原版"
+   },
+   "exclusive": null
+  },
+  {
+   "id": "ymxk",
+   "name": "悦马星空 签到",
+   "author": "ZenmoFeiShi[https://github.com/ZenmoFeiShi]",
+   "category": [
+    "签到"
+   ],
+   "loon": {
+    "kind": "none",
+    "note": "QX 原生，暂无 Loon 版"
+   },
+   "egern": {
+    "kind": "none",
+    "note": "QX 原生，暂无 Egern 版"
+   },
+   "qx": {
+    "kind": "native",
+    "path": "Plugins/qx/ymxk.conf",
+    "source_url": "https://raw.githubusercontent.com/ZenmoFeiShi/Qx/main/docs/qx/ymxk.snippet",
+    "upstream_sha256": "ad8d546a38f290ab346ee4608378ff272b9e85dffd5775503b1ece72b92cb2a6",
+    "note": "ZenmoFeiShi QX 原版（2026-12-26 站点同步），脚本镜像本仓库"
+   },
+   "surge": {
+    "kind": "none",
+    "note": "上游无 Surge 原版"
+   },
+   "exclusive": null
+  },
+  {
+   "id": "qqmusic_sign",
+   "name": "QQ音乐 签到与金币领奖（ZenmoFeiShi版）",
+   "author": "ZenmoFeiShi[https://github.com/ZenmoFeiShi]",
+   "category": [
+    "签到"
+   ],
+   "loon": {
+    "kind": "none",
+    "note": "QX 原生，暂无 Loon 版"
+   },
+   "egern": {
+    "kind": "none",
+    "note": "QX 原生，暂无 Egern 版"
+   },
+   "qx": {
+    "kind": "native",
+    "path": "Plugins/qx/qqmusic.conf",
+    "source_url": "https://raw.githubusercontent.com/ZenmoFeiShi/Qx/main/docs/qx/qqmusic.snippet",
+    "upstream_sha256": "a3e68761eab23f1f1992f722c0fdbc789f3c94f0dda187ef13dfccd9690291aa",
+    "note": "ZenmoFeiShi QX 原版（2026-12-26 站点同步），脚本镜像本仓库"
+   },
+   "surge": {
+    "kind": "none",
+    "note": "上游无 Surge 原版"
+   },
+   "exclusive": null
+  },
+  {
+   "id": "xclean",
+   "name": "XClean X 网页净化与自动翻译",
+   "author": "ZenmoFeiShi[https://github.com/ZenmoFeiShi]",
+   "category": [
+    "去广告"
+   ],
+   "loon": {
+    "kind": "none",
+    "note": "QX 原生，暂无 Loon 版"
+   },
+   "egern": {
+    "kind": "none",
+    "note": "QX 原生，暂无 Egern 版"
+   },
+   "qx": {
+    "kind": "native",
+    "path": "Plugins/qx/XClean.conf",
+    "source_url": "https://raw.githubusercontent.com/ZenmoFeiShi/Qx/main/XClean.snippet",
+    "upstream_sha256": "2c825bb0da9759c29a2d12bf76b50338ec472c3b233b0863e76de625a4eb4ada",
+    "note": "ZenmoFeiShi QX 原版（2026-12-26 站点同步），脚本镜像本仓库"
+   },
+   "surge": {
+    "kind": "none",
+    "note": "上游无 Surge 原版"
+   },
+   "exclusive": null
+  },
+  {
+   "id": "wxnwhchd",
+   "name": "皖小能/芜湖充换电 签到",
+   "author": "ZenmoFeiShi[https://github.com/ZenmoFeiShi]",
+   "category": [
+    "签到"
+   ],
+   "loon": {
+    "kind": "none",
+    "note": "QX 原生，暂无 Loon 版"
+   },
+   "egern": {
+    "kind": "none",
+    "note": "QX 原生，暂无 Egern 版"
+   },
+   "qx": {
+    "kind": "native",
+    "path": "Plugins/qx/wxnwhchd.conf",
+    "source_url": "https://raw.githubusercontent.com/ZenmoFeiShi/Qx/main/docs/qx/wxnwhchd.snippet",
+    "upstream_sha256": "2b49f956260b099c74eedf08b86d2b2de2ad1116f39ac34ccce8c7c85df70e40",
+    "note": "ZenmoFeiShi QX 原版（2026-12-26 站点同步），脚本镜像本仓库"
+   },
+   "surge": {
+    "kind": "none",
+    "note": "上游无 Surge 原版"
+   },
+   "exclusive": null
+  },
+  {
+   "id": "wytc",
+   "name": "芜优停车 签到与积分任务",
+   "author": "ZenmoFeiShi[https://github.com/ZenmoFeiShi]",
+   "category": [
+    "签到"
+   ],
+   "loon": {
+    "kind": "none",
+    "note": "QX 原生，暂无 Loon 版"
+   },
+   "egern": {
+    "kind": "none",
+    "note": "QX 原生，暂无 Egern 版"
+   },
+   "qx": {
+    "kind": "native",
+    "path": "Plugins/qx/wytc.conf",
+    "source_url": "https://raw.githubusercontent.com/ZenmoFeiShi/Qx/main/docs/qx/wytc.snippet",
+    "upstream_sha256": "28cc89b2232d301d56b905cc3a3ba8d009e11c879f4c116b9a523f7baa607506",
+    "note": "ZenmoFeiShi QX 原版（2026-12-26 站点同步），脚本镜像本仓库"
+   },
+   "surge": {
+    "kind": "none",
+    "note": "上游无 Surge 原版"
+   },
+   "exclusive": null
+  },
+  {
+   "id": "laoniangjiu",
+   "name": "老娘舅中式快餐 签到与积分商城",
+   "author": "ZenmoFeiShi[https://github.com/ZenmoFeiShi]",
+   "category": [
+    "签到"
+   ],
+   "loon": {
+    "kind": "none",
+    "note": "QX 原生，暂无 Loon 版"
+   },
+   "egern": {
+    "kind": "none",
+    "note": "QX 原生，暂无 Egern 版"
+   },
+   "qx": {
+    "kind": "native",
+    "path": "Plugins/qx/laoniangjiu.conf",
+    "source_url": "https://raw.githubusercontent.com/ZenmoFeiShi/Qx/main/docs/qx/laoniangjiu.snippet",
+    "upstream_sha256": "d416c229c80b531e2715012b04bfc5df36b6f1c77396374d74aa157fb95afed4",
+    "note": "ZenmoFeiShi QX 原版（2026-12-26 站点同步），脚本镜像本仓库"
+   },
+   "surge": {
+    "kind": "none",
+    "note": "上游无 Surge 原版"
+   },
+   "exclusive": null
+  },
+  {
+   "id": "guoquan",
+   "name": "锅圈食汇 签到与积分任务",
+   "author": "ZenmoFeiShi[https://github.com/ZenmoFeiShi]",
+   "category": [
+    "签到"
+   ],
+   "loon": {
+    "kind": "none",
+    "note": "QX 原生，暂无 Loon 版"
+   },
+   "egern": {
+    "kind": "none",
+    "note": "QX 原生，暂无 Egern 版"
+   },
+   "qx": {
+    "kind": "native",
+    "path": "Plugins/qx/guoquan.conf",
+    "source_url": "https://raw.githubusercontent.com/ZenmoFeiShi/Qx/main/docs/qx/guoquan.snippet",
+    "upstream_sha256": "9e2cb3a2c8e2fbbeb8947e14e2d348c4fbe671f70b2cda047ea013f4cc23eb67",
+    "note": "ZenmoFeiShi QX 原版（2026-12-26 站点同步），脚本镜像本仓库"
+   },
+   "surge": {
+    "kind": "none",
+    "note": "上游无 Surge 原版"
+   },
+   "exclusive": null
+  },
+  {
+   "id": "youtube_zenmo",
+   "name": "YouTube 自动增强（ZenmoFeiShi版）",
+   "author": "ZenmoFeiShi[https://github.com/ZenmoFeiShi]",
+   "category": [
+    "工具"
+   ],
+   "loon": {
+    "kind": "none",
+    "note": "QX 原生，暂无 Loon 版"
+   },
+   "egern": {
+    "kind": "none",
+    "note": "QX 原生，暂无 Egern 版"
+   },
+   "qx": {
+    "kind": "native",
+    "path": "Plugins/qx/Youtube.conf",
+    "source_url": "https://raw.githubusercontent.com/ZenmoFeiShi/Qx/main/Youtube.snippet",
+    "upstream_sha256": "fa4a054dcbb8df3357cf62a424e52f6189bd71edc71ff3be1265d5167e704e11",
+    "note": "ZenmoFeiShi QX 原版（2026-12-26 站点同步），脚本镜像本仓库"
+   },
+   "surge": {
+    "kind": "none",
+    "note": "上游无 Surge 原版"
+   },
+   "exclusive": null
+  },
+  {
+   "id": "xxcd",
+   "name": "星星充电 签到与任务",
+   "author": "ZenmoFeiShi[https://github.com/ZenmoFeiShi]",
+   "category": [
+    "签到"
+   ],
+   "loon": {
+    "kind": "none",
+    "note": "QX 原生，暂无 Loon 版"
+   },
+   "egern": {
+    "kind": "none",
+    "note": "QX 原生，暂无 Egern 版"
+   },
+   "qx": {
+    "kind": "native",
+    "path": "Plugins/qx/xxcd.conf",
+    "source_url": "https://raw.githubusercontent.com/ZenmoFeiShi/Qx/main/docs/qx/xxcd.snippet",
+    "upstream_sha256": "e8c0a6d41d1a3a6fd17a595b626a80ecfc006ae6ad9c2df1bf31f77988746992",
+    "note": "ZenmoFeiShi QX 原版（2026-12-26 站点同步），脚本镜像本仓库"
+   },
+   "surge": {
+    "kind": "none",
+    "note": "上游无 Surge 原版"
+   },
+   "exclusive": null
+  },
+  {
+   "id": "laichong",
+   "name": "莱充 签到与视频任务",
+   "author": "ZenmoFeiShi[https://github.com/ZenmoFeiShi]",
+   "category": [
+    "签到"
+   ],
+   "loon": {
+    "kind": "none",
+    "note": "QX 原生，暂无 Loon 版"
+   },
+   "egern": {
+    "kind": "none",
+    "note": "QX 原生，暂无 Egern 版"
+   },
+   "qx": {
+    "kind": "native",
+    "path": "Plugins/qx/laichong.conf",
+    "source_url": "https://raw.githubusercontent.com/ZenmoFeiShi/Qx/main/docs/qx/laichong.snippet",
+    "upstream_sha256": "4dfd69f8b5ce9fc8979027922d3e6825397115c30d6b195ec43fa63a36973cc0",
+    "note": "ZenmoFeiShi QX 原版（2026-12-26 站点同步），脚本镜像本仓库"
+   },
+   "surge": {
+    "kind": "none",
+    "note": "上游无 Surge 原版"
+   },
+   "exclusive": null
+  },
+  {
+   "id": "pinduoduo_zenmo",
+   "name": "拼多多净化（ZenmoFeiShi版）",
+   "author": "ZenmoFeiShi[https://github.com/ZenmoFeiShi]",
+   "category": [
+    "去广告"
+   ],
+   "loon": {
+    "kind": "none",
+    "note": "QX 原生，暂无 Loon 版"
+   },
+   "egern": {
+    "kind": "none",
+    "note": "QX 原生，暂无 Egern 版"
+   },
+   "qx": {
+    "kind": "native",
+    "path": "Plugins/qx/PinduoduoZenmo.conf",
+    "source_url": "https://raw.githubusercontent.com/ZenmoFeiShi/Qx/main/Pinduoduo.snippet",
+    "upstream_sha256": "e098a68e61241bfd0bf2378da3c14ecfe99d9579c03f8cee0459542e9ebf3e1a",
+    "note": "ZenmoFeiShi QX 原版（2026-12-26 站点同步），脚本镜像本仓库"
+   },
+   "surge": {
+    "kind": "none",
+    "note": "上游无 Surge 原版"
+   },
+   "exclusive": null
+  },
+  {
+   "id": "txsports",
+   "name": "腾讯体育净化",
+   "author": "ZenmoFeiShi[https://github.com/ZenmoFeiShi]",
+   "category": [
+    "去广告"
+   ],
+   "loon": {
+    "kind": "none",
+    "note": "QX 原生，暂无 Loon 版"
+   },
+   "egern": {
+    "kind": "none",
+    "note": "QX 原生，暂无 Egern 版"
+   },
+   "qx": {
+    "kind": "native",
+    "path": "Plugins/qx/txsports-ad-clean.conf",
+    "source_url": "https://raw.githubusercontent.com/ZenmoFeiShi/Qx/main/txsports-ad-clean.snippet",
+    "upstream_sha256": "20552c4cdb7827fcd42077e36ebcf75300bce902910ae734c1dcbae4e7d77037",
+    "note": "ZenmoFeiShi QX 原版（2026-12-26 站点同步），脚本镜像本仓库"
+   },
+   "surge": {
+    "kind": "none",
+    "note": "上游无 Surge 原版"
+   },
+   "exclusive": null
+  },
+  {
+   "id": "guazi",
+   "name": "瓜子影视净化",
+   "author": "ZenmoFeiShi[https://github.com/ZenmoFeiShi]",
+   "category": [
+    "去广告"
+   ],
+   "loon": {
+    "kind": "none",
+    "note": "QX 原生，暂无 Loon 版"
+   },
+   "egern": {
+    "kind": "none",
+    "note": "QX 原生，暂无 Egern 版"
+   },
+   "qx": {
+    "kind": "native",
+    "path": "Plugins/qx/TilingSales_ad_remove.conf",
+    "source_url": "https://raw.githubusercontent.com/ZenmoFeiShi/Qx/main/TilingSales_ad_remove.snippet",
+    "upstream_sha256": "87fdcc81e716d0ab3b4287b8fd89c0e124e54dabf7048839b155b4e580ae5a1f",
+    "note": "ZenmoFeiShi QX 原版（2026-12-26 站点同步），脚本镜像本仓库"
+   },
+   "surge": {
+    "kind": "none",
+    "note": "上游无 Surge 原版"
+   },
+   "exclusive": null
+  },
+  {
+   "id": "hongze",
+   "name": "洪泽论坛 签到（多账号）",
+   "author": "ZenmoFeiShi[https://github.com/ZenmoFeiShi]",
+   "category": [
+    "签到"
+   ],
+   "loon": {
+    "kind": "none",
+    "note": "QX 原生，暂无 Loon 版"
+   },
+   "egern": {
+    "kind": "none",
+    "note": "QX 原生，暂无 Egern 版"
+   },
+   "qx": {
+    "kind": "native",
+    "path": "Plugins/qx/hongze.conf",
+    "source_url": "https://raw.githubusercontent.com/ZenmoFeiShi/Qx/main/docs/qx/hongze.snippet",
+    "upstream_sha256": "572bf1ab8e362f916d3f7bb3e5c90088a52e03f08c7fdd20bf6c784507e22b3c",
+    "note": "ZenmoFeiShi QX 原版（2026-12-26 站点同步），脚本镜像本仓库"
+   },
+   "surge": {
+    "kind": "none",
+    "note": "上游无 Surge 原版"
+   },
+   "exclusive": null
+  },
+  {
+   "id": "calshot",
+   "name": "CalShot 每日打卡",
+   "author": "ZenmoFeiShi[https://github.com/ZenmoFeiShi]",
+   "category": [
+    "签到"
+   ],
+   "loon": {
+    "kind": "none",
+    "note": "QX 原生，暂无 Loon 版"
+   },
+   "egern": {
+    "kind": "none",
+    "note": "QX 原生，暂无 Egern 版"
+   },
+   "qx": {
+    "kind": "native",
+    "path": "Plugins/qx/calshot.conf",
+    "source_url": "https://raw.githubusercontent.com/ZenmoFeiShi/Qx/main/docs/qx/calshot.snippet",
+    "upstream_sha256": "b22629dae76e31f2da4bf97174f9a799d2a60ad076a56b53c1db138dfcaa0afe",
+    "note": "ZenmoFeiShi QX 原版（2026-12-26 站点同步），脚本镜像本仓库"
+   },
+   "surge": {
+    "kind": "none",
+    "note": "上游无 Surge 原版"
+   },
+   "exclusive": null
+  },
+  {
+   "id": "mixc",
+   "name": "一点万象 签到",
+   "author": "ZenmoFeiShi[https://github.com/ZenmoFeiShi]",
+   "category": [
+    "签到"
+   ],
+   "loon": {
+    "kind": "none",
+    "note": "QX 原生，暂无 Loon 版"
+   },
+   "egern": {
+    "kind": "none",
+    "note": "QX 原生，暂无 Egern 版"
+   },
+   "qx": {
+    "kind": "native",
+    "path": "Plugins/qx/mixc.conf",
+    "source_url": "https://raw.githubusercontent.com/ZenmoFeiShi/Qx/main/docs/qx/mixc.snippet",
+    "upstream_sha256": "80a97e7a9345ccfe4dfd40c3b2f4fdcd78a981b701f1396bb7fb7d2975319ff4",
+    "note": "ZenmoFeiShi QX 原版（2026-12-26 站点同步），脚本镜像本仓库"
+   },
+   "surge": {
+    "kind": "none",
+    "note": "上游无 Surge 原版"
+   },
+   "exclusive": null
+  },
+  {
+   "id": "bili",
+   "name": "B站 gRPC 数据包净化",
+   "author": "ZenmoFeiShi[https://github.com/ZenmoFeiShi]",
+   "category": [
+    "去广告"
+   ],
+   "loon": {
+    "kind": "none",
+    "note": "QX 原生，暂无 Loon 版"
+   },
+   "egern": {
+    "kind": "none",
+    "note": "QX 原生，暂无 Egern 版"
+   },
+   "qx": {
+    "kind": "native",
+    "path": "Plugins/qx/bili_view_ad_rewrite.conf",
+    "source_url": "https://raw.githubusercontent.com/ZenmoFeiShi/Qx/main/bili_view_ad_rewrite.snippet",
+    "upstream_sha256": "74cdef65292afaa8c97cb67665d315218ee3cd33f667d7db193810427cf5dd83",
+    "note": "ZenmoFeiShi QX 原版（2026-12-26 站点同步），脚本镜像本仓库"
+   },
+   "surge": {
+    "kind": "none",
+    "note": "上游无 Surge 原版"
+   },
+   "exclusive": null
+  },
+  {
+   "id": "wxmini",
+   "name": "小程序净化合集",
+   "author": "ZenmoFeiShi[https://github.com/ZenmoFeiShi]",
+   "category": [
+    "去广告"
+   ],
+   "loon": {
+    "kind": "none",
+    "note": "QX 原生，暂无 Loon 版"
+   },
+   "egern": {
+    "kind": "none",
+    "note": "QX 原生，暂无 Egern 版"
+   },
+   "qx": {
+    "kind": "native",
+    "path": "Plugins/qx/WxPureDominion.conf",
+    "source_url": "https://raw.githubusercontent.com/ZenmoFeiShi/Qx/main/WxPureDominion.snippet",
+    "upstream_sha256": "c2593be9b4b6a13095b751b34b901db0fafc779233ae577f80ba93dd1116580f",
+    "note": "ZenmoFeiShi QX 原版（2026-12-26 站点同步），脚本镜像本仓库"
+   },
+   "surge": {
+    "kind": "none",
+    "note": "上游无 Surge 原版"
+   },
+   "exclusive": null
+  },
+  {
+   "id": "xzimu",
+   "name": "X字幕 无限翻译次数",
+   "author": "ZenmoFeiShi[https://github.com/ZenmoFeiShi]",
+   "category": [
+    "解锁会员"
+   ],
+   "loon": {
+    "kind": "none",
+    "note": "QX 原生，暂无 Loon 版"
+   },
+   "egern": {
+    "kind": "none",
+    "note": "QX 原生，暂无 Egern 版"
+   },
+   "qx": {
+    "kind": "native",
+    "path": "Plugins/qx/xzimu-unlock.conf",
+    "source_url": "https://raw.githubusercontent.com/ZenmoFeiShi/Qx/main/xzimu-unlock.snippet",
+    "upstream_sha256": "58e1c8280bff565c3b659d6b9a2b892b02d6946746abdd8450729a85ef1e6a77",
+    "note": "ZenmoFeiShi QX 原版（2026-12-26 站点同步），脚本镜像本仓库"
+   },
+   "surge": {
+    "kind": "none",
+    "note": "上游无 Surge 原版"
+   },
+   "exclusive": null
+  },
+  {
+   "id": "gyrfalcon",
+   "name": "GyrfalconVPN 解锁 VIP 节点",
+   "author": "ZenmoFeiShi[https://github.com/ZenmoFeiShi]",
+   "category": [
+    "解锁会员"
+   ],
+   "loon": {
+    "kind": "none",
+    "note": "QX 原生，暂无 Loon 版"
+   },
+   "egern": {
+    "kind": "none",
+    "note": "QX 原生，暂无 Egern 版"
+   },
+   "qx": {
+    "kind": "native",
+    "path": "Plugins/qx/gyrfalcon.conf",
+    "source_url": "https://raw.githubusercontent.com/ZenmoFeiShi/Qx/main/docs/qx/gyrfalcon.snippet",
+    "upstream_sha256": "b3acf17cb187ba9662d43aeb4b729b78a9fcd32963ead321dc224653e8f58c3b",
+    "note": "ZenmoFeiShi QX 原版（2026-12-26 站点同步），脚本镜像本仓库"
+   },
+   "surge": {
+    "kind": "none",
+    "note": "上游无 Surge 原版"
+   },
+   "exclusive": null
+  },
+  {
+   "id": "tuhu",
+   "name": "途虎养车净化",
+   "author": "ZenmoFeiShi[https://github.com/ZenmoFeiShi]",
+   "category": [
+    "去广告"
+   ],
+   "loon": {
+    "kind": "none",
+    "note": "QX 原生，暂无 Loon 版"
+   },
+   "egern": {
+    "kind": "none",
+    "note": "QX 原生，暂无 Egern 版"
+   },
+   "qx": {
+    "kind": "native",
+    "path": "Plugins/qx/TH.conf",
+    "source_url": "https://raw.githubusercontent.com/ZenmoFeiShi/Qx/main/TH.snippet",
+    "upstream_sha256": "50a43955cb3f93973101e889f3da862557bc7b8abaeda956e194c61dd97072c0",
+    "note": "ZenmoFeiShi QX 原版（2026-12-26 站点同步），脚本镜像本仓库"
+   },
+   "surge": {
+    "kind": "none",
+    "note": "上游无 Surge 原版"
+   },
+   "exclusive": null
+  },
+  {
+   "id": "tieba_zenmo",
+   "name": "百度贴吧净化（ZenmoFeiShi版）",
+   "author": "ZenmoFeiShi[https://github.com/ZenmoFeiShi]",
+   "category": [
+    "去广告"
+   ],
+   "loon": {
+    "kind": "none",
+    "note": "QX 原生，暂无 Loon 版"
+   },
+   "egern": {
+    "kind": "none",
+    "note": "QX 原生，暂无 Egern 版"
+   },
+   "qx": {
+    "kind": "native",
+    "path": "Plugins/qx/TB.conf",
+    "source_url": "https://raw.githubusercontent.com/ZenmoFeiShi/Qx/main/TB.snippet",
+    "upstream_sha256": "82107f479d78496c39a6245a3a2473ca0ecafcdba030a38b36c999867bb17568",
+    "note": "ZenmoFeiShi QX 原版（2026-12-26 站点同步），脚本镜像本仓库"
+   },
+   "surge": {
+    "kind": "none",
+    "note": "上游无 Surge 原版"
+   },
+   "exclusive": null
+  },
+  {
+   "id": "t3",
+   "name": "T3 出行净化",
+   "author": "ZenmoFeiShi[https://github.com/ZenmoFeiShi]",
+   "category": [
+    "去广告"
+   ],
+   "loon": {
+    "kind": "none",
+    "note": "QX 原生，暂无 Loon 版"
+   },
+   "egern": {
+    "kind": "none",
+    "note": "QX 原生，暂无 Egern 版"
+   },
+   "qx": {
+    "kind": "native",
+    "path": "Plugins/qx/T3.conf",
+    "source_url": "https://raw.githubusercontent.com/ZenmoFeiShi/Qx/main/T3.snippet",
+    "upstream_sha256": "0149482d4eb8f11ae43ce995bc7fd3f79002ac7b82388cf94ab5f6fc54e950a5",
+    "note": "ZenmoFeiShi QX 原版（2026-12-26 站点同步），脚本镜像本仓库"
+   },
+   "surge": {
+    "kind": "none",
+    "note": "上游无 Surge 原版"
+   },
+   "exclusive": null
+  },
+  {
+   "id": "smzdm",
+   "name": "什么值得买净化",
+   "author": "ZenmoFeiShi[https://github.com/ZenmoFeiShi]",
+   "category": [
+    "去广告"
+   ],
+   "loon": {
+    "kind": "none",
+    "note": "QX 原生，暂无 Loon 版"
+   },
+   "egern": {
+    "kind": "none",
+    "note": "QX 原生，暂无 Egern 版"
+   },
+   "qx": {
+    "kind": "native",
+    "path": "Plugins/qx/Smzdm.conf",
+    "source_url": "https://raw.githubusercontent.com/ZenmoFeiShi/Qx/main/Smzdm.snippet",
+    "upstream_sha256": "faf1d16dc81346221f44e1587fa82db47d801c74a331eb80dfc3ce8526e2cb78",
+    "note": "ZenmoFeiShi QX 原版（2026-12-26 站点同步），脚本镜像本仓库"
+   },
+   "surge": {
+    "kind": "none",
+    "note": "上游无 Surge 原版"
+   },
+   "exclusive": null
+  },
+  {
+   "id": "keep_zenmo",
+   "name": "Keep 净化（ZenmoFeiShi版）",
+   "author": "ZenmoFeiShi[https://github.com/ZenmoFeiShi]",
+   "category": [
+    "去广告"
+   ],
+   "loon": {
+    "kind": "none",
+    "note": "QX 原生，暂无 Loon 版"
+   },
+   "egern": {
+    "kind": "none",
+    "note": "QX 原生，暂无 Egern 版"
+   },
+   "qx": {
+    "kind": "native",
+    "path": "Plugins/qx/Keep.conf",
+    "source_url": "https://raw.githubusercontent.com/ZenmoFeiShi/Qx/main/Keep.snippet",
+    "upstream_sha256": "09814a6d9eed6d3f15a90953a3855ab2cd265bb21ed10ce640b960bb72767864",
+    "note": "ZenmoFeiShi QX 原版（2026-12-26 站点同步），脚本镜像本仓库"
+   },
+   "surge": {
+    "kind": "none",
+    "note": "上游无 Surge 原版"
+   },
+   "exclusive": null
+  },
+  {
+   "id": "hupu_zenmo",
+   "name": "虎扑净化（ZenmoFeiShi版）",
+   "author": "ZenmoFeiShi[https://github.com/ZenmoFeiShi]",
+   "category": [
+    "去广告"
+   ],
+   "loon": {
+    "kind": "none",
+    "note": "QX 原生，暂无 Loon 版"
+   },
+   "egern": {
+    "kind": "none",
+    "note": "QX 原生，暂无 Egern 版"
+   },
+   "qx": {
+    "kind": "native",
+    "path": "Plugins/qx/HP.conf",
+    "source_url": "https://raw.githubusercontent.com/ZenmoFeiShi/Qx/main/HP.snippet",
+    "upstream_sha256": "7de13dc469638c0eecfbb8816d1e59cb9b374d4696109bca4a1da249d72160e2",
+    "note": "ZenmoFeiShi QX 原版（2026-12-26 站点同步），脚本镜像本仓库"
+   },
+   "surge": {
+    "kind": "none",
+    "note": "上游无 Surge 原版"
+   },
+   "exclusive": null
+  },
+  {
+   "id": "cwkj",
+   "name": "畅玩空间 会员解锁",
+   "author": "ZenmoFeiShi[https://github.com/ZenmoFeiShi]",
+   "category": [
+    "解锁会员"
+   ],
+   "loon": {
+    "kind": "none",
+    "note": "QX 原生，暂无 Loon 版"
+   },
+   "egern": {
+    "kind": "none",
+    "note": "QX 原生，暂无 Egern 版"
+   },
+   "qx": {
+    "kind": "native",
+    "path": "Plugins/qx/Cwkj.conf",
+    "source_url": "https://raw.githubusercontent.com/ZenmoFeiShi/Qx/main/Cwkj.snippet",
+    "upstream_sha256": "7280bcd842b72eed1ad41a63fe7e6dc1814de7cf05a2d74ed484ded8b0d9af19",
+    "note": "ZenmoFeiShi QX 原版（2026-12-26 站点同步），脚本镜像本仓库"
+   },
+   "surge": {
+    "kind": "none",
+    "note": "上游无 Surge 原版"
+   },
+   "exclusive": null
+  },
+  {
+   "id": "weibo_zenmo",
+   "name": "微博净化（ZenmoFeiShi版）",
+   "author": "ZenmoFeiShi[https://github.com/ZenmoFeiShi]",
+   "category": [
+    "去广告"
+   ],
+   "loon": {
+    "kind": "none",
+    "note": "QX 原生，暂无 Loon 版"
+   },
+   "egern": {
+    "kind": "none",
+    "note": "QX 原生，暂无 Egern 版"
+   },
+   "qx": {
+    "kind": "native",
+    "path": "Plugins/qx/WB.conf",
+    "source_url": "https://raw.githubusercontent.com/ZenmoFeiShi/Qx/main/WB.snippet",
+    "upstream_sha256": "9d03db2bc5f963dd7a0352f45a1e6f69ed030c61ae5c12086a00426c5c2c131a",
+    "note": "ZenmoFeiShi QX 原版（2026-12-26 站点同步），脚本镜像本仓库"
+   },
+   "surge": {
+    "kind": "none",
+    "note": "上游无 Surge 原版"
+   },
+   "exclusive": null
+  },
+  {
+   "id": "xterm256",
+   "name": "xTerm256 解锁会员",
+   "author": "ZenmoFeiShi[https://github.com/ZenmoFeiShi]",
+   "category": [
+    "解锁会员"
+   ],
+   "loon": {
+    "kind": "none",
+    "note": "QX 原生，暂无 Loon 版"
+   },
+   "egern": {
+    "kind": "none",
+    "note": "QX 原生，暂无 Egern 版"
+   },
+   "qx": {
+    "kind": "native",
+    "path": "Plugins/qx/xTerm256.conf",
+    "source_url": "https://raw.githubusercontent.com/ZenmoFeiShi/Qx/main/xTerm256.snippet",
+    "upstream_sha256": "1306ed3daa8e0c4b36afdf77a55c0232e370559dda043b7007eda49a83f64e17",
+    "note": "ZenmoFeiShi QX 原版（2026-12-26 站点同步），脚本镜像本仓库"
+   },
+   "surge": {
+    "kind": "none",
+    "note": "上游无 Surge 原版"
+   },
+   "exclusive": null
+  },
+  {
+   "id": "mtb",
+   "name": "磨题帮 解锁会员",
+   "author": "ZenmoFeiShi[https://github.com/ZenmoFeiShi]",
+   "category": [
+    "解锁会员"
+   ],
+   "loon": {
+    "kind": "none",
+    "note": "QX 原生，暂无 Loon 版"
+   },
+   "egern": {
+    "kind": "none",
+    "note": "QX 原生，暂无 Egern 版"
+   },
+   "qx": {
+    "kind": "native",
+    "path": "Plugins/qx/mtb.conf",
+    "source_url": "https://raw.githubusercontent.com/ZenmoFeiShi/Qx/main/docs/qx/mtb.snippet",
+    "upstream_sha256": "f288845b1b87c3f3ec57a6fe123e99a66948641e8ac3872aa94a2ffa24408c74",
+    "note": "ZenmoFeiShi QX 原版（2026-12-26 站点同步），脚本镜像本仓库"
+   },
+   "surge": {
+    "kind": "none",
+    "note": "上游无 Surge 原版"
+   },
+   "exclusive": null
+  },
+  {
+   "id": "lbx",
+   "name": "老百姓大药房 签到",
+   "author": "ZenmoFeiShi[https://github.com/ZenmoFeiShi]",
+   "category": [
+    "签到"
+   ],
+   "loon": {
+    "kind": "none",
+    "note": "QX 原生，暂无 Loon 版"
+   },
+   "egern": {
+    "kind": "none",
+    "note": "QX 原生，暂无 Egern 版"
+   },
+   "qx": {
+    "kind": "native",
+    "path": "Plugins/qx/lbx.conf",
+    "source_url": "https://raw.githubusercontent.com/ZenmoFeiShi/Qx/main/docs/qx/lbx.snippet",
+    "upstream_sha256": "e8882803f04a3e5c5389b4fe065caf6e3ead61a77aada81141d822e19e6b399c",
+    "note": "ZenmoFeiShi QX 原版（2026-12-26 站点同步），脚本镜像本仓库"
+   },
+   "surge": {
+    "kind": "none",
+    "note": "上游无 Surge 原版"
+   },
+   "exclusive": null
+  },
+  {
+   "id": "suileyoo",
+   "name": "随乐游 签到",
+   "author": "ZenmoFeiShi[https://github.com/ZenmoFeiShi]",
+   "category": [
+    "签到"
+   ],
+   "loon": {
+    "kind": "none",
+    "note": "QX 原生，暂无 Loon 版"
+   },
+   "egern": {
+    "kind": "none",
+    "note": "QX 原生，暂无 Egern 版"
+   },
+   "qx": {
+    "kind": "native",
+    "path": "Plugins/qx/suileyoo.conf",
+    "source_url": "https://raw.githubusercontent.com/ZenmoFeiShi/Qx/main/docs/qx/suileyoo.snippet",
+    "upstream_sha256": "6e3438bbaf75353c0f289dde379aa96116a9a76f6ee6d1b4ba3082fc150b03e8",
+    "note": "ZenmoFeiShi QX 原版（2026-12-26 站点同步），脚本镜像本仓库"
+   },
+   "surge": {
+    "kind": "none",
+    "note": "上游无 Surge 原版"
+   },
+   "exclusive": null
+  },
+  {
+   "id": "bpzj",
+   "name": "表盘专辑 解锁会员",
+   "author": "ZenmoFeiShi[https://github.com/ZenmoFeiShi]",
+   "category": [
+    "解锁会员"
+   ],
+   "loon": {
+    "kind": "none",
+    "note": "QX 原生，暂无 Loon 版"
+   },
+   "egern": {
+    "kind": "none",
+    "note": "QX 原生，暂无 Egern 版"
+   },
+   "qx": {
+    "kind": "native",
+    "path": "Plugins/qx/bpzj.conf",
+    "source_url": "https://raw.githubusercontent.com/ZenmoFeiShi/Qx/main/docs/qx/bpzj.snippet",
+    "upstream_sha256": "5ff538df6be16287bb9453318bc74f084406c65f8303fefc3eeed143ec26c30f",
+    "note": "ZenmoFeiShi QX 原版（2026-12-26 站点同步），脚本镜像本仓库"
+   },
+   "surge": {
+    "kind": "none",
+    "note": "上游无 Surge 原版"
+   },
+   "exclusive": null
+  },
+  {
+   "id": "bilibili_rank",
+   "name": "B站星榜热播通知",
+   "author": "ZenmoFeiShi[https://github.com/ZenmoFeiShi]",
+   "category": [
+    "工具"
+   ],
+   "loon": {
+    "kind": "none",
+    "note": "QX 原生，暂无 Loon 版"
+   },
+   "egern": {
+    "kind": "none",
+    "note": "QX 原生，暂无 Egern 版"
+   },
+   "qx": {
+    "kind": "native",
+    "path": "Plugins/qx/BilibiliRank.json",
+    "source_url": "https://raw.githubusercontent.com/ZenmoFeiShi/Qx/main/TaskHotBiliVideo.js",
+    "upstream_sha256": "9b66e2c6149fdf01defcde773786b842136b8b5f7d7e3c2d0d58024a697e7fb6",
+    "note": "ZenmoFeiShi QX 原版（2026-12-26 站点同步），脚本镜像本仓库"
    },
    "surge": {
     "kind": "none",

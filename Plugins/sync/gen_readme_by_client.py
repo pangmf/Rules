@@ -67,6 +67,11 @@ def import_link(client, name, path):
     raw = RAW + path
     if client == "loon":
         return f"[导入](https://www.nsloon.com/openloon/import?plugin={raw})"
+    if client == "qx" and path.endswith(".json"):
+        # QX 任务 gallery 订阅
+        content = quote(json.dumps([raw], ensure_ascii=False), safe='')
+        return ("[导入](https://quantumult.app/x/open-app/ui"
+                f"?module=gallery&action=add&content={content})")
     if client == "qx":
         payload = json.dumps(
             {"rewrite_remote": [f"{raw}, tag={name}, enabled=false"]},

@@ -205,12 +205,12 @@
 
 ## Egern 原生（8）
 
-只列 Egern 原生 module；其余插件 Egern 引用 Loon .lpx 版，见 Loon 节。`Plugins/egern/module/` 共 9 个文件（BiliBili ADBlock Workers/非 Workers 两版并存，计 1 条）；widget 脚本在 `Plugins/egern/widget/`（Almanac、ChinaMobile、NetWork、Oil_Widget）。
+只列 Egern 原生 module；其余插件 Egern 引用 Loon .lpx 版，见 Loon 节。`Plugins/egern/module/` 共 8 个文件；widget 脚本在 `Plugins/egern/widget/`（Almanac、ChinaMobile、NetWork、Oil_Widget）。
 
 | 名称 | 用途简述 | 导入 | 源地址 |
 |---|---|---|---|
 | 百度贴吧去广告 | 移除开屏、信息流与帖内广告，精简个人页、侧边栏与进吧页，去除顶栏活动入口，屏蔽推荐页视频帖（nekosayax 版，与百度贴吧两版并存二选一） | [导入](https://egernapp.com/modules/new?name=%E7%99%BE%E5%BA%A6%E8%B4%B4%E5%90%A7%E5%8E%BB%E5%B9%BF%E5%91%8A&url=https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/egern/module/Tieba.Lite.yaml) | https://raw.githubusercontent.com/nekosayax/TiebaLite/main/Tieba.Lite.yaml |
-| 📺 BiliBili: 🛡️ ADBlock | 哔哩哔哩：去广告 自定义去除APP内界面元素 | [导入](https://egernapp.com/modules/new?name=%F0%9F%93%BA%20BiliBili%3A%20%F0%9F%9B%A1%EF%B8%8F%20ADBlock&url=https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/egern/module/BiliBili.ADBlock.Workers.yaml) | — |
+| 📺 BiliBili: 🛡️ ADBlock | 哔哩哔哩：去广告 自定义去除APP内界面元素 | [导入](https://egernapp.com/modules/new?name=%F0%9F%93%BA%20BiliBili%3A%20%F0%9F%9B%A1%EF%B8%8F%20ADBlock&url=https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/egern/module/BiliBili.ADBlock.yaml) | — |
 | 🪐 Biliverse: ⚙️ Enhanced | 哔哩哔哩：增强模式 中国站功能增强及UI自定义 | [导入](https://egernapp.com/modules/new?name=%F0%9F%AA%90%20Biliverse%3A%20%E2%9A%99%EF%B8%8F%20Enhanced&url=https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/egern/module/Biliverse.Enhanced.yaml) | — |
 |  iRingo: 🌤 WeatherKit | iOS 18 & macOS 15 & watchOS 11 1.解锁全部天气功能 2.修改空气质量数据 3.修改下一小… | [导入](https://egernapp.com/modules/new?name=%EF%A3%BF%20iRingo%3A%20%F0%9F%8C%A4%20%EF%A3%BFWeatherKit&url=https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/egern/module/iRingo.WeatherKit.Rewrite.yaml) | — |
 | Script Hub | 重写 & 规则集转换，使用前请在本插件的详情页面为[PROXY]项分配代理策略。 | [导入](https://egernapp.com/modules/new?name=Script%20Hub&url=https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/egern/module/script-hub.egern.yaml) | — |

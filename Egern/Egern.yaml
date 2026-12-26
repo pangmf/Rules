@@ -1,6 +1,6 @@
 # @ConfigName      pangmf 的 Egern 配置文件
 # @Author          pangmf
-# @UpdateTime: 2026-12-26 12:38
+# @UpdateTime: 2026-12-26 18:05
 # @ConfigURL       https://raw.githubusercontent.com/pangmf/Rules/refs/heads/master/Egern/Egern.yaml
 # @Function        去开屏广告、应用净化、超级VIP、智能分流、自动优选
 # @Tips            请参考对应的注释或Tag，注释行默认不生效，去掉开头注释符后生效
@@ -736,7 +736,7 @@ modules:
   - url: https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/egern/module/Biliverse.Enhanced.yaml
     update_interval: 0
     enabled: true
-  - url: https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/egern/module/BiliBili.ADBlock.Workers.yaml
+  - url: https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/egern/module/BiliBili.ADBlock.yaml
     update_interval: 0
     enabled: true
   - url: https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/loon/WeiboPure.lpx

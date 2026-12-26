@@ -194,11 +194,8 @@
    },
    "egern": {
     "kind": "native",
-    "path": "Plugins/egern/module/BiliBili.ADBlock.Workers.yaml",
-    "variants": [
-     "Plugins/egern/module/BiliBili.ADBlock.yaml"
-    ],
-    "note": "上游原生 Egern module 两版并存：Workers 版（远程 endpoint，主配置引用）与非 Workers 版（脚本本地化）"
+    "path": "Plugins/egern/module/BiliBili.ADBlock.yaml",
+    "note": "上游原生 Egern module 本地脚本版（Workers 版已于 2026-12-26 删除）"
    },
    "qx": {
     "kind": "native",

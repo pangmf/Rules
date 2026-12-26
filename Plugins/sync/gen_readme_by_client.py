@@ -180,7 +180,7 @@ def main():
 
 ## Egern 原生（{counts['egern']}）
 
-只列 Egern 原生 module；其余插件 Egern 引用 Loon .lpx 版，见 Loon 节。`Plugins/egern/module/` 共 {file_counts['egern']} 个文件（BiliBili ADBlock Workers/非 Workers 两版并存，计 1 条）；widget 脚本在 `Plugins/egern/widget/`（Almanac、ChinaMobile、NetWork、Oil_Widget）。
+只列 Egern 原生 module；其余插件 Egern 引用 Loon .lpx 版，见 Loon 节。`Plugins/egern/module/` 共 {file_counts['egern']} 个文件；widget 脚本在 `Plugins/egern/widget/`（Almanac、ChinaMobile、NetWork、Oil_Widget）。
 
 {table(egern)}
 

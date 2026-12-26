@@ -837,24 +837,6 @@
    "filename": "Forward.lpx"
   },
   {
-   "name": "盒马",
-   "desc": "过滤盒马广告",
-   "icon": "https://raw.githubusercontent.com/sooyaaabo/IconLibrary/main/App/Freshippo.png",
-   "date": "2026-11-02 21:00",
-   "tags": [
-    "去广告"
-   ],
-   "authors": [
-    {
-     "name": "可莉🅥",
-     "url": "https://github.com/luestr/ProxyResource/blob/main/README.md",
-     "avatar": "https://github.com/luestr.png"
-    }
-   ],
-   "url": "https://loon.103516.xyz/Plugin/Freshippo.lpx",
-   "filename": "Freshippo.lpx"
-  },
-  {
    "name": "GLaDOS",
    "desc": "GLaDOS每日签到。访问网页登录账号，进入账户页面后，手动刷新一次网页自动获取保存Cookie。Cookie存在有效期，失效后需重新获取。",
    "icon": "https://raw.githubusercontent.com/sooyaaabo/IconLibrary/main/Airport/GLaDOS-01.png",
@@ -1254,29 +1236,6 @@
    ],
    "url": "https://loon.103516.xyz/Plugin/Loopback.lpx",
    "filename": "Loopback.lpx"
-  },
-  {
-   "name": "瑞幸咖啡",
-   "desc": "过滤瑞幸咖啡广告",
-   "icon": "https://raw.githubusercontent.com/sooyaaabo/IconLibrary/main/App/LuckinCoffee.png",
-   "date": "2026-11-02 21:00",
-   "tags": [
-    "去广告"
-   ],
-   "authors": [
-    {
-     "name": "Sliverkiss",
-     "url": "https://github.com/Sliverkiss",
-     "avatar": "https://github.com/Sliverkiss.png"
-    },
-    {
-     "name": "可莉🅥",
-     "url": "https://github.com/luestr/ProxyResource/blob/main/README.md",
-     "avatar": "https://github.com/luestr.png"
-    }
-   ],
-   "url": "https://loon.103516.xyz/Plugin/LuckinCoffee.lpx",
-   "filename": "LuckinCoffee.lpx"
   },
   {
    "name": "马蜂窝",
@@ -2085,24 +2044,6 @@
    ],
    "url": "https://loon.103516.xyz/Plugin/UAPI_HotBoard.lpx",
    "filename": "UAPI_HotBoard.lpx"
-  },
-  {
-   "name": "航旅纵横",
-   "desc": "过滤航旅纵横广告",
-   "icon": "https://raw.githubusercontent.com/sooyaaabo/IconLibrary/main/App/Umetrip.png",
-   "date": "2026-11-05 23:00",
-   "tags": [
-    "去广告"
-   ],
-   "authors": [
-    {
-     "name": "xingjiu29",
-     "url": "https://github.com/xingjiu29",
-     "avatar": "https://github.com/xingjiu29.png"
-    }
-   ],
-   "url": "https://loon.103516.xyz/Plugin/Umetrip.lpx",
-   "filename": "Umetrip.lpx"
   },
   {
    "name": "V2EX",

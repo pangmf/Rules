@@ -2,7 +2,7 @@
 #!desc=抓取自用签到脚本的 Cookie。打开对应开关，进 App 页面收到成功通知后关掉，避免一直解密。签到用「自用 · 签到合集」。
 #!author=pangmf
 #!homepage=https://github.com/pangmf/rules
-#!icon = https://cdn.jsdelivr.net/gh/sooyaaabo/IconLibrary@main/App/Notifyman.png
+#!icon = https://cdn.jsdelivr.net/gh/sooyaaabo/IconLibrary@main/App/Bark.png
 #!loon_version = 3.5.1(983)
 #!tag = 签到, Cookie
 

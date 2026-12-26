@@ -16,7 +16,7 @@
 
 ## Loon 原生（95）
 
-`Plugins/loon/` 共 98 个文件，另有 2 个转写版（拼多多打卡、蔚来）不在本节。
+`Plugins/loon/` 共 97 个文件，另有 2 个转写版（拼多多打卡、蔚来）不在本节。
 
 | 名称 | 用途简述 | 导入 | 源地址 |
 |---|---|---|---|
@@ -257,7 +257,7 @@
 | Paperclip · 签到合集 | paperclip 全部在用签到脚本的定时签到，每个脚本一个签到开关（默认全开，没抓 Cookie 的脚本会自动跳过）；… | [raw](https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/surge/paperclip-checkin.sgmodule) | — |
 | QQ音乐去广告 | 过滤QQ音乐广告 | [raw](https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/surge/QQMusic.sgmodule) | — |
 | Script Hub | 重写 & 规则集转换，使用前请在本插件的详情页面为[PROXY]项分配代理策略。 | [raw](https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/surge/script-hub.surge.sgmodule) | — |
-| Spotify | 移除Spotify广告并解锁部分高级功能。音质无法设置为“极高（Very High）”。设置中Protobuf脚本只能启用其中一个，不能同时启用。启用插件后，请重新登录以应用完整配… | [raw](https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/surge/Spotify.sgmodule) | https://raw.githubusercontent.com/app2smile/rules/master/module/spotify.module |
+| Spotify | 移除Spotify广告并解锁部分高级功能。音质无法设置为“极高（Very High）”。设置中Protobuf脚本只能启用其中一个，不能同时启用。启用插件后，请重新登录以应用完整配… | [raw](https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/surge/Spotify.sgmodule) | https://raw.githubusercontent.com/Reukix/ukix/refs/heads/main/Script/Spotify.sgmodule |
 | 淘宝去广告 | 移除开屏广告与弹窗广告 移除「首页」金刚区图标栏、信息流广告与营销卡片、支持自定义顶栏频道 移除底栏视频角标 移除「消息… | [raw](https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/surge/Taobao.sgmodule) | https://raw.githubusercontent.com/xingjiu29/Taobao/refs/heads/main/Taobao.sgmodule |
 | 小红书 | 过滤小红书广告，去除水印 | [raw](https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/surge/Xiaohongshu.sgmodule) | — |
 | 优酷去广告 | 移除优酷全场景广告（开屏、前贴片、暂停、悬浮弹窗、搜索、我的页、播放页与讨论区），46项细分开关 | [raw](https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/surge/Youku.sgmodule) | https://raw.githubusercontent.com/xingjiu29/Youku/refs/heads/main/Youku.sgmodule |

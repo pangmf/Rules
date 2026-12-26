@@ -2634,7 +2634,7 @@
    "path": "Plugins/surge/Spotify.sgmodule",
    "raw": "https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/surge/Spotify.sgmodule",
    "import": "https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/surge/Spotify.sgmodule",
-   "source": "https://raw.githubusercontent.com/app2smile/rules/master/module/spotify.module"
+   "source": "https://raw.githubusercontent.com/Reukix/ukix/refs/heads/main/Script/Spotify.sgmodule"
   },
   {
    "client": "surge",

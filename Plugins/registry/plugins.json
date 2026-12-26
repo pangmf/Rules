@@ -1556,9 +1556,9 @@
    "surge": {
     "kind": "native",
     "path": "Plugins/surge/Spotify.sgmodule",
-    "source_url": "https://raw.githubusercontent.com/app2smile/rules/master/module/spotify.module",
-    "note": "app2smile Surge 原版（Maasea 无 Spotify 模块，2026-12-26 核实），脚本镜像本仓库",
-    "upstream_sha256": "f7bd712efdffad37c547d2dd79dd6948d444bb74f95d92f6ec125f7e4c479562"
+    "source_url": "https://raw.githubusercontent.com/Reukix/ukix/refs/heads/main/Script/Spotify.sgmodule",
+    "note": "Reukix Surge 原版（2026-12-27 替换 app2smile 版），脚本镜像本仓库；歌词外发 lrclib/网易云/Google 翻译，可关 Lyrics/Translate 开关",
+    "upstream_sha256": "63f6de9d2b5e948df9fafb82a291482ed2e380303c603ca9ed280bf6a32405fd"
    },
    "exclusive": null
   },

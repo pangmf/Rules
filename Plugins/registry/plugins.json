@@ -1916,31 +1916,6 @@
    "exclusive": null
   },
   {
-   "id": "netispx",
-   "name": "网络信息 𝕏",
-   "author": "Keywos[https://github.com/Keywos], xream[https://github.com/xream]",
-   "category": [],
-   "loon": {
-    "kind": "native",
-    "path": "Plugins/loon/Netisp-x.lpx",
-    "source_url": "https://loon.103516.xyz/Plugin/Netisp-x.lpx",
-    "upstream_sha256": null
-   },
-   "egern": {
-    "kind": "reference",
-    "note": "引用 Loon .lpx"
-   },
-   "qx": {
-    "kind": "none",
-    "note": "转写版已删，只留原生 QX 插件"
-   },
-   "surge": {
-    "kind": "none",
-    "note": "上游无 Surge 原版"
-   },
-   "exclusive": null
-  },
-  {
    "id": "ninebot",
    "name": "九号出行",
    "author": "sooyaaabo[https://github.com/sooyaaabo]",
@@ -2065,31 +2040,6 @@
    "surge": {
     "kind": "native",
     "path": "Plugins/surge/PDDPure.sgmodule"
-   },
-   "exclusive": null
-  },
-  {
-   "id": "pinduoduo_loonlab",
-   "name": "拼多多（loonlab 版）",
-   "author": "sooyaaabo 等",
-   "category": [],
-   "loon": {
-    "kind": "native",
-    "path": "Plugins/loon/PinDuoDuo.lpx",
-    "source_url": "https://loon.103516.xyz/Plugin/PinDuoDuo.lpx",
-    "upstream_sha256": "05bf78d0717760a096b0dcc1242c8f8517d853092bb60faee3150b293d2c8e29"
-   },
-   "egern": {
-    "kind": "reference",
-    "ref": "loon"
-   },
-   "qx": {
-    "kind": "none",
-    "note": "QX 版已删（2026-12-26 同 App 去重，Pan 选定保留其他作者版），其他端保留"
-   },
-   "surge": {
-    "kind": "none",
-    "note": "上游无 Surge 原版"
    },
    "exclusive": null
   },
@@ -2445,10 +2395,8 @@
    "author": "xream[https://github.com/xream], Keywos[https://github.com/Keywos], CKYB[https://github.com/CKYB], 小白脸",
    "category": [],
    "loon": {
-    "kind": "native",
-    "path": "Plugins/loon/Script-Hub.lpx",
-    "source_url": "https://loon.103516.xyz/Plugin/Script-Hub.lpx",
-    "upstream_sha256": null
+    "kind": "none",
+    "note": "Loon 版已删（2026-12-26 同 App 去重，Pan 选定），其他端保留"
    },
    "egern": {
     "kind": "native",
@@ -2465,31 +2413,6 @@
    "surge": {
     "kind": "native",
     "path": "Plugins/surge/script-hub.surge.sgmodule"
-   },
-   "exclusive": null
-  },
-  {
-   "id": "scripthubddgksf",
-   "name": "墨鱼手记页一键添加插件",
-   "author": "@ddgksf2013 @小白脸 @xream @keywos @ckyb",
-   "category": [],
-   "loon": {
-    "kind": "native",
-    "path": "Plugins/loon/ScriptHub.Loon.lpx",
-    "source_url": "https://ddgksf2013.top/module/ScriptHub.Loon.plugin",
-    "upstream_sha256": "e0587a78c61416a1d7644ff49abd420779e34d0025032555fe110adacf0e3c49"
-   },
-   "egern": {
-    "kind": "reference",
-    "note": "引用 Loon .lpx"
-   },
-   "qx": {
-    "kind": "none",
-    "note": "转写版已删，只留原生 QX 插件"
-   },
-   "surge": {
-    "kind": "none",
-    "note": "上游无 Surge 原版"
    },
    "exclusive": null
   },
@@ -2811,14 +2734,12 @@
    "author": "NobyDa[https://github.com/NobyDa], 可莉🅥[https://github.com/luestr/ProxyResource/blob/main/README.md]",
    "category": [],
    "loon": {
-    "kind": "native",
-    "path": "Plugins/loon/TestFlight.lpx",
-    "source_url": "https://loon.103516.xyz/Plugin/TestFlight.lpx",
-    "upstream_sha256": null
+    "kind": "none",
+    "note": "Loon 版已删（2026-12-26 同 App 去重，Pan 选定），其他端保留"
    },
    "egern": {
-    "kind": "reference",
-    "note": "引用 Loon .lpx"
+    "kind": "none",
+    "note": "原引用 Loon .lpx，Loon 版已删（2026-12-26 去重）"
    },
    "qx": {
     "kind": "native",
@@ -2826,31 +2747,6 @@
     "source_url": "https://raw.githubusercontent.com/luestr/ProxyResource/main/Tool/QuantumultX/Rewrite/TestFlight.snippet",
     "upstream_sha256": "e2220de1fddfc63991ff27a5136375056440c55a5d13fe471d9415352e6abcba",
     "note": "上游 QX 原版（2026-12-14 多端原版同步替换转写版）"
-   },
-   "surge": {
-    "kind": "none",
-    "note": "上游无 Surge 原版"
-   },
-   "exclusive": null
-  },
-  {
-   "id": "testflightmonitor",
-   "name": "TestFlight Monitor",
-   "author": "fmz200[https://github.com/fmz200], DecoAri[https://github.com/DecoAri], xream[https://github.com/xream]",
-   "category": [],
-   "loon": {
-    "kind": "native",
-    "path": "Plugins/loon/TestFlightMonitor.lpx",
-    "source_url": "https://loon.103516.xyz/Plugin/TestFlightMonitor.lpx",
-    "upstream_sha256": null
-   },
-   "egern": {
-    "kind": "reference",
-    "note": "引用 Loon .lpx"
-   },
-   "qx": {
-    "kind": "none",
-    "note": "转写版已删，只留原生 QX 插件"
    },
    "surge": {
     "kind": "none",
@@ -3087,31 +2983,6 @@
    "exclusive": null
   },
   {
-   "id": "weibointl",
-   "name": "微博轻享版",
-   "author": "Keywos[https://github.com/Keywos], kokoryh[https://github.com/kokoryh], 可莉🅥[https://github.com/luestr/ProxyResource/blob/main/README.md]",
-   "category": [],
-   "loon": {
-    "kind": "native",
-    "path": "Plugins/loon/WeiBo_Intl.lpx",
-    "source_url": "https://loon.103516.xyz/Plugin/WeiBo_Intl.lpx",
-    "upstream_sha256": null
-   },
-   "egern": {
-    "kind": "reference",
-    "note": "引用 Loon .lpx"
-   },
-   "qx": {
-    "kind": "none",
-    "note": "转写版已删，只留原生 QX 插件"
-   },
-   "surge": {
-    "kind": "none",
-    "note": "上游无 Surge 原版"
-   },
-   "exclusive": null
-  },
-  {
    "id": "weidian",
    "name": "微店",
    "author": "可莉🅥[https://github.com/luestr/ProxyResource/blob/main/README.md]",
@@ -3163,33 +3034,6 @@
     "path": "Plugins/surge/WeiboPure.sgmodule"
    },
    "exclusive": null
-  },
-  {
-   "id": "weiboenhanced_ddgksf",
-   "name": "微博助手功能增强（ddgksf版）",
-   "author": "ddgksf2013",
-   "category": [],
-   "loon": {
-    "kind": "native",
-    "path": "Plugins/loon/WeiboEnhanced.lpx",
-    "source_url": "https://ddgksf2013.top/rewrite/WeiboEnhanced.conf",
-    "upstream_sha256": "04292535a10e6589371709a77480831fc42bc3ef6d4b212e4942050440953ac6",
-    "note": "ddgksf2013 上游 WeiboEnhanced 转 Loon 版；源站按 UA 放行，探测/同步须带 Quantumult X/Loon UA"
-   },
-   "egern": {
-    "kind": "reference",
-    "ref": "loon"
-   },
-   "qx": {
-    "kind": "none",
-    "note": "QX 版已删（2026-12-26 同 App 去重，Pan 选定保留其他作者版），其他端保留"
-   },
-   "surge": {
-    "kind": "none",
-    "note": "上游无 Surge 原版"
-   },
-   "exclusive": null,
-   "note": "与 Hey微博！ 并存，主配置引用 Hey 版；本版保留备选，勿与 Hey 版同时启用"
   },
   {
    "id": "xcameraad",
@@ -3573,14 +3417,12 @@
    "author": "pangmf",
    "category": [],
    "loon": {
-    "kind": "native",
-    "path": "Plugins/loon/mgtv.lpx",
-    "source_url": "https://loon.103516.xyz/Plugin/mgtv.lpx",
-    "upstream_sha256": null
+    "kind": "none",
+    "note": "Loon 版已删（2026-12-26 同 App 去重，Pan 选定），其他端保留"
    },
    "egern": {
-    "kind": "reference",
-    "note": "引用 Loon .lpx"
+    "kind": "none",
+    "note": "原引用 Loon .lpx，Loon 版已删（2026-12-26 去重）"
    },
    "qx": {
     "kind": "native",
@@ -3783,15 +3625,12 @@
     "功能增强"
    ],
    "loon": {
-    "kind": "native",
-    "path": "Plugins/loon/WeChatUnlockLinkRestrict.lpx",
-    "source_url": "https://raw.githubusercontent.com/fmz200/wool_scripts/main/Loon/plugin/split/partW/WeChatUnlockLinkRestrict.lpx",
-    "upstream_sha256": "9b5cca367b3ccff4358a5b81e29db13c0706eeaaab9108a3c7c3010f76ccba6a",
-    "note": "fmz200 Loon 原版（2026-12-14 补齐）"
+    "kind": "none",
+    "note": "Loon 版已删（2026-12-26 同 App 去重，Pan 选定），其他端保留"
    },
    "egern": {
-    "kind": "reference",
-    "note": "引用 Loon .lpx"
+    "kind": "none",
+    "note": "原引用 Loon .lpx，Loon 版已删（2026-12-26 去重）"
    },
    "qx": {
     "kind": "native",
@@ -3961,14 +3800,12 @@
    "author": "Hey-sayiwanna",
    "category": [],
    "loon": {
-    "kind": "native",
-    "path": "Plugins/loon/TaobaoGlobal.lpx",
-    "source_url": "https://raw.githubusercontent.com/Hey-sayiwanna/Surge-Modules/main/TaobaoGlobal/TaobaoGlobal.plugin",
-    "upstream_sha256": "ef5f13a9f4cfca3457bb1f0273544013cf6c6ec39285447547e92b36a0c670d1"
+    "kind": "none",
+    "note": "Loon 版已删（2026-12-26 同 App 去重，Pan 选定），其他端保留"
    },
    "egern": {
-    "kind": "reference",
-    "ref": "loon"
+    "kind": "none",
+    "note": "原引用 Loon .lpx，Loon 版已删（2026-12-26 去重）"
    },
    "qx": {
     "kind": "none",
@@ -4064,60 +3901,6 @@
     "path": "Plugins/qx/NIO.conf",
     "source_url": "https://raw.githubusercontent.com/ZenmoFeiShi/Qx/refs/heads/main/NIO.js",
     "upstream_sha256": "5fc4d6c670e20c1b073c5e94c0c7771aba7dec432374601686a19cd63a138040"
-   },
-   "surge": {
-    "kind": "none",
-    "note": "上游无 Surge 原版"
-   },
-   "exclusive": null
-  },
-  {
-   "id": "nodecheck",
-   "name": "节点阻断检测",
-   "author": "RavelloH, MaYIHEI",
-   "category": [
-    "工具"
-   ],
-   "loon": {
-    "kind": "native",
-    "path": "Plugins/loon/nodecheck.lpx",
-    "source_url": "https://raw.githubusercontent.com/MaYIHEI/paperclip/refs/heads/main/loon/nodecheck/nodecheck.lpx",
-    "upstream_sha256": "d3382e4d7c23e2c410729f19d8d84e1571a2a1d02baf5a0df793aa8061b8174c"
-   },
-   "egern": {
-    "kind": "reference",
-    "note": "引用 Loon .lpx"
-   },
-   "qx": {
-    "kind": "none",
-    "note": "Loon 独有机制（generic/Rewrite v2/插件参数），QX 无法转换"
-   },
-   "surge": {
-    "kind": "none",
-    "note": "上游无 Surge 原版"
-   },
-   "exclusive": null
-  },
-  {
-   "id": "ipqualitywebtest",
-   "name": "节点 IP 质量检测 · 混合模式",
-   "author": "MaYIHEI",
-   "category": [
-    "工具"
-   ],
-   "loon": {
-    "kind": "native",
-    "path": "Plugins/loon/ipquality-web-test.lpx",
-    "source_url": "https://raw.githubusercontent.com/MaYIHEI/paperclip/refs/heads/main/loon/ipquality-web-test/ipquality-web-test.lpx",
-    "upstream_sha256": "9e9f3503ad119d664a4f0ee2a3dd0eb15e282a76c6ce75068d053239bf632ba6"
-   },
-   "egern": {
-    "kind": "reference",
-    "note": "引用 Loon .lpx"
-   },
-   "qx": {
-    "kind": "none",
-    "note": "Loon 独有机制（generic/Rewrite v2/插件参数），QX 无法转换"
    },
    "surge": {
     "kind": "none",

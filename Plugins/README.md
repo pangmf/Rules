@@ -12,11 +12,11 @@
 
 ## 总览
 
-注册表共 202 条。各端原生：Loon 157 / Quantumult X 87 / Egern 8 / Surge 25 / Reka 1 / Scripting 1。
+注册表共 194 条。各端原生：Loon 144 / Quantumult X 87 / Egern 8 / Surge 25 / Reka 1 / Scripting 1。
 
-## Loon 原生（157）
+## Loon 原生（144）
 
-`Plugins/loon/` 共 159 个文件，另有 2 个转写版（拼多多打卡、蔚来）不在本节。
+`Plugins/loon/` 共 146 个文件，另有 2 个转写版（拼多多打卡、蔚来）不在本节。
 
 | 名称 | 用途简述 | 导入 | 源地址 |
 |---|---|---|---|
@@ -70,7 +70,6 @@
 | 盒马 | 过滤盒马广告 | [导入](https://www.nsloon.com/openloon/import?plugin=https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/loon/Freshippo.lpx) | https://loon.103516.xyz/Plugin/Freshippo.lpx |
 | Hey高德地图！ | v5：支持高德地图 17.06.0。主要功能：去除开屏广告及各类弹窗广告，精简首页、打车页和我的页面；探索页和导航、打车等正常功能不动。 | [导入](https://www.nsloon.com/openloon/import?plugin=https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/loon/AmapPure.lpx) | https://raw.githubusercontent.com/Hey-sayiwanna/Surge-Modules/main/Amap/AmapPure.plugin |
 | Hey拼多多！ | v19：支持拼多多 8.36.0。主要功能：去除开屏广告及各类弹窗广告，精简首页、商品页和个人中心。自定义：拼多多「个人中心 → 服务区最后一个 → 去广告设置」。 | [导入](https://www.nsloon.com/openloon/import?plugin=https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/loon/PDDPure.lpx) | https://raw.githubusercontent.com/Hey-sayiwanna/Surge-Modules/main/PDDPure.plugin |
-| Hey淘宝Global！ | v14：淘宝全球版去广告（地区须改「全球」），主配置未引用 | [导入](https://www.nsloon.com/openloon/import?plugin=https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/loon/TaobaoGlobal.lpx) | https://raw.githubusercontent.com/Hey-sayiwanna/Surge-Modules/main/TaobaoGlobal/TaobaoGlobal.plugin |
 | Hey腾讯视频！ | v1.35：支持腾讯视频 9.05.06（兼容 9.04.66），基于 TG@ZenMoFiShi 的腾讯视频去广告修改。修复：接管 GetTabToggle 关闭开屏裸 IP Q… | [导入](https://www.nsloon.com/openloon/import?plugin=https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/loon/TencentVideoAdBlock.lpx) | https://raw.githubusercontent.com/Hey-sayiwanna/Surge-Modules/main/TencentVideoAdBlock.plugin |
 | Hey微博！ | v28：支持微博 16.12.0、微博轻享版 7.2.9。主要功能：去除开屏广告及点赞领钱等各类弹窗广告，去信息流、评论区广告，封掉任务中心，精简首页和我的页面。自定义：插件参数（… | [导入](https://www.nsloon.com/openloon/import?plugin=https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/loon/WeiboPure.lpx) | https://raw.githubusercontent.com/Hey-sayiwanna/Surge-Modules/main/WeiboPure.plugin |
 | Hey闲鱼！ | v7：支持闲鱼 7.29.60。优化：撤除全部大网段拦截以恢复图片刷新与启动速度，仅保留关键单点裸 IP 与 AMDC 调度拦截。自定义：我的 → 去广告设置。 | [导入](https://www.nsloon.com/openloon/import?plugin=https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/loon/XianyuPure.lpx) | https://raw.githubusercontent.com/Hey-sayiwanna/Surge-Modules/main/Xianyu/XianyuPure.plugin |
@@ -81,9 +80,7 @@
 |  iRingo: 🌤 WeatherKit | iOS 18 & macOS 15 & watchOS 11 1.解锁全部天气功能 2.修改空气质量数据 3.修改下一小… | [导入](https://www.nsloon.com/openloon/import?plugin=https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/loon/iRingo.WeatherKit.lpx) | https://github.com/NSRingo/WeatherKit/releases/latest/download/iRingo.WeatherKit.lpx |
 | iTunes | 自动查询App内购产品，并解锁最高价套餐的订阅凭证；可在插件设置中关闭。 | [导入](https://www.nsloon.com/openloon/import?plugin=https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/loon/iTunes_baby.lpx) | https://loon.103516.xyz/Plugin/iTunes_baby.lpx |
 | IT之家 | 过滤IT之家广告，自定义移除置顶和轮播图，自定义移除项需在插件配置。 | [导入](https://www.nsloon.com/openloon/import?plugin=https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/loon/IThome.lpx) | https://loon.103516.xyz/Plugin/IThome.lpx |
-| 节点 IP 质量检测 · 混合模式 | 单项原生报告+网页多项自选检测：IP 类型、风险评分、三网探针、流媒体与 AI | [导入](https://www.nsloon.com/openloon/import?plugin=https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/loon/ipquality-web-test.lpx) | https://raw.githubusercontent.com/MaYIHEI/paperclip/refs/heads/main/loon/ipquality-web-test/ipquality-web-test.lpx |
 | 节点检测工具 𝕂 | 节点网速测试、节点解锁状况、节点风险查询、节点入口落地查询 | [导入](https://www.nsloon.com/openloon/import?plugin=https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/loon/NodeTools.lpx) | https://loon.103516.xyz/Plugin/NodeTools.lpx |
-| 节点阻断检测 | 在节点/策略组页面检测出口、本机网络与远端 TCP 可达性 | [导入](https://www.nsloon.com/openloon/import?plugin=https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/loon/nodecheck.lpx) | https://raw.githubusercontent.com/MaYIHEI/paperclip/refs/heads/main/loon/nodecheck/nodecheck.lpx |
 | 极氪汽车签到 | 打开极氪app自动获取Token，收到通知即成功。 | [导入](https://www.nsloon.com/openloon/import?plugin=https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/loon/zeekr.lpx) | https://loon.103516.xyz/Plugin/zeekr.lpx |
 | Hey京东！ | v20：支持京东 16.2.0、京东外卖 16.1.83。主要功能：去除开屏广告及各类弹窗广告，精简首页、商品页、订单页… | [导入](https://www.nsloon.com/openloon/import?plugin=https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/loon/JDPure.lpx) | https://raw.githubusercontent.com/Hey-sayiwanna/Surge-Modules/main/JDPure.plugin |
 | 京东外卖 | 过滤京东外卖广告 | [导入](https://www.nsloon.com/openloon/import?plugin=https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/loon/JingdongWaimai.lpx) | https://loon.103516.xyz/Plugin/JingdongWaimai.lpx |
@@ -102,20 +99,17 @@
 | Loon Gallery | Loon插件仓库，一键安装。使用前请在本插件的详情页面为[PROXY]项分配代理策略。 | [导入](https://www.nsloon.com/openloon/import?plugin=https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/loon/LoonGallery.lpx) | https://loon.103516.xyz/Plugin/LoonGallery.lpx |
 | 马蜂窝 | 过滤马蜂窝广告 | [导入](https://www.nsloon.com/openloon/import?plugin=https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/loon/MaFengWo.lpx) | https://loon.103516.xyz/Plugin/MaFengWo.lpx |
 | 埋堆堆 | 过滤埋堆堆广告 | [导入](https://www.nsloon.com/openloon/import?plugin=https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/loon/MaiDuiDui.lpx) | https://loon.103516.xyz/Plugin/MaiDuiDui.lpx |
-| 芒果TV会员 | 解锁芒果TV会员 | [导入](https://www.nsloon.com/openloon/import?plugin=https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/loon/mgtv.lpx) | https://loon.103516.xyz/Plugin/mgtv.lpx |
 | 芒果TV去广告 | 详情看芒果TV「我的」页面最下面「去广告设置」 | [导入](https://www.nsloon.com/openloon/import?plugin=https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/loon/MgtvAd.lpx) | https://raw.githubusercontent.com/Yu9191/MgtvAd/main/mgtv.lpx |
 | 美团去广告 | jq 净化 + 缓存头剥离脚本：清理开屏、搜索热词、购物车横幅/推荐流，开关隐藏底栏视频/小团 AI/我的页钱包工具栏 | [导入](https://www.nsloon.com/openloon/import?plugin=https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/loon/Meituan.lpx) | https://raw.githubusercontent.com/aoomee/Loon-Adblock/main/plugins/Meituan.lpx |
 | 美柚 | 过滤美柚广告 | [导入](https://www.nsloon.com/openloon/import?plugin=https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/loon/MeetYou.lpx) | https://loon.103516.xyz/Plugin/MeetYou.lpx |
 | 咪咕视频 | 过滤咪咕视频广告 | [导入](https://www.nsloon.com/openloon/import?plugin=https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/loon/MiguVideo.lpx) | https://loon.103516.xyz/Plugin/MiguVideo.lpx |
 | 米游社 | 过滤米游社广告 | [导入](https://www.nsloon.com/openloon/import?plugin=https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/loon/miHoYoBBS.lpx) | https://loon.103516.xyz/Plugin/miHoYoBBS.lpx |
 | 墨鱼去开屏2.0 | 去除开屏广告，部分APP要清除缓存或者重新安装拦截广告才会生效! | [导入](https://www.nsloon.com/openloon/import?plugin=https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/loon/StartUpAds.lpx) | https://loon.103516.xyz/Plugin/StartUpAds.lpx |
-| 墨鱼手记页一键添加插件 | Tab栏显示Loon，代表网页变身成功，即可一键添加插件 | [导入](https://www.nsloon.com/openloon/import?plugin=https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/loon/ScriptHub.Loon.lpx) | https://ddgksf2013.top/module/ScriptHub.Loon.plugin |
 | MyBlockAds | Walalala自用去广告合集 | [导入](https://www.nsloon.com/openloon/import?plugin=https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/loon/MyBlockAds.lpx) | https://loon.103516.xyz/Plugin/MyBlockAds.lpx |
 | NodeSeek & DeepFlood | NodeSeek、DeepFlood每日签到。 登录账号进入个人页面以获取Cookie，成功后关闭Cookie脚本。 支… | [导入](https://www.nsloon.com/openloon/import?plugin=https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/loon/NodeSeek.lpx) | https://loon.103516.xyz/Plugin/NodeSeek.lpx |
 | PandaTV | 绕过PandaTV直播源防盗检测，恢复正常播放。 | [导入](https://www.nsloon.com/openloon/import?plugin=https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/loon/PandaTV.lpx) | https://loon.103516.xyz/Plugin/PandaTV.lpx |
 | Paperclip · Cookie 抓取合集 | 抓取 paperclip 全部在用签到脚本的 Cookie。打开本插件，进要用的 App 或小程序页面，收到「✅ <名称… | [导入](https://www.nsloon.com/openloon/import?plugin=https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/loon/paperclip-cookie.lpx) | https://raw.githubusercontent.com/MaYIHEI/paperclip/refs/heads/main/loon/paperclip-cookie/paperclip-cookie.lpx |
 | Paperclip · 签到合集 | paperclip 全部在用签到脚本的定时签到，每个脚本一个签到开关（默认全开，没抓 Cookie 的脚本会自动跳过）；… | [导入](https://www.nsloon.com/openloon/import?plugin=https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/loon/paperclip-checkin.lpx) | https://raw.githubusercontent.com/MaYIHEI/paperclip/refs/heads/main/loon/paperclip-checkin/paperclip-checkin.lpx |
-| 拼多多（loonlab 版） | 过滤拼多多广告（旧版，与 Hey 版共存，勿同时启用） | [导入](https://www.nsloon.com/openloon/import?plugin=https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/loon/PinDuoDuo.lpx) | https://loon.103516.xyz/Plugin/PinDuoDuo.lpx |
 | PingMe&WeTalk抓取账号参数 | 打开PingMe/WeTalk停留1秒后自动获取Token，收到通知即成功。 | [导入](https://www.nsloon.com/openloon/import?plugin=https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/loon/PingMe&WeTalk.lpx) | https://loon.103516.xyz/Plugin/PingMe&WeTalk.lpx |
 | 汽水音乐 | 过滤汽水音乐广告 | [导入](https://www.nsloon.com/openloon/import?plugin=https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/loon/SodaMusic.lpx) | https://loon.103516.xyz/Plugin/SodaMusic.lpx |
 | QQ | QQ链接解锁，解除QQ内访问非白名单之外的地址提示停止访问该页面的限制，并移除跟踪参数。使用前需要清除QQ的缓存数据。 | [导入](https://www.nsloon.com/openloon/import?plugin=https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/loon/QQ.lpx) | https://loon.103516.xyz/Plugin/QQ.lpx |
@@ -125,7 +119,6 @@
 | RevenueCat | 支持解锁RevenueCat、Superwall和Adapty（Adapty需卸载重装后生效）。\n遇到解锁后报错或闪退的 App，可在插件设置中填入名称跳过；默认「-」表示全部 … | [导入](https://www.nsloon.com/openloon/import?plugin=https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/loon/RevenueCat_baby.lpx) | https://loon.103516.xyz/Plugin/RevenueCat_baby.lpx |
 | 瑞幸咖啡 | 过滤瑞幸咖啡广告 | [导入](https://www.nsloon.com/openloon/import?plugin=https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/loon/LuckinCoffee.lpx) | https://loon.103516.xyz/Plugin/LuckinCoffee.lpx |
 | 扫描全能王 | 解锁黄金会员 | [导入](https://www.nsloon.com/openloon/import?plugin=https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/loon/CamScanner.lpx) | https://loon.103516.xyz/Plugin/CamScanner.lpx |
-| Script Hub | 重写 & 规则集转换，使用前请在本插件的详情页面为[PROXY]项分配代理策略。 | [导入](https://www.nsloon.com/openloon/import?plugin=https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/loon/Script-Hub.lpx) | https://loon.103516.xyz/Plugin/Script-Hub.lpx |
 | 顺丰速运 | 过滤顺丰速运广告 | [导入](https://www.nsloon.com/openloon/import?plugin=https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/loon/SF-Express.lpx) | https://loon.103516.xyz/Plugin/SF-Express.lpx |
 | Skip Proxy and Real-IP Lists | 跳过部分应用的代理检测 | [导入](https://www.nsloon.com/openloon/import?plugin=https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/loon/SkipProxy.lpx) | https://loon.103516.xyz/Plugin/SkipProxy.lpx |
 | Soul | Soul全面净化 | [导入](https://www.nsloon.com/openloon/import?plugin=https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/loon/Soul.lpx) | https://loon.103516.xyz/Plugin/Soul.lpx |
@@ -136,20 +129,14 @@
 | 淘票票 | 过滤淘票票广告 | [导入](https://www.nsloon.com/openloon/import?plugin=https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/loon/TaoPiaoPiao.lpx) | https://loon.103516.xyz/Plugin/TaoPiaoPiao.lpx |
 | Telegram | Telegram外部链接跳转，可选目标客户端为Telegram、Swiftgram、Nagram、Turrit、iMe、… | [导入](https://www.nsloon.com/openloon/import?plugin=https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/loon/Telegram.lpx) | https://loon.103516.xyz/Plugin/Telegram.lpx |
 | 腾讯文档 | 过滤腾讯文档广告 | [导入](https://www.nsloon.com/openloon/import?plugin=https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/loon/TencentDocs.lpx) | https://loon.103516.xyz/Plugin/TencentDocs.lpx |
-| TestFlight | 解除TestFlight区域限制，以解决安装或更新TestFlight内App时, 提示“APP不可用”问题。 iOS/… | [导入](https://www.nsloon.com/openloon/import?plugin=https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/loon/TestFlight.lpx) | https://loon.103516.xyz/Plugin/TestFlight.lpx |
-| TestFlight Monitor | 1.自动监控TestFlight，手动填写应用APP_ID，一旦有空余名额会自动通知，点击通知即可跳转加入； 2.自动加… | [导入](https://www.nsloon.com/openloon/import?plugin=https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/loon/TestFlightMonitor.lpx) | https://loon.103516.xyz/Plugin/TestFlightMonitor.lpx |
 | 铁路12306 | 过滤铁路12306广告 | [导入](https://www.nsloon.com/openloon/import?plugin=https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/loon/Railway12306.lpx) | https://loon.103516.xyz/Plugin/Railway12306.lpx |
 | UAPI热榜聚合 | 基于UAPI热榜接口定时推送多平台热榜数据。 可选填UAPI Token，使用个人密钥将消耗积分。 可设置热榜平台，建议… | [导入](https://www.nsloon.com/openloon/import?plugin=https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/loon/UAPI_HotBoard.lpx) | https://loon.103516.xyz/Plugin/UAPI_HotBoard.lpx |
 | V2EX | 过滤V2EX社区广告；V2EX每日签到，访问V2EX个人主页自动获取保存Cookie。 | [导入](https://www.nsloon.com/openloon/import?plugin=https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/loon/V2EX.lpx) | https://loon.103516.xyz/Plugin/V2EX.lpx |
 | VVebo | 修复用户主页时间线问题，需禁用[微博]插件和[微博轻享版]插件，以避免本插件不生效。 | [导入](https://www.nsloon.com/openloon/import?plugin=https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/loon/VVebo.lpx) | https://loon.103516.xyz/Plugin/VVebo.lpx |
-| 网络信息 𝕏 | 长按节点进行网络信息查询；支持网络变化时进行查询通知；提供 https://net-lsp-x.com 数据接口；详细参… | [导入](https://www.nsloon.com/openloon/import?plugin=https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/loon/Netisp-x.lpx) | https://loon.103516.xyz/Plugin/Netisp-x.lpx |
 | 网上国网签到 | 每天 8:30 自动登录签到，插件内填手机号密码，无需抓包；已在用合集的不用再开 | [导入](https://www.nsloon.com/openloon/import?plugin=https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/loon/sgcc.lpx) | https://raw.githubusercontent.com/MaYIHEI/paperclip/refs/heads/main/loon/sgcc/sgcc.lpx |
 | 网易云音乐去广告 | 过滤网易云音乐广告，自定义底部/顶部 Tab | [导入](https://www.nsloon.com/openloon/import?plugin=https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/loon/wyy.lpx) | https://raw.githubusercontent.com/Yu9191/NeteasemusicAd/main/wyy.lpx |
 | 王者营地 | 过滤王者营地广告 | [导入](https://www.nsloon.com/openloon/import?plugin=https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/loon/HOK_GameHelper.lpx) | https://loon.103516.xyz/Plugin/HOK_GameHelper.lpx |
 | WebPage | 过滤部分网页广告 | [导入](https://www.nsloon.com/openloon/import?plugin=https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/loon/WebPage.lpx) | https://loon.103516.xyz/Plugin/WebPage.lpx |
-| WeChat | 某些APP要清除缓存或者重新安装拦截广告才会生效！ | [导入](https://www.nsloon.com/openloon/import?plugin=https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/loon/WeChatUnlockLinkRestrict.lpx) | https://raw.githubusercontent.com/fmz200/wool_scripts/main/Loon/plugin/split/partW/WeChatUnlockLinkRestrict.lpx |
-| 微博轻享版 | 过滤微博轻享版广告 | [导入](https://www.nsloon.com/openloon/import?plugin=https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/loon/WeiBo_Intl.lpx) | https://loon.103516.xyz/Plugin/WeiBo_Intl.lpx |
-| 微博助手功能增强（ddgksf版） | 微博 / 微博国际版全面净化（与 Hey微博！ 并存备选，勿同时启用；主配置引用 Hey 版） | [导入](https://www.nsloon.com/openloon/import?plugin=https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/loon/WeiboEnhanced.lpx) | https://ddgksf2013.top/rewrite/WeiboEnhanced.conf |
 | 微店 | 过滤微店广告 | [导入](https://www.nsloon.com/openloon/import?plugin=https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/loon/WeiDian.lpx) | https://loon.103516.xyz/Plugin/WeiDian.lpx |
 | 微信 | 微信公众号、小程序去广告以及微信外部链接解锁 | [导入](https://www.nsloon.com/openloon/import?plugin=https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/loon/WeChat.lpx) | https://loon.103516.xyz/Plugin/WeChat.lpx |
 | WPS每日签到 | WPS每日签到+福利中心(打卡/抽奖/会员试用申请/限量爆款领取)+小程序每日打卡(送积分与会员时长) | [导入](https://www.nsloon.com/openloon/import?plugin=https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/loon/wps.lpx) | https://loon.103516.xyz/Plugin/wps.lpx |

@@ -137,21 +137,6 @@
    ]
   },
   {
-   "name": "墨鱼手记页一键添加插件",
-   "source_url": "https://ddgksf2013.top/module/ScriptHub.Loon.plugin",
-   "resolved_url": "https://ddgksf2013.top/module/ScriptHub.Loon.plugin",
-   "version": null,
-   "local_path": "Plugins/loon/ScriptHub.Loon.lpx",
-   "upstream_sha256": "e0587a78c61416a1d7644ff49abd420779e34d0025032555fe110adacf0e3c49",
-   "bytes": 957,
-   "fetched_at": "2026-12-11T03:05:29+00:00",
-   "enabled_in_conf": true,
-   "refs": [
-    "https://ddgksf2013.top/scripts/web.loon.js",
-    "https://raw.githubusercontent.com/Script-Hub-Org/Script-Hub/main/Rewrite-Parser.js"
-   ]
-  },
-  {
    "name": "🪐 Biliverse: ⚙️ Enhanced",
    "source_url": "https://github.com/Biliverse/Enhanced/releases/latest/download/Biliverse.Enhanced.plugin",
    "resolved_url": "https://github.com/Biliverse/Enhanced/releases/download/v0.6.4/Biliverse.Enhanced.plugin",
@@ -225,37 +210,6 @@
    "fetched_at": "2026-12-11T03:05:29+00:00",
    "enabled_in_conf": true,
    "refs": []
-  },
-  {
-   "name": "节点阻断检测",
-   "source_url": "https://raw.githubusercontent.com/MaYIHEI/paperclip/refs/heads/main/loon/nodecheck/nodecheck.lpx",
-   "resolved_url": "https://raw.githubusercontent.com/MaYIHEI/paperclip/refs/heads/main/loon/nodecheck/nodecheck.lpx",
-   "version": null,
-   "local_path": "Plugins/loon/nodecheck.lpx",
-   "upstream_sha256": "d3382e4d7c23e2c410729f19d8d84e1571a2a1d02baf5a0df793aa8061b8174c",
-   "bytes": 521,
-   "fetched_at": "2026-12-20T15:11:50.144578+00:00",
-   "enabled_in_conf": false,
-   "refs": [
-    "https://raw.githubusercontent.com/MaYIHEI/paperclip/refs/heads/main/loon/nodecheck/nodecheck.js"
-   ]
-  },
-  {
-   "name": "节点 IP 质量检测 · 混合模式",
-   "source_url": "https://raw.githubusercontent.com/MaYIHEI/paperclip/refs/heads/main/loon/ipquality-web-test/ipquality-web-test.lpx",
-   "resolved_url": "https://raw.githubusercontent.com/MaYIHEI/paperclip/refs/heads/main/loon/ipquality-web-test/ipquality-web-test.lpx",
-   "version": null,
-   "local_path": "Plugins/loon/ipquality-web-test.lpx",
-   "upstream_sha256": "9e9f3503ad119d664a4f0ee2a3dd0eb15e282a76c6ce75068d053239bf632ba6",
-   "bytes": 16396,
-   "fetched_at": "2026-12-20T15:11:50.144578+00:00",
-   "enabled_in_conf": false,
-   "refs": [
-    "https://raw.githubusercontent.com/MaYIHEI/paperclip/refs/heads/main/loon/ipquality-web-test/ipquality-quick.js",
-    "https://raw.githubusercontent.com/MaYIHEI/paperclip/refs/heads/main/loon/ipquality-web-test/ipquality-web-test.js",
-    "https://raw.githubusercontent.com/MaYIHEI/paperclip/refs/heads/main/loon/ipquality-web-test/ipquality-web-module.js",
-    "https://raw.githubusercontent.com/MaYIHEI/paperclip/refs/heads/main/loon/ipquality-web-test/ipquality-speed.js"
-   ]
   },
   {
    "name": "哈啰净化",

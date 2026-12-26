@@ -1,8 +1,8 @@
 {
- "total": 279,
- "registry": 202,
+ "total": 266,
+ "registry": 194,
  "counts": {
-  "loon": 157,
+  "loon": 144,
   "qx": 87,
   "egern": 8,
   "surge": 25,
@@ -612,18 +612,6 @@
   },
   {
    "client": "loon",
-   "name": "Hey淘宝Global！",
-   "desc": "v14：淘宝全球版去广告（地区须改「全球」），主配置未引用",
-   "author": "Hey-sayiwanna",
-   "category": "去广告",
-   "icon": "https://raw.githubusercontent.com/xingjiu29/Taobao/refs/heads/main/IMG_1502.png",
-   "path": "Plugins/loon/TaobaoGlobal.lpx",
-   "raw": "https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/loon/TaobaoGlobal.lpx",
-   "import": "https://www.nsloon.com/openloon/import?plugin=https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/loon/TaobaoGlobal.lpx",
-   "source": "https://raw.githubusercontent.com/Hey-sayiwanna/Surge-Modules/main/TaobaoGlobal/TaobaoGlobal.plugin"
-  },
-  {
-   "client": "loon",
    "name": "Hey腾讯视频！",
    "desc": "v1.35：支持腾讯视频 9.05.06（兼容 9.04.66），基于 TG@ZenMoFiShi 的腾讯视频去广告修改。修复：接管 GetTabToggle 关闭开屏裸 IP Q…",
    "author": "Hey-sayiwanna",
@@ -744,18 +732,6 @@
   },
   {
    "client": "loon",
-   "name": "节点 IP 质量检测 · 混合模式",
-   "desc": "单项原生报告+网页多项自选检测：IP 类型、风险评分、三网探针、流媒体与 AI",
-   "author": "MaYIHEI",
-   "category": "工具",
-   "icon": "https://raw.githubusercontent.com/MaYIHEI/paperclip/refs/heads/main/loon/ipquality-web-test/icon.png",
-   "path": "Plugins/loon/ipquality-web-test.lpx",
-   "raw": "https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/loon/ipquality-web-test.lpx",
-   "import": "https://www.nsloon.com/openloon/import?plugin=https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/loon/ipquality-web-test.lpx",
-   "source": "https://raw.githubusercontent.com/MaYIHEI/paperclip/refs/heads/main/loon/ipquality-web-test/ipquality-web-test.lpx"
-  },
-  {
-   "client": "loon",
    "name": "节点检测工具 𝕂",
    "desc": "节点网速测试、节点解锁状况、节点风险查询、节点入口落地查询",
    "author": "KOP-XIAO, xream, Keywos, dcpengx, 可莉🅥",
@@ -765,18 +741,6 @@
    "raw": "https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/loon/NodeTools.lpx",
    "import": "https://www.nsloon.com/openloon/import?plugin=https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/loon/NodeTools.lpx",
    "source": "https://loon.103516.xyz/Plugin/NodeTools.lpx"
-  },
-  {
-   "client": "loon",
-   "name": "节点阻断检测",
-   "desc": "在节点/策略组页面检测出口、本机网络与远端 TCP 可达性",
-   "author": "RavelloH, MaYIHEI",
-   "category": "工具",
-   "icon": "",
-   "path": "Plugins/loon/nodecheck.lpx",
-   "raw": "https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/loon/nodecheck.lpx",
-   "import": "https://www.nsloon.com/openloon/import?plugin=https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/loon/nodecheck.lpx",
-   "source": "https://raw.githubusercontent.com/MaYIHEI/paperclip/refs/heads/main/loon/nodecheck/nodecheck.lpx"
   },
   {
    "client": "loon",
@@ -996,18 +960,6 @@
   },
   {
    "client": "loon",
-   "name": "芒果TV会员",
-   "desc": "解锁芒果TV会员",
-   "author": "pangmf",
-   "category": "解锁会员",
-   "icon": "https://raw.githubusercontent.com/sooyaaabo/IconLibrary/main/App/MangoTV.png",
-   "path": "Plugins/loon/mgtv.lpx",
-   "raw": "https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/loon/mgtv.lpx",
-   "import": "https://www.nsloon.com/openloon/import?plugin=https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/loon/mgtv.lpx",
-   "source": "https://loon.103516.xyz/Plugin/mgtv.lpx"
-  },
-  {
-   "client": "loon",
    "name": "芒果TV去广告",
    "desc": "详情看芒果TV「我的」页面最下面「去广告设置」",
    "author": "Yu9191",
@@ -1080,18 +1032,6 @@
   },
   {
    "client": "loon",
-   "name": "墨鱼手记页一键添加插件",
-   "desc": "Tab栏显示Loon，代表网页变身成功，即可一键添加插件",
-   "author": "@ddgksf2013 @小白脸 @xream @keywos @ckyb",
-   "category": "工具",
-   "icon": "https://avatars.githubusercontent.com/u/116851128?v=4",
-   "path": "Plugins/loon/ScriptHub.Loon.lpx",
-   "raw": "https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/loon/ScriptHub.Loon.lpx",
-   "import": "https://www.nsloon.com/openloon/import?plugin=https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/loon/ScriptHub.Loon.lpx",
-   "source": "https://ddgksf2013.top/module/ScriptHub.Loon.plugin"
-  },
-  {
-   "client": "loon",
    "name": "MyBlockAds",
    "desc": "Walalala自用去广告合集",
    "author": "RuCu6",
@@ -1149,18 +1089,6 @@
    "raw": "https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/loon/paperclip-checkin.lpx",
    "import": "https://www.nsloon.com/openloon/import?plugin=https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/loon/paperclip-checkin.lpx",
    "source": "https://raw.githubusercontent.com/MaYIHEI/paperclip/refs/heads/main/loon/paperclip-checkin/paperclip-checkin.lpx"
-  },
-  {
-   "client": "loon",
-   "name": "拼多多（loonlab 版）",
-   "desc": "过滤拼多多广告（旧版，与 Hey 版共存，勿同时启用）",
-   "author": "sooyaaabo 等",
-   "category": "去广告",
-   "icon": "https://raw.githubusercontent.com/sooyaaabo/IconLibrary/main/App/PinDuoDuo.png",
-   "path": "Plugins/loon/PinDuoDuo.lpx",
-   "raw": "https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/loon/PinDuoDuo.lpx",
-   "import": "https://www.nsloon.com/openloon/import?plugin=https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/loon/PinDuoDuo.lpx",
-   "source": "https://loon.103516.xyz/Plugin/PinDuoDuo.lpx"
   },
   {
    "client": "loon",
@@ -1269,18 +1197,6 @@
    "raw": "https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/loon/CamScanner.lpx",
    "import": "https://www.nsloon.com/openloon/import?plugin=https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/loon/CamScanner.lpx",
    "source": "https://loon.103516.xyz/Plugin/CamScanner.lpx"
-  },
-  {
-   "client": "loon",
-   "name": "Script Hub",
-   "desc": "重写 & 规则集转换，使用前请在本插件的详情页面为[PROXY]项分配代理策略。",
-   "author": "xream, Keywos, CKYB, 小白脸",
-   "category": "功能增强",
-   "icon": "https://raw.githubusercontent.com/sooyaaabo/IconLibrary/main/App/Script-Hub-Dark.png",
-   "path": "Plugins/loon/Script-Hub.lpx",
-   "raw": "https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/loon/Script-Hub.lpx",
-   "import": "https://www.nsloon.com/openloon/import?plugin=https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/loon/Script-Hub.lpx",
-   "source": "https://loon.103516.xyz/Plugin/Script-Hub.lpx"
   },
   {
    "client": "loon",
@@ -1404,30 +1320,6 @@
   },
   {
    "client": "loon",
-   "name": "TestFlight",
-   "desc": "解除TestFlight区域限制，以解决安装或更新TestFlight内App时, 提示“APP不可用”问题。 iOS/…",
-   "author": "NobyDa, 可莉🅥",
-   "category": "功能增强",
-   "icon": "https://raw.githubusercontent.com/sooyaaabo/IconLibrary/main/App/TestFlight-03.png",
-   "path": "Plugins/loon/TestFlight.lpx",
-   "raw": "https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/loon/TestFlight.lpx",
-   "import": "https://www.nsloon.com/openloon/import?plugin=https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/loon/TestFlight.lpx",
-   "source": "https://loon.103516.xyz/Plugin/TestFlight.lpx"
-  },
-  {
-   "client": "loon",
-   "name": "TestFlight Monitor",
-   "desc": "1.自动监控TestFlight，手动填写应用APP_ID，一旦有空余名额会自动通知，点击通知即可跳转加入； 2.自动加…",
-   "author": "fmz200, DecoAri, xream",
-   "category": "功能增强",
-   "icon": "https://raw.githubusercontent.com/sooyaaabo/IconLibrary/main/App/TestFlight-04.png",
-   "path": "Plugins/loon/TestFlightMonitor.lpx",
-   "raw": "https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/loon/TestFlightMonitor.lpx",
-   "import": "https://www.nsloon.com/openloon/import?plugin=https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/loon/TestFlightMonitor.lpx",
-   "source": "https://loon.103516.xyz/Plugin/TestFlightMonitor.lpx"
-  },
-  {
-   "client": "loon",
    "name": "铁路12306",
    "desc": "过滤铁路12306广告",
    "author": "RuCu6, kokoryh",
@@ -1476,18 +1368,6 @@
   },
   {
    "client": "loon",
-   "name": "网络信息 𝕏",
-   "desc": "长按节点进行网络信息查询；支持网络变化时进行查询通知；提供 https://net-lsp-x.com 数据接口；详细参…",
-   "author": "Keywos, xream",
-   "category": "功能增强",
-   "icon": "https://raw.githubusercontent.com/sooyaaabo/IconLibrary/main/Other/Network.png",
-   "path": "Plugins/loon/Netisp-x.lpx",
-   "raw": "https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/loon/Netisp-x.lpx",
-   "import": "https://www.nsloon.com/openloon/import?plugin=https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/loon/Netisp-x.lpx",
-   "source": "https://loon.103516.xyz/Plugin/Netisp-x.lpx"
-  },
-  {
-   "client": "loon",
    "name": "网上国网签到",
    "desc": "每天 8:30 自动登录签到，插件内填手机号密码，无需抓包；已在用合集的不用再开",
    "author": "脑瓜, stevenjoezhang, MaYIHEI",
@@ -1533,42 +1413,6 @@
    "raw": "https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/loon/WebPage.lpx",
    "import": "https://www.nsloon.com/openloon/import?plugin=https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/loon/WebPage.lpx",
    "source": "https://loon.103516.xyz/Plugin/WebPage.lpx"
-  },
-  {
-   "client": "loon",
-   "name": "WeChat",
-   "desc": "某些APP要清除缓存或者重新安装拦截广告才会生效！",
-   "author": "ddgksf2013",
-   "category": "功能增强",
-   "icon": "https://raw.githubusercontent.com/fmz200/wool_scripts/main/icons/apps/WeChatUnlockLinkRestrict.png",
-   "path": "Plugins/loon/WeChatUnlockLinkRestrict.lpx",
-   "raw": "https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/loon/WeChatUnlockLinkRestrict.lpx",
-   "import": "https://www.nsloon.com/openloon/import?plugin=https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/loon/WeChatUnlockLinkRestrict.lpx",
-   "source": "https://raw.githubusercontent.com/fmz200/wool_scripts/main/Loon/plugin/split/partW/WeChatUnlockLinkRestrict.lpx"
-  },
-  {
-   "client": "loon",
-   "name": "微博轻享版",
-   "desc": "过滤微博轻享版广告",
-   "author": "Keywos, kokoryh, 可莉🅥",
-   "category": "去广告",
-   "icon": "https://raw.githubusercontent.com/sooyaaabo/IconLibrary/main/App/WeiBo_Intl.png",
-   "path": "Plugins/loon/WeiBo_Intl.lpx",
-   "raw": "https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/loon/WeiBo_Intl.lpx",
-   "import": "https://www.nsloon.com/openloon/import?plugin=https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/loon/WeiBo_Intl.lpx",
-   "source": "https://loon.103516.xyz/Plugin/WeiBo_Intl.lpx"
-  },
-  {
-   "client": "loon",
-   "name": "微博助手功能增强（ddgksf版）",
-   "desc": "微博 / 微博国际版全面净化（与 Hey微博！ 并存备选，勿同时启用；主配置引用 Hey 版）",
-   "author": "ddgksf2013",
-   "category": "功能增强",
-   "icon": "https://raw.githubusercontent.com/sooyaaabo/IconLibrary/main/App/WeiBo.png",
-   "path": "Plugins/loon/WeiboEnhanced.lpx",
-   "raw": "https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/loon/WeiboEnhanced.lpx",
-   "import": "https://www.nsloon.com/openloon/import?plugin=https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/loon/WeiboEnhanced.lpx",
-   "source": "https://ddgksf2013.top/rewrite/WeiboEnhanced.conf"
   },
   {
    "client": "loon",
@@ -3133,7 +2977,7 @@
   {
    "client": "surge",
    "name": "Hey淘宝Global！",
-   "desc": "v14：淘宝全球版去广告（地区须改「全球」），主配置未引用",
+   "desc": "v14：支持淘宝 10.69.16，使用前必须在淘宝「我的淘宝 → 设置 → 国家与地区/语言/货币」把地区改成「全球」。优化：撤除国内大网段拦截，并将全球版图片裸 IP CDN（155.102/163.181）与 tao.co 直连防绕行代理慢节点，仅精准拦截关键单点裸 IP …",
    "author": "Hey-sayiwanna",
    "category": "去广告",
    "icon": "https://raw.githubusercontent.com/xingjiu29/Taobao/refs/heads/main/IMG_1502.png",

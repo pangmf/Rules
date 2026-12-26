@@ -10,9 +10,8 @@
    "none": 3
   },
   "qx": {
-   "converted": 105,
    "native": 45,
-   "none": 12
+   "none": 117
   },
   "egern": {
    "reference": 154,
@@ -20,8 +19,8 @@
    "exclusive": 3
   },
   "surge": {
-   "none": 138,
-   "native": 24
+   "none": 137,
+   "native": 25
   }
  },
  "plugins": [
@@ -41,12 +40,8 @@
     "note": "引用 Loon .lpx"
    },
    "qx": {
-    "kind": "converted",
-    "path": "Plugins/qx/1.1.1.1.conf",
-    "source_url": null,
-    "upstream_sha256": "4414bfc4f45e0528784f77753dfc29ee1fa8d2b0735e54703f5eb8f67bfcdb46",
-    "note": "手工转写自 Loon 版；4 条规则，未转换 0 条，未承载 0 条；默认不进主配置",
-    "gallery": "Plugins/qx/1.1.1.1.json"
+    "kind": "none",
+    "note": "转写版已删，只留原生 QX 插件"
    },
    "surge": {
     "kind": "none",
@@ -70,11 +65,8 @@
     "note": "引用 Loon .lpx"
    },
    "qx": {
-    "kind": "converted",
-    "path": "Plugins/qx/123Pan.conf",
-    "source_url": null,
-    "upstream_sha256": "3b7dd5fb3e7298750b7908ecdf473186f2bbd27f93ef4336917c73a34decf6fa",
-    "note": "手工转写自 Loon 版；3 条规则，未转换 0 条，未承载 0 条；默认不进主配置"
+    "kind": "none",
+    "note": "转写版已删，只留原生 QX 插件"
    },
    "surge": {
     "kind": "none",
@@ -98,11 +90,8 @@
     "note": "引用 Loon .lpx"
    },
    "qx": {
-    "kind": "converted",
-    "path": "Plugins/qx/AiHuiShou.conf",
-    "source_url": null,
-    "upstream_sha256": "75a3eb6c85ee08af2ba9b907095fa6a82463f73f65ff1bf42c2658bef9af648d",
-    "note": "手工转写自 Loon 版；22 条规则，未转换 0 条，未承载 0 条；默认不进主配置"
+    "kind": "none",
+    "note": "转写版已删，只留原生 QX 插件"
    },
    "surge": {
     "kind": "none",
@@ -126,11 +115,8 @@
     "note": "引用 Loon .lpx"
    },
    "qx": {
-    "kind": "converted",
-    "path": "Plugins/qx/Alipan.conf",
-    "source_url": null,
-    "upstream_sha256": "4b0fbdba76911aa04b52005db571564a7546f1e8f0be12a4ef5520071991333c",
-    "note": "手工转写自 Loon 版；7 条规则，未转换 0 条，未承载 1 条；默认不进主配置"
+    "kind": "none",
+    "note": "转写版已删，只留原生 QX 插件"
    },
    "surge": {
     "kind": "none",
@@ -207,11 +193,8 @@
     "note": "引用 Loon .lpx"
    },
    "qx": {
-    "kind": "converted",
-    "path": "Plugins/qx/AppRaven.conf",
-    "source_url": null,
-    "upstream_sha256": "b406efeca903c23fc3d070a5d517d72947c5b0adc587808ec32ec36111e345cd",
-    "note": "手工转写自 Loon 版；1 条规则，未转换 0 条，未承载 0 条；默认不进主配置"
+    "kind": "none",
+    "note": "转写版已删，只留原生 QX 插件"
    },
    "surge": {
     "kind": "none",
@@ -235,12 +218,8 @@
     "note": "引用 Loon .lpx"
    },
    "qx": {
-    "kind": "converted",
-    "path": "Plugins/qx/AppStoreMonitor.json",
-    "source_url": null,
-    "upstream_sha256": "4304d8316007aee5e2cd93a98ae76b57a2e8d0834b113cf1997618f437c86549",
-    "note": "手工转写自 Loon 版；0 条规则，未转换 0 条，未承载 6 条；默认不进主配置",
-    "gallery": "Plugins/qx/AppStoreMonitor.json"
+    "kind": "none",
+    "note": "转写版已删，只留原生 QX 插件"
    },
    "surge": {
     "kind": "none",
@@ -264,12 +243,8 @@
     "note": "引用 Loon .lpx"
    },
    "qx": {
-    "kind": "converted",
-    "path": "Plugins/qx/AppleOSMonitor.json",
-    "source_url": null,
-    "upstream_sha256": "4655bc8230fcb1aed7c33b2241c038e2f2500a14d09fa98b65cb7e74b70044d0",
-    "note": "手工转写自 Loon 版；0 条规则，未转换 0 条，未承载 12 条；默认不进主配置",
-    "gallery": "Plugins/qx/AppleOSMonitor.json"
+    "kind": "none",
+    "note": "转写版已删，只留原生 QX 插件"
    },
    "surge": {
     "kind": "none",
@@ -293,11 +268,8 @@
     "note": "引用 Loon .lpx"
    },
    "qx": {
-    "kind": "converted",
-    "path": "Plugins/qx/ArchimedesFM.conf",
-    "source_url": null,
-    "upstream_sha256": "94ca64cdd42971db8b3e359f9f07e655b2624c75d6043dedc887dd72ed27b035",
-    "note": "手工转写自 Loon 版；4 条规则，未转换 0 条，未承载 0 条；默认不进主配置"
+    "kind": "none",
+    "note": "转写版已删，只留原生 QX 插件"
    },
    "surge": {
     "kind": "none",
@@ -321,11 +293,8 @@
     "note": "引用 Loon .lpx"
    },
    "qx": {
-    "kind": "converted",
-    "path": "Plugins/qx/BaiduMap.conf",
-    "source_url": null,
-    "upstream_sha256": "11e957d36367d81cdb41c40b9bd8cf99a55ca8196f06d169a6f3f405b3ae6aaf",
-    "note": "手工转写自 Loon 版；9 条规则，未转换 0 条，未承载 0 条；默认不进主配置"
+    "kind": "none",
+    "note": "转写版已删，只留原生 QX 插件"
    },
    "surge": {
     "kind": "none",
@@ -377,11 +346,8 @@
     "note": "引用 Loon .lpx"
    },
    "qx": {
-    "kind": "converted",
-    "path": "Plugins/qx/BaiduWenku.conf",
-    "source_url": null,
-    "upstream_sha256": "ee562123a47877f5cb1abc7fa02cf8e52c1f2f4e0224c1e8ea794c4ae4f36476",
-    "note": "手工转写自 Loon 版；12 条规则，未转换 0 条，未承载 0 条；默认不进主配置"
+    "kind": "none",
+    "note": "转写版已删，只留原生 QX 插件"
    },
    "surge": {
     "kind": "none",
@@ -405,11 +371,8 @@
     "note": "引用 Loon .lpx"
    },
    "qx": {
-    "kind": "converted",
-    "path": "Plugins/qx/Bank.conf",
-    "source_url": null,
-    "upstream_sha256": "8cf812898034be273404bb08cebfe183252722355694afd1e905d2c45df9f813",
-    "note": "手工转写自 Loon 版；66 条规则，未转换 0 条，未承载 1 条；默认不进主配置"
+    "kind": "none",
+    "note": "转写版已删，只留原生 QX 插件"
    },
    "surge": {
     "kind": "none",
@@ -465,11 +428,8 @@
     "note": "引用 Loon .lpx"
    },
    "qx": {
-    "kind": "converted",
-    "path": "Plugins/qx/Bilibili_VIP.conf",
-    "source_url": null,
-    "upstream_sha256": "576dd31d4ac9f00e2ca5efd00add703f8b76e9447648e97523eb0f790e128f55",
-    "note": "手工转写自 Loon 版；2 条规则，未转换 0 条，未承载 0 条；默认不进主配置"
+    "kind": "none",
+    "note": "转写版已删，只留原生 QX 插件"
    },
    "surge": {
     "kind": "none",
@@ -522,11 +482,8 @@
     "note": "引用 Loon .lpx"
    },
    "qx": {
-    "kind": "converted",
-    "path": "Plugins/qx/BlockAds.conf",
-    "source_url": null,
-    "upstream_sha256": "decaffa65d6e3aa640ce4ef60d2fd0ed5ece1bec845a8dce0d6b68a6082ce64c",
-    "note": "手工转写自 Loon 版；1028 条规则，未转换 0 条，未承载 41 条；默认不进主配置"
+    "kind": "none",
+    "note": "转写版已删，只留原生 QX 插件"
    },
    "surge": {
     "kind": "none",
@@ -550,11 +507,8 @@
     "note": "引用 Loon .lpx"
    },
    "qx": {
-    "kind": "converted",
-    "path": "Plugins/qx/BodianMusic.conf",
-    "source_url": null,
-    "upstream_sha256": "30ed3cbaf47335bf716653dca8ae65419c6d7b60114bd06baf80dc329d95b605",
-    "note": "手工转写自 Loon 版；26 条规则，未转换 0 条，未承载 1 条；默认不进主配置"
+    "kind": "none",
+    "note": "转写版已删，只留原生 QX 插件"
    },
    "surge": {
     "kind": "none",
@@ -608,11 +562,8 @@
     "ref": "loon"
    },
    "qx": {
-    "kind": "converted",
-    "path": "Plugins/qx/CADReader.conf",
-    "source_url": "https://raw.githubusercontent.com/ios151/Rewrite/main/cad.js",
-    "upstream_sha256": "01666028647f796b11acbdc2cf4484204b03cb22007087cb2cbac16f3ce5607f",
-    "manifest_type": "extracted"
+    "kind": "none",
+    "note": "转写版已删，只留原生 QX 插件"
    },
    "surge": {
     "kind": "none",
@@ -636,11 +587,8 @@
     "note": "引用 Loon .lpx"
    },
    "qx": {
-    "kind": "converted",
-    "path": "Plugins/qx/CMS_Adblock.conf",
-    "source_url": null,
-    "upstream_sha256": "3536457a53cd6e96be0742702ee54a29de8c3a06954732fcb4e57e3423e13647",
-    "note": "手工转写自 Loon 版；21 条规则，未转换 0 条，未承载 0 条；默认不进主配置"
+    "kind": "none",
+    "note": "转写版已删，只留原生 QX 插件"
    },
    "surge": {
     "kind": "none",
@@ -664,11 +612,8 @@
     "note": "引用 Loon .lpx"
    },
    "qx": {
-    "kind": "converted",
-    "path": "Plugins/qx/CaiXin.conf",
-    "source_url": null,
-    "upstream_sha256": "2d67aa1be2d6dfe085b806bb6dc5931884cf145099072ac9a41e1742566bd962",
-    "note": "手工转写自 Loon 版；10 条规则，未转换 0 条，未承载 0 条；默认不进主配置"
+    "kind": "none",
+    "note": "转写版已删，只留原生 QX 插件"
    },
    "surge": {
     "kind": "none",
@@ -692,11 +637,8 @@
     "ref": "loon"
    },
    "qx": {
-    "kind": "converted",
-    "path": "Plugins/qx/CamScanner.conf",
-    "source_url": "https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/loon/CamScanner.lpx",
-    "upstream_sha256": "4439a7095badd0842662853744c8135d789237a3ac988bdaf1034e146ea6939f",
-    "manifest_type": "manual"
+    "kind": "none",
+    "note": "转写版已删，只留原生 QX 插件"
    },
    "surge": {
     "kind": "none",
@@ -720,11 +662,8 @@
     "note": "引用 Loon .lpx"
    },
    "qx": {
-    "kind": "converted",
-    "path": "Plugins/qx/ChaoGeJiaoYu.conf",
-    "source_url": null,
-    "upstream_sha256": "c341091f849545d61a6b78373de40973e161371ca462f98a05513d9b692ee4c4",
-    "note": "手工转写自 Loon 版；5 条规则，未转换 0 条，未承载 0 条；默认不进主配置"
+    "kind": "none",
+    "note": "转写版已删，只留原生 QX 插件"
    },
    "surge": {
     "kind": "none",
@@ -748,11 +687,8 @@
     "note": "引用 Loon .lpx"
    },
    "qx": {
-    "kind": "converted",
-    "path": "Plugins/qx/CheLaiLe.conf",
-    "source_url": null,
-    "upstream_sha256": "6e90e94469deb724eb9e7933cd4264228bc60a76189ad8af4ae83873182dede8",
-    "note": "手工转写自 Loon 版；14 条规则，未转换 0 条，未承载 0 条；默认不进主配置"
+    "kind": "none",
+    "note": "转写版已删，只留原生 QX 插件"
    },
    "surge": {
     "kind": "none",
@@ -776,11 +712,8 @@
     "ref": "loon"
    },
    "qx": {
-    "kind": "converted",
-    "path": "Plugins/qx/Checkin.json",
-    "source_url": "https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/loon/Checkin.lpx",
-    "upstream_sha256": "b91e85e151538c65b3448d86da14b897d6d9aec450f45efb1216e8616f244676",
-    "manifest_type": "task"
+    "kind": "none",
+    "note": "转写版已删，只留原生 QX 插件"
    },
    "surge": {
     "kind": "none",
@@ -804,11 +737,8 @@
     "note": "引用 Loon .lpx"
    },
    "qx": {
-    "kind": "converted",
-    "path": "Plugins/qx/ChinaBroadnet.conf",
-    "source_url": null,
-    "upstream_sha256": "d1f016408b4099b1988fea63076bb852f864258b32bdd68df00d0dbc0a71c243",
-    "note": "手工转写自 Loon 版；3 条规则，未转换 0 条，未承载 0 条；默认不进主配置"
+    "kind": "none",
+    "note": "转写版已删，只留原生 QX 插件"
    },
    "surge": {
     "kind": "none",
@@ -859,11 +789,8 @@
     "note": "引用 Loon .lpx"
    },
    "qx": {
-    "kind": "converted",
-    "path": "Plugins/qx/ChinaUnicom.conf",
-    "source_url": null,
-    "upstream_sha256": "3aa0faf0f56581343c7d4f23afbb440922c0389a6c1804477835f44cc863eaba",
-    "note": "手工转写自 Loon 版；10 条规则，未转换 0 条，未承载 0 条；默认不进主配置"
+    "kind": "none",
+    "note": "转写版已删，只留原生 QX 插件"
    },
    "surge": {
     "kind": "none",
@@ -887,11 +814,8 @@
     "ref": "loon"
    },
    "qx": {
-    "kind": "converted",
-    "path": "Plugins/qx/Cookie.conf",
-    "source_url": "https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/loon/Cookie.lpx",
-    "upstream_sha256": "0471f43d7247ded40361e4f8e3d9354b68cce7f22ac8f226d80502102637a141",
-    "manifest_type": "manual"
+    "kind": "none",
+    "note": "转写版已删，只留原生 QX 插件"
    },
    "surge": {
     "kind": "none",
@@ -915,12 +839,8 @@
     "note": "引用 Loon .lpx"
    },
    "qx": {
-    "kind": "converted",
-    "path": "Plugins/qx/CookieTask.conf",
-    "source_url": null,
-    "upstream_sha256": "b68a2b38cb702c0cabba34bc698cdc1ae7d05a65f01df5a5dc13ca478247982d",
-    "note": "手工转写自 Loon 版；6 条规则，未转换 0 条，未承载 16 条；默认不进主配置",
-    "gallery": "Plugins/qx/CookieTask.json"
+    "kind": "none",
+    "note": "转写版已删，只留原生 QX 插件"
    },
    "surge": {
     "kind": "none",
@@ -944,11 +864,8 @@
     "ref": "loon"
    },
    "qx": {
-    "kind": "converted",
-    "path": "Plugins/qx/CoolApk.conf",
-    "source_url": null,
-    "upstream_sha256": "288d92e1caa71e39583df76fff6e6bac66291eb7dc8bedcb078856c468a52090",
-    "note": "手工转写自 Loon 版；9 条规则，未转换 0 条，未承载 0 条；默认不进主配置"
+    "kind": "none",
+    "note": "转写版已删，只留原生 QX 插件"
    },
    "surge": {
     "kind": "none",
@@ -972,11 +889,8 @@
     "note": "引用 Loon .lpx"
    },
    "qx": {
-    "kind": "converted",
-    "path": "Plugins/qx/CosmosFM.conf",
-    "source_url": null,
-    "upstream_sha256": "e09278723d1a1ae52934ccc06a59234b8925f62bff855c3eb18262f09284a2c8",
-    "note": "手工转写自 Loon 版；7 条规则，未转换 0 条，未承载 0 条；默认不进主配置"
+    "kind": "none",
+    "note": "转写版已删，只留原生 QX 插件"
    },
    "surge": {
     "kind": "none",
@@ -1000,11 +914,8 @@
     "note": "引用 Loon .lpx"
    },
    "qx": {
-    "kind": "converted",
-    "path": "Plugins/qx/DeWu.conf",
-    "source_url": null,
-    "upstream_sha256": "60e80e12db4f7541de647fdb1cadb402576a30c8845e403ea505a592db3b10ba",
-    "note": "手工转写自 Loon 版；10 条规则，未转换 0 条，未承载 0 条；默认不进主配置"
+    "kind": "none",
+    "note": "转写版已删，只留原生 QX 插件"
    },
    "surge": {
     "kind": "none",
@@ -1056,11 +967,8 @@
     "note": "引用 Loon .lpx"
    },
    "qx": {
-    "kind": "converted",
-    "path": "Plugins/qx/DingDongMaiCai.conf",
-    "source_url": null,
-    "upstream_sha256": "aae1c8bc64a76ab0392c132d249d0672a0205dab7d8d669e42d3fffd0b46e74c",
-    "note": "手工转写自 Loon 版；27 条规则，未转换 0 条，未承载 0 条；默认不进主配置"
+    "kind": "none",
+    "note": "转写版已删，只留原生 QX 插件"
    },
    "surge": {
     "kind": "none",
@@ -1112,11 +1020,8 @@
     "note": "引用 Loon .lpx"
    },
    "qx": {
-    "kind": "converted",
-    "path": "Plugins/qx/Douyin_HK.conf",
-    "source_url": null,
-    "upstream_sha256": "56f509e3a09090c94889b8179771956926fbd5c97bfc97c9574d604e600af67e",
-    "note": "手工转写自 Loon 版；6 条规则，未转换 1 条，未承载 6 条；默认不进主配置"
+    "kind": "none",
+    "note": "转写版已删，只留原生 QX 插件"
    },
    "surge": {
     "kind": "none",
@@ -1140,11 +1045,8 @@
     "note": "引用 Loon .lpx"
    },
    "qx": {
-    "kind": "converted",
-    "path": "Plugins/qx/Ezviz.conf",
-    "source_url": null,
-    "upstream_sha256": "6b13c20da0cfdb57db5b781fcc781816bc9fa441c7ceda74e4ad87438683d217",
-    "note": "手工转写自 Loon 版；6 条规则，未转换 0 条，未承载 0 条；默认不进主配置"
+    "kind": "none",
+    "note": "转写版已删，只留原生 QX 插件"
    },
    "surge": {
     "kind": "none",
@@ -1168,11 +1070,8 @@
     "note": "引用 Loon .lpx"
    },
    "qx": {
-    "kind": "converted",
-    "path": "Plugins/qx/FanShu.conf",
-    "source_url": null,
-    "upstream_sha256": "9a53d31ba6c242beacc2e151579e10512ba7d1eaddcf51e7ab2fb8baa8c4f9ce",
-    "note": "手工转写自 Loon 版；18 条规则，未转换 0 条，未承载 0 条；默认不进主配置"
+    "kind": "none",
+    "note": "转写版已删，只留原生 QX 插件"
    },
    "surge": {
     "kind": "none",
@@ -1196,11 +1095,8 @@
     "note": "引用 Loon .lpx"
    },
    "qx": {
-    "kind": "converted",
-    "path": "Plugins/qx/FenBi.conf",
-    "source_url": null,
-    "upstream_sha256": "5e42f14a6178e4acda1e41ca5f0263271bde0ba871fdda5c8adcf505a2522677",
-    "note": "手工转写自 Loon 版；16 条规则，未转换 0 条，未承载 0 条；默认不进主配置"
+    "kind": "none",
+    "note": "转写版已删，只留原生 QX 插件"
    },
    "surge": {
     "kind": "none",
@@ -1224,11 +1120,8 @@
     "note": "引用 Loon .lpx"
    },
    "qx": {
-    "kind": "converted",
-    "path": "Plugins/qx/Forward.conf",
-    "source_url": null,
-    "upstream_sha256": "fe393f83a742e7f9ba25edb5d7b094dc898bbfc039490b8be56850e456bb3a2b",
-    "note": "手工转写自 Loon 版；1 条规则，未转换 0 条，未承载 2 条；默认不进主配置"
+    "kind": "none",
+    "note": "转写版已删，只留原生 QX 插件"
    },
    "surge": {
     "kind": "none",
@@ -1252,11 +1145,8 @@
     "note": "引用 Loon .lpx"
    },
    "qx": {
-    "kind": "converted",
-    "path": "Plugins/qx/Freshippo.conf",
-    "source_url": null,
-    "upstream_sha256": "9ea26f09aa81764e407d09356f27bfcda2ffe2929566f781ec340f19d878f992",
-    "note": "手工转写自 Loon 版；12 条规则，未转换 0 条，未承载 0 条；默认不进主配置"
+    "kind": "none",
+    "note": "转写版已删，只留原生 QX 插件"
    },
    "surge": {
     "kind": "none",
@@ -1280,12 +1170,8 @@
     "note": "引用 Loon .lpx"
    },
    "qx": {
-    "kind": "converted",
-    "path": "Plugins/qx/GLaDOS.conf",
-    "source_url": null,
-    "upstream_sha256": "f1ae54ffd12ef678d4eb5db47b7046660e51ab0923eaf2dfca59afb21b5cbf25",
-    "note": "手工转写自 Loon 版；1 条规则，未转换 0 条，未承载 8 条；默认不进主配置",
-    "gallery": "Plugins/qx/GLaDOS.json"
+    "kind": "none",
+    "note": "转写版已删，只留原生 QX 插件"
    },
    "surge": {
     "kind": "none",
@@ -1309,11 +1195,8 @@
     "note": "引用 Loon .lpx"
    },
    "qx": {
-    "kind": "converted",
-    "path": "Plugins/qx/GitHub.conf",
-    "source_url": null,
-    "upstream_sha256": "1fad8e1dc50e738ae4f74d607a99225e08226574a3be82919c6caaa11bdee63e",
-    "note": "手工转写自 Loon 版；3 条规则，未转换 0 条，未承载 0 条；默认不进主配置"
+    "kind": "none",
+    "note": "转写版已删，只留原生 QX 插件"
    },
    "surge": {
     "kind": "none",
@@ -1367,11 +1250,8 @@
     "ref": "loon"
    },
    "qx": {
-    "kind": "converted",
-    "path": "Plugins/qx/Google-Redirect.conf",
-    "source_url": "https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/loon/Google-Redirect.lpx",
-    "upstream_sha256": "b9fc90bba153dd42922d666831cf9de002005784a8b58a3a9c33efe571863486",
-    "manifest_type": "manual"
+    "kind": "none",
+    "note": "转写版已删，只留原生 QX 插件"
    },
    "surge": {
     "kind": "none",
@@ -1395,11 +1275,8 @@
     "note": "引用 Loon .lpx"
    },
    "qx": {
-    "kind": "converted",
-    "path": "Plugins/qx/Google.conf",
-    "source_url": null,
-    "upstream_sha256": "55e9393307b4b72b7924f15b90b6c0345fe81a44e0a4909e5b6c9deebbf89daa",
-    "note": "手工转写自 Loon 版；3 条规则，未转换 0 条，未承载 0 条；默认不进主配置"
+    "kind": "none",
+    "note": "转写版已删，只留原生 QX 插件"
    },
    "surge": {
     "kind": "none",
@@ -1423,11 +1300,8 @@
     "note": "引用 Loon .lpx"
    },
    "qx": {
-    "kind": "converted",
-    "path": "Plugins/qx/HOK_GameHelper.conf",
-    "source_url": null,
-    "upstream_sha256": "db82bb2678ba09ba8e496b2db842576818d74729c6f5a3fa8eb2e4d97d8060cc",
-    "note": "手工转写自 Loon 版；3 条规则，未转换 0 条，未承载 0 条；默认不进主配置"
+    "kind": "none",
+    "note": "转写版已删，只留原生 QX 插件"
    },
    "surge": {
     "kind": "none",
@@ -1508,11 +1382,8 @@
     "note": "引用 Loon .lpx"
    },
    "qx": {
-    "kind": "converted",
-    "path": "Plugins/qx/IPAManager.conf",
-    "source_url": null,
-    "upstream_sha256": "e5b2f405f705b343ef43b88f71c8166494bd6fe5ac3d121378c4092586cdfadc",
-    "note": "手工转写自 Loon 版；2 条规则，未转换 0 条，未承载 0 条；默认不进主配置"
+    "kind": "none",
+    "note": "转写版已删，只留原生 QX 插件"
    },
    "surge": {
     "kind": "none",
@@ -1536,12 +1407,8 @@
     "note": "引用 Loon .lpx"
    },
    "qx": {
-    "kind": "converted",
-    "path": "Plugins/qx/IPPure.json",
-    "source_url": null,
-    "upstream_sha256": "f0fc0c50097ad3dcbe4c196c3e8d46519f499628d87c4242c0cdd31021479af0",
-    "note": "手工转写自 Loon 版；0 条规则，未转换 0 条，未承载 0 条；默认不进主配置",
-    "gallery": "Plugins/qx/IPPure.json"
+    "kind": "none",
+    "note": "转写版已删，只留原生 QX 插件"
    },
    "surge": {
     "kind": "none",
@@ -1593,11 +1460,8 @@
     "note": "引用 Loon .lpx"
    },
    "qx": {
-    "kind": "converted",
-    "path": "Plugins/qx/IQIYI_Ssports.conf",
-    "source_url": null,
-    "upstream_sha256": "4dfa923b1ce1218d1d55af58a309995c96cc31f124de94e29cd8834b544d89fe",
-    "note": "手工转写自 Loon 版；4 条规则，未转换 0 条，未承载 0 条；默认不进主配置"
+    "kind": "none",
+    "note": "转写版已删，只留原生 QX 插件"
    },
    "surge": {
     "kind": "none",
@@ -1621,11 +1485,8 @@
     "note": "引用 Loon .lpx"
    },
    "qx": {
-    "kind": "converted",
-    "path": "Plugins/qx/IThome.conf",
-    "source_url": null,
-    "upstream_sha256": "7f4a9bb319e7737592aa7c767e15cc9199b50a33ffb7a1f1ee06b07c48e1fc2b",
-    "note": "手工转写自 Loon 版；2 条规则，未转换 0 条，未承载 2 条；默认不进主配置"
+    "kind": "none",
+    "note": "转写版已删，只留原生 QX 插件"
    },
    "surge": {
     "kind": "none",
@@ -1649,11 +1510,8 @@
     "note": "引用 Loon .lpx"
    },
    "qx": {
-    "kind": "converted",
-    "path": "Plugins/qx/JingdongWaimai.conf",
-    "source_url": null,
-    "upstream_sha256": "23791d69210ba8bfd95fe9c3ac09356f590de7095605439f700ccb5ec01b3aae",
-    "note": "手工转写自 Loon 版；6 条规则，未转换 0 条，未承载 0 条；默认不进主配置"
+    "kind": "none",
+    "note": "转写版已删，只留原生 QX 插件"
    },
    "surge": {
     "kind": "none",
@@ -1677,11 +1535,8 @@
     "note": "引用 Loon .lpx"
    },
    "qx": {
-    "kind": "converted",
-    "path": "Plugins/qx/KDocs.conf",
-    "source_url": null,
-    "upstream_sha256": "b9b41c5a86a01d849d7d7d3a67e2e1343fcd8988ab32f8cd6efde477f9eb9d69",
-    "note": "手工转写自 Loon 版；3 条规则，未转换 0 条，未承载 0 条；默认不进主配置"
+    "kind": "none",
+    "note": "转写版已删，只留原生 QX 插件"
    },
    "surge": {
     "kind": "none",
@@ -1761,11 +1616,8 @@
     "note": "引用 Loon .lpx"
    },
    "qx": {
-    "kind": "converted",
-    "path": "Plugins/qx/Kwai.conf",
-    "source_url": null,
-    "upstream_sha256": "a5ced8e2a9c407b6ec539dda0ad6ff51898c6b546017148bc28fcef1c0b89571",
-    "note": "手工转写自 Loon 版；10 条规则，未转换 0 条，未承载 0 条；默认不进主配置"
+    "kind": "none",
+    "note": "转写版已删，只留原生 QX 插件"
    },
    "surge": {
     "kind": "none",
@@ -1789,11 +1641,8 @@
     "note": "引用 Loon .lpx"
    },
    "qx": {
-    "kind": "converted",
-    "path": "Plugins/qx/LOL_Bible.conf",
-    "source_url": null,
-    "upstream_sha256": "0d3e994817edc182ca4733bbedcabadcddadb7099f473f6319917b1ef635c063",
-    "note": "手工转写自 Loon 版；9 条规则，未转换 0 条，未承载 0 条；默认不进主配置"
+    "kind": "none",
+    "note": "转写版已删，只留原生 QX 插件"
    },
    "surge": {
     "kind": "none",
@@ -1817,11 +1666,8 @@
     "note": "引用 Loon .lpx"
    },
    "qx": {
-    "kind": "converted",
-    "path": "Plugins/qx/Listenify.conf",
-    "source_url": null,
-    "upstream_sha256": "e706946b05644d45f84e26a5bd49217661ace18d6d0bc09225c983dcdd72ff40",
-    "note": "手工转写自 Loon 版；1 条规则，未转换 0 条，未承载 0 条；默认不进主配置"
+    "kind": "none",
+    "note": "转写版已删，只留原生 QX 插件"
    },
    "surge": {
     "kind": "none",
@@ -1845,11 +1691,8 @@
     "note": "引用 Loon .lpx"
    },
    "qx": {
-    "kind": "converted",
-    "path": "Plugins/qx/LoonGallery.conf",
-    "source_url": null,
-    "upstream_sha256": "9a750b2798bb644218bb8e1460e0b2734df1b7d5e559dc4e68fc66cc8874d4ca",
-    "note": "手工转写自 Loon 版；1 条规则，未转换 0 条，未承载 1 条；默认不进主配置"
+    "kind": "none",
+    "note": "转写版已删，只留原生 QX 插件"
    },
    "surge": {
     "kind": "none",
@@ -1873,11 +1716,8 @@
     "note": "引用 Loon .lpx"
    },
    "qx": {
-    "kind": "converted",
-    "path": "Plugins/qx/LuckinCoffee.conf",
-    "source_url": null,
-    "upstream_sha256": "b9fa2ae4dae0dc59e1e7dad3200aec3f4815860375b2411cb4befaadc58c2212",
-    "note": "手工转写自 Loon 版；8 条规则，未转换 0 条，未承载 0 条；默认不进主配置"
+    "kind": "none",
+    "note": "转写版已删，只留原生 QX 插件"
    },
    "surge": {
     "kind": "none",
@@ -1901,10 +1741,8 @@
     "note": "引用 Loon .lpx"
    },
    "qx": {
-    "kind": "converted",
-    "path": "Plugins/qx/Meituan.conf",
-    "source_url": "https://raw.githubusercontent.com/aoomee/Loon-Adblock/main/plugins/Meituan.lpx",
-    "note": "由 aoomee Loon 版转写；AND 逻辑规则未承载"
+    "kind": "none",
+    "note": "转写版已删，只留原生 QX 插件"
    },
    "surge": {
     "kind": "none",
@@ -2039,11 +1877,8 @@
     "note": "引用 Loon .lpx"
    },
    "qx": {
-    "kind": "converted",
-    "path": "Plugins/qx/MiguVideo.conf",
-    "source_url": null,
-    "upstream_sha256": "4bc1204d0c43eddb7bdfd5b92cb9af9754d9cb6b3afa36de5828a00cd9a6304b",
-    "note": "手工转写自 Loon 版；8 条规则，未转换 0 条，未承载 0 条；默认不进主配置"
+    "kind": "none",
+    "note": "转写版已删，只留原生 QX 插件"
    },
    "surge": {
     "kind": "none",
@@ -2067,11 +1902,8 @@
     "note": "引用 Loon .lpx"
    },
    "qx": {
-    "kind": "converted",
-    "path": "Plugins/qx/MyBlockAds.conf",
-    "source_url": null,
-    "upstream_sha256": "0f150bf1b061f3cb093bbcdc2c9122623a0b0975c4b23220c278c8c5ccf6c68b",
-    "note": "手工转写自 Loon 版；290 条规则，未转换 0 条，未承载 20 条；默认不进主配置"
+    "kind": "none",
+    "note": "转写版已删，只留原生 QX 插件"
    },
    "surge": {
     "kind": "none",
@@ -2095,12 +1927,8 @@
     "note": "引用 Loon .lpx"
    },
    "qx": {
-    "kind": "converted",
-    "path": "Plugins/qx/Netisp-x.conf",
-    "source_url": null,
-    "upstream_sha256": "f675c5fb6f625be180d683ac1e4b85637a356d4ab100dc0ecdef76eea52c57c4",
-    "note": "手工转写自 Loon 版；1 条规则，未转换 1 条，未承载 3 条；默认不进主配置",
-    "gallery": "Plugins/qx/Netisp-x.json"
+    "kind": "none",
+    "note": "转写版已删，只留原生 QX 插件"
    },
    "surge": {
     "kind": "none",
@@ -2124,12 +1952,8 @@
     "note": "引用 Loon .lpx"
    },
    "qx": {
-    "kind": "converted",
-    "path": "Plugins/qx/Ninebot.conf",
-    "source_url": null,
-    "upstream_sha256": "f369bb2a657c307c005c81b6e2663276eade3a22419e368c6704daca26320c47",
-    "note": "手工转写自 Loon 版；1 条规则，未转换 0 条，未承载 3 条；默认不进主配置",
-    "gallery": "Plugins/qx/Ninebot.json"
+    "kind": "none",
+    "note": "转写版已删，只留原生 QX 插件"
    },
    "surge": {
     "kind": "none",
@@ -2153,12 +1977,8 @@
     "note": "引用 Loon .lpx"
    },
    "qx": {
-    "kind": "converted",
-    "path": "Plugins/qx/NodeSeek.conf",
-    "source_url": null,
-    "upstream_sha256": "60448a24121dc8c4138a43ad17434f44f145b89d76e10f4223d908897747057a",
-    "note": "手工转写自 Loon 版；2 条规则，未转换 0 条，未承载 10 条；默认不进主配置",
-    "gallery": "Plugins/qx/NodeSeek.json"
+    "kind": "none",
+    "note": "转写版已删，只留原生 QX 插件"
    },
    "surge": {
     "kind": "none",
@@ -2182,12 +2002,8 @@
     "note": "引用 Loon .lpx"
    },
    "qx": {
-    "kind": "converted",
-    "path": "Plugins/qx/NodeTools.json",
-    "source_url": null,
-    "upstream_sha256": "643a6ca46cf62e9cf8c7a891c0da5c731e15b9dc61d0d30c6c5202c767e65182",
-    "note": "手工转写自 Loon 版；0 条规则，未转换 0 条，未承载 0 条；默认不进主配置",
-    "gallery": "Plugins/qx/NodeTools.json"
+    "kind": "none",
+    "note": "转写版已删，只留原生 QX 插件"
    },
    "surge": {
     "kind": "none",
@@ -2211,11 +2027,8 @@
     "note": "引用 Loon .lpx"
    },
    "qx": {
-    "kind": "converted",
-    "path": "Plugins/qx/PandaTV.conf",
-    "source_url": null,
-    "upstream_sha256": "0502d42a5a90a8f9c3f1e10c9b502258d3e1115143e9968759ab3e6cd4780c3a",
-    "note": "手工转写自 Loon 版；1 条规则，未转换 0 条，未承载 4 条；默认不进主配置"
+    "kind": "none",
+    "note": "转写版已删，只留原生 QX 插件"
    },
    "surge": {
     "kind": "none",
@@ -2239,11 +2052,8 @@
     "ref": "loon"
    },
    "qx": {
-    "kind": "converted",
-    "path": "Plugins/qx/Pinduoduo.conf",
-    "source_url": null,
-    "upstream_sha256": "94b7f382a8968294e093b7d845ddd91ea75b5dd55a940162f783e3a1a70ce9a1",
-    "note": "手工转写自 Loon 版（上游无 QX 版）；AND/PROTOCOL 分流规则 QX 无法承载，已在文件头注明"
+    "kind": "none",
+    "note": "转写版已删，只留原生 QX 插件"
    },
    "surge": {
     "kind": "native",
@@ -2325,11 +2135,8 @@
     "note": "引用 Loon .lpx"
    },
    "qx": {
-    "kind": "converted",
-    "path": "Plugins/qx/PingMe&WeTalk.conf",
-    "source_url": null,
-    "upstream_sha256": "3203c945c86b3d0ab96bb466ecf88622fa14496ff538fd62e6a6ed4f535cefa2",
-    "note": "手工转写自 Loon 版；2 条规则，未转换 0 条，未承载 2 条；默认不进主配置"
+    "kind": "none",
+    "note": "转写版已删，只留原生 QX 插件"
    },
    "surge": {
     "kind": "none",
@@ -2353,11 +2160,8 @@
     "note": "引用 Loon .lpx"
    },
    "qx": {
-    "kind": "converted",
-    "path": "Plugins/qx/QQ.conf",
-    "source_url": null,
-    "upstream_sha256": "83089925351904683f171249882b221983918ef1b621802070d4e80e8bc9f735",
-    "note": "手工转写自 Loon 版；8 条规则，未转换 0 条，未承载 0 条；默认不进主配置"
+    "kind": "none",
+    "note": "转写版已删，只留原生 QX 插件"
    },
    "surge": {
     "kind": "none",
@@ -2410,11 +2214,8 @@
     "note": "引用 Loon .lpx"
    },
    "qx": {
-    "kind": "converted",
-    "path": "Plugins/qx/QWeather.conf",
-    "source_url": null,
-    "upstream_sha256": "7c225e5baff09e27d587a7999c982bf6ab08f91fbc6a2c59440a4c4ef1c1e994",
-    "note": "手工转写自 Loon 版；1 条规则，未转换 0 条，未承载 0 条；默认不进主配置"
+    "kind": "none",
+    "note": "转写版已删，只留原生 QX 插件"
    },
    "surge": {
     "kind": "none",
@@ -2438,11 +2239,8 @@
     "note": "引用 Loon .lpx"
    },
    "qx": {
-    "kind": "converted",
-    "path": "Plugins/qx/QuarkBrowser.conf",
-    "source_url": null,
-    "upstream_sha256": "680e17dd5be7d46007782a4fb241e9407072d473b08c551abc2b902db4c7458a",
-    "note": "手工转写自 Loon 版；3 条规则，未转换 0 条，未承载 0 条；默认不进主配置"
+    "kind": "none",
+    "note": "转写版已删，只留原生 QX 插件"
    },
    "surge": {
     "kind": "none",
@@ -2466,11 +2264,8 @@
     "note": "引用 Loon .lpx"
    },
    "qx": {
-    "kind": "converted",
-    "path": "Plugins/qx/QuarkScanKing.conf",
-    "source_url": null,
-    "upstream_sha256": "810558473a479b21b3b458cee7466164ecce1273a2cb127d1386341a444267ca",
-    "note": "手工转写自 Loon 版；2 条规则，未转换 0 条，未承载 0 条；默认不进主配置"
+    "kind": "none",
+    "note": "转写版已删，只留原生 QX 插件"
    },
    "surge": {
     "kind": "none",
@@ -2494,11 +2289,8 @@
     "note": "引用 Loon .lpx"
    },
    "qx": {
-    "kind": "converted",
-    "path": "Plugins/qx/Railway12306.conf",
-    "source_url": null,
-    "upstream_sha256": "ec4fb476de98b068c2fbc730fd66859e8596f005c27d89d99d035f7e5a04614c",
-    "note": "手工转写自 Loon 版；2 条规则，未转换 0 条，未承载 1 条；默认不进主配置"
+    "kind": "none",
+    "note": "转写版已删，只留原生 QX 插件"
    },
    "surge": {
     "kind": "none",
@@ -2606,11 +2398,8 @@
     "note": "引用 Loon .lpx"
    },
    "qx": {
-    "kind": "converted",
-    "path": "Plugins/qx/RevenueCat_baby.conf",
-    "source_url": null,
-    "upstream_sha256": "4d5e237c4aa215862e1172944e86426360f7a5789eff2a64b30af7b2f6195903",
-    "note": "手工转写自 Loon 版；1 条规则，未转换 0 条，未承载 2 条；默认不进主配置"
+    "kind": "none",
+    "note": "转写版已删，只留原生 QX 插件"
    },
    "surge": {
     "kind": "none",
@@ -2691,11 +2480,8 @@
     "note": "引用 Loon .lpx"
    },
    "qx": {
-    "kind": "converted",
-    "path": "Plugins/qx/ScriptHub_ddgksf.conf",
-    "source_url": null,
-    "upstream_sha256": "781e8e5a2b5da9e22d4ce475347f166e11b663b404a13ab42099cd9759b3e959",
-    "note": "手工转写自 Loon 版；2 条规则，未转换 0 条，未承载 2 条；默认不进主配置"
+    "kind": "none",
+    "note": "转写版已删，只留原生 QX 插件"
    },
    "surge": {
     "kind": "none",
@@ -2800,11 +2586,8 @@
     "note": "引用 Loon .lpx"
    },
    "qx": {
-    "kind": "converted",
-    "path": "Plugins/qx/SourceCode.conf",
-    "source_url": null,
-    "upstream_sha256": "c6b2885882c814e11e8acadc313160b030575952a17160c05c0da540e8274830",
-    "note": "手工转写自 Loon 版；5 条规则，未转换 16 条，未承载 7 条；默认不进主配置"
+    "kind": "none",
+    "note": "转写版已删，只留原生 QX 插件"
    },
    "surge": {
     "kind": "none",
@@ -2828,11 +2611,8 @@
     "ref": "loon"
    },
    "qx": {
-    "kind": "converted",
-    "path": "Plugins/qx/Spotify_CN.conf",
-    "source_url": null,
-    "upstream_sha256": "5188fccfbbe4267d7d78d799bb3316d30624a5179b9e0b8a44ab5b5bb78a9e4f",
-    "note": "手工转写自 Loon 版；11 条规则，未转换 1 条，未承载 3 条；默认不进主配置"
+    "kind": "none",
+    "note": "转写版已删，只留原生 QX 插件"
    },
    "surge": {
     "kind": "none",
@@ -2884,11 +2664,8 @@
     "note": "引用 Loon .lpx"
    },
    "qx": {
-    "kind": "converted",
-    "path": "Plugins/qx/StreamingMedia.conf",
-    "source_url": null,
-    "upstream_sha256": "ae8bac4c0d2dfa5ed8529eebb6d9e69d95f1e2236ee2e74dcad007fb1b68c4bb",
-    "note": "手工转写自 Loon 版；27 条规则，未转换 0 条，未承载 0 条；默认不进主配置"
+    "kind": "none",
+    "note": "转写版已删，只留原生 QX 插件"
    },
    "surge": {
     "kind": "none",
@@ -2912,12 +2689,8 @@
     "note": "引用 Loon .lpx"
    },
    "qx": {
-    "kind": "converted",
-    "path": "Plugins/qx/Sub-Store.conf",
-    "source_url": null,
-    "upstream_sha256": "b848d16299c89403bcd64d72304d94daf7bccf6b8ce554ed37603124b70dc41d",
-    "note": "手工转写自 Loon 版；2 条规则，未转换 0 条，未承载 4 条；默认不进主配置",
-    "gallery": "Plugins/qx/Sub-Store.json"
+    "kind": "none",
+    "note": "转写版已删，只留原生 QX 插件"
    },
    "surge": {
     "kind": "none",
@@ -2969,11 +2742,8 @@
     "note": "引用 Loon .lpx"
    },
    "qx": {
-    "kind": "converted",
-    "path": "Plugins/qx/TaobaoTravel.conf",
-    "source_url": null,
-    "upstream_sha256": "8946a68adb56968cdd7f1b951a1284272870f06e400c09d23e5de10d2d1b9710",
-    "note": "手工转写自 Loon 版；5 条规则，未转换 0 条，未承载 1 条；默认不进主配置"
+    "kind": "none",
+    "note": "转写版已删，只留原生 QX 插件"
    },
    "surge": {
     "kind": "none",
@@ -2997,11 +2767,8 @@
     "note": "引用 Loon .lpx"
    },
    "qx": {
-    "kind": "converted",
-    "path": "Plugins/qx/Telegram.conf",
-    "source_url": null,
-    "upstream_sha256": "3e37014c2ec53608cb8302bb434f48e526330d31bd507dc3e4bc79777400ac1f",
-    "note": "手工转写自 Loon 版；1 条规则，未转换 7 条，未承载 8 条；默认不进主配置"
+    "kind": "none",
+    "note": "转写版已删，只留原生 QX 插件"
    },
    "surge": {
     "kind": "none",
@@ -3025,11 +2792,8 @@
     "note": "引用 Loon .lpx"
    },
    "qx": {
-    "kind": "converted",
-    "path": "Plugins/qx/TencentDocs.conf",
-    "source_url": null,
-    "upstream_sha256": "4815a7eacfd87e4e473237fc9a7a1e12830829f489f339cfad44c49f643ac691",
-    "note": "手工转写自 Loon 版；2 条规则，未转换 0 条，未承载 0 条；默认不进主配置"
+    "kind": "none",
+    "note": "转写版已删，只留原生 QX 插件"
    },
    "surge": {
     "kind": "none",
@@ -3081,12 +2845,8 @@
     "note": "引用 Loon .lpx"
    },
    "qx": {
-    "kind": "converted",
-    "path": "Plugins/qx/TestFlightMonitor.conf",
-    "source_url": null,
-    "upstream_sha256": "e021fe4ff207309823cf435fd87cc3e7fb2cfb26de2b7cb1e066cf433eb2c35a",
-    "note": "手工转写自 Loon 版；1 条规则，未转换 0 条，未承载 6 条；默认不进主配置",
-    "gallery": "Plugins/qx/TestFlightMonitor.json"
+    "kind": "none",
+    "note": "转写版已删，只留原生 QX 插件"
    },
    "surge": {
     "kind": "none",
@@ -3110,11 +2870,8 @@
     "note": "引用 Loon .lpx"
    },
    "qx": {
-    "kind": "converted",
-    "path": "Plugins/qx/ThunderCloudDisk.conf",
-    "source_url": null,
-    "upstream_sha256": "00d2ae966f36111e11ce3e557d82503f2749f276e2ddc4b947cfb1babc952642",
-    "note": "手工转写自 Loon 版；3 条规则，未转换 0 条，未承载 0 条；默认不进主配置"
+    "kind": "none",
+    "note": "转写版已删，只留原生 QX 插件"
    },
    "surge": {
     "kind": "none",
@@ -3138,11 +2895,8 @@
     "ref": "loon"
    },
    "qx": {
-    "kind": "converted",
-    "path": "Plugins/qx/TxvideoAD.conf",
-    "source_url": null,
-    "upstream_sha256": "0547e74cc15f47d61a169143c4c97304a60eb62c193af70029c93348d4d045b7",
-    "note": "手工转写自 Loon 版（上游无 QX 版）；AND/PROTOCOL 分流规则 QX 无法承载，已在文件头注明"
+    "kind": "none",
+    "note": "转写版已删，只留原生 QX 插件"
    },
    "surge": {
     "kind": "native",
@@ -3166,12 +2920,8 @@
     "note": "引用 Loon .lpx"
    },
    "qx": {
-    "kind": "converted",
-    "path": "Plugins/qx/UAPI_HotBoard.json",
-    "source_url": null,
-    "upstream_sha256": "df2fe42d52bc689d3bf322cc34d5f6f4b5304a5840d18f1ea5da1c94dced5a10",
-    "note": "手工转写自 Loon 版；0 条规则，未转换 0 条，未承载 4 条；默认不进主配置",
-    "gallery": "Plugins/qx/UAPI_HotBoard.json"
+    "kind": "none",
+    "note": "转写版已删，只留原生 QX 插件"
    },
    "surge": {
     "kind": "none",
@@ -3195,11 +2945,8 @@
     "note": "引用 Loon .lpx"
    },
    "qx": {
-    "kind": "converted",
-    "path": "Plugins/qx/Umetrip.conf",
-    "source_url": null,
-    "upstream_sha256": "c7caf1b5e802709d7cff5532792a062c8c3f4f4ea7a01abf4c61d20b8b82015e",
-    "note": "手工转写自 Loon 版；2 条规则，未转换 0 条，未承载 0 条；默认不进主配置"
+    "kind": "none",
+    "note": "转写版已删，只留原生 QX 插件"
    },
    "surge": {
     "kind": "none",
@@ -3223,12 +2970,8 @@
     "note": "引用 Loon .lpx"
    },
    "qx": {
-    "kind": "converted",
-    "path": "Plugins/qx/V2EX.conf",
-    "source_url": null,
-    "upstream_sha256": "33458ce5b70cafefe8c76b5c961028ab9612ae8d69dca969d8b08b4960ba03c2",
-    "note": "手工转写自 Loon 版；4 条规则，未转换 0 条，未承载 4 条；默认不进主配置",
-    "gallery": "Plugins/qx/V2EX.json"
+    "kind": "none",
+    "note": "转写版已删，只留原生 QX 插件"
    },
    "surge": {
     "kind": "none",
@@ -3252,11 +2995,8 @@
     "note": "引用 Loon .lpx"
    },
    "qx": {
-    "kind": "converted",
-    "path": "Plugins/qx/VVebo.conf",
-    "source_url": null,
-    "upstream_sha256": "74987165d2fa37d7d4d9612643eae909fef1f234b9aa88fbe8847c09948687ec",
-    "note": "手工转写自 Loon 版；4 条规则，未转换 0 条，未承载 0 条；默认不进主配置"
+    "kind": "none",
+    "note": "转写版已删，只留原生 QX 插件"
    },
    "surge": {
     "kind": "none",
@@ -3280,11 +3020,8 @@
     "note": "引用 Loon .lpx"
    },
    "qx": {
-    "kind": "converted",
-    "path": "Plugins/qx/Vistopia.conf",
-    "source_url": null,
-    "upstream_sha256": "41507c191e95194d723ec0e8c9d8bf1ab21f06aca0b1f97d9d2f969087d2a12f",
-    "note": "手工转写自 Loon 版；7 条规则，未转换 2 条，未承载 0 条；默认不进主配置"
+    "kind": "none",
+    "note": "转写版已删，只留原生 QX 插件"
    },
    "surge": {
     "kind": "none",
@@ -3308,11 +3045,8 @@
     "ref": "loon"
    },
    "qx": {
-    "kind": "converted",
-    "path": "Plugins/qx/WeChat.conf",
-    "source_url": null,
-    "upstream_sha256": "bfcc25a919438bd6b1d45d13b8186e2e90e6f021886d271123472b1e9298660c",
-    "note": "手工转写自 Loon 版；209 条规则，未转换 0 条，未承载 1 条；默认不进主配置"
+    "kind": "none",
+    "note": "转写版已删，只留原生 QX 插件"
    },
    "surge": {
     "kind": "none",
@@ -3336,11 +3070,8 @@
     "note": "引用 Loon .lpx"
    },
    "qx": {
-    "kind": "converted",
-    "path": "Plugins/qx/WebPage.conf",
-    "source_url": null,
-    "upstream_sha256": "c759332434c8f96177956389821670a7e59c4939aa16f7e65099759b65efb6d2",
-    "note": "手工转写自 Loon 版；28 条规则，未转换 0 条，未承载 3 条；默认不进主配置"
+    "kind": "none",
+    "note": "转写版已删，只留原生 QX 插件"
    },
    "surge": {
     "kind": "none",
@@ -3364,11 +3095,8 @@
     "note": "引用 Loon .lpx"
    },
    "qx": {
-    "kind": "converted",
-    "path": "Plugins/qx/WeiBo_Intl.conf",
-    "source_url": null,
-    "upstream_sha256": "25a7e07040c740619b6958d0b569b27fbb2a29f54ce69dea7746aac1b0298c46",
-    "note": "手工转写自 Loon 版；16 条规则，未转换 0 条，未承载 0 条；默认不进主配置"
+    "kind": "none",
+    "note": "转写版已删，只留原生 QX 插件"
    },
    "surge": {
     "kind": "none",
@@ -3392,11 +3120,8 @@
     "note": "引用 Loon .lpx"
    },
    "qx": {
-    "kind": "converted",
-    "path": "Plugins/qx/WeiDian.conf",
-    "source_url": null,
-    "upstream_sha256": "6511135ebab6723e106729b07e5875ab8d55088ab05a6b945c949976abf98484",
-    "note": "手工转写自 Loon 版；14 条规则，未转换 0 条，未承载 0 条；默认不进主配置"
+    "kind": "none",
+    "note": "转写版已删，只留原生 QX 插件"
    },
    "surge": {
     "kind": "none",
@@ -3510,11 +3235,8 @@
     "note": "引用 Loon .lpx"
    },
    "qx": {
-    "kind": "converted",
-    "path": "Plugins/qx/XPTV.conf",
-    "source_url": null,
-    "upstream_sha256": "4144a32027d5751d4d31a81886cc74ddc32c2c6f4dce50969a6574e0633ea53d",
-    "note": "手工转写自 Loon 版；9 条规则，未转换 0 条，未承载 0 条；默认不进主配置"
+    "kind": "none",
+    "note": "转写版已删，只留原生 QX 插件"
    },
    "surge": {
     "kind": "none",
@@ -3538,11 +3260,8 @@
     "note": "引用 Loon .lpx"
    },
    "qx": {
-    "kind": "converted",
-    "path": "Plugins/qx/X_Web.conf",
-    "source_url": null,
-    "upstream_sha256": "7da6f2bd6d7d8c6b237d2ad6e702502b8e582c5a77f2b170e48c3c1861821046",
-    "note": "手工转写自 Loon 版；2 条规则，未转换 0 条，未承载 1 条；默认不进主配置"
+    "kind": "none",
+    "note": "转写版已删，只留原生 QX 插件"
    },
    "surge": {
     "kind": "none",
@@ -3594,11 +3313,8 @@
     "note": "引用 Loon .lpx"
    },
    "qx": {
-    "kind": "converted",
-    "path": "Plugins/qx/XiaoHeiHe.conf",
-    "source_url": null,
-    "upstream_sha256": "50805ff14508526ea41ae60733be1f6ba97a65a137cbf3d2416de9468f9355d2",
-    "note": "手工转写自 Loon 版；2 条规则，未转换 0 条，未承载 0 条；默认不进主配置"
+    "kind": "none",
+    "note": "转写版已删，只留原生 QX 插件"
    },
    "surge": {
     "kind": "none",
@@ -3622,11 +3338,8 @@
     "note": "引用 Loon .lpx"
    },
    "qx": {
-    "kind": "converted",
-    "path": "Plugins/qx/XiaoxiangSupermarket.conf",
-    "source_url": null,
-    "upstream_sha256": "425af6df0e8327490044d62d66700f5ebf8a9fa272542443c10153ec003d4a16",
-    "note": "手工转写自 Loon 版；8 条规则，未转换 0 条，未承载 0 条；默认不进主配置"
+    "kind": "none",
+    "note": "转写版已删，只留原生 QX 插件"
    },
    "surge": {
     "kind": "none",
@@ -3650,11 +3363,8 @@
     "note": "引用 Loon .lpx"
    },
    "qx": {
-    "kind": "converted",
-    "path": "Plugins/qx/XueQiu.conf",
-    "source_url": null,
-    "upstream_sha256": "7942625ef551fd2525b9d069f3e24ee10c16af5c775c851766f449b111296761",
-    "note": "手工转写自 Loon 版；23 条规则，未转换 0 条，未承载 0 条；默认不进主配置"
+    "kind": "none",
+    "note": "转写版已删，只留原生 QX 插件"
    },
    "surge": {
     "kind": "none",
@@ -3768,11 +3478,8 @@
     "note": "引用 Loon .lpx"
    },
    "qx": {
-    "kind": "converted",
-    "path": "Plugins/qx/ZhuanZhuan.conf",
-    "source_url": null,
-    "upstream_sha256": "f149bdb04490d897d5519290b120a5d0b752c58be516875f2be1d51eeba61097",
-    "note": "手工转写自 Loon 版；22 条规则，未转换 0 条，未承载 0 条；默认不进主配置"
+    "kind": "none",
+    "note": "转写版已删，只留原生 QX 插件"
    },
    "surge": {
     "kind": "none",
@@ -3852,11 +3559,8 @@
     "note": "引用 Loon .lpx"
    },
    "qx": {
-    "kind": "converted",
-    "path": "Plugins/qx/iTunes_baby.conf",
-    "source_url": null,
-    "upstream_sha256": "2ed6ac69c3a550591b73d43308cd95148358544168ecbe3524a872e4135ef99d",
-    "note": "手工转写自 Loon 版；1 条规则，未转换 0 条，未承载 3 条；默认不进主配置"
+    "kind": "none",
+    "note": "转写版已删，只留原生 QX 插件"
    },
    "surge": {
     "kind": "none",
@@ -3880,11 +3584,8 @@
     "note": "引用 Loon .lpx"
    },
    "qx": {
-    "kind": "converted",
-    "path": "Plugins/qx/mgtv.conf",
-    "source_url": null,
-    "upstream_sha256": "c1aa125066728c3105d1de2b04af7b1b3e6cad58189fcd0fa713ebdc9cf6206f",
-    "note": "手工转写自 Loon 版 mgtv.lpx（2026-12-14 清理误登记：原 qx/mgtv.conf 实为 Yu9191 去广告原版，已改指 MgtvAd.conf 并在此补会员转写版）；1 条规则，未承载 0 条；默认不进主配置"
+    "kind": "none",
+    "note": "转写版已删，只留原生 QX 插件"
    },
    "surge": {
     "kind": "none",
@@ -3908,11 +3609,8 @@
     "note": "引用 Loon .lpx"
    },
    "qx": {
-    "kind": "converted",
-    "path": "Plugins/qx/miHoYoBBS.conf",
-    "source_url": null,
-    "upstream_sha256": "a3b2ef1775b55fecb03fa82c4aee18973d8c6dc2b9f315f5f1d7f068729ffd7d",
-    "note": "手工转写自 Loon 版；6 条规则，未转换 0 条，未承载 0 条；默认不进主配置"
+    "kind": "none",
+    "note": "转写版已删，只留原生 QX 插件"
    },
    "surge": {
     "kind": "none",
@@ -3936,11 +3634,8 @@
     "note": "引用 Loon .lpx"
    },
    "qx": {
-    "kind": "converted",
-    "path": "Plugins/qx/paperclip-checkin.json",
-    "source_url": "https://raw.githubusercontent.com/MaYIHEI/paperclip/main/qx/paperclip-checkin/paperclip-checkin.json",
-    "upstream_sha256": "1a0371bebb322f9036ada6649ab6d9a543d844f901af876173a8137dee046c48",
-    "manifest_type": "gallery"
+    "kind": "none",
+    "note": "转写版已删，只留原生 QX 插件"
    },
    "surge": {
     "kind": "native",
@@ -3964,11 +3659,8 @@
     "note": "引用 Loon .lpx"
    },
    "qx": {
-    "kind": "converted",
-    "path": "Plugins/qx/paperclip-cookie.conf",
-    "source_url": "https://raw.githubusercontent.com/MaYIHEI/paperclip/main/loon/paperclip-cookie/paperclip-cookie.lpx",
-    "upstream_sha256": "c836689ef05834a7580c90bc831b8896c92ad7c04e376704ffd59047ae3b6aa3",
-    "manifest_type": "manual"
+    "kind": "none",
+    "note": "转写版已删，只留原生 QX 插件"
    },
    "surge": {
     "kind": "native",
@@ -3992,11 +3684,8 @@
     "note": "引用 Loon .lpx"
    },
    "qx": {
-    "kind": "converted",
-    "path": "Plugins/qx/wps.conf",
-    "source_url": null,
-    "upstream_sha256": "e07cadf3c08cf141ca82ab9d234b307f03e909c6fa84ace7e1ca1abd402f8381",
-    "note": "手工转写自 Loon 版；1 条规则，未转换 0 条，未承载 1 条；默认不进主配置"
+    "kind": "none",
+    "note": "转写版已删，只留原生 QX 插件"
    },
    "surge": {
     "kind": "none",
@@ -4048,11 +3737,8 @@
     "note": "引用 Loon .lpx"
    },
    "qx": {
-    "kind": "converted",
-    "path": "Plugins/qx/zeekr.conf",
-    "source_url": null,
-    "upstream_sha256": "6b0637ada8c0afc764f2f9cecc2726b060f83a17250bdd15e84347f816f724e7",
-    "note": "手工转写自 Loon 版；1 条规则，未转换 0 条，未承载 1 条；默认不进主配置"
+    "kind": "none",
+    "note": "转写版已删，只留原生 QX 插件"
    },
    "surge": {
     "kind": "none",
@@ -4204,11 +3890,8 @@
     "note": "引用 Loon .lpx"
    },
    "qx": {
-    "kind": "converted",
-    "path": "Plugins/qx/Dianping.conf",
-    "source_url": null,
-    "upstream_sha256": "d7fba670f36fe1b4f1d02cb36770ca62ca91a12b6e6210579db9ced3b0fc520c",
-    "note": "手工转写自 Loon 版；16 条规则，未转换 0 条，未承载 6 条；默认不进主配置"
+    "kind": "none",
+    "note": "转写版已删，只留原生 QX 插件"
    },
    "surge": {
     "kind": "none",
@@ -4234,11 +3917,8 @@
     "note": "引用 Loon .lpx"
    },
    "qx": {
-    "kind": "converted",
-    "path": "Plugins/qx/Damai_xingjiu.conf",
-    "source_url": null,
-    "upstream_sha256": "21a81bdad073571792327d5009b13a9a159e1569c4a0ead5e45785f12277a16b",
-    "note": "手工转写自 Loon 版；3 条规则，未转换 2 条，未承载 7 条；默认不进主配置"
+    "kind": "none",
+    "note": "转写版已删，只留原生 QX 插件"
    },
    "surge": {
     "kind": "none",
@@ -4264,11 +3944,8 @@
     "note": "引用 Loon .lpx"
    },
    "qx": {
-    "kind": "converted",
-    "path": "Plugins/qx/Taobao.conf",
-    "source_url": null,
-    "upstream_sha256": "5dad1343e0b2f03adbffd8edf663fe8c2f1378908e96f0c17c4bd2e7447020ce",
-    "note": "手工转写自 Loon 版；30 条规则，未转换 4 条，未承载 34 条；默认不进主配置"
+    "kind": "none",
+    "note": "转写版已删，只留原生 QX 插件"
    },
    "surge": {
     "kind": "none",
@@ -4292,11 +3969,8 @@
     "ref": "loon"
    },
    "qx": {
-    "kind": "converted",
-    "path": "Plugins/qx/TaobaoGlobal.conf",
-    "source_url": null,
-    "upstream_sha256": "9cc05e26ea7180c2302d9c5e9caceb8580599d4c9ea36a0776a410398a09643a",
-    "note": "手工转写自 Hey Loon 原生版；AND/PROTOCOL、DIRECT 分流规则 QX 无法承载已省略"
+    "kind": "none",
+    "note": "转写版已删，只留原生 QX 插件"
    },
    "surge": {
     "kind": "native",
@@ -4356,11 +4030,8 @@
     "note": "上游原生 Egern module（贴吧 Lite），脚本镜像至 Plugins/scripts/egern/nekosayax/"
    },
    "qx": {
-    "kind": "converted",
-    "path": "Plugins/qx/Tieba.Lite.conf",
-    "source_url": "https://raw.githubusercontent.com/nekosayax/TiebaLite/main/Tieba.Lite.lpx",
-    "upstream_sha256": "f96345596c248d5fb5ceb820a0efa2965cbb6d8a30cc11293773dfb293f87fd5",
-    "note": "手工转写自上游 Loon 版；9 条 jq 用 jsonjq-response-body，settings/proto 脚本加 QX 垫片，18 参数取默认值 true；未承载 2 条 REJECT-DROP 分流规则；默认不进主配置"
+    "kind": "none",
+    "note": "转写版已删，只留原生 QX 插件"
    },
    "surge": {
     "kind": "native",

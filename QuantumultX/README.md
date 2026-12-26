@@ -44,7 +44,7 @@ QuantumultX/
 
 ## 引用说明
 
-重写插件镜像在 `Plugins/qx/`，引用脚本在 `Plugins/scripts/shared/`（另有 QX 专属 4 个在 `Plugins/scripts/qx/`）；`[rewrite_remote]` 47 条中外部源地址 30 条、本仓库镜像 17 条。分流规则（`[filter_remote]`）与图标引用外部资源，并非完全自给自足。
+重写插件镜像在 `Plugins/qx/`，引用脚本在 `Plugins/scripts/shared/`（另有 QX 专属 4 个在 `Plugins/scripts/qx/`）；`[rewrite_remote]` 23 条中外部源地址 0 条、本仓库镜像 23 条。分流规则（`[filter_remote]`）与图标引用外部资源，并非完全自给自足。
 
 ## 同步维护
 

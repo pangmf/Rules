@@ -136,7 +136,6 @@ def check_localization(root: Path, out: list) -> None:
         ("Plugins/scripts/shared/ZenmoFeiShi/wetalk.shared.js", "accept-encoding"),
         ("Plugins/scripts/shared/ZenmoFeiShi/pdddk.shared.js", "pdddk_status"),
         ("Plugins/scripts/shared/pangmf/mysummary.js", "my_checkin_summary"),
-        ("Plugins/qx/Checkin.json", "summary.js"),
         ("Plugins/loon/paperclip-checkin.lpx", "agentrouter_username"),
         ("Plugins/loon/paperclip-checkin.lpx", "sgcc_phone"),
         ("Plugins/scripts/shared/MaYIHEI/agentrouter.2.js", "PLUGIN.agentrouter_username"),
@@ -146,10 +145,6 @@ def check_localization(root: Path, out: list) -> None:
         f = root / rel
         if f.exists() and marker not in f.read_text(errors="replace"):
             out.append(("E6", rel, 0, f"本地化标记 {marker} 丢失，疑被上游同步覆盖"))
-    f = root / "Plugins/qx/paperclip-checkin.json"
-    if f.exists() and f.read_text(errors="replace").count("#merge=true") < 40:
-        out.append(("E6", "Plugins/qx/paperclip-checkin.json", 0,
-                    "paperclip merge 汇总注入丢失，疑被上游同步覆盖"))
 
 
 def check_scripts_mapping(root: Path, out: list) -> None:

@@ -1,6 +1,6 @@
 # @ConfigName      pangmf 的 Egern 配置文件
 # @Author          pangmf
-# @UpdateTime: 2026-12-25 14:17
+# @UpdateTime: 2026-12-26 12:38
 # @ConfigURL       https://raw.githubusercontent.com/pangmf/Rules/refs/heads/master/Egern/Egern.yaml
 # @Function        去开屏广告、应用净化、超级VIP、智能分流、自动优选
 # @Tips            请参考对应的注释或Tag，注释行默认不生效，去掉开头注释符后生效
@@ -690,8 +690,6 @@ mitm:
     - '*.alipay.com'
     - '*.tenpay.com'
     - '*.unionpay.com'
-    - '*.taobao.com'
-    - '*.tmall.com'
   
 # 模块配置列表
 modules:

@@ -19,7 +19,10 @@ AND,((DOMAIN,guide-acs.m.taobao.com),(PROTOCOL,QUIC)),REJECT
 
 [Rewrite]
 ^https?:\/\/(?:acs|guide-acs)\.m\.taobao\.com\/gw\/ header-replace Accept-Encoding gzip
-^https?:\/\/(?:acs|guide-acs)\.m\.taobao\.com\/gw\/ header-del available-dictionary Available-Dictionary x-zstd X-Zstd
+^https?:\/\/(?:acs|guide-acs)\.m\.taobao\.com\/gw\/ header-del available-dictionary
+^https?:\/\/(?:acs|guide-acs)\.m\.taobao\.com\/gw\/ header-del Available-Dictionary
+^https?:\/\/(?:acs|guide-acs)\.m\.taobao\.com\/gw\/ header-del x-zstd
+^https?:\/\/(?:acs|guide-acs)\.m\.taobao\.com\/gw\/ header-del X-Zstd
 
 [Script]
 http-response ^https?:\/\/(?:acs|guide-acs)\.m\.taobao\.com\/gw\/mtop\.damai\. script-path=https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/scripts/shared/xingjiu29/Damai.js, requires-body=true, timeout=10, argument=[{hide_home_hotitem},{hide_home_hotshow},{hide_home_movie_coming}], tag=大麦去广告

@@ -60,7 +60,10 @@ DOMAIN, adashxgc.ut.taobao.com, REJECT
 [Rewrite]
 ^https?:\/\/(?:amdc\.(?:m|wapa)\.taobao\.com|\d{1,3}(?:\.\d{1,3}){3}(?::\d+)?)\/amdc\/mobileDispatch\?.*appkey=21622010 reject
 ^https?:\/\/acs\.m\.taobao\.com(?:\.[A-Za-z0-9.-]+)?\/gw\/(?:mtop\.(?:1688|alibaba\.(?:cbu|wcs|cybert)|cbu|relationrecommend\.wirelessrecommend|taobao\.upp\.service\.gateway)\.|com\.alibaba\.china\.zgc\.) header-replace Accept-Encoding gzip
-^https?:\/\/acs\.m\.taobao\.com(?:\.[A-Za-z0-9.-]+)?\/gw\/(?:mtop\.(?:1688|alibaba\.(?:cbu|wcs|cybert)|cbu|relationrecommend\.wirelessrecommend|taobao\.upp\.service\.gateway)\.|com\.alibaba\.china\.zgc\.) header-del available-dictionary Available-Dictionary x-zstd X-Zstd
+^https?:\/\/acs\.m\.taobao\.com(?:\.[A-Za-z0-9.-]+)?\/gw\/(?:mtop\.(?:1688|alibaba\.(?:cbu|wcs|cybert)|cbu|relationrecommend\.wirelessrecommend|taobao\.upp\.service\.gateway)\.|com\.alibaba\.china\.zgc\.) header-del available-dictionary
+^https?:\/\/acs\.m\.taobao\.com(?:\.[A-Za-z0-9.-]+)?\/gw\/(?:mtop\.(?:1688|alibaba\.(?:cbu|wcs|cybert)|cbu|relationrecommend\.wirelessrecommend|taobao\.upp\.service\.gateway)\.|com\.alibaba\.china\.zgc\.) header-del Available-Dictionary
+^https?:\/\/acs\.m\.taobao\.com(?:\.[A-Za-z0-9.-]+)?\/gw\/(?:mtop\.(?:1688|alibaba\.(?:cbu|wcs|cybert)|cbu|relationrecommend\.wirelessrecommend|taobao\.upp\.service\.gateway)\.|com\.alibaba\.china\.zgc\.) header-del x-zstd
+^https?:\/\/acs\.m\.taobao\.com(?:\.[A-Za-z0-9.-]+)?\/gw\/(?:mtop\.(?:1688|alibaba\.(?:cbu|wcs|cybert)|cbu|relationrecommend\.wirelessrecommend|taobao\.upp\.service\.gateway)\.|com\.alibaba\.china\.zgc\.) header-del X-Zstd
 ^https?:\/\/acs\.m\.taobao\.com(?:\.[A-Za-z0-9.-]+)?\/gw\/mtop\.cbu\.(?:global\.ads\.skan\.query|user\.movingline\.gateway)\/ reject-dict
 
 [Script]

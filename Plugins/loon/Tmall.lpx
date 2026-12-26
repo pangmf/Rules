@@ -35,9 +35,15 @@ DOMAIN,mtl.alibaba-inc.com,REJECT
 
 [Rewrite]
 ^http:\/\/(?:amdc\.(?:m|wapa)\.taobao\.com|\d{1,3}(?:\.\d{1,3}){3}(?::\d+)?)\/amdc\/mobileDispatch\?.*appkey=12615387 header-replace Accept-Encoding gzip
-^http:\/\/(?:amdc\.(?:m|wapa)\.taobao\.com|\d{1,3}(?:\.\d{1,3}){3}(?::\d+)?)\/amdc\/mobileDispatch\?.*appkey=12615387 header-del available-dictionary Available-Dictionary x-zstd X-Zstd
+^http:\/\/(?:amdc\.(?:m|wapa)\.taobao\.com|\d{1,3}(?:\.\d{1,3}){3}(?::\d+)?)\/amdc\/mobileDispatch\?.*appkey=12615387 header-del available-dictionary
+^http:\/\/(?:amdc\.(?:m|wapa)\.taobao\.com|\d{1,3}(?:\.\d{1,3}){3}(?::\d+)?)\/amdc\/mobileDispatch\?.*appkey=12615387 header-del Available-Dictionary
+^http:\/\/(?:amdc\.(?:m|wapa)\.taobao\.com|\d{1,3}(?:\.\d{1,3}){3}(?::\d+)?)\/amdc\/mobileDispatch\?.*appkey=12615387 header-del x-zstd
+^http:\/\/(?:amdc\.(?:m|wapa)\.taobao\.com|\d{1,3}(?:\.\d{1,3}){3}(?::\d+)?)\/amdc\/mobileDispatch\?.*appkey=12615387 header-del X-Zstd
 ^https?:\/\/(?:acs|guide-acs|trade-acs)\.m\.taobao\.com\/gw\/mtop\.(?:tmall\.(?:infinity\.gateway\.execute|recommend\.trade\.rec\.feeds)|tmallx\.search\.(?:placeholder|searchsign|hq|hotsalelist4xservice)|fc\.(?:resource\.(?:tacdata|data|float\.protocol)\.get|touch\.msgbox(?:frontfacade\.querymodulesconfig|\.topcard\.get)))\/ header-replace Accept-Encoding gzip
-^https?:\/\/(?:acs|guide-acs|trade-acs)\.m\.taobao\.com\/gw\/mtop\.(?:tmall\.(?:infinity\.gateway\.execute|recommend\.trade\.rec\.feeds)|tmallx\.search\.(?:placeholder|searchsign|hq|hotsalelist4xservice)|fc\.(?:resource\.(?:tacdata|data|float\.protocol)\.get|touch\.msgbox(?:frontfacade\.querymodulesconfig|\.topcard\.get)))\/ header-del available-dictionary Available-Dictionary x-zstd X-Zstd
+^https?:\/\/(?:acs|guide-acs|trade-acs)\.m\.taobao\.com\/gw\/mtop\.(?:tmall\.(?:infinity\.gateway\.execute|recommend\.trade\.rec\.feeds)|tmallx\.search\.(?:placeholder|searchsign|hq|hotsalelist4xservice)|fc\.(?:resource\.(?:tacdata|data|float\.protocol)\.get|touch\.msgbox(?:frontfacade\.querymodulesconfig|\.topcard\.get)))\/ header-del available-dictionary
+^https?:\/\/(?:acs|guide-acs|trade-acs)\.m\.taobao\.com\/gw\/mtop\.(?:tmall\.(?:infinity\.gateway\.execute|recommend\.trade\.rec\.feeds)|tmallx\.search\.(?:placeholder|searchsign|hq|hotsalelist4xservice)|fc\.(?:resource\.(?:tacdata|data|float\.protocol)\.get|touch\.msgbox(?:frontfacade\.querymodulesconfig|\.topcard\.get)))\/ header-del Available-Dictionary
+^https?:\/\/(?:acs|guide-acs|trade-acs)\.m\.taobao\.com\/gw\/mtop\.(?:tmall\.(?:infinity\.gateway\.execute|recommend\.trade\.rec\.feeds)|tmallx\.search\.(?:placeholder|searchsign|hq|hotsalelist4xservice)|fc\.(?:resource\.(?:tacdata|data|float\.protocol)\.get|touch\.msgbox(?:frontfacade\.querymodulesconfig|\.topcard\.get)))\/ header-del x-zstd
+^https?:\/\/(?:acs|guide-acs|trade-acs)\.m\.taobao\.com\/gw\/mtop\.(?:tmall\.(?:infinity\.gateway\.execute|recommend\.trade\.rec\.feeds)|tmallx\.search\.(?:placeholder|searchsign|hq|hotsalelist4xservice)|fc\.(?:resource\.(?:tacdata|data|float\.protocol)\.get|touch\.msgbox(?:frontfacade\.querymodulesconfig|\.topcard\.get)))\/ header-del X-Zstd
 ^https?:\/\/poplayer\.template\.alibaba\.com\/ reject-dict
 ^https?:\/\/(?:acs|guide-acs|trade-acs)\.m\.taobao\.com\/gw\/mtop\.tmall\.rpm\.splash\.query\/ reject-dict
 ^https?:\/\/(?:acs|guide-acs|trade-acs)\.m\.taobao\.com\/gw\/mtop\.tmall\.fc\.resource\.fatigue\.expose\/ reject-dict

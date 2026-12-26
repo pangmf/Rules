@@ -659,12 +659,22 @@ function alRunTasks(c, args, lines) {
   });
 }
 
+function alErrText(e) {
+  if (!e) return "未知异常";
+  if (typeof e === "string") return e;
+  if (e.message) return String(e.message);
+  if (e.error) return String(e.error);
+  try { return JSON.stringify(e); } catch (e2) { return String(e); }
+}
+
 function alMain() {
   var finished = false;
+  var completed = false;
   function finish() {
     if (finished) return;
     finished = true;
-    $done();
+    // Reka 手动运行等场景 $done() 可能抛普通对象，不能让收尾异常冒充签到失败
+    try { $done(); } catch (e) { console.log("[" + AL_NAME + "] $done 异常已忽略：" + alErrText(e)); }
   }
 
   var args = alArgs();
@@ -715,6 +725,7 @@ function alMain() {
         } else if (fin && typeof fin.bonus === "number") {
           lines.push("当前积分：" + fin.bonus);
         }
+        completed = true;
         $notify(AL_NAME + " · " + tag, lines[0] ? lines[0].replace(/^签到：/, "") : "执行完成", lines.join("\n"));
         console.log("[" + AL_NAME + "] 完成 " + lines.join(" | ").slice(0, 300));
         alSet(AL_STATE, Object.assign(alGet(AL_STATE, {}) || {}, { lastRun: Date.now(), lastLines: lines }));
@@ -722,7 +733,8 @@ function alMain() {
       });
     });
   }).catch(function (e) {
-    $notify(AL_NAME, "脚本异常", String((e && e.message) || e).slice(0, 100));
+    if (completed) { console.log("[" + AL_NAME + "] 完成后的收尾异常已忽略：" + alErrText(e)); finish(); return; }
+    $notify(AL_NAME, "脚本异常", alErrText(e).slice(0, 100));
     finish();
   });
 }
@@ -736,7 +748,8 @@ function alMain() {
     if (typeof $response !== "undefined" || (typeof $request !== "undefined" && $request)) {
       try { $done({}); } catch (e2) {}
     } else {
-      try { $notify(AL_NAME, "运行异常", String(e)); $done(); } catch (e3) {}
+      try { $notify(AL_NAME, "运行异常", alErrText(e).slice(0, 100)); } catch (e3) {}
+      try { $done(); } catch (e4) {}
     }
   }
 })();

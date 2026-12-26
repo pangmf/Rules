@@ -120,12 +120,6 @@ def main():
                     category_of(it, entry["path"]),
                     entry["path"], entry.get("source_url"))
 
-    # QX 旧版中国移动（Pan 明确保留，未登记 registry 路径）
-    add("qx", "中国移动（旧版）",
-        header_desc("Plugins/qx/ChinaMobile.conf")
-        + "；与 cmcc-ad-clean 并存，勿同时启用",
-        "", "去广告", "Plugins/qx/ChinaMobile.conf", "")
-
     for f in sorted((ROOT / "Plugins/reka").glob("*.rkmod")):
         path = f"Plugins/reka/{f.name}"
         text = f.read_text(encoding="utf-8", errors="ignore")

@@ -3,24 +3,24 @@
  "generated_from": "master a986e0b",
  "note": "阶段1注册表：四端对照（Loon/Egern/QX/Surge），kind 判定见 README",
  "counts": {
-  "entries": 205,
+  "entries": 202,
   "loon": {
    "native": 157,
    "converted": 2,
-   "none": 46
+   "none": 43
   },
   "qx": {
-   "none": 110,
-   "native": 95
+   "none": 115,
+   "native": 87
   },
   "egern": {
    "reference": 154,
    "native": 5,
    "exclusive": 3,
-   "none": 43
+   "none": 40
   },
   "surge": {
-   "none": 180,
+   "none": 177,
    "native": 25
   }
  },
@@ -1329,11 +1329,8 @@
     "ref": "loon"
    },
    "qx": {
-    "kind": "native",
-    "path": "Plugins/qx/hupu.conf",
-    "source_url": "https://raw.githubusercontent.com/Masamisuki/Tool/refs/heads/main/Sgmodule/%E8%99%8E%E6%89%91%E5%8E%BB%E5%B9%BF%E5%91%8A.sgmodule",
-    "upstream_sha256": "99dc3c812416944e1f2923540dbab712ca50f9b640b687c487497bd309555dea",
-    "manifest_type": "native"
+    "kind": "none",
+    "note": "QX 版已删（2026-12-26 同 App 去重，Pan 选定保留其他作者版），其他端保留"
    },
    "surge": {
     "kind": "native",
@@ -1564,11 +1561,8 @@
     "note": "引用 Loon .lpx"
    },
    "qx": {
-    "kind": "native",
-    "path": "Plugins/qx/KeepAds.conf",
-    "source_url": "https://raw.githubusercontent.com/ddgksf2013/Rewrite/master/AdBlock/KeepAds.conf",
-    "upstream_sha256": "a9d5ec743aed3d7fedc2874d3cefd2d623b7fcd290647f70cf7fec7ff83aa41e",
-    "note": "上游 QX 原版（2026-12-14 多端原版同步替换转写版）"
+    "kind": "none",
+    "note": "QX 版已删（2026-12-26 同 App 去重，Pan 选定保留其他作者版），其他端保留"
    },
    "surge": {
     "kind": "none",
@@ -2090,11 +2084,8 @@
     "ref": "loon"
    },
    "qx": {
-    "kind": "native",
-    "path": "Plugins/qx/PinDuoDuo.conf",
-    "source_url": null,
-    "upstream_sha256": "581a6fbe3e5b8084326f5bab44ec6d89c799a51749c38429bd16766fbccafc93",
-    "note": "旧版与 Hey 版共存，勿同时启用"
+    "kind": "none",
+    "note": "QX 版已删（2026-12-26 同 App 去重，Pan 选定保留其他作者版），其他端保留"
    },
    "surge": {
     "kind": "none",
@@ -3190,12 +3181,8 @@
     "ref": "loon"
    },
    "qx": {
-    "kind": "native",
-    "path": "Plugins/qx/WeiboEnhanced.conf",
-    "source_url": "https://ddgksf2013.top/rewrite/WeiboEnhanced.conf",
-    "upstream_sha256": "04292535a10e6589371709a77480831fc42bc3ef6d4b212e4942050440953ac6",
-    "manifest_type": "native",
-    "note": "ddgksf2013 上游原版；源站按 UA 放行，探测/同步须带 Quantumult X/Loon UA；脚本镜像 Plugins/scripts/shared/ddgksf2013/weibo_json.js（2026-12-14 核正错配旧脚本）"
+    "kind": "none",
+    "note": "QX 版已删（2026-12-26 同 App 去重，Pan 选定保留其他作者版），其他端保留"
    },
    "surge": {
     "kind": "none",
@@ -3404,12 +3391,8 @@
     "note": "引用 Loon .lpx"
    },
    "qx": {
-    "kind": "native",
-    "path": "Plugins/qx/YoutubeAds.conf",
-    "source_url": "https://raw.githubusercontent.com/ddgksf2013/Rewrite/master/AdBlock/YoutubeAds.conf",
-    "upstream_sha256": "480335f6327cd3a8e3c8dab4194bd7783f465dcc6f218a7b32c3aec89782b2b4",
-    "note": "上游 QX 原版（2026-12-14 多端原版同步替换转写版）",
-    "gallery": "Plugins/qx/YouTube_CN.json"
+    "kind": "none",
+    "note": "QX 版已删（2026-12-26 同 App 去重，Pan 选定保留其他作者版），其他端保留"
    },
    "surge": {
     "kind": "native",
@@ -4983,34 +4966,6 @@
    "exclusive": null
   },
   {
-   "id": "bili",
-   "name": "B站 gRPC 数据包净化",
-   "author": "ZenmoFeiShi[https://github.com/ZenmoFeiShi]",
-   "category": [
-    "去广告"
-   ],
-   "loon": {
-    "kind": "none",
-    "note": "QX 原生，暂无 Loon 版"
-   },
-   "egern": {
-    "kind": "none",
-    "note": "QX 原生，暂无 Egern 版"
-   },
-   "qx": {
-    "kind": "native",
-    "path": "Plugins/qx/bili_view_ad_rewrite.conf",
-    "source_url": "https://raw.githubusercontent.com/ZenmoFeiShi/Qx/main/bili_view_ad_rewrite.snippet",
-    "upstream_sha256": "74cdef65292afaa8c97cb67665d315218ee3cd33f667d7db193810427cf5dd83",
-    "note": "ZenmoFeiShi QX 原版（2026-12-26 站点同步），脚本镜像本仓库"
-   },
-   "surge": {
-    "kind": "none",
-    "note": "上游无 Surge 原版"
-   },
-   "exclusive": null
-  },
-  {
    "id": "wxmini",
    "name": "小程序净化合集",
    "author": "ZenmoFeiShi[https://github.com/ZenmoFeiShi]",
@@ -5291,34 +5246,6 @@
    "exclusive": null
   },
   {
-   "id": "weibo_zenmo",
-   "name": "微博净化（ZenmoFeiShi版）",
-   "author": "ZenmoFeiShi[https://github.com/ZenmoFeiShi]",
-   "category": [
-    "去广告"
-   ],
-   "loon": {
-    "kind": "none",
-    "note": "QX 原生，暂无 Loon 版"
-   },
-   "egern": {
-    "kind": "none",
-    "note": "QX 原生，暂无 Egern 版"
-   },
-   "qx": {
-    "kind": "native",
-    "path": "Plugins/qx/WB.conf",
-    "source_url": "https://raw.githubusercontent.com/ZenmoFeiShi/Qx/main/WB.snippet",
-    "upstream_sha256": "9d03db2bc5f963dd7a0352f45a1e6f69ed030c61ae5c12086a00426c5c2c131a",
-    "note": "ZenmoFeiShi QX 原版（2026-12-26 站点同步），脚本镜像本仓库"
-   },
-   "surge": {
-    "kind": "none",
-    "note": "上游无 Surge 原版"
-   },
-   "exclusive": null
-  },
-  {
    "id": "xterm256",
    "name": "xTerm256 解锁会员",
    "author": "ZenmoFeiShi[https://github.com/ZenmoFeiShi]",
@@ -5450,34 +5377,6 @@
     "path": "Plugins/qx/bpzj.conf",
     "source_url": "https://raw.githubusercontent.com/ZenmoFeiShi/Qx/main/docs/qx/bpzj.snippet",
     "upstream_sha256": "5ff538df6be16287bb9453318bc74f084406c65f8303fefc3eeed143ec26c30f",
-    "note": "ZenmoFeiShi QX 原版（2026-12-26 站点同步），脚本镜像本仓库"
-   },
-   "surge": {
-    "kind": "none",
-    "note": "上游无 Surge 原版"
-   },
-   "exclusive": null
-  },
-  {
-   "id": "bilibili_rank",
-   "name": "B站星榜热播通知",
-   "author": "ZenmoFeiShi[https://github.com/ZenmoFeiShi]",
-   "category": [
-    "工具"
-   ],
-   "loon": {
-    "kind": "none",
-    "note": "QX 原生，暂无 Loon 版"
-   },
-   "egern": {
-    "kind": "none",
-    "note": "QX 原生，暂无 Egern 版"
-   },
-   "qx": {
-    "kind": "native",
-    "path": "Plugins/qx/BilibiliRank.json",
-    "source_url": "https://raw.githubusercontent.com/ZenmoFeiShi/Qx/main/TaskHotBiliVideo.js",
-    "upstream_sha256": "9b66e2c6149fdf01defcde773786b842136b8b5f7d7e3c2d0d58024a697e7fb6",
     "note": "ZenmoFeiShi QX 原版（2026-12-26 站点同步），脚本镜像本仓库"
    },
    "surge": {

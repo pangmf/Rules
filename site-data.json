@@ -1,9 +1,9 @@
 {
- "total": 288,
- "registry": 205,
+ "total": 279,
+ "registry": 202,
  "counts": {
   "loon": 157,
-  "qx": 96,
+  "qx": 87,
   "egern": 8,
   "surge": 25,
   "reka": 1,
@@ -1968,30 +1968,6 @@
   },
   {
    "client": "qx",
-   "name": "B站 gRPC 数据包净化",
-   "desc": "B站 gRPC 数据包净化：相关推荐广告卡片、详情页广告模块、搜索预填推荐词、热门页推荐关注卡片",
-   "author": "ZenmoFeiShi",
-   "category": "去广告",
-   "icon": "",
-   "path": "Plugins/qx/bili_view_ad_rewrite.conf",
-   "raw": "https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/qx/bili_view_ad_rewrite.conf",
-   "import": "https://quantumult.app/x/open-app/add-resource?remote-resource=%7B%22rewrite_remote%22%3A%20%5B%22https%3A%2F%2Fraw.githubusercontent.com%2Fpangmf%2FRules%2Fmaster%2FPlugins%2Fqx%2Fbili_view_ad_rewrite.conf%2C%20tag%3DB%E7%AB%99%20gRPC%20%E6%95%B0%E6%8D%AE%E5%8C%85%E5%87%80%E5%8C%96%2C%20enabled%3Dfalse%22%5D%7D",
-   "source": "https://raw.githubusercontent.com/ZenmoFeiShi/Qx/main/bili_view_ad_rewrite.snippet"
-  },
-  {
-   "client": "qx",
-   "name": "B站星榜热播通知",
-   "desc": "",
-   "author": "ZenmoFeiShi",
-   "category": "工具",
-   "icon": "",
-   "path": "Plugins/qx/BilibiliRank.json",
-   "raw": "https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/qx/BilibiliRank.json",
-   "import": "https://quantumult.app/x/open-app/ui?module=gallery&action=add&content=%5B%22https%3A%2F%2Fraw.githubusercontent.com%2Fpangmf%2FRules%2Fmaster%2FPlugins%2Fqx%2FBilibiliRank.json%22%5D",
-   "source": "https://raw.githubusercontent.com/ZenmoFeiShi/Qx/main/TaskHotBiliVideo.js"
-  },
-  {
-   "client": "qx",
    "name": "彩云天气",
    "desc": "某些APP要清除缓存或者重新安装拦截广告才会生效！",
    "author": "ddgksf2013",
@@ -2148,18 +2124,6 @@
   },
   {
    "client": "qx",
-   "name": "虎扑去广告",
-   "desc": "移除虎扑开屏/插屏/信息流广告、运营横幅、游戏推广、搜索榜单与首页推荐流AI工坊游戏帖",
-   "author": "LHC",
-   "category": "其他",
-   "icon": "",
-   "path": "Plugins/qx/hupu.conf",
-   "raw": "https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/qx/hupu.conf",
-   "import": "https://quantumult.app/x/open-app/add-resource?remote-resource=%7B%22rewrite_remote%22%3A%20%5B%22https%3A%2F%2Fraw.githubusercontent.com%2Fpangmf%2FRules%2Fmaster%2FPlugins%2Fqx%2Fhupu.conf%2C%20tag%3D%E8%99%8E%E6%89%91%E5%8E%BB%E5%B9%BF%E5%91%8A%2C%20enabled%3Dfalse%22%5D%7D",
-   "source": "https://raw.githubusercontent.com/Masamisuki/Tool/refs/heads/main/Sgmodule/%E8%99%8E%E6%89%91%E5%8E%BB%E5%B9%BF%E5%91%8A.sgmodule"
-  },
-  {
-   "client": "qx",
    "name": "虎扑净化（ZenmoFeiShi版）",
    "desc": "虎扑净化：图库模块、红点提示、热门标签与排行榜、搜索提示与热搜、插屏广告",
    "author": "ZenmoFeiShi",
@@ -2205,18 +2169,6 @@
    "raw": "https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/qx/xhey-ad-clean.conf",
    "import": "https://quantumult.app/x/open-app/add-resource?remote-resource=%7B%22rewrite_remote%22%3A%20%5B%22https%3A%2F%2Fraw.githubusercontent.com%2Fpangmf%2FRules%2Fmaster%2FPlugins%2Fqx%2Fxhey-ad-clean.conf%2C%20tag%3D%E4%BB%8A%E6%97%A5%E6%B0%B4%E5%8D%B0%E7%9B%B8%E6%9C%BA%2C%20enabled%3Dfalse%22%5D%7D",
    "source": "https://raw.githubusercontent.com/ZenmoFeiShi/Qx/main/xhey-ad-clean.snippet"
-  },
-  {
-   "client": "qx",
-   "name": "Keep",
-   "desc": "过滤Keep广告",
-   "author": "可莉🅥, ZenmoFeiShi, ishowshu",
-   "category": "其他",
-   "icon": "",
-   "path": "Plugins/qx/KeepAds.conf",
-   "raw": "https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/qx/KeepAds.conf",
-   "import": "https://quantumult.app/x/open-app/add-resource?remote-resource=%7B%22rewrite_remote%22%3A%20%5B%22https%3A%2F%2Fraw.githubusercontent.com%2Fpangmf%2FRules%2Fmaster%2FPlugins%2Fqx%2FKeepAds.conf%2C%20tag%3DKeep%2C%20enabled%3Dfalse%22%5D%7D",
-   "source": "https://raw.githubusercontent.com/ddgksf2013/Rewrite/master/AdBlock/KeepAds.conf"
   },
   {
    "client": "qx",
@@ -2385,18 +2337,6 @@
    "raw": "https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/qx/pdddk.conf",
    "import": "https://quantumult.app/x/open-app/add-resource?remote-resource=%7B%22rewrite_remote%22%3A%20%5B%22https%3A%2F%2Fraw.githubusercontent.com%2Fpangmf%2FRules%2Fmaster%2FPlugins%2Fqx%2Fpdddk.conf%2C%20tag%3D%E6%8B%BC%E5%A4%9A%E5%A4%9A%E6%89%93%E5%8D%A1%2C%20enabled%3Dfalse%22%5D%7D",
    "source": "https://raw.githubusercontent.com/ZenmoFeiShi/Qx/main/docs/qx/pdddk.snippet"
-  },
-  {
-   "client": "qx",
-   "name": "拼多多（loonlab 版）",
-   "desc": "过滤拼多多广告（旧版，与 Hey 版共存，勿同时启用）",
-   "author": "sooyaaabo 等",
-   "category": "其他",
-   "icon": "",
-   "path": "Plugins/qx/PinDuoDuo.conf",
-   "raw": "https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/qx/PinDuoDuo.conf",
-   "import": "https://quantumult.app/x/open-app/add-resource?remote-resource=%7B%22rewrite_remote%22%3A%20%5B%22https%3A%2F%2Fraw.githubusercontent.com%2Fpangmf%2FRules%2Fmaster%2FPlugins%2Fqx%2FPinDuoDuo.conf%2C%20tag%3D%E6%8B%BC%E5%A4%9A%E5%A4%9A%EF%BC%88loonlab%20%E7%89%88%EF%BC%89%2C%20enabled%3Dfalse%22%5D%7D",
-   "source": ""
   },
   {
    "client": "qx",
@@ -2616,30 +2556,6 @@
   },
   {
    "client": "qx",
-   "name": "微博净化（ZenmoFeiShi版）",
-   "desc": "微博净化 QX 版：开屏广告、信息流等内容清理（30 条规则）",
-   "author": "ZenmoFeiShi",
-   "category": "去广告",
-   "icon": "",
-   "path": "Plugins/qx/WB.conf",
-   "raw": "https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/qx/WB.conf",
-   "import": "https://quantumult.app/x/open-app/add-resource?remote-resource=%7B%22rewrite_remote%22%3A%20%5B%22https%3A%2F%2Fraw.githubusercontent.com%2Fpangmf%2FRules%2Fmaster%2FPlugins%2Fqx%2FWB.conf%2C%20tag%3D%E5%BE%AE%E5%8D%9A%E5%87%80%E5%8C%96%EF%BC%88ZenmoFeiShi%E7%89%88%EF%BC%89%2C%20enabled%3Dfalse%22%5D%7D",
-   "source": "https://raw.githubusercontent.com/ZenmoFeiShi/Qx/main/WB.snippet"
-  },
-  {
-   "client": "qx",
-   "name": "微博助手功能增强（ddgksf版）",
-   "desc": "微博 / 微博国际版全面净化（与 Hey微博！ 并存备选，勿同时启用；主配置引用 Hey 版）",
-   "author": "ddgksf2013",
-   "category": "其他",
-   "icon": "",
-   "path": "Plugins/qx/WeiboEnhanced.conf",
-   "raw": "https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/qx/WeiboEnhanced.conf",
-   "import": "https://quantumult.app/x/open-app/add-resource?remote-resource=%7B%22rewrite_remote%22%3A%20%5B%22https%3A%2F%2Fraw.githubusercontent.com%2Fpangmf%2FRules%2Fmaster%2FPlugins%2Fqx%2FWeiboEnhanced.conf%2C%20tag%3D%E5%BE%AE%E5%8D%9A%E5%8A%A9%E6%89%8B%E5%8A%9F%E8%83%BD%E5%A2%9E%E5%BC%BA%EF%BC%88ddgksf%E7%89%88%EF%BC%89%2C%20enabled%3Dfalse%22%5D%7D",
-   "source": "https://ddgksf2013.top/rewrite/WeiboEnhanced.conf"
-  },
-  {
-   "client": "qx",
    "name": "蔚来签到与惊喜商城",
    "desc": "蔚来签到与惊喜商城（每日 08:40，先在 App 内签到页抓包）",
    "author": "ZenmoFeiShi",
@@ -2772,18 +2688,6 @@
   },
   {
    "client": "qx",
-   "name": "YouTube",
-   "desc": "移除YouTube应用广告、启用后台播放，并翻译现有字幕轨道（目标语言为zh-CN或en-US；没有字幕的视频无法翻译）…",
-   "author": "devchristian1337",
-   "category": "其他",
-   "icon": "",
-   "path": "Plugins/qx/YoutubeAds.conf",
-   "raw": "https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/qx/YoutubeAds.conf",
-   "import": "https://quantumult.app/x/open-app/add-resource?remote-resource=%7B%22rewrite_remote%22%3A%20%5B%22https%3A%2F%2Fraw.githubusercontent.com%2Fpangmf%2FRules%2Fmaster%2FPlugins%2Fqx%2FYoutubeAds.conf%2C%20tag%3DYouTube%2C%20enabled%3Dfalse%22%5D%7D",
-   "source": "https://raw.githubusercontent.com/ddgksf2013/Rewrite/master/AdBlock/YoutubeAds.conf"
-  },
-  {
-   "client": "qx",
    "name": "YouTube 自动增强（ZenmoFeiShi版）",
    "desc": "去广告、自动最高画质、Shorts 与首页推荐过滤、原生简体字幕与独立翻译",
    "author": "ZenmoFeiShi",
@@ -2829,18 +2733,6 @@
    "raw": "https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/qx/cmcc-sign.conf",
    "import": "https://quantumult.app/x/open-app/add-resource?remote-resource=%7B%22rewrite_remote%22%3A%20%5B%22https%3A%2F%2Fraw.githubusercontent.com%2Fpangmf%2FRules%2Fmaster%2FPlugins%2Fqx%2Fcmcc-sign.conf%2C%20tag%3D%E4%B8%AD%E5%9B%BD%E7%A7%BB%E5%8A%A8%E7%AD%BE%E5%88%B0%2C%20enabled%3Dfalse%22%5D%7D",
    "source": "https://raw.githubusercontent.com/ZenmoFeiShi/Qx/main/docs/qx/cmcc-sign.snippet"
-  },
-  {
-   "client": "qx",
-   "name": "中国移动（旧版）",
-   "desc": "广告移不动：去除肉眼可见的广告（提取自 Yuheng0101/X Scripts/ChinaMobile/NoAds.js 头部段）；与 cmcc-ad-clean 并存，勿同时启用",
-   "author": "",
-   "category": "去广告",
-   "icon": "",
-   "path": "Plugins/qx/ChinaMobile.conf",
-   "raw": "https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/qx/ChinaMobile.conf",
-   "import": "https://quantumult.app/x/open-app/add-resource?remote-resource=%7B%22rewrite_remote%22%3A%20%5B%22https%3A%2F%2Fraw.githubusercontent.com%2Fpangmf%2FRules%2Fmaster%2FPlugins%2Fqx%2FChinaMobile.conf%2C%20tag%3D%E4%B8%AD%E5%9B%BD%E7%A7%BB%E5%8A%A8%EF%BC%88%E6%97%A7%E7%89%88%EF%BC%89%2C%20enabled%3Dfalse%22%5D%7D",
-   "source": ""
   },
   {
    "client": "qx",

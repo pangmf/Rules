@@ -105,12 +105,6 @@ def main():
 
     loon = rows_for("loon")
     qx = rows_for("qx")
-    # QX 旧版中国移动（原生格式、Pan 明确保留，未登记在 registry 路径里）
-    qx.append(("中国移动（旧版）",
-               clean(header_desc("Plugins/qx/ChinaMobile.conf")
-                     + "；与 cmcc-ad-clean 并存，勿同时启用"),
-               import_link("qx", "中国移动（旧版）",
-                           "Plugins/qx/ChinaMobile.conf"), "—"))
     qx = sorted(qx, key=sort_key)
     egern = rows_for("egern", kinds=("native", "exclusive"))
     # Egern 独占项 registry 名称是文件名，换成模块内名称
@@ -180,7 +174,7 @@ def main():
 
 ## Quantumult X 原生（{counts['qx']}）
 
-`Plugins/qx/` 共 {file_counts['qx']} 个文件：本节 {counts['qx']} 个原生重写（含旧版中国移动，Pan 明确保留），另有 YouTube 任务 gallery `YouTube_CN.json` 1 个。
+`Plugins/qx/` 共 {file_counts['qx']} 个文件，均为原生重写（同 App 去重后只留选定版）。
 
 {table(qx)}
 

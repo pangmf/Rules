@@ -1,11 +1,11 @@
 {
- "total": 209,
- "registry": 144,
+ "total": 263,
+ "registry": 171,
  "counts": {
-  "loon": 88,
-  "qx": 87,
+  "loon": 115,
+  "qx": 98,
   "egern": 8,
-  "surge": 26
+  "surge": 42
  },
  "modules": [
   {
@@ -19,6 +19,18 @@
    "raw": "https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/loon/123Pan.lpx",
    "import": "https://www.nsloon.com/openloon/import?plugin=https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/loon/123Pan.lpx",
    "source": "https://loon.103516.xyz/Plugin/123Pan.lpx"
+  },
+  {
+   "client": "loon",
+   "name": "3HK去广告",
+   "desc": "移除 My3 App 的 Christmas Crush 全屏活动弹窗，并移除首页 Travel AI 头像入口",
+   "author": "杏九",
+   "category": "去广告",
+   "icon": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/7d/1c/c2/7d1cc281-fd2e-7e9f-cec0-0d7701db434b/AppIcon-0-0-1x_U007emarketing-0-11-0-0-0-85-220.png/512x512bb.jpg",
+   "path": "Plugins/loon/3HK.lpx",
+   "raw": "https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/loon/3HK.lpx",
+   "import": "https://www.nsloon.com/openloon/import?plugin=https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/loon/3HK.lpx",
+   "source": "https://raw.githubusercontent.com/xingjiu29/3HK/refs/heads/main/3HK.plugin"
   },
   {
    "client": "loon",
@@ -58,6 +70,18 @@
   },
   {
    "client": "loon",
+   "name": "阿里巴巴去广告",
+   "desc": "移除开屏广告、弹窗广告、首页与搜索P4P推广广告、大促横幅广告、埋点上报以及消息/采购车/商详看了又看/订单/我的页全部底部推荐瀑布流 支持自定义首页顶栏与分类频道、新人专享卡片、…",
+   "author": "杏九",
+   "category": "去广告",
+   "icon": "https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/19/68/a0/1968a03a-9968-6dc9-28e0-b647a836e81b/AppIcon-0-0-1x_U007emarketing-0-6-0-sRGB-85-220.png/512x512bb.jpg",
+   "path": "Plugins/loon/1688.lpx",
+   "raw": "https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/loon/1688.lpx",
+   "import": "https://www.nsloon.com/openloon/import?plugin=https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/loon/1688.lpx",
+   "source": "https://raw.githubusercontent.com/xingjiu29/1688/refs/heads/main/1688.plugin"
+  },
+  {
+   "client": "loon",
    "name": "阿里云盘",
    "desc": "过滤阿里云盘广告",
    "author": "RuCu6, 可莉🅥",
@@ -79,6 +103,18 @@
    "raw": "https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/loon/AppRaven.lpx",
    "import": "https://www.nsloon.com/openloon/import?plugin=https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/loon/AppRaven.lpx",
    "source": "https://loon.103516.xyz/Plugin/AppRaven.lpx"
+  },
+  {
+   "client": "loon",
+   "name": "百度地图去广告",
+   "desc": "移除开屏广告、首页横幅广告、底栏「想出门先问我」引导气泡、首页横幅广告、底栏打车「六折起」/详情页底部「特惠」角标与「一键打车立享优惠/酒店预订7折起」浮条/搜索联想「特惠打车领券…",
+   "author": "杏九",
+   "category": "去广告",
+   "icon": "https://raw.githubusercontent.com/xingjiu29/BaiduMap/main/BaiduMap.png",
+   "path": "Plugins/loon/BaiduMap.lpx",
+   "raw": "https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/loon/BaiduMap.lpx",
+   "import": "https://www.nsloon.com/openloon/import?plugin=https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/loon/BaiduMap.lpx",
+   "source": "https://raw.githubusercontent.com/xingjiu29/BaiduMap/refs/heads/main/BaiduMap.plugin"
   },
   {
    "client": "loon",
@@ -190,6 +226,18 @@
   },
   {
    "client": "loon",
+   "name": "菜鸟去广告",
+   "desc": "已同步适配微信/支付宝小程序（菜鸟、菜鸟裹裹寄件、菜鸟集运、菜鸟驿站）；移除开屏广告、穿山甲/优量汇广告、首页信息流广告瀑布流、首页/寄件/同城闪送/裹酱全屏弹窗、首页营销图标与活…",
+   "author": "杏九",
+   "category": "去广告",
+   "icon": "https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/e7/54/bb/e754bbfe-71e5-6134-4019-3e4673ddd2fd/AppIcon-0-0-1x_U007ephone-0-1-0-sRGB-85-220-0.png/512x512bb.jpg",
+   "path": "Plugins/loon/Cainiao.lpx",
+   "raw": "https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/loon/Cainiao.lpx",
+   "import": "https://www.nsloon.com/openloon/import?plugin=https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/loon/Cainiao.lpx",
+   "source": "https://raw.githubusercontent.com/xingjiu29/Cainiao/refs/heads/main/Cainiao.plugin"
+  },
+  {
+   "client": "loon",
    "name": "财新",
    "desc": "过滤财新广告",
    "author": "ZenmoFeiShi",
@@ -238,6 +286,30 @@
   },
   {
    "client": "loon",
+   "name": "大润发优鲜去广告",
+   "desc": "移除弹窗广告 移除首页悬浮球/底部横条/低价风暴/爆款限时抢/发哥厨房等营销楼层、首页瀑布流广告插卡、全部搜索框轮播词/搜索发现/榜单/大家都在搜/结果页广告与热卖榜插卡、全部分类…",
+   "author": "杏九",
+   "category": "去广告",
+   "icon": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/c4/fc/0c/c4fc0c20-0be3-fd55-7d8f-e1945db1b7c8/AppIcon-0-0-1x_U007emarketing-0-6-0-85-220.png/512x512bb.jpg",
+   "path": "Plugins/loon/RTMART.lpx",
+   "raw": "https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/loon/RTMART.lpx",
+   "import": "https://www.nsloon.com/openloon/import?plugin=https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/loon/RTMART.lpx",
+   "source": "https://raw.githubusercontent.com/xingjiu29/RT-MART/refs/heads/main/RT-MART.plugin"
+  },
+  {
+   "client": "loon",
+   "name": "得物去广告",
+   "desc": "移除「我的」页创作中心/钱包/卖家入口/省钱神券/工具箱、「探索」页鉴别服务/玩一玩/买卖闲置/得物月付、「得物」页顶部玉龙出场tab/灵感tab/视频tab、「购买」页顶部11.…",
+   "author": "杏九",
+   "category": "去广告",
+   "icon": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/6f/9d/bc/6f9dbc7d-695e-f1ba-230d-b6f34b50492d/AppIcon-0-0-1x_U007emarketing-0-8-0-85-220.png/512x512bb.jpg",
+   "path": "Plugins/loon/Poizon.lpx",
+   "raw": "https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/loon/Poizon.lpx",
+   "import": "https://www.nsloon.com/openloon/import?plugin=https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/loon/Poizon.lpx",
+   "source": "https://raw.githubusercontent.com/xingjiu29/Poizon/refs/heads/main/Poizon.plugin"
+  },
+  {
+   "client": "loon",
    "name": "滴滴",
    "desc": "过滤滴滴广告",
    "author": "sooyaaabo, ishowshu, ZenmoFeiShi, 可莉🅥",
@@ -271,6 +343,30 @@
    "raw": "https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/loon/FanShu.lpx",
    "import": "https://www.nsloon.com/openloon/import?plugin=https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/loon/FanShu.lpx",
    "source": "https://loon.103516.xyz/Plugin/FanShu.lpx"
+  },
+  {
+   "client": "loon",
+   "name": "飞猪去广告",
+   "desc": "移除开屏广告、「首页」猜你喜欢、推广位、「我的」页营销位、底部瀑布流、「搜索」页搜索发现与榜单、商品详情页底部为你推荐、精简酒店/机票/火车票/租车/汽车票页",
+   "author": "杏九",
+   "category": "去广告",
+   "icon": "https://raw.githubusercontent.com/xingjiu29/Fliggy/main/Fliggy.png",
+   "path": "Plugins/loon/Fliggy.lpx",
+   "raw": "https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/loon/Fliggy.lpx",
+   "import": "https://www.nsloon.com/openloon/import?plugin=https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/loon/Fliggy.lpx",
+   "source": "https://raw.githubusercontent.com/xingjiu29/Fliggy/refs/heads/main/Fliggy.plugin"
+  },
+  {
+   "client": "loon",
+   "name": "foodpanda去广告",
+   "desc": "移除「美食」页横幅/再次訂購/觀看精選/快閃優惠/人氣品牌/人氣餐廳/最低運費/一人餐/不如試新嘢、「生活百貨」页日常必需品/精選內容 以及搜索页人氣品牌与熱門搜尋",
+   "author": "杏九",
+   "category": "去广告",
+   "icon": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/8d/55/cc/8d55cc68-daf8-569c-0684-05158e5fb87a/AppIcon-0-0-1x_U007ephone-0-1-0-85-220.png/512x512bb.jpg",
+   "path": "Plugins/loon/Foodpanda.lpx",
+   "raw": "https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/loon/Foodpanda.lpx",
+   "import": "https://www.nsloon.com/openloon/import?plugin=https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/loon/Foodpanda.lpx",
+   "source": "https://raw.githubusercontent.com/xingjiu29/foodpanda/refs/heads/main/foodpanda.plugin"
   },
   {
    "client": "loon",
@@ -322,6 +418,18 @@
   },
   {
    "client": "loon",
+   "name": "航旅纵横去广告",
+   "desc": "精简首页、精简我的页面",
+   "author": "杏九",
+   "category": "去广告",
+   "icon": "https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/da/75/f6/da75f662-e6f4-20db-777b-a047ca7dd497/AppIcon-0-0-1x_U007emarketing-0-7-0-85-220.png/512x512bb.jpg",
+   "path": "Plugins/loon/Umetrip.lpx",
+   "raw": "https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/loon/Umetrip.lpx",
+   "import": "https://www.nsloon.com/openloon/import?plugin=https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/loon/Umetrip.lpx",
+   "source": "https://raw.githubusercontent.com/xingjiu29/Umetrip/refs/heads/main/umetrip.plugin"
+  },
+  {
+   "client": "loon",
    "name": "哈啰净化",
    "desc": "净化弹窗、首页推荐流、借钱入口与会员横条，隐藏我的页推广（ZenmoFeiShi 版）",
    "author": "ZenmoFeiShi",
@@ -331,6 +439,18 @@
    "raw": "https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/loon/hellobike.lpx",
    "import": "https://www.nsloon.com/openloon/import?plugin=https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/loon/hellobike.lpx",
    "source": "https://raw.githubusercontent.com/MaYIHEI/paperclip/refs/heads/main/loon/hellobike/hellobike.lpx"
+  },
+  {
+   "client": "loon",
+   "name": "盒马去广告",
+   "desc": "移除开屏广告、移除弹窗广告、精简首页、精简购物车页、精简我的页 支持自定义我的页",
+   "author": "杏九",
+   "category": "去广告",
+   "icon": "https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/62/87/c5/6287c516-8cb9-0605-796c-f33f1fb8acaf/AppIcon-0-1x_U007emarketing-0-8-0-sRGB-85-220-0.png/512x512bb.jpg",
+   "path": "Plugins/loon/Freshippo.lpx",
+   "raw": "https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/loon/Freshippo.lpx",
+   "import": "https://www.nsloon.com/openloon/import?plugin=https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/loon/Freshippo.lpx",
+   "source": "https://raw.githubusercontent.com/xingjiu29/Freshippo/refs/heads/main/Freshippo.plugin"
   },
   {
    "client": "loon",
@@ -610,6 +730,18 @@
   },
   {
    "client": "loon",
+   "name": "麦当劳去广告",
+   "desc": "移除开屏广告",
+   "author": "杏九",
+   "category": "去广告",
+   "icon": "https://raw.githubusercontent.com/xingjiu29/McDonalds/main/McDonalds.jpg",
+   "path": "Plugins/loon/McDonalds.lpx",
+   "raw": "https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/loon/McDonalds.lpx",
+   "import": "https://www.nsloon.com/openloon/import?plugin=https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/loon/McDonalds.lpx",
+   "source": "https://raw.githubusercontent.com/xingjiu29/McDonalds/refs/heads/main/McDonalds.plugin"
+  },
+  {
+   "client": "loon",
    "name": "芒果TV去广告",
    "desc": "详情看芒果TV「我的」页面最下面「去广告设置」",
    "author": "Yu9191",
@@ -619,6 +751,18 @@
    "raw": "https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/loon/MgtvAd.lpx",
    "import": "https://www.nsloon.com/openloon/import?plugin=https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/loon/MgtvAd.lpx",
    "source": "https://raw.githubusercontent.com/Yu9191/MgtvAd/main/mgtv.lpx"
+  },
+  {
+   "client": "loon",
+   "name": "猫眼去广告",
+   "desc": "精简首页及各分页/演出页及各分页/搜索页/我的页 支持自定义首页/搜索页/演出页/我的页",
+   "author": "杏九",
+   "category": "去广告",
+   "icon": "https://raw.githubusercontent.com/xingjiu29/Maoyan/main/Maoyan.png",
+   "path": "Plugins/loon/Maoyan.lpx",
+   "raw": "https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/loon/Maoyan.lpx",
+   "import": "https://www.nsloon.com/openloon/import?plugin=https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/loon/Maoyan.lpx",
+   "source": "https://raw.githubusercontent.com/xingjiu29/Maoyan/refs/heads/main/Maoyan.plugin"
   },
   {
    "client": "loon",
@@ -667,6 +811,18 @@
    "raw": "https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/loon/NodeSeek.lpx",
    "import": "https://www.nsloon.com/openloon/import?plugin=https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/loon/NodeSeek.lpx",
    "source": "https://loon.103516.xyz/Plugin/NodeSeek.lpx"
+  },
+  {
+   "client": "loon",
+   "name": "拍机堂去广告",
+   "desc": "移除开屏/弹窗/浮窗/横幅广告",
+   "author": "杏九",
+   "category": "去广告",
+   "icon": "https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/72/39/3d/72393d27-57da-5f9e-81c3-a52b48348502/OPTAppStore-0-0-1x_U007ephone-0-1-0-85-220.png/512x512bb.jpg",
+   "path": "Plugins/loon/Paijitang.lpx",
+   "raw": "https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/loon/Paijitang.lpx",
+   "import": "https://www.nsloon.com/openloon/import?plugin=https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/loon/Paijitang.lpx",
+   "source": "https://raw.githubusercontent.com/xingjiu29/Paijitang/refs/heads/main/Paijitang.plugin"
   },
   {
    "client": "loon",
@@ -754,6 +910,18 @@
   },
   {
    "client": "loon",
+   "name": "瑞幸咖啡去广告",
+   "desc": "移除开屏广告、首页/菜单页弹窗、我的页促销双卡与横幅广告、菜单页分类间横幅广告、新人/AR营销弹窗、任务推送条、跑马灯及底栏「特惠」角标；支持自定义隐藏首页中部促销三卡片、AI L…",
+   "author": "杏九",
+   "category": "去广告",
+   "icon": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/af/44/61/af4461db-e234-3033-ecf7-ddd1c94e57ad/AppIcon-0-0-1x_U007emarketing-0-6-0-85-220.png/512x512bb.jpg",
+   "path": "Plugins/loon/LuckinCoffee.lpx",
+   "raw": "https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/loon/LuckinCoffee.lpx",
+   "import": "https://www.nsloon.com/openloon/import?plugin=https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/loon/LuckinCoffee.lpx",
+   "source": "https://raw.githubusercontent.com/xingjiu29/LuckinCoffee/refs/heads/main/LuckinCoffee.plugin"
+  },
+  {
+   "client": "loon",
    "name": "扫描全能王",
    "desc": "解锁黄金会员",
    "author": "pangmf",
@@ -763,6 +931,18 @@
    "raw": "https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/loon/CamScanner.lpx",
    "import": "https://www.nsloon.com/openloon/import?plugin=https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/loon/CamScanner.lpx",
    "source": "https://loon.103516.xyz/Plugin/CamScanner.lpx"
+  },
+  {
+   "client": "loon",
+   "name": "山姆去广告",
+   "desc": "移除弹窗广告、精简首页、精简购物车页、精简我的页、精简搜索页",
+   "author": "杏九",
+   "category": "去广告",
+   "icon": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/89/42/39/894239bb-47a9-0cef-91f8-d2e343c95599/AppIcon-0-0-1x_U007emarketing-0-8-0-85-220.png/512x512bb.jpg",
+   "path": "Plugins/loon/SamsClub.lpx",
+   "raw": "https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/loon/SamsClub.lpx",
+   "import": "https://www.nsloon.com/openloon/import?plugin=https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/loon/SamsClub.lpx",
+   "source": "https://raw.githubusercontent.com/xingjiu29/SamsClub/refs/heads/main/SamsClub.plugin"
   },
   {
    "client": "loon",
@@ -823,6 +1003,18 @@
    "raw": "https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/loon/TencentDocs.lpx",
    "import": "https://www.nsloon.com/openloon/import?plugin=https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/loon/TencentDocs.lpx",
    "source": "https://loon.103516.xyz/Plugin/TencentDocs.lpx"
+  },
+  {
+   "client": "loon",
+   "name": "天猫去广告",
+   "desc": "移除开屏广告与弹窗广告 移除浮标 精简首页 移除信息流广告 移除底部浮条 支持自定义首页 移除我的页与首页下拉二楼 移除搜索框填充词 精简搜索页 精简消息页 精简我的页 精简购物车…",
+   "author": "杏九",
+   "category": "去广告",
+   "icon": "https://raw.githubusercontent.com/xingjiu29/Tmall/main/Tmall.jpg",
+   "path": "Plugins/loon/Tmall.lpx",
+   "raw": "https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/loon/Tmall.lpx",
+   "import": "https://www.nsloon.com/openloon/import?plugin=https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/loon/Tmall.lpx",
+   "source": "https://raw.githubusercontent.com/xingjiu29/Tmall/refs/heads/main/Tmall.plugin"
   },
   {
    "client": "loon",
@@ -1065,6 +1257,138 @@
    "source": "https://loon.103516.xyz/Plugin/Checkin.lpx"
   },
   {
+   "client": "loon",
+   "name": "亚朵去广告",
+   "desc": "精简首页 精简搜索页 精简我的页 支持自定义首页/我的页/搜索页",
+   "author": "杏九",
+   "category": "去广告",
+   "icon": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/58/78/a0/5878a08c-7029-db0b-12f6-b578c6562680/AppIcon-0-0-1x_U007ephone-0-1-0-85-220.png/512x512bb.jpg",
+   "path": "Plugins/loon/Atour.lpx",
+   "raw": "https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/loon/Atour.lpx",
+   "import": "https://www.nsloon.com/openloon/import?plugin=https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/loon/Atour.lpx",
+   "source": "https://raw.githubusercontent.com/xingjiu29/Atour/refs/heads/main/Atour.plugin"
+  },
+  {
+   "client": "loon",
+   "name": "华住会去广告",
+   "desc": "移除华住会弹窗广告、搜索推荐词、酒店详情页附近推荐 精简首页/我的页/会员页 支持自定义部分底栏 支持自定义首页/我的页",
+   "author": "杏九",
+   "category": "去广告",
+   "icon": "https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/f9/29/b7/f929b755-1557-1574-6109-6cc4b48e8b3e/AppIcon-0-1x_U007ephone-0-11-0-85-220-0.png/512x512bb.jpg",
+   "path": "Plugins/loon/HWouldGroup.lpx",
+   "raw": "https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/loon/HWouldGroup.lpx",
+   "import": "https://www.nsloon.com/openloon/import?plugin=https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/loon/HWouldGroup.lpx",
+   "source": "https://raw.githubusercontent.com/xingjiu29/H-Would-Group/refs/heads/main/H%20Would%20Group.plugin"
+  },
+  {
+   "client": "loon",
+   "name": "希尔顿荣誉客会去广告",
+   "desc": "移除开屏广告、弹窗广告、悬浮广告 精简首页/我的页/搜索页 支持自定义首页/我的页/搜索页",
+   "author": "杏九",
+   "category": "去广告",
+   "icon": "https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/7c/73/cb/7c73cb68-9028-2963-5f06-25ac115dce24/AppIcon-0-0-1x_U007emarketing-0-8-0-85-220.png/512x512bb.jpg",
+   "path": "Plugins/loon/Hilton.lpx",
+   "raw": "https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/loon/Hilton.lpx",
+   "import": "https://www.nsloon.com/openloon/import?plugin=https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/loon/Hilton.lpx",
+   "source": "https://raw.githubusercontent.com/xingjiu29/Hilton/refs/heads/main/Hilton.plugin"
+  },
+  {
+   "client": "loon",
+   "name": "必胜客去广告",
+   "desc": "移除必胜客开屏广告、弹窗广告（含福利群/券提醒/互联互通/集团卡升级/点餐领券弹窗）、底部福利群推广横条、右下角悬浮广告球 精简首页 精简我的页 精简搜索页 支持自定义首页/我的页",
+   "author": "杏九",
+   "category": "去广告",
+   "icon": "https://raw.githubusercontent.com/xingjiu29/PizzaHut/main/PizzaHut.png",
+   "path": "Plugins/loon/PizzaHut.lpx",
+   "raw": "https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/loon/PizzaHut.lpx",
+   "import": "https://www.nsloon.com/openloon/import?plugin=https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/loon/PizzaHut.lpx",
+   "source": "https://raw.githubusercontent.com/xingjiu29/PizzaHut/refs/heads/main/PizzaHut.plugin"
+  },
+  {
+   "client": "loon",
+   "name": "挖煤姬去广告",
+   "desc": "移除广告 支持自定义界面",
+   "author": "杏九",
+   "category": "去广告",
+   "icon": "https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/a5/00/d2/a500d2d7-8be6-c418-e1ed-cba7a66de0ac/AppIcon-0-0-1x_U007epad-0-9-0-85-220.png/512x512bb.jpg",
+   "path": "Plugins/loon/Meruki.lpx",
+   "raw": "https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/loon/Meruki.lpx",
+   "import": "https://www.nsloon.com/openloon/import?plugin=https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/loon/Meruki.lpx",
+   "source": "https://raw.githubusercontent.com/xingjiu29/Meruki/refs/heads/main/Meruki.plugin"
+  },
+  {
+   "client": "loon",
+   "name": "星巴克中国去广告",
+   "desc": "移除开屏广告、弹窗广告 精简首页 精简我的页 移除咖快/专星送顶部横幅",
+   "author": "杏九",
+   "category": "去广告",
+   "icon": "https://raw.githubusercontent.com/xingjiu29/Starbucks/main/Starbucks.png",
+   "path": "Plugins/loon/Starbucks.lpx",
+   "raw": "https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/loon/Starbucks.lpx",
+   "import": "https://www.nsloon.com/openloon/import?plugin=https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/loon/Starbucks.lpx",
+   "source": "https://raw.githubusercontent.com/xingjiu29/Starbucks/refs/heads/main/Starbucks.plugin"
+  },
+  {
+   "client": "loon",
+   "name": "沃尔玛去广告",
+   "desc": "移除开屏广告、首页新人三单、搜索框填充词、搜索发现、购物车/我的页推荐瀑布流 我的页领购物卡营销行与体验调研横幅",
+   "author": "杏九",
+   "category": "去广告",
+   "icon": "https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/d0/60/15/d06015f7-a134-6d33-9b58-96d5cb40778d/AppIconHolidays-0-0-1x_U007epad-0-1-0-85-220.png/512x512bb.jpg",
+   "path": "Plugins/loon/Walmart.lpx",
+   "raw": "https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/loon/Walmart.lpx",
+   "import": "https://www.nsloon.com/openloon/import?plugin=https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/loon/Walmart.lpx",
+   "source": "https://raw.githubusercontent.com/xingjiu29/Walmart/refs/heads/main/Walmart.plugin"
+  },
+  {
+   "client": "loon",
+   "name": "海底捞去广告",
+   "desc": "移除开屏广告与首页顶部轮播/广告位",
+   "author": "杏九",
+   "category": "去广告",
+   "icon": "https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/a9/13/e0/a913e089-473d-275f-7b8c-fb7a886485a3/AppIcon-0-0-1x_U007emarketing-0-8-0-85-220.png/512x512bb.jpg",
+   "path": "Plugins/loon/Haidilao.lpx",
+   "raw": "https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/loon/Haidilao.lpx",
+   "import": "https://www.nsloon.com/openloon/import?plugin=https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/loon/Haidilao.lpx",
+   "source": "https://raw.githubusercontent.com/xingjiu29/Haidilao/refs/heads/main/Haidilao.plugin"
+  },
+  {
+   "client": "loon",
+   "name": "肯德基去广告",
+   "desc": "移除启动广告 移除弹窗广告 精简首页 精简会员中心页 精简外送到家/到店自取页 支持自定义首页/会员中心页/外送到家/到店自取页",
+   "author": "杏九",
+   "category": "去广告",
+   "icon": "https://raw.githubusercontent.com/xingjiu29/KFC/main/KFC.png",
+   "path": "Plugins/loon/KFC.lpx",
+   "raw": "https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/loon/KFC.lpx",
+   "import": "https://www.nsloon.com/openloon/import?plugin=https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/loon/KFC.lpx",
+   "source": "https://raw.githubusercontent.com/xingjiu29/KFC/refs/heads/main/KFC.plugin"
+  },
+  {
+   "client": "loon",
+   "name": "锦江荟去广告",
+   "desc": "移除锦江荟开屏广告、弹窗广告、精简首页 精简我的页 支持自定义隐藏底部「问AI或按住说话」、首页活动模块、我的页Plus卡与详情页附近酒店",
+   "author": "杏九",
+   "category": "去广告",
+   "icon": "https://raw.githubusercontent.com/xingjiu29/Jin-Jiang-Hotels/main/Jin%20Jiang%20Hotels.png",
+   "path": "Plugins/loon/JinJiangHotels.lpx",
+   "raw": "https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/loon/JinJiangHotels.lpx",
+   "import": "https://www.nsloon.com/openloon/import?plugin=https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/loon/JinJiangHotels.lpx",
+   "source": "https://raw.githubusercontent.com/xingjiu29/Jin-Jiang-Hotels/refs/heads/main/Jin%20Jiang%20Hotels.plugin"
+  },
+  {
+   "client": "loon",
+   "name": "首旅如家去广告",
+   "desc": "移除弹窗广告 移除如盒商城弹窗、首页顶部营销轮播、腰部跨界推广横幅、酒店列表榜单插卡、酒店详情周边软广/房型横幅、我的页生活卡广告与下拉二楼及第三方统计埋点",
+   "author": "杏九",
+   "category": "去广告",
+   "icon": "https://raw.githubusercontent.com/xingjiu29/BTG-Homeinns/main/BTG%20Homeinns.jpg",
+   "path": "Plugins/loon/BTGHomeinns.lpx",
+   "raw": "https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/loon/BTGHomeinns.lpx",
+   "import": "https://www.nsloon.com/openloon/import?plugin=https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/loon/BTGHomeinns.lpx",
+   "source": "https://raw.githubusercontent.com/xingjiu29/BTG-Homeinns/refs/heads/main/BTG-Homeinns.plugin"
+  },
+  {
    "client": "qx",
    "name": "爱奇艺",
    "desc": "悦享品质 [悦享广告]",
@@ -1162,6 +1486,18 @@
   },
   {
    "client": "qx",
+   "name": "大润发优鲜去广告",
+   "desc": "移除弹窗广告 移除首页悬浮球/底部横条/低价风暴/爆款限时抢/发哥厨房等营销楼层、首页瀑布流广告插卡、全部搜索框轮播词/搜索发现/榜单/大家都在搜/结果页广告与热卖榜插卡、全部分类…",
+   "author": "杏九",
+   "category": "去广告",
+   "icon": "",
+   "path": "Plugins/qx/RTMART.conf",
+   "raw": "https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/qx/RTMART.conf",
+   "import": "https://quantumult.app/x/open-app/add-resource?remote-resource=%7B%22rewrite_remote%22%3A%20%5B%22https%3A%2F%2Fraw.githubusercontent.com%2Fpangmf%2FRules%2Fmaster%2FPlugins%2Fqx%2FRTMART.conf%2C%20tag%3D%E5%A4%A7%E6%B6%A6%E5%8F%91%E4%BC%98%E9%B2%9C%E5%8E%BB%E5%B9%BF%E5%91%8A%2C%20enabled%3Dfalse%22%5D%7D",
+   "source": "https://raw.githubusercontent.com/xingjiu29/RT-MART/refs/heads/main/RT-MART.snippet"
+  },
+  {
+   "client": "qx",
    "name": "滴滴",
    "desc": "过滤滴滴广告",
    "author": "sooyaaabo, ishowshu, ZenmoFeiShi, 可莉🅥",
@@ -1231,6 +1567,18 @@
    "raw": "https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/qx/hlwxx_remove_ads.conf",
    "import": "https://quantumult.app/x/open-app/add-resource?remote-resource=%7B%22rewrite_remote%22%3A%20%5B%22https%3A%2F%2Fraw.githubusercontent.com%2Fpangmf%2FRules%2Fmaster%2FPlugins%2Fqx%2Fhlwxx_remove_ads.conf%2C%20tag%3D%E9%BB%91%E6%96%99%E4%B8%8D%E6%89%93%E7%83%8A%E5%87%80%E5%8C%96%2C%20enabled%3Dfalse%22%5D%7D",
    "source": "https://raw.githubusercontent.com/ZenmoFeiShi/Qx/main/hlwxx_remove_ads.snippet"
+  },
+  {
+   "client": "qx",
+   "name": "盒马去广告",
+   "desc": "移除开屏广告、移除弹窗广告、精简首页、精简购物车页、精简我的页 支持自定义我的页",
+   "author": "杏九",
+   "category": "去广告",
+   "icon": "",
+   "path": "Plugins/qx/Freshippo.conf",
+   "raw": "https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/qx/Freshippo.conf",
+   "import": "https://quantumult.app/x/open-app/add-resource?remote-resource=%7B%22rewrite_remote%22%3A%20%5B%22https%3A%2F%2Fraw.githubusercontent.com%2Fpangmf%2FRules%2Fmaster%2FPlugins%2Fqx%2FFreshippo.conf%2C%20tag%3D%E7%9B%92%E9%A9%AC%E5%8E%BB%E5%B9%BF%E5%91%8A%2C%20enabled%3Dfalse%22%5D%7D",
+   "source": "https://raw.githubusercontent.com/xingjiu29/Freshippo/refs/heads/main/Freshippo.snippet"
   },
   {
    "client": "qx",
@@ -1426,6 +1774,18 @@
   },
   {
    "client": "qx",
+   "name": "猫眼去广告",
+   "desc": "精简首页及各分页/演出页及各分页/搜索页/我的页 支持自定义首页/搜索页/演出页/我的页",
+   "author": "杏九",
+   "category": "去广告",
+   "icon": "",
+   "path": "Plugins/qx/Maoyan.conf",
+   "raw": "https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/qx/Maoyan.conf",
+   "import": "https://quantumult.app/x/open-app/add-resource?remote-resource=%7B%22rewrite_remote%22%3A%20%5B%22https%3A%2F%2Fraw.githubusercontent.com%2Fpangmf%2FRules%2Fmaster%2FPlugins%2Fqx%2FMaoyan.conf%2C%20tag%3D%E7%8C%AB%E7%9C%BC%E5%8E%BB%E5%B9%BF%E5%91%8A%2C%20enabled%3Dfalse%22%5D%7D",
+   "source": "https://raw.githubusercontent.com/xingjiu29/Maoyan/refs/heads/main/Maoyan.snippet"
+  },
+  {
+   "client": "qx",
    "name": "美团去广告",
    "desc": "jq 净化 + 缓存头剥离脚本：清理开屏、搜索热词、购物车横幅/推荐流，开关隐藏底栏视频/小团 AI/我的页钱包工具栏",
    "author": "ZenmoFeiShi, nono, aoomee",
@@ -1591,6 +1951,18 @@
    "raw": "https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/qx/Redirect.conf",
    "import": "https://quantumult.app/x/open-app/add-resource?remote-resource=%7B%22rewrite_remote%22%3A%20%5B%22https%3A%2F%2Fraw.githubusercontent.com%2Fpangmf%2FRules%2Fmaster%2FPlugins%2Fqx%2FRedirect.conf%2C%20tag%3DRedirect%2C%20enabled%3Dfalse%22%5D%7D",
    "source": "https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rewrite/QuantumultX/Redirect/Redirect.conf"
+  },
+  {
+   "client": "qx",
+   "name": "瑞幸咖啡去广告",
+   "desc": "移除开屏广告、首页/菜单页弹窗、我的页促销双卡与横幅广告、菜单页分类间横幅广告、新人/AR营销弹窗、任务推送条、跑马灯及底栏「特惠」角标；支持自定义隐藏首页中部促销三卡片、AI L…",
+   "author": "杏九",
+   "category": "去广告",
+   "icon": "",
+   "path": "Plugins/qx/LuckinCoffee.conf",
+   "raw": "https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/qx/LuckinCoffee.conf",
+   "import": "https://quantumult.app/x/open-app/add-resource?remote-resource=%7B%22rewrite_remote%22%3A%20%5B%22https%3A%2F%2Fraw.githubusercontent.com%2Fpangmf%2FRules%2Fmaster%2FPlugins%2Fqx%2FLuckinCoffee.conf%2C%20tag%3D%E7%91%9E%E5%B9%B8%E5%92%96%E5%95%A1%E5%8E%BB%E5%B9%BF%E5%91%8A%2C%20enabled%3Dfalse%22%5D%7D",
+   "source": "https://raw.githubusercontent.com/xingjiu29/LuckinCoffee/refs/heads/main/LuckinCoffee.snippet"
   },
   {
    "client": "qx",
@@ -1906,6 +2278,30 @@
   },
   {
    "client": "qx",
+   "name": "亚朵去广告",
+   "desc": "精简首页 精简搜索页 精简我的页 支持自定义首页/我的页/搜索页",
+   "author": "杏九",
+   "category": "去广告",
+   "icon": "",
+   "path": "Plugins/qx/Atour.conf",
+   "raw": "https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/qx/Atour.conf",
+   "import": "https://quantumult.app/x/open-app/add-resource?remote-resource=%7B%22rewrite_remote%22%3A%20%5B%22https%3A%2F%2Fraw.githubusercontent.com%2Fpangmf%2FRules%2Fmaster%2FPlugins%2Fqx%2FAtour.conf%2C%20tag%3D%E4%BA%9A%E6%9C%B5%E5%8E%BB%E5%B9%BF%E5%91%8A%2C%20enabled%3Dfalse%22%5D%7D",
+   "source": "https://raw.githubusercontent.com/xingjiu29/Atour/refs/heads/main/Atour.snippet"
+  },
+  {
+   "client": "qx",
+   "name": "华住会去广告",
+   "desc": "移除华住会弹窗广告、搜索推荐词、酒店详情页附近推荐 精简首页/我的页/会员页 支持自定义部分底栏 支持自定义首页/我的页",
+   "author": "杏九",
+   "category": "去广告",
+   "icon": "",
+   "path": "Plugins/qx/HWouldGroup.conf",
+   "raw": "https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/qx/HWouldGroup.conf",
+   "import": "https://quantumult.app/x/open-app/add-resource?remote-resource=%7B%22rewrite_remote%22%3A%20%5B%22https%3A%2F%2Fraw.githubusercontent.com%2Fpangmf%2FRules%2Fmaster%2FPlugins%2Fqx%2FHWouldGroup.conf%2C%20tag%3D%E5%8D%8E%E4%BD%8F%E4%BC%9A%E5%8E%BB%E5%B9%BF%E5%91%8A%2C%20enabled%3Dfalse%22%5D%7D",
+   "source": "https://raw.githubusercontent.com/xingjiu29/H-Would-Group/refs/heads/main/H%20Would%20Group.snippet"
+  },
+  {
+   "client": "qx",
    "name": "奶茶先生",
    "desc": "奶茶先生小程序每日自动签到，累计天数奖励随签到自动发放并核对下一档进度；通过 x-user（userTokenStr）自动换取新 token 刷新约 2 小时有效的短效 CK，无需…",
    "author": "ZenmoFeiShi",
@@ -1915,6 +2311,30 @@
    "raw": "https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/qx/ncxs.conf",
    "import": "https://quantumult.app/x/open-app/add-resource?remote-resource=%7B%22rewrite_remote%22%3A%20%5B%22https%3A%2F%2Fraw.githubusercontent.com%2Fpangmf%2FRules%2Fmaster%2FPlugins%2Fqx%2Fncxs.conf%2C%20tag%3D%E5%A5%B6%E8%8C%B6%E5%85%88%E7%94%9F%2C%20enabled%3Dfalse%22%5D%7D",
    "source": "https://raw.githubusercontent.com/ZenmoFeiShi/Qx/main/docs/qx/ncxs.snippet"
+  },
+  {
+   "client": "qx",
+   "name": "希尔顿荣誉客会去广告",
+   "desc": "移除开屏广告、弹窗广告、悬浮广告 精简首页/我的页/搜索页 支持自定义首页/我的页/搜索页",
+   "author": "杏九",
+   "category": "去广告",
+   "icon": "",
+   "path": "Plugins/qx/Hilton.conf",
+   "raw": "https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/qx/Hilton.conf",
+   "import": "https://quantumult.app/x/open-app/add-resource?remote-resource=%7B%22rewrite_remote%22%3A%20%5B%22https%3A%2F%2Fraw.githubusercontent.com%2Fpangmf%2FRules%2Fmaster%2FPlugins%2Fqx%2FHilton.conf%2C%20tag%3D%E5%B8%8C%E5%B0%94%E9%A1%BF%E8%8D%A3%E8%AA%89%E5%AE%A2%E4%BC%9A%E5%8E%BB%E5%B9%BF%E5%91%8A%2C%20enabled%3Dfalse%22%5D%7D",
+   "source": "https://raw.githubusercontent.com/xingjiu29/Hilton/refs/heads/main/Hilton.snippet"
+  },
+  {
+   "client": "qx",
+   "name": "必胜客去广告",
+   "desc": "移除必胜客开屏广告、弹窗广告（含福利群/券提醒/互联互通/集团卡升级/点餐领券弹窗）、底部福利群推广横条、右下角悬浮广告球 精简首页 精简我的页 精简搜索页 支持自定义首页/我的页",
+   "author": "杏九",
+   "category": "去广告",
+   "icon": "",
+   "path": "Plugins/qx/PizzaHut.conf",
+   "raw": "https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/qx/PizzaHut.conf",
+   "import": "https://quantumult.app/x/open-app/add-resource?remote-resource=%7B%22rewrite_remote%22%3A%20%5B%22https%3A%2F%2Fraw.githubusercontent.com%2Fpangmf%2FRules%2Fmaster%2FPlugins%2Fqx%2FPizzaHut.conf%2C%20tag%3D%E5%BF%85%E8%83%9C%E5%AE%A2%E5%8E%BB%E5%B9%BF%E5%91%8A%2C%20enabled%3Dfalse%22%5D%7D",
+   "source": "https://raw.githubusercontent.com/xingjiu29/PizzaHut/refs/heads/main/PizzaHut.snippet"
   },
   {
    "client": "qx",
@@ -2026,6 +2446,18 @@
   },
   {
    "client": "qx",
+   "name": "肯德基去广告",
+   "desc": "移除启动广告 移除弹窗广告 精简首页 精简会员中心页 精简外送到家/到店自取页 支持自定义首页/会员中心页/外送到家/到店自取页",
+   "author": "杏九",
+   "category": "去广告",
+   "icon": "",
+   "path": "Plugins/qx/KFC.conf",
+   "raw": "https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/qx/KFC.conf",
+   "import": "https://quantumult.app/x/open-app/add-resource?remote-resource=%7B%22rewrite_remote%22%3A%20%5B%22https%3A%2F%2Fraw.githubusercontent.com%2Fpangmf%2FRules%2Fmaster%2FPlugins%2Fqx%2FKFC.conf%2C%20tag%3D%E8%82%AF%E5%BE%B7%E5%9F%BA%E5%8E%BB%E5%B9%BF%E5%91%8A%2C%20enabled%3Dfalse%22%5D%7D",
+   "source": "https://raw.githubusercontent.com/xingjiu29/KFC/refs/heads/main/KFC.snippet"
+  },
+  {
+   "client": "qx",
    "name": "芜优停车 签到与积分任务",
    "desc": "芜优停车小程序每日自动签到 + 积分任务，自动获取与刷新 CK",
    "author": "ZenmoFeiShi",
@@ -2098,6 +2530,18 @@
   },
   {
    "client": "qx",
+   "name": "锦江荟去广告",
+   "desc": "移除锦江荟开屏广告、弹窗广告、精简首页 精简我的页 支持自定义隐藏底部「问AI或按住说话」、首页活动模块、我的页Plus卡与详情页附近酒店",
+   "author": "杏九",
+   "category": "去广告",
+   "icon": "",
+   "path": "Plugins/qx/JinJiangHotels.conf",
+   "raw": "https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/qx/JinJiangHotels.conf",
+   "import": "https://quantumult.app/x/open-app/add-resource?remote-resource=%7B%22rewrite_remote%22%3A%20%5B%22https%3A%2F%2Fraw.githubusercontent.com%2Fpangmf%2FRules%2Fmaster%2FPlugins%2Fqx%2FJinJiangHotels.conf%2C%20tag%3D%E9%94%A6%E6%B1%9F%E8%8D%9F%E5%8E%BB%E5%B9%BF%E5%91%8A%2C%20enabled%3Dfalse%22%5D%7D",
+   "source": "https://raw.githubusercontent.com/xingjiu29/Jin-Jiang-Hotels/refs/heads/main/Jin%20Jiang%20Hotels.snippet"
+  },
+  {
+   "client": "qx",
    "name": "随乐游 签到",
    "desc": "随乐游公众号每日签到",
    "author": "ZenmoFeiShi",
@@ -2107,6 +2551,18 @@
    "raw": "https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/qx/suileyoo.conf",
    "import": "https://quantumult.app/x/open-app/add-resource?remote-resource=%7B%22rewrite_remote%22%3A%20%5B%22https%3A%2F%2Fraw.githubusercontent.com%2Fpangmf%2FRules%2Fmaster%2FPlugins%2Fqx%2Fsuileyoo.conf%2C%20tag%3D%E9%9A%8F%E4%B9%90%E6%B8%B8%20%E7%AD%BE%E5%88%B0%2C%20enabled%3Dfalse%22%5D%7D",
    "source": "https://raw.githubusercontent.com/ZenmoFeiShi/Qx/main/docs/qx/suileyoo.snippet"
+  },
+  {
+   "client": "qx",
+   "name": "首旅如家去广告",
+   "desc": "移除弹窗广告 移除如盒商城弹窗、首页顶部营销轮播、腰部跨界推广横幅、酒店列表榜单插卡、酒店详情周边软广/房型横幅、我的页生活卡广告与下拉二楼及第三方统计埋点",
+   "author": "杏九",
+   "category": "去广告",
+   "icon": "",
+   "path": "Plugins/qx/BTGHomeinns.conf",
+   "raw": "https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/qx/BTGHomeinns.conf",
+   "import": "https://quantumult.app/x/open-app/add-resource?remote-resource=%7B%22rewrite_remote%22%3A%20%5B%22https%3A%2F%2Fraw.githubusercontent.com%2Fpangmf%2FRules%2Fmaster%2FPlugins%2Fqx%2FBTGHomeinns.conf%2C%20tag%3D%E9%A6%96%E6%97%85%E5%A6%82%E5%AE%B6%E5%8E%BB%E5%B9%BF%E5%91%8A%2C%20enabled%3Dfalse%22%5D%7D",
+   "source": "https://raw.githubusercontent.com/xingjiu29/BTG-Homeinns/refs/heads/main/BTG-Homeinns.snippet"
   },
   {
    "client": "egern",
@@ -2218,6 +2674,30 @@
   },
   {
    "client": "surge",
+   "name": "阿里巴巴去广告",
+   "desc": "移除开屏广告、弹窗广告、首页与搜索P4P推广广告、大促横幅广告、埋点上报以及消息/采购车/商详看了又看/订单/我的页全部底部推荐瀑布流 支持自定义首页顶栏与分类频道、新人专享卡片、…",
+   "author": "杏九",
+   "category": "去广告",
+   "icon": "https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/19/68/a0/1968a03a-9968-6dc9-28e0-b647a836e81b/AppIcon-0-0-1x_U007emarketing-0-6-0-sRGB-85-220.png/512x512bb.jpg",
+   "path": "Plugins/surge/1688.sgmodule",
+   "raw": "https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/surge/1688.sgmodule",
+   "import": "https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/surge/1688.sgmodule",
+   "source": "https://raw.githubusercontent.com/xingjiu29/1688/refs/heads/main/1688.sgmodule"
+  },
+  {
+   "client": "surge",
+   "name": "百度地图去广告",
+   "desc": "移除开屏广告、首页横幅广告、底栏「想出门先问我」引导气泡、首页横幅广告、底栏打车「六折起」/详情页底部「特惠」角标与「一键打车立享优惠/酒店预订7折起」浮条/搜索联想「特惠打车领券…",
+   "author": "杏九",
+   "category": "去广告",
+   "icon": "https://raw.githubusercontent.com/xingjiu29/BaiduMap/main/BaiduMap.png",
+   "path": "Plugins/surge/BaiduMap.sgmodule",
+   "raw": "https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/surge/BaiduMap.sgmodule",
+   "import": "https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/surge/BaiduMap.sgmodule",
+   "source": "https://raw.githubusercontent.com/xingjiu29/BaiduMap/refs/heads/main/BaiduMap.sgmodule"
+  },
+  {
+   "client": "surge",
    "name": "百度贴吧去广告",
    "desc": "移除开屏、信息流与帖内广告，精简个人页、侧边栏与进吧页，去除顶栏活动入口，屏蔽推荐页视频帖（nekosayax 版，与百度贴吧两版并存二选一）",
    "author": "nekosayax",
@@ -2275,6 +2755,54 @@
    "raw": "https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/surge/boxjs.rewrite.surge.sgmodule",
    "import": "https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/surge/boxjs.rewrite.surge.sgmodule",
    "source": ""
+  },
+  {
+   "client": "surge",
+   "name": "菜鸟去广告",
+   "desc": "已同步适配微信/支付宝小程序（菜鸟、菜鸟裹裹寄件、菜鸟集运、菜鸟驿站）；移除开屏广告、穿山甲/优量汇广告、首页信息流广告瀑布流、首页/寄件/同城闪送/裹酱全屏弹窗、首页营销图标与活…",
+   "author": "杏九",
+   "category": "去广告",
+   "icon": "https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/e7/54/bb/e754bbfe-71e5-6134-4019-3e4673ddd2fd/AppIcon-0-0-1x_U007ephone-0-1-0-sRGB-85-220-0.png/512x512bb.jpg",
+   "path": "Plugins/surge/Cainiao.sgmodule",
+   "raw": "https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/surge/Cainiao.sgmodule",
+   "import": "https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/surge/Cainiao.sgmodule",
+   "source": "https://raw.githubusercontent.com/xingjiu29/Cainiao/refs/heads/main/Cainiao.sgmodule"
+  },
+  {
+   "client": "surge",
+   "name": "大众点评去广告",
+   "desc": "移除开屏广告、精简首页、支持自定义首页、精简我的页、支持自定义我的页、精简搜索页、移除搜索框填充词",
+   "author": "杏九",
+   "category": "去广告",
+   "icon": "https://raw.githubusercontent.com/xingjiu29/Dianping/main/Dianping.png",
+   "path": "Plugins/surge/Dianping.sgmodule",
+   "raw": "https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/surge/Dianping.sgmodule",
+   "import": "https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/surge/Dianping.sgmodule",
+   "source": "https://raw.githubusercontent.com/xingjiu29/Dianping/refs/heads/main/Dianping.sgmodule"
+  },
+  {
+   "client": "surge",
+   "name": "大润发优鲜去广告",
+   "desc": "移除弹窗广告 移除首页悬浮球/底部横条/低价风暴/爆款限时抢/发哥厨房等营销楼层、首页瀑布流广告插卡、全部搜索框轮播词/搜索发现/榜单/大家都在搜/结果页广告与热卖榜插卡、全部分类…",
+   "author": "杏九",
+   "category": "去广告",
+   "icon": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/c4/fc/0c/c4fc0c20-0be3-fd55-7d8f-e1945db1b7c8/AppIcon-0-0-1x_U007emarketing-0-6-0-85-220.png/512x512bb.jpg",
+   "path": "Plugins/surge/RTMART.sgmodule",
+   "raw": "https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/surge/RTMART.sgmodule",
+   "import": "https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/surge/RTMART.sgmodule",
+   "source": "https://raw.githubusercontent.com/xingjiu29/RT-MART/refs/heads/main/RT-MART.sgmodule"
+  },
+  {
+   "client": "surge",
+   "name": "盒马去广告",
+   "desc": "移除开屏广告、移除弹窗广告、精简首页、精简购物车页、精简我的页 支持自定义我的页",
+   "author": "杏九",
+   "category": "去广告",
+   "icon": "https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/62/87/c5/6287c516-8cb9-0605-796c-f33f1fb8acaf/AppIcon-0-1x_U007emarketing-0-8-0-sRGB-85-220-0.png/512x512bb.jpg",
+   "path": "Plugins/surge/Freshippo.sgmodule",
+   "raw": "https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/surge/Freshippo.sgmodule",
+   "import": "https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/surge/Freshippo.sgmodule",
+   "source": "https://raw.githubusercontent.com/xingjiu29/Freshippo/refs/heads/main/Freshippo.sgmodule"
   },
   {
    "client": "surge",
@@ -2398,6 +2926,18 @@
   },
   {
    "client": "surge",
+   "name": "猫眼去广告",
+   "desc": "精简首页及各分页/演出页及各分页/搜索页/我的页 支持自定义首页/搜索页/演出页/我的页",
+   "author": "杏九",
+   "category": "去广告",
+   "icon": "https://raw.githubusercontent.com/xingjiu29/Maoyan/main/Maoyan.png",
+   "path": "Plugins/surge/Maoyan.sgmodule",
+   "raw": "https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/surge/Maoyan.sgmodule",
+   "import": "https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/surge/Maoyan.sgmodule",
+   "source": "https://raw.githubusercontent.com/xingjiu29/Maoyan/refs/heads/main/Maoyan.sgmodule"
+  },
+  {
+   "client": "surge",
    "name": "美柚",
    "desc": "过滤美柚广告",
    "author": "ddgksf2013, 可莉🅥",
@@ -2446,6 +2986,18 @@
   },
   {
    "client": "surge",
+   "name": "瑞幸咖啡去广告",
+   "desc": "移除开屏广告、首页/菜单页弹窗、我的页促销双卡与横幅广告、菜单页分类间横幅广告、新人/AR营销弹窗、任务推送条、跑马灯及底栏「特惠」角标；支持自定义隐藏首页中部促销三卡片、AI L…",
+   "author": "杏九",
+   "category": "去广告",
+   "icon": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/af/44/61/af4461db-e234-3033-ecf7-ddd1c94e57ad/AppIcon-0-0-1x_U007emarketing-0-6-0-85-220.png/512x512bb.jpg",
+   "path": "Plugins/surge/LuckinCoffee.sgmodule",
+   "raw": "https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/surge/LuckinCoffee.sgmodule",
+   "import": "https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/surge/LuckinCoffee.sgmodule",
+   "source": "https://raw.githubusercontent.com/xingjiu29/LuckinCoffee/refs/heads/main/LuckinCoffee.sgmodule"
+  },
+  {
+   "client": "surge",
    "name": "Script Hub",
    "desc": "重写 & 规则集转换，使用前请在本插件的详情页面为[PROXY]项分配代理策略。",
    "author": "xream, Keywos, CKYB, 小白脸",
@@ -2470,6 +3022,18 @@
   },
   {
    "client": "surge",
+   "name": "淘宝去广告",
+   "desc": "移除开屏广告与弹窗广告 移除「首页」金刚区图标栏、信息流广告与营销卡片、支持自定义顶栏频道 移除底栏视频角标 移除「消息…",
+   "author": "杏九",
+   "category": "去广告",
+   "icon": "https://raw.githubusercontent.com/xingjiu29/Taobao/main/Taobao.png",
+   "path": "Plugins/surge/Taobao.sgmodule",
+   "raw": "https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/surge/Taobao.sgmodule",
+   "import": "https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/surge/Taobao.sgmodule",
+   "source": "https://raw.githubusercontent.com/xingjiu29/Taobao/refs/heads/main/Taobao.sgmodule"
+  },
+  {
+   "client": "surge",
    "name": "小红书",
    "desc": "过滤小红书广告，去除水印",
    "author": "RuCu6, fmz200, meichiny, 可莉🅥",
@@ -2490,7 +3054,7 @@
    "path": "Plugins/surge/Youku.sgmodule",
    "raw": "https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/surge/Youku.sgmodule",
    "import": "https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/surge/Youku.sgmodule",
-   "source": ""
+   "source": "https://raw.githubusercontent.com/xingjiu29/Youku/refs/heads/main/Youku.sgmodule"
   },
   {
    "client": "surge",
@@ -2514,7 +3078,91 @@
    "path": "Plugins/surge/Zhihu.sgmodule",
    "raw": "https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/surge/Zhihu.sgmodule",
    "import": "https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/surge/Zhihu.sgmodule",
-   "source": ""
+   "source": "https://raw.githubusercontent.com/xingjiu29/Zhihu/refs/heads/main/Zhihu.sgmodule"
+  },
+  {
+   "client": "surge",
+   "name": "亚朵去广告",
+   "desc": "精简首页 精简搜索页 精简我的页 支持自定义首页/我的页/搜索页",
+   "author": "杏九",
+   "category": "去广告",
+   "icon": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/58/78/a0/5878a08c-7029-db0b-12f6-b578c6562680/AppIcon-0-0-1x_U007ephone-0-1-0-85-220.png/512x512bb.jpg",
+   "path": "Plugins/surge/Atour.sgmodule",
+   "raw": "https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/surge/Atour.sgmodule",
+   "import": "https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/surge/Atour.sgmodule",
+   "source": "https://raw.githubusercontent.com/xingjiu29/Atour/refs/heads/main/Atour.sgmodule"
+  },
+  {
+   "client": "surge",
+   "name": "华住会去广告",
+   "desc": "移除华住会弹窗广告、搜索推荐词、酒店详情页附近推荐 精简首页/我的页/会员页 支持自定义部分底栏 支持自定义首页/我的页",
+   "author": "杏九",
+   "category": "去广告",
+   "icon": "https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/f9/29/b7/f929b755-1557-1574-6109-6cc4b48e8b3e/AppIcon-0-1x_U007ephone-0-11-0-85-220-0.png/512x512bb.jpg",
+   "path": "Plugins/surge/HWouldGroup.sgmodule",
+   "raw": "https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/surge/HWouldGroup.sgmodule",
+   "import": "https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/surge/HWouldGroup.sgmodule",
+   "source": "https://raw.githubusercontent.com/xingjiu29/H-Would-Group/refs/heads/main/H%20Would%20Group.sgmodule"
+  },
+  {
+   "client": "surge",
+   "name": "希尔顿荣誉客会去广告",
+   "desc": "移除开屏广告、弹窗广告、悬浮广告 精简首页/我的页/搜索页 支持自定义首页/我的页/搜索页",
+   "author": "杏九",
+   "category": "去广告",
+   "icon": "https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/7c/73/cb/7c73cb68-9028-2963-5f06-25ac115dce24/AppIcon-0-0-1x_U007emarketing-0-8-0-85-220.png/512x512bb.jpg",
+   "path": "Plugins/surge/Hilton.sgmodule",
+   "raw": "https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/surge/Hilton.sgmodule",
+   "import": "https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/surge/Hilton.sgmodule",
+   "source": "https://raw.githubusercontent.com/xingjiu29/Hilton/refs/heads/main/Hilton.sgmodule"
+  },
+  {
+   "client": "surge",
+   "name": "必胜客去广告",
+   "desc": "移除必胜客开屏广告、弹窗广告（含福利群/券提醒/互联互通/集团卡升级/点餐领券弹窗）、底部福利群推广横条、右下角悬浮广告球 精简首页 精简我的页 精简搜索页 支持自定义首页/我的页",
+   "author": "杏九",
+   "category": "去广告",
+   "icon": "https://raw.githubusercontent.com/xingjiu29/PizzaHut/main/PizzaHut.png",
+   "path": "Plugins/surge/PizzaHut.sgmodule",
+   "raw": "https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/surge/PizzaHut.sgmodule",
+   "import": "https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/surge/PizzaHut.sgmodule",
+   "source": "https://raw.githubusercontent.com/xingjiu29/PizzaHut/refs/heads/main/PizzaHut.sgmodule"
+  },
+  {
+   "client": "surge",
+   "name": "肯德基去广告",
+   "desc": "移除启动广告 移除弹窗广告 精简首页 精简会员中心页 精简外送到家/到店自取页 支持自定义首页/会员中心页/外送到家/到店自取页",
+   "author": "杏九",
+   "category": "去广告",
+   "icon": "https://raw.githubusercontent.com/xingjiu29/KFC/main/KFC.png",
+   "path": "Plugins/surge/KFC.sgmodule",
+   "raw": "https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/surge/KFC.sgmodule",
+   "import": "https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/surge/KFC.sgmodule",
+   "source": "https://raw.githubusercontent.com/xingjiu29/KFC/refs/heads/main/KFC.sgmodule"
+  },
+  {
+   "client": "surge",
+   "name": "锦江荟去广告",
+   "desc": "移除锦江荟开屏广告、弹窗广告、精简首页 精简我的页 支持自定义隐藏底部「问AI或按住说话」、首页活动模块、我的页Plus卡与详情页附近酒店",
+   "author": "杏九",
+   "category": "去广告",
+   "icon": "https://raw.githubusercontent.com/xingjiu29/Jin-Jiang-Hotels/main/Jin%20Jiang%20Hotels.png",
+   "path": "Plugins/surge/JinJiangHotels.sgmodule",
+   "raw": "https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/surge/JinJiangHotels.sgmodule",
+   "import": "https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/surge/JinJiangHotels.sgmodule",
+   "source": "https://raw.githubusercontent.com/xingjiu29/Jin-Jiang-Hotels/refs/heads/main/Jin%20Jiang%20Hotels.sgmodule"
+  },
+  {
+   "client": "surge",
+   "name": "首旅如家去广告",
+   "desc": "移除弹窗广告 移除如盒商城弹窗、首页顶部营销轮播、腰部跨界推广横幅、酒店列表榜单插卡、酒店详情周边软广/房型横幅、我的页生活卡广告与下拉二楼及第三方统计埋点",
+   "author": "杏九",
+   "category": "去广告",
+   "icon": "https://raw.githubusercontent.com/xingjiu29/BTG-Homeinns/main/BTG%20Homeinns.jpg",
+   "path": "Plugins/surge/BTGHomeinns.sgmodule",
+   "raw": "https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/surge/BTGHomeinns.sgmodule",
+   "import": "https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/surge/BTGHomeinns.sgmodule",
+   "source": "https://raw.githubusercontent.com/xingjiu29/BTG-Homeinns/refs/heads/main/BTG-Homeinns.sgmodule"
   }
  ]
 }

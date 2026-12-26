@@ -4,7 +4,7 @@
 #!homepage = https://t.me/XinG9102
 #!tag = 去广告
 #!icon = https://raw.githubusercontent.com/xingjiu29/Taobao/main/Taobao.png
-#!loon_version = 3.5.4(1028)
+#!loon_version = 3.5.3(1014)
 
 [Argument]
 hide_home_icon_bar = switch, true, tag = 首页-金刚区图标栏, desc = 隐藏首页「新人特惠 / 淘宝秒杀 / 领淘金币 / 阿里拍卖」图标栏

@@ -29,7 +29,7 @@
 - GitHub Actions `sync.yml` 是手动触发，`validate.yml` 在推送时自动校验。
 
 ## README 维护
-- `Plugins/README.md` 按 tag 分组、组内 App 首字母 A-Z、同 App 按上游 `#!date` 新到旧排序。新行插到组内正确位置，不要追加到文件末尾，插完核对组内行数。
+- `Plugins/README.md` 按各端原生模块分组（Loon/QX/Egern/Surge/Reka/Scripting，只列原生版），节内按 App 首字母（拼音）A-Z 排序。由 `python3 Plugins/sync/gen_readme_by_client.py` 生成，不要手改表格；增删插件后重跑并核对计数。
 - 根 README 计数（Loon/QX/Surge 插件数、registry 条数、脚本数）每次增删都要同步改。
 
 ## 隐私

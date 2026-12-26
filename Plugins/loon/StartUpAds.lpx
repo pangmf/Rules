@@ -129,7 +129,6 @@ request if ${url} ~= /^https?:\/\/bp-api\.bestv\.com\.cn\/cms\/api\/free\/open\/
 
 # ======= C ======= #
 # Crunchyroll
-response if ${url} ~= /^https?:\/\/beta-api\.crunchyroll\.com\/cms/i then response.body.replace(/offset_ms":\d+/, "offset_ms\":99999999999999")
 
 # CliCli
 request if ${url} ~= /^https?:\/\/js-ad\.ayximgs\.com\.ad-universe-cdn\.hzhcbkj\.cn\/xgapp\.php\/v2\/top_notice/i then reject(200)
@@ -244,7 +243,6 @@ request if ${url} ~= /^https?:\/\/mama\.dxy\.com\/api\/cms\/client\/popup-window
 
 # DingDongMaiCai
 request if ${url} ~= /^https?:\/\/maicai\.api\.ddxq\.mobi\/advert\/startUpScreen/i then reject(200)
-response if ${url} ~= /^https?:\/\/maicai\.api\.ddxq\.mobi\/advert\/getAd/ then response.body.replace(/rt_time":\d{2}/, "rt_time\":40")
 
 # DuXiaoMan
 request if ${url} ~= /^https?:\/\/app\.duxiaoman\.com\/walletapp\/misc\/app_startup/i then reject(200)
@@ -274,7 +272,6 @@ request if ${url} ~= /^https:\/\/acs\.m\.taobao\.com\/gw\/mtop\.fliggy\.crm\.scr
 
 # FeiKeChaGuan
 request if ${url} ~= /^https?:\/\/.*flyert.*\/source\/plugin\/mobile\/mobile\.php\?module=advis/i then reject(200)
-response if ${url} ~= /^https?:\/\/.*flyert.*\/api\/mobile\/index\.php\?version=\d&mobile=yes&module=basicdata&type=forumlist/i then response.body.replace(/adv/, "ddgksf2013")
 
 # FengYunXing
 request if ${url} ~= /^https?:\/\/carapp\.gtmc\.com\.cn\/api\/appgtmc\/homePage\/HomePageAction\/queryHomePageImg\.json/i then reject(200)
@@ -401,8 +398,6 @@ request if ${url} ~= /^https?:\/\/api\.m\.jd\.com\/client\.action\?functionId=(s
 request if ${url} ~= /^https?:\/\/(bdsp-x|dsp-x)\.jd\.com\/adx\//i then reject(200)
 
 # JingDongLite
-response if ${url} ~= /^https?:\/\/api\.m\.jd\.com\/client\.action\?functionId=lite_advertising/i then response.body.replace(/jdLiteAdvertisingVO/, "ddgksf2013")
-response if ${url} ~= /^https?:\/\/api\.m\.jd\.com\/client\.action\?functionId=lite_SmartPush/i then response.body.replace(/pushData/, "ddgksf2013")
 
 # JingDongXiaoJia
 request if ${url} ~= /^https?:\/\/api\.smart\.jd\.com\/c\/service\/getLoadingLinks/i then reject(200)
@@ -471,7 +466,6 @@ request if ${url} ~= /^https?:\/\/galaxy-app\.geely\.com\/app\/v\d\/advertising/
 # KFC KenDeJi
 request if ${url} ~= /^https?:\/\/res.kfc.com.cn\/advertisement\//i then reject(200)
 request if ${url} ~= /^https?:\/\/dynamicad\.kfc\.com\.cn\/api\/app5\/homepage\/ai\/popup/i then reject(200)
-response if ${url} ~= /^https?:\/\/res.kfc.com.cn\/CRM\/kfcad\/apphome6\/apphome.*json/i then response.body.replace(/bootStrapAd/, "ddgksf2013")
 
 # KuaiKan
 request if ${url} ~= /^https?:\/\/api.kkmh.com\/v\d\/(ad|advertisement)\//i then reject(200)
@@ -658,7 +652,6 @@ request if ${url} ~= /^https?:\/\/aikanvod\.miguvideo\.com\/video\/p\/i_adverseI
 request if ${url} ~= /^https?:\/\/home\.mi\.com\/cgi-op\/api\/v\d\/recommendation/i then reject(200)
 
 # ManManMai
-response if ${url} ~= /^https?:\/\/apapia-sqk\.manmanbuy\.com\/index_json\.ashx/i then response.body.replace(/splashAD/, "ddgksf2013")
 
 # MeiLiXiuXing
 request if ${url} ~= /^https?:\/\/api\.bevol\.com\/appmain\/app\/home\/launch/i then reject(200)
@@ -676,7 +669,6 @@ request if ${url} ~= /^https?:\/\/.*ziben\.com\/api\/.*\/adverts/i then reject(4
 
 # ======= O ======= #
 # Oclean Care
-response if ${url} ~= /^https?:\/\/careapi\.oclean\.com\/mall\/v\d\/User\/GetUserCenter/i then response.body.replace(/banner"/, "ddgksf2013\"")
 request if ${url} ~= /^https?:\/\/careapi\.oclean\.com\/mall\/v\d\/Temporary\/SafetyGetStartAdvert/i then reject(200)
 
 # omofun YingHuaDongMan
@@ -692,7 +684,6 @@ request if ${url} ~= /^https?:\/\/slapi\.oray\.net\/adver/i then reject(200)
 
 # ======= P ======= #
 # PuPuChaoShi
-response if ${url} ~= /^https?:\/\/j1\.pupuapi\.com\/client\/marketing\/advertisement\/v/i then response.body.replace(/launch_time_close":\d+/, "launch_time_close\":1660716799999")
 
 # PikPak
 request if ${url} ~= /^https:\/\/access\.mypikpak\.com\/access_controller\/v1\/area_accessible/i then reject(200)
@@ -830,14 +821,12 @@ request if ${url} ~= /^https?:\/\/m-adphone\.wenhua\.com\.cn\//i then reject(200
 
 # ShiHuo
 request if ${url} ~= /^https?:\/\/203\.107\.1\.97\/v/i then reject(404)
-response if ${url} ~= /^https?:\/\/sh-gateway\.shihuo\.cn\/v\d\/services\/sh-adapi\/home\/screen/i then response.body.replace(/egin_time":"\d{4}/, "egin_time\":\"2099")
 
 # ======= T ======= #
 # TanKe TANK
 request if ${url} ~= /^https?:\/\/gw-app-gateway\.gwmapp-w\.com\/app-api.*Type=APPSECONDAD/i then reject(200)
 
 # TianFuTong
-response if ${url} ~= /^https?:\/\/tft-app\.cdtft\.cn\/gateway-customer\/tftapp\/tft-ams\/api\/appAd/i then response.body.replace(/officialAdvertResultVo/, "ddgksf2013")
 
 # TianXingJinRong
 request if ${url} ~= /^https?:\/\/t1\.market\.xiaomi\.com\/thumbnail\/webp\/w1170q100\//i then reject(200)
@@ -929,7 +918,6 @@ request if ${url} ~= /^https?:\/\/yanxuan\.nosdn\.127\.net\/.*\.mp4/i then rejec
 request if ${url} ~= /^https?:\/\/mp\.weixin\.qq\.com\/mp\/cps_product_info/i then reject(200)
 
 # WeiXin
-response if ${url} ~= /^https?:\/\/mp\.weixin\.qq\.com\/mp\/getappmsgad/i then response.body.replace(/advertisement/, "ddgksf2013")
 request if ${url} ~= /^https?:\/\/mp\.weixin\.qq\.com\/mp\/relatedsearchword/i then reject(200)
 
 # WeiFeng
@@ -994,10 +982,8 @@ request if ${url} ~= /^https:\/\/api\.xiaoyi\.com\/v5\/app\/config\?userid=.*/i 
 request if ${url} ~= /^https:\/\/api\.xiachufang\.com\/v\d\/ad\//i then reject(200)
 
 # XiaoTe
-response if ${url} ~= /^https?:\/\/lcen\.xiaote\.net\/api\/graphql/i then response.body.replace(/screenSplashAd/, "ddgksf2013")
 
 # XiaoXiongBoFangQi
-response if ${url} ~= /^https?:\/\/apps\.workair\.cn\/app\/version/i then response.body.replace(/ads"/, "ddgksf2013\"")
 
 # XiaoLiShengHuo
 request if ${url} ~= /^https?:\/\/mpos-pic\.helipay\.com\/upload\/images\/advertisment/i then reject(200)
@@ -1064,7 +1050,6 @@ request if ${url} ~= /^https?:\/\/siteapi\.zaixs\.com\/.*\/start_ad/i then rejec
 request if ${url} ~= /^https?:\/\/api\.xiaoheihe\.cn\/.*get_ads_info/i then reject(200)
 
 # XiaoCanHuiShengHuo
-response if ${url} ~= /^https:\/\/gw\.xiaocantech\.com\/rpc/i then response.body.replace(/vip_pop_up:0/, "vip_pop_up:2")
 
 # XiaoTunDangJia
 request if ${url} ~= /^https?:\/\/advertise\.zhiduodev\.com\/adv\/app\/getAdvSpaceInfo/i then reject(200)
@@ -1264,6 +1249,21 @@ request if ${url} ~= /^https?:\/\/www\.biguotk\.com\/api\/advertising/i then rej
 request if ${url} ~= /^https?:\/\/misc\.eol\.cn\/js\/target\/move\/zskyApp\/Appqdkp\/.*json/i then reject(404)
 
 [Script]
+http-response ^https?:\/\/beta-api\.crunchyroll\.com\/cms requires-body=true, script-path=https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/scripts/shared/body-replace.js, argument=eyJwIjogIm9mZnNldF9tc1wiOlxcZCsiLCAiciI6ICJvZmZzZXRfbXNcIjo5OTk5OTk5OTk5OTk5OSJ9, tag=body-replace offset_ms":\d+
+http-response ^https?:\/\/maicai\.api\.ddxq\.mobi\/advert\/getAd requires-body=true, script-path=https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/scripts/shared/body-replace.js, argument=eyJwIjogInJ0X3RpbWVcIjpcXGR7Mn0iLCAiciI6ICJydF90aW1lXCI6NDAifQ==, tag=body-replace rt_time":\d{2}
+http-response ^https?:\/\/.*flyert.*\/api\/mobile\/index\.php\?version=\d&mobile=yes&module=basicdata&type=forumlist requires-body=true, script-path=https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/scripts/shared/body-replace.js, argument=eyJwIjogImFkdiIsICJyIjogImRkZ2tzZjIwMTMifQ==, tag=body-replace adv
+http-response ^https?:\/\/api\.m\.jd\.com\/client\.action\?functionId=lite_advertising requires-body=true, script-path=https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/scripts/shared/body-replace.js, argument=eyJwIjogImpkTGl0ZUFkdmVydGlzaW5nVk8iLCAiciI6ICJkZGdrc2YyMDEzIn0=, tag=body-replace jdLiteAdvertisingVO
+http-response ^https?:\/\/api\.m\.jd\.com\/client\.action\?functionId=lite_SmartPush requires-body=true, script-path=https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/scripts/shared/body-replace.js, argument=eyJwIjogInB1c2hEYXRhIiwgInIiOiAiZGRna3NmMjAxMyJ9, tag=body-replace pushData
+http-response ^https?:\/\/res.kfc.com.cn\/CRM\/kfcad\/apphome6\/apphome.*json requires-body=true, script-path=https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/scripts/shared/body-replace.js, argument=eyJwIjogImJvb3RTdHJhcEFkIiwgInIiOiAiZGRna3NmMjAxMyJ9, tag=body-replace bootStrapAd
+http-response ^https?:\/\/apapia-sqk\.manmanbuy\.com\/index_json\.ashx requires-body=true, script-path=https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/scripts/shared/body-replace.js, argument=eyJwIjogInNwbGFzaEFEIiwgInIiOiAiZGRna3NmMjAxMyJ9, tag=body-replace splashAD
+http-response ^https?:\/\/careapi\.oclean\.com\/mall\/v\d\/User\/GetUserCenter requires-body=true, script-path=https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/scripts/shared/body-replace.js, argument=eyJwIjogImJhbm5lclwiIiwgInIiOiAiZGRna3NmMjAxM1wiIn0=, tag=body-replace banner"
+http-response ^https?:\/\/j1\.pupuapi\.com\/client\/marketing\/advertisement\/v requires-body=true, script-path=https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/scripts/shared/body-replace.js, argument=eyJwIjogImxhdW5jaF90aW1lX2Nsb3NlXCI6XFxkKyIsICJyIjogImxhdW5jaF90aW1lX2Nsb3NlXCI6MTY2MDcxNjc5OTk5OSJ9, tag=body-replace launch_time_close":\d+
+http-response ^https?:\/\/sh-gateway\.shihuo\.cn\/v\d\/services\/sh-adapi\/home\/screen requires-body=true, script-path=https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/scripts/shared/body-replace.js, argument=eyJwIjogImVnaW5fdGltZVwiOlwiXFxkezR9IiwgInIiOiAiZWdpbl90aW1lXCI6XCIyMDk5In0=, tag=body-replace egin_time":"\d{4}
+http-response ^https?:\/\/tft-app\.cdtft\.cn\/gateway-customer\/tftapp\/tft-ams\/api\/appAd requires-body=true, script-path=https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/scripts/shared/body-replace.js, argument=eyJwIjogIm9mZmljaWFsQWR2ZXJ0UmVzdWx0Vm8iLCAiciI6ICJkZGdrc2YyMDEzIn0=, tag=body-replace officialAdvertResultVo
+http-response ^https?:\/\/mp\.weixin\.qq\.com\/mp\/getappmsgad requires-body=true, script-path=https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/scripts/shared/body-replace.js, argument=eyJwIjogImFkdmVydGlzZW1lbnQiLCAiciI6ICJkZGdrc2YyMDEzIn0=, tag=body-replace advertisement
+http-response ^https?:\/\/lcen\.xiaote\.net\/api\/graphql requires-body=true, script-path=https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/scripts/shared/body-replace.js, argument=eyJwIjogInNjcmVlblNwbGFzaEFkIiwgInIiOiAiZGRna3NmMjAxMyJ9, tag=body-replace screenSplashAd
+http-response ^https?:\/\/apps\.workair\.cn\/app\/version requires-body=true, script-path=https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/scripts/shared/body-replace.js, argument=eyJwIjogImFkc1wiIiwgInIiOiAiZGRna3NmMjAxM1wiIn0=, tag=body-replace ads"
+http-response ^https:\/\/gw\.xiaocantech\.com\/rpc requires-body=true, script-path=https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/scripts/shared/body-replace.js, argument=eyJwIjogInZpcF9wb3BfdXA6MCIsICJyIjogInZpcF9wb3BfdXA6MiJ9, tag=body-replace vip_pop_up:0
 # ======= 0~9 ======= #
 # 555 DianYing
 response if ${url} ~= /^https?:\/\/[a-zA-Z0-9_-]+(\.[a-zA-Z0-9_-]+){1,4}(:\d+)?\/api\/v\d\/movie\/index_recommend/i then script("https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/scripts/shared/ddgksf2013/555Ad.js") with tag="[墨鱼去开屏2.0]555 DianYing", requires_body=true

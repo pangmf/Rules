@@ -388,7 +388,6 @@ request if ${url} ~= /^https:\/\/wx\.online-cmcc\.cn\/contactpoint\/customer\/ap
 request if ${url} ~= /^https:\/\/wx\.10086\.cn\/qwhdhub\/activity\/info/i then reject_dict(200)
 
 # 万达电影 //misc-api-prd-mx.wandafilm.com
-response if ${url} ~= /^https?:\/\/misc-api-prd-mx\.wandafilm\.com\/commend\/common_banner_batch\.api\?bannerInfos=%5B%7B%22cinemaI/i then response.body.replace(/WX_index_mp-&-boxAD/, "fmz200")
 
 # 易捷加油 //ocrifs.ejoy.sinopec.com
 request if ${url} ~= /^https?:\/\/ocrifs\.ejoy\.sinopec\.com\/advertitfs\/advert\/findAdvertInfo/i then reject_dict(200)
@@ -430,6 +429,7 @@ request if ${url} ~= /^https?:\/\/capis(-?\w*)?\.didapinche\.com\/publish\/api\/
 request if ${url} ~= /^https?:\/\/www\.didapinche\.com\/app\/adstat\//i then reject(200)
 
 [Script]
+http-response ^https?:\/\/misc-api-prd-mx\.wandafilm\.com\/commend\/common_banner_batch\.api\?bannerInfos=%5B%7B%22cinemaI requires-body=true, script-path=https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/scripts/shared/body-replace.js, argument=eyJwIjogIldYX2luZGV4X21wLSYtYm94QUQiLCAiciI6ICJmbXoyMDAifQ==, tag=body-replace WX_index_mp-&-boxAD
 # --------------- 微信外部链接解锁 --------------- #
 response if ${url} ~= /^https\:\/\/(?:weixin110\.qq|security\.wechat)\.com\/cgi-bin\/mmspamsupport-bin\/newredirectconfirmcgi\?/i then script("https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/scripts/shared/kelee/Weixin_external_links_unlock.js") with enable=${UnblockURLinWeChat_script}, tag="[微信]外部链接解锁", requires_body=true
 

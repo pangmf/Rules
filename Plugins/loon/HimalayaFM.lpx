@@ -51,7 +51,6 @@ request if ${url} ~= /^https:\/\/(?:mobile|mobilehera|mobwsa)\.ximalaya\.com\/tr
 request if ${url} ~= /^https:\/\/(?:mobile|mobilehera|mobwsa)\.ximalaya\.com\/social-web\/follow-stream\/category\/\d+$/i then reject_dict(200)
 
 # 订阅 - 圈子 - 圈子推荐
-response if ${url} ~= /^https:\/\/(?:m|mwsa)\.ximalaya\.com\/community\/square\/v\d\/stream\?/i then response.body.mock("json", "{\"data\":{\"cards\":[{\"content\":{},\"type\":\"RECOMMENDS\"}]},\"ret\":0}", 200)
 
 # 播放器 - 提示语
 response if ${url} ~= /^https:\/\/mobwsa\.ximalaya\.com\/mobile-playpage\/playpage\/tabs\/v2\//i then response.json.delete(["data.playpage.resourceMap.defaultResource", "data.playpage.resourceMap.playPageTip"])
@@ -83,6 +82,9 @@ request if ${url} ~= /^https:\/\/(?:mobile|mobilehera|mobwsa)\.ximalaya\.com\/su
 
 # 我的页面 - 已购 - 为你推荐
 request if ${url} ~= /^https:\/\/(?:mobile|mobilehera|mobwsa)\.ximalaya\.com\/mobile-user\/v\d\/purchased\/recommend\//i then reject_dict(200)
+
+[Script]
+http-response ^https:\/\/(?:m|mwsa)\.ximalaya\.com\/community\/square\/v\d\/stream\? requires-body=1, script-path=https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/scripts/shared/Biliverse/mock-response.js, argument=eyJiIjogImV5SmtZWFJoSWpwN0ltTmhjbVJ6SWpwYmV5SmpiMjUwWlc1MElqcDdmU3dpZEhsd1pTSTZJbEpGUTA5TlRVVk9SRk1pZlYxOUxDSnlaWFFpT2pCOSIsICJoIjogeyJDb250ZW50LVR5cGUiOiAiYXBwbGljYXRpb24vanNvbiJ9LCAicyI6IDIwMH0=, tag=HimalayaFM.mock
 
 [MitM]
 hostname = gslbali.ximalaya.com, search.ximalaya.com, searchwsa.ximalaya.com, mobile.ximalaya.com, mobilehera.ximalaya.com, mobwsa.ximalaya.com, m.ximalaya.com, mwsa.ximalaya.com

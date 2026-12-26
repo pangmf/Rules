@@ -16,10 +16,10 @@
 # request if ${url} ~= /^https?:\/\/(raw|gist)\.githubusercontent\.com\/{USERNAME}/i then request.header.add("Authorization", "token {TOKEN}")
 
 # 解决GitHub速率限制返回429问题
-request if ${url} ~= /^https:\/\/.*\.githubusercontent\.com\//i then request.header.set("Accept-Language", "en-us")
-request if ${url} ~= /^https:\/\/github\.com\//i then request.header.set("Accept-Language", "en-us")
 
 [Script]
+http-request ^https:\/\/.*\.githubusercontent\.com\/ script-path=https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/scripts/shared/header-edit.js, argument=eyJzZXQiOiB7IkFjY2VwdC1MYW5ndWFnZSI6ICJlbi11cyJ9fQ==, tag=GitHub.header-Accept-Language
+http-request ^https:\/\/github\.com\/ script-path=https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/scripts/shared/header-edit.js, argument=eyJzZXQiOiB7IkFjY2VwdC1MYW5ndWFnZSI6ICJlbi11cyJ9fQ==, tag=GitHub.header-Accept-Language
 request if ${url} ~= /^https?:\/\/raw\.githubusercontent\.com\/.+/i then script("https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/scripts/shared/loonlab/GitRawAutoCDN.js") with tag="[GitHub]将Raw请求自动重定向到CDN", timeout=5
 
 [MitM]

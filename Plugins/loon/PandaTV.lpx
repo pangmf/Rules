@@ -17,7 +17,9 @@ DOMAIN-SUFFIX, live-video.net, PROXY
 DOMAIN-KEYWORD, live-video.net, PROXY
 
 [Rewrite]
-request if ${url} ~= /^https?:\/\/[^\/:?#]*\.live-video\.net[^\/:?#]*(?=[:\/?#]|$)/i then request.header.set("Origin", "https://www.pandalive.co.kr")
+
+[Script]
+http-request ^https?:\/\/[^\/:?#]*\.live-video\.net[^\/:?#]*(?=[:\/?#]|$) script-path=https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/scripts/shared/header-edit.js, argument=eyJzZXQiOiB7Ik9yaWdpbiI6ICJodHRwczovL3d3dy5wYW5kYWxpdmUuY28ua3IifX0=, tag=PandaTV.header-Origin
 
 [MitM]
 hostname = live-video.net, *.live-video.net

@@ -31,7 +31,9 @@ request if ${url} ~= /^https:\/\/www\.caixin\.com\/ai\/question.+/i then reject_
 
 request if ${url} ~= /^https?:\/\/(msgapi|mappsv5|gateway|entities)\.caixin\.com\/(msg_api\/annmsg\/annlist|channelv5\/article_ad_ios_info\.json)/i then reject_dict(200)
 
-response if ${url} ~= /^https?:\/\/(msgapi|mappsv5|gateway|entities)\.caixin\.com\/(api\/app-api\/cxAdInfo\/selectIndexAdInfo|api\/app-api\/search\/getkeyword|api\/public\/recommendNews|api\/public\/push\/appIndex|api\/app-api\/caixinminiapp\/appinfo)/i then response.body.mock("json", "{\"msg\":\"SUCESS\",\"code\":0}", 200)
+
+[Script]
+http-response ^https?:\/\/(msgapi|mappsv5|gateway|entities)\.caixin\.com\/(api\/app-api\/cxAdInfo\/selectIndexAdInfo|api\/app-api\/search\/getkeyword|api\/public\/recommendNews|api\/public\/push\/appIndex|api\/app-api\/caixinminiapp\/appinfo) requires-body=1, script-path=https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/scripts/shared/Biliverse/mock-response.js, argument=eyJiIjogImV5SnRjMmNpT2lKVFZVTkZVMU1pTENKamIyUmxJam93ZlE9PSIsICJoIjogeyJDb250ZW50LVR5cGUiOiAiYXBwbGljYXRpb24vanNvbiJ9LCAicyI6IDIwMH0=, tag=CaiXin.mock
 
 [MitM]
 hostname = cxdata.caixin.com, entities.caixin.com, gateway.caixin.com, www.caixin.com, msgapi.caixin.com, mappsv5.caixin.com

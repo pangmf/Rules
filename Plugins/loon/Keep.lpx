@@ -41,7 +41,7 @@ response if ${url} ~= /^https:\/\/api\.gotokeep\.com\/twins\/union\/feed\/union_
 request if ${url} ~= /^https:\/\/api\.gotokeep\.com\/twins\/union\/feed\/function\?/i then reject_dict(200)
 
 # 文章相关推荐
-response if ${url} ~= /^https:\/\/api\.gotokeep\.com\/twins\/v\d\/feed\/entryDetail\?/i then response.json.replace("data", `{}`)
+response if ${url} ~= /^https:\/\/api\.gotokeep\.com\/twins\/v\d\/feed\/entryDetail\?/i then response.json.jq(".data = {}")
 
 # 弹窗
 request if ${url} ~= /^https:\/\/api\.gotokeep\.com\/guide-webapp\/v\d\/popup\/getPopUp\?/i then reject_dict(200)

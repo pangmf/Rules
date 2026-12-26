@@ -39,13 +39,13 @@ AND, ((DOMAIN-SUFFIX, googlevideo.com), (PROTOCOL,UDP), (DEST-PORT, 443)), REJEC
 [Rewrite]
 # 仅拦截YouTube应用的initplayback初始化POST请求，并返回Loon内置的空白视频。不读取请求正文，不影响普通媒体请求。
 # 更新于2026-10-05。用于替代此前失败的HTTP 204方案。播放回退恢复效果仍需在设备上验证。
-request if ${url} ~= /^https:\/\/[a-z0-9-]+\.googlevideo\.com\/initplayback(?:\?[^#]*)?$/i && ${request.method} == "POST" && ${request.header['User-Agent']} ~= /(?:^|\s)com\.google\.ios\.youtube\//i then reject_video(200)
 
 # 清除媒体资源中的备用连接提示，以减少QUIC请求被拦截后的重复尝试。仅处理响应头。
 # 更新于2026-10-05。实际启动延迟仍需在设备上验证；客户端可能使用其他 HTTP/3 发现机制。
-response if ${url} ~= /^https:\/\/(?:[\w-]+\.)*googlevideo\.com(?::443)?\//i then response.header.set("Alt-Svc", "clear")
 
 [Script]
+http-request ^https:\/\/[a-z0-9-]+\.googlevideo\.com\/initplayback(?:\?[^#]*)?$ script-path=https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/scripts/shared/YouTube/initplayback-reject.js, tag=YouTube_CN.initplayback
+http-response ^https:\/\/(?:[\w-]+\.)*googlevideo\.com(?::443)?\/ script-path=https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/scripts/shared/header-edit.js, argument=eyJzZXQiOiB7IkFsdC1TdmMiOiAiY2xlYXIifX0=, tag=YouTube_CN.header-Alt-Svc
 # 独立刷新频道列表缓存。信息流脚本仅读取缓存，不会等待远程列表下载完成。
 # 更新于2026-10-07
 cron "0 * * * *" then script("https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/scripts/shared/devchristian1337/request.min.js", {${blocked_channels_url}}) with tag="YouTube 定时更新屏蔽频道列表", timeout=10

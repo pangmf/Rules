@@ -79,7 +79,7 @@ response if ${url} ~= /^https?:\/\/iface2\.iqiyi\.com\/views_menus\/3\.0\/home_t
 
 # 修改全局配置
 response if ${url} ~= /^https?:\/\/iface2\.iqiyi\.com\/fusion\/3\.0\/common_switch\?/i then response.json.delete("content.resource.cast_device_ad")
-response if ${url} ~= /^https?:\/\/iface2\.iqiyi\.com\/fusion\/3\.0\/common_switch\?/i then response.json.replace(["content.switchs.app_ad.app_ad_enable", "content.switchs.app_ad.app_ad_duration", "content.switchs.ios_tech.kPreadAdHintSwitch", "content.switchs.ios_tech.ad_download", "content.switchs.m_qiyi_ios_tech.KFocusAdVideoPlayTimesIn4G"], [0, 0, 0, 0, 0])
+response if ${url} ~= /^https?:\/\/iface2\.iqiyi\.com\/fusion\/3\.0\/common_switch\?/i then response.json.jq(".content.switchs.app_ad.app_ad_enable = 0 | .content.switchs.app_ad.app_ad_duration = 0 | .content.switchs.ios_tech.kPreadAdHintSwitch = 0 | .content.switchs.ios_tech.ad_download = 0 | .content.switchs.m_qiyi_ios_tech.KFocusAdVideoPlayTimesIn4G = 0")
 
 # 开屏广告和播放广告Add commentMore actions
 response if ${url} ~= /^https?:\/\/(kjp|t7z)\.cupid\.iqiyi\.com\/mixer\?/i then response.json.delete("adSlots")

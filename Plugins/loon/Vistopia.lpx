@@ -18,11 +18,11 @@
 # 去开屏广告、推广、弹窗，解锁VIP与目录处理、音频及下载链路修正，新增原生视频直接播放、选集切换和进度拖动，会员页与资料页净化。
 
 [Rewrite]
-response if ${url} ~= /^https?:\/\/api\.vistopia\.com\.cn\/api\/v2\/home\/advertisement(\?|$)/i then response.body.mock("base64", "eyJzdGF0dXMiOiJzdWNjZXNzIiwiZGF0YSI6W119", 200, true)
 
-response if ${url} ~= /^https?:\/\/api\.vistopia\.com\.cn\/api\/v2\/other\/pop-up(\?|$)/i then response.body.mock("base64", "eyJzdGF0dXMiOiJlcnJvciIsImRhdGEiOm51bGx9", 404, true)
 
 [Script]
+http-response ^https?:\/\/api\.vistopia\.com\.cn\/api\/v2\/home\/advertisement(\?|$) requires-body=1, script-path=https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/scripts/shared/Biliverse/mock-response.js, argument=eyJiIjogImV5SnpkR0YwZFhNaU9pSnpkV05qWlhOeklpd2laR0YwWVNJNlcxMTkiLCAiaCI6IHsiQ29udGVudC1UeXBlIjogImFwcGxpY2F0aW9uL2pzb24ifSwgInMiOiAyMDB9, tag=Vistopia.mock
+http-response ^https?:\/\/api\.vistopia\.com\.cn\/api\/v2\/other\/pop-up(\?|$) requires-body=1, script-path=https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/scripts/shared/Biliverse/mock-response.js, argument=eyJiIjogImV5SnpkR0YwZFhNaU9pSmxjbkp2Y2lJc0ltUmhkR0VpT201MWJHeDkiLCAiaCI6IHsiQ29udGVudC1UeXBlIjogImFwcGxpY2F0aW9uL2pzb24ifSwgInMiOiA0MDR9, tag=Vistopia.mock
 response if ${url} ~= /^https?:\/\/api\.vistopia\.com\.cn\/api\/v2\/home\/header-new(\?|$)/i then script("https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/scripts/shared/Aioneas/klx_no_ads.js") with tag="[看理想]移除首页推广", requires_body=true
 
 response if ${url} ~= /^https?:\/\/api\.vistopia\.com\.cn\/api\/v2\/other\/config(\?|$)/i then script("https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/scripts/shared/Aioneas/klx_no_ads.js") with tag="[看理想]移除广告配置", requires_body=true

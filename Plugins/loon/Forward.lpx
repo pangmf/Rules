@@ -18,7 +18,9 @@ DOMAIN, mock.forward1.workers.dev, PROXY
 DOMAIN, fluxapi.vvebo.vip, PROXY
 
 [Rewrite]
-request if ${url} ~= /^https:\/\/fluxapi\.vvebo\.vip\/v1\/(purchase\/iap\/subscription)/i as urlMatch then url.replace("https://mock.forward1.workers.dev/forward/v1/${urlMatch.1}")
+
+[Script]
+http-request ^https:\/\/fluxapi\.vvebo\.vip\/v1\/purchase\/iap\/subscription script-path=https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/scripts/shared/url-rewrite.js, argument=eyJwIjogIl5odHRwczovL2ZsdXhhcGlcXC52dmVib1xcLnZpcC92MS8ocHVyY2hhc2UvaWFwL3N1YnNjcmlwdGlvbikiLCAiciI6ICJodHRwczovL21vY2suZm9yd2FyZDEud29ya2Vycy5kZXYvZm9yd2FyZC92MS8kMSJ9, tag=Forward.url-rewrite
 
 [MitM]
 hostname = fluxapi.vvebo.vip

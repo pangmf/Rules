@@ -1,7 +1,0 @@
-{
-  "name": "B站星榜热播通知",
-  "description": "每天 18:00 推送 B 站星榜热播（ZenmoFeiShi QX 原生任务，脚本镜像本仓库）",
-  "task": [
-    "0 18 * * * https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/scripts/qx/ZenmoFeiShi/TaskHotBiliVideo.js, tag=bilibili星榜, img-url=https://raw.githubusercontent.com/fmz200/wool_scripts/main/icons/apps/BiliBili.png, enabled=true"
-  ]
-}

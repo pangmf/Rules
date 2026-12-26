@@ -6,7 +6,7 @@
 
 **参考配置文件**：[一键导入](https://www.nsloon.com/openloon/import?sub=https://raw.githubusercontent.com/pangmf/Rules/refs/heads/master/Loon/Loon.conf)，按文件内注释调整后使用。分流规则使用 [blackmatrix7 分流规则](https://github.com/blackmatrix7/ios_rule_script)，更多规则列表可自行添加。含个人订阅的配置不要公开分享。
 
-**单个插件**：在 Loon 中添加插件地址，格式为 `https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/loon/<文件名>`（如 `.../Plugins/loon/BlockAds.lpx`）。全部插件见 [插件列表](../Plugins/README.md)。
+**单个插件**：在 Loon 中添加插件地址，格式为 `https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/loon/<文件名>`（如 `.../Plugins/loon/StartUpAds.lpx`）。全部插件见 [插件列表](../Plugins/README.md)。
 
 **图标库**：恩秀图标库 [一键导入](https://www.nsloon.com/openloon/import?iconset=https://raw.githubusercontent.com/sooyaaabo/IconLibrary/main/App-Icon.json)
 

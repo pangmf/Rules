@@ -1,11 +1,11 @@
 {
- "total": 225,
+ "total": 223,
  "registry": 151,
  "counts": {
   "loon": 95,
   "qx": 89,
   "egern": 8,
-  "surge": 33
+  "surge": 31
  },
  "modules": [
   {
@@ -2626,18 +2626,6 @@
   },
   {
    "client": "surge",
-   "name": "Spotify",
-   "desc": "移除Spotify广告并解锁部分高级功能。音质无法设置为“极高（Very High）”。设置中Protobuf脚本只能启用其中一个，不能同时启用。启用插件后，请重新登录以应用完整配…",
-   "author": "devchristian1337",
-   "category": "去广告",
-   "icon": "https://raw.githubusercontent.com/sooyaaabo/IconLibrary/main/App/Spotify.png",
-   "path": "Plugins/surge/Spotify.sgmodule",
-   "raw": "https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/surge/Spotify.sgmodule",
-   "import": "https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/surge/Spotify.sgmodule",
-   "source": "https://raw.githubusercontent.com/Reukix/ukix/refs/heads/main/Script/Spotify.sgmodule"
-  },
-  {
-   "client": "surge",
    "name": "淘宝去广告",
    "desc": "移除开屏广告与弹窗广告 移除「首页」金刚区图标栏、信息流广告与营销卡片、支持自定义顶栏频道 移除底栏视频角标 移除「消息…",
    "author": "杏九",
@@ -2671,18 +2659,6 @@
    "raw": "https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/surge/Youku.sgmodule",
    "import": "https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/surge/Youku.sgmodule",
    "source": "https://raw.githubusercontent.com/xingjiu29/Youku/refs/heads/main/Youku.sgmodule"
-  },
-  {
-   "client": "surge",
-   "name": "YouTube",
-   "desc": "移除YouTube应用广告、启用后台播放，并翻译现有字幕轨道（目标语言为zh-CN或en-US；没有字幕的视频无法翻译）…",
-   "author": "devchristian1337",
-   "category": "去广告",
-   "icon": "https://raw.githubusercontent.com/fmz200/wool_scripts/main/icons/apps/YouTube_01.png",
-   "path": "Plugins/surge/YouTube.sgmodule",
-   "raw": "https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/surge/YouTube.sgmodule",
-   "import": "https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/surge/YouTube.sgmodule",
-   "source": "https://raw.githubusercontent.com/Maasea/sgmodule/master/YouTube.Enhance.sgmodule"
   },
   {
    "client": "surge",

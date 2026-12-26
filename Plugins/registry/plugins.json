@@ -20,8 +20,8 @@
    "exclusive": 3
   },
   "surge": {
-   "none": 118,
-   "native": 33
+   "none": 120,
+   "native": 31
   }
  },
  "plugins": [
@@ -1555,11 +1555,8 @@
     "note": "转写版已删，只留原生 QX 插件"
    },
    "surge": {
-    "kind": "native",
-    "path": "Plugins/surge/Spotify.sgmodule",
-    "source_url": "https://raw.githubusercontent.com/Reukix/ukix/refs/heads/main/Script/Spotify.sgmodule",
-    "note": "Reukix Surge 原版（2026-12-27 替换 app2smile 版），脚本镜像本仓库；歌词外发 lrclib/网易云/Google 翻译，可关 Lyrics/Translate 开关",
-    "upstream_sha256": "63f6de9d2b5e948df9fafb82a291482ed2e380303c603ca9ed280bf6a32405fd"
+    "kind": "none",
+    "note": "Surge 版已删（2026-12-27 Pan 决定），Loon 版保留"
    },
    "exclusive": null
   },
@@ -2004,10 +2001,8 @@
     "note": "QX 版已删（2026-12-26 同 App 去重，Pan 选定保留其他作者版），其他端保留"
    },
    "surge": {
-    "kind": "native",
-    "path": "Plugins/surge/YouTube.sgmodule",
-    "source_url": "https://raw.githubusercontent.com/Maasea/sgmodule/master/YouTube.Enhance.sgmodule",
-    "note": "Maasea Surge 原版，脚本镜像本仓库且与原版一致"
+    "kind": "none",
+    "note": "Surge 版已删（2026-12-27 Pan 决定），Loon 版保留"
    },
    "exclusive": null
   },

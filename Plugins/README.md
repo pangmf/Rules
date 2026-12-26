@@ -12,7 +12,7 @@
 
 ## 总览
 
-注册表共 151 条。各端原生：Loon 95 / Quantumult X 89 / Egern 8 / Surge 33。
+注册表共 151 条。各端原生：Loon 95 / Quantumult X 89 / Egern 8 / Surge 31。
 
 ## Loon 原生（95）
 
@@ -227,7 +227,7 @@
 | 岁时黄历 | 尺寸支持：适配小号（农历信息全量）、中号（黄历基础布局）、大号（增加节气展示及换行处理）。 | [导入](https://egernapp.com/modules/new?name=Almanac.yaml&url=https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/egern/module/Almanac.yaml) | — |
 | 油价 | 92/95/98/柴油实时油价、调价倒计时进度条、加满一箱花费与本轮涨跌影响、临近调价预测（基于 jnlaoshu GasPrice 改版） | [导入](https://egernapp.com/modules/new?name=Oil_Widget.yaml&url=https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/egern/module/Oil_Widget.yaml) | — |
 
-## Surge 原生（33）
+## Surge 原生（31）
 
 | 名称 | 用途简述 | 导入 | 源地址 |
 |---|---|---|---|
@@ -257,11 +257,9 @@
 | Paperclip · 签到合集 | paperclip 全部在用签到脚本的定时签到，每个脚本一个签到开关（默认全开，没抓 Cookie 的脚本会自动跳过）；… | [raw](https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/surge/paperclip-checkin.sgmodule) | — |
 | QQ音乐去广告 | 过滤QQ音乐广告 | [raw](https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/surge/QQMusic.sgmodule) | — |
 | Script Hub | 重写 & 规则集转换，使用前请在本插件的详情页面为[PROXY]项分配代理策略。 | [raw](https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/surge/script-hub.surge.sgmodule) | — |
-| Spotify | 移除Spotify广告并解锁部分高级功能。音质无法设置为“极高（Very High）”。设置中Protobuf脚本只能启用其中一个，不能同时启用。启用插件后，请重新登录以应用完整配… | [raw](https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/surge/Spotify.sgmodule) | https://raw.githubusercontent.com/Reukix/ukix/refs/heads/main/Script/Spotify.sgmodule |
 | 淘宝去广告 | 移除开屏广告与弹窗广告 移除「首页」金刚区图标栏、信息流广告与营销卡片、支持自定义顶栏频道 移除底栏视频角标 移除「消息… | [raw](https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/surge/Taobao.sgmodule) | https://raw.githubusercontent.com/xingjiu29/Taobao/refs/heads/main/Taobao.sgmodule |
 | 小红书 | 过滤小红书广告，去除水印 | [raw](https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/surge/Xiaohongshu.sgmodule) | — |
 | 优酷去广告 | 移除优酷全场景广告（开屏、前贴片、暂停、悬浮弹窗、搜索、我的页、播放页与讨论区），46项细分开关 | [raw](https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/surge/Youku.sgmodule) | https://raw.githubusercontent.com/xingjiu29/Youku/refs/heads/main/Youku.sgmodule |
-| YouTube | 移除YouTube应用广告、启用后台播放，并翻译现有字幕轨道（目标语言为zh-CN或en-US；没有字幕的视频无法翻译）… | [raw](https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/surge/YouTube.sgmodule) | https://raw.githubusercontent.com/Maasea/sgmodule/master/YouTube.Enhance.sgmodule |
 | 知乎去广告 | 移除开屏/首页Banner/信息流/搜索/回答等全场景广告，59项细分开关 | [raw](https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/surge/Zhihu.sgmodule) | https://raw.githubusercontent.com/xingjiu29/Zhihu/refs/heads/main/Zhihu.sgmodule |
 | 首旅如家去广告 | 移除弹窗广告 移除如盒商城弹窗、首页顶部营销轮播、腰部跨界推广横幅、酒店列表榜单插卡、酒店详情周边软广/房型横幅、我的页生活卡广告与下拉二楼及第三方统计埋点 | [raw](https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/surge/BTGHomeinns.sgmodule) | https://raw.githubusercontent.com/xingjiu29/BTG-Homeinns/refs/heads/main/BTG-Homeinns.sgmodule |
 

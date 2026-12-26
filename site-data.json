@@ -846,7 +846,7 @@
    "path": "Plugins/loon/Spotify_CN.lpx",
    "raw": "https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/loon/Spotify_CN.lpx",
    "import": "https://www.nsloon.com/openloon/import?plugin=https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/loon/Spotify_CN.lpx",
-   "source": "https://loon.103516.xyz/Plugin/Spotify_CN.lpx"
+   "source": "https://raw.githubusercontent.com/devchristian1337/loon-plugins/main/Plugins/Spotify.lpx"
   },
   {
    "client": "loon",
@@ -1062,7 +1062,7 @@
    "path": "Plugins/loon/YouTube_CN.lpx",
    "raw": "https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/loon/YouTube_CN.lpx",
    "import": "https://www.nsloon.com/openloon/import?plugin=https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/loon/YouTube_CN.lpx",
-   "source": "https://loon.103516.xyz/Plugin/YouTube_CN.lpx"
+   "source": "https://raw.githubusercontent.com/devchristian1337/loon-plugins/main/Plugins/YouTube.lpx"
   },
   {
    "client": "loon",

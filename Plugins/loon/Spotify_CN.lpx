@@ -1,51 +1,49 @@
 #!name = Spotify
-#!desc = 移除Spotify广告并解锁部分高级功能。音质无法设置为“极高（Very High）”。设置中Protobuf脚本只能启用其中一个，不能同时启用。启用插件后，请重新登录以应用完整配置。
+#!desc = 移除 Spotify 广告并解锁部分高级功能。音质无法设置为“极高（Very High）”。可选隐藏：正在播放页的发现推荐流、设置页会员信息、AI DJ、首页播客推荐。启用插件后请重新登录，以应用完整配置。
 #!openUrl = https://apps.apple.com/app/id324684580
 #!author = devchristian1337[https://github.com/devchristian1337]
 #!tag = 去广告, 解锁会员
-#!system = 
-#!system_version = 
+#!system =
+#!system_version =
 #!loon_version = 3.5.2(1005)
-#!homepage = https://github.com/harmonizr/loon-plugins
+#!homepage = https://github.com/devchristian1337/loon-plugins
 #!icon = https://raw.githubusercontent.com/sooyaaabo/IconLibrary/main/App/Spotify.png
-#!date = 2026-10-20 19:00
+#!date = 2026-12-27
 
-# 2026-10-08
-# https://raw.githubusercontent.com/devchristian1337/loon-plugins/main/Plugins/Spotify.lpx
+# 上游 devchristian1337/loon-plugins Plugins/Spotify.lpx（2026-12-06），汉化版
 
 [Argument]
-spot-ev3-enable = switch, true, false, tag = Protobuf本地配置修改, desc = 在本地修补bootstrap/customize Protobuf数据（推荐）。
-spot-ev1-enable = switch, false, true, tag = Protobuf远程配置修改, desc = 另一种Protobuf修补方案。请勿与本地配置修改同时启用。
+hide_discovery_feed = switch, true, false, tag = 隐藏发现推荐流, desc = 隐藏正在播放页显示的发现推荐信息流。
+hide_membership_info = switch, true, false, tag = 隐藏会员信息, desc = 隐藏设置页的会员信息（仅影响显示）。
+hide_ai_dj = switch, true, false, tag = 隐藏 AI DJ, desc = 拦截 AI DJ 入口，使其不在 App 内出现。
+hide_podcast_recs = switch, false, true, tag = 隐藏播客推荐, desc = 移除首页信息流中的播客与视频节目推荐（“值得一听的节目”等栏目）。播客标签和已关注节目保留。
 
 [Rule]
-AND, ((DOMAIN-SUFFIX, spotify.com), (PROTOCOL, QUIC)), REJECT
-DOMAIN, aet.spotify.com, REJECT
+AND,((DOMAIN-SUFFIX, spotify.com), (PROTOCOL, QUIC)),REJECT
+
+DOMAIN,aet.spotify.com,REJECT
 
 [Rewrite]
-request if ${url} ~= /^https:\/\/(spclient\.wg|.*-spclient)\.spotify\.com(:443)?\/pendragon/i then reject_dict(200)
+^https:\/\/(spclient\.wg\.spotify\.com|.*-spclient\.spotify\.com(:443)?)\/user-customization-service\/v1\/customize header-del if-none-match
+# App 9.1.98 起配置与账号属性经这两个接口刷新；不删条件请求头服务器会回 304，App 继续用未修补缓存。
+^https:\/\/(?:spclient\.wg|[\w-]+-spclient)\.spotify\.com(?::443)?\/(?:remote-config-resolver\/v\d+\/configuration|nebula\/v\d+\/configuration\/attributes)(?:\?[^#]*)?$ header-del if-none-match
+^https:\/\/(spclient\.wg|.*-spclient)\.spotify\.com(:443)?\/pendragon reject-dict
+# 播放核心与首页横幅的广告投放接口（ads/*、ad-logic/*、ad-on-app-open）及 Premium 推销接口：请求失败后 App 会跳过广告。
+^https:\/\/(?:spclient\.wg|[\w-]+-spclient)\.spotify\.com(?::443)?\/(?:ads\/|ad-logic\/|[^?#]*\/ad-on-app-open|premium-marketing\/upsellOffer) reject
 
-# 隐藏正在播放界面中的发现推荐信息流（个人偏好）
-request if ${url} ~= /^https:\/\/(spclient\.wg|.*-spclient)\.spotify\.com(:443)?\/watch-feed-entrypoints\/v.\/discovery-from-seed/i then reject_dict(200)
+# 可选偏好，各由开关控制（条件重写语法，Loon 3.5.1+）
+request if ${url} ~= /^https:\/\/(?:spclient\.wg|[\w-]+-spclient)\.spotify\.com(?::443)?\/watch-feed-entrypoints\/v\d\/discovery-from-seed/ && ${hide_discovery_feed} == true then reject_dict(200)
+request if ${url} ~= /^https:\/\/[\w-]+-spclient\.spotify\.com(?::443)?\/pam-view-service\// && ${hide_membership_info} == true then reject_dict(200)
+request if ${url} ~= /37i9dQZF1EYkqdzj48dyYq/ && ${hide_ai_dj} == true then reject_dict(200)
 
-# 隐藏设置页面中的会员信息（仅影响显示，可删除此规则）
-request if ${url} ~= /^https:\/\/.*-spclient\.spotify\.com(:443)?\/pam-view-service\//i then reject_dict(200)
-
-# 屏蔽AI DJ对应的URL
-request if ${url} ~= /37i9dQZF1EYkqdzj48dyYq/i then reject_dict(200)
+[Mitm]
+hostname = spclient.wg.spotify.com, *spclient.spotify.com
 
 [Script]
-http-request ^https:\/\/(spclient\.wg\.spotify\.com|.*-spclient\.spotify\.com(:443)?)\/user-customization-service\/v1\/customize script-path=https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/scripts/shared/header-edit.js, argument=eyJkZWwiOiBbImlmLW5vbmUtbWF0Y2giXX0=, tag=Spotify_CN.header-if-none-match
-request if ${url} ~= /^https:\/\/(.*-spclient\.spotify\.com(:443)?|spclient\.wg\.spotify\.com)\/gabo-receiver-service/i then script("https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/scripts/shared/devchristian1337/spot-gabo.js") with tag="[Spotify]gabo请求处理", timeout=10
+http-request ^https:\/\/(.*-spclient\.spotify\.com(:443)?|spclient\.wg\.spotify\.com)\/gabo-receiver-service script-path=https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/scripts/shared/devchristian1337/spot-gabo.js, timeout=10, tag=Spotify gabo 上报拦截
 
-response if ${url} ~= /^https:\/\/(spclient\.wg\.spotify\.com|.*-spclient\.spotify\.com(:443)?)\/browsita\/v.\/browse/i then script("https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/scripts/shared/devchristian1337/spot-NoSearchAd.js") with tag="[Spotify]搜索广告处理", timeout=10, requires_body=true, binary_body_mode=true
-
-response if ${url} ~= /^https:\/\/(spclient\.wg\.spotify\.com|.*-spclient\.spotify\.com(:443)?)\/casita\/v.\/home\//i then script("https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/scripts/shared/devchristian1337/spot-NoHomeAd.js") with tag="[Spotify]首页广告处理", timeout=10, requires_body=true, binary_body_mode=true
-
-response if ${url} ~= /^https:\/\/(spclient\.wg\.spotify\.com|.*-spclient\.spotify\.com(:443)?)\/scrollsita\/v.\/scroll\/spotify/i then script("https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/scripts/shared/devchristian1337/spot-NoScrollAd.js") with tag="[Spotify]滚动信息流广告处理", timeout=10, requires_body=true, binary_body_mode=true
-
-response if ${url} ~= /^https:\/\/(spclient\.wg\.spotify\.com|.*-spclient\.spotify\.com(:443)?)\/(bootstrap\/v1\/bootstrap|user-customization-service\/v1\/customize)(\?.*)?$/i then script("https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/scripts/loon/devchristian1337/spot-proto-ev3.js") with enable=${spot-ev3-enable}, tag="[Spotify]Protobuf本地配置", timeout=10, requires_body=true, binary_body_mode=true
-
-response if ${url} ~= /^https:\/\/(spclient\.wg\.spotify\.com|.*-spclient\.spotify\.com(:443)?)\/(bootstrap\/v1\/bootstrap|user-customization-service\/v1\/customize)(\?.*)?$/i then script("https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/scripts/loon/devchristian1337/spot-proto-eevee.js") with enable=${spot-ev1-enable}, tag="[Spotify]Protobuf远程配置", timeout=10, requires_body=true, binary_body_mode=true
-
-[MitM]
-hostname = spclient.wg.spotify.com, *spclient.spotify.com
+http-response ^https:\/\/(spclient\.wg\.spotify\.com|.*-spclient\.spotify\.com(:443)?)\/browsita\/v.\/browse script-path=https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/scripts/shared/devchristian1337/spot-NoSearchAd.js, requires-body=true, binary-body-mode=true, timeout=10, tag=Spotify 搜索去广告
+http-response ^https:\/\/(spclient\.wg\.spotify\.com|.*-spclient\.spotify\.com(:443)?)\/casita\/v.\/home\/ script-path=https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/scripts/shared/devchristian1337/spot-NoHomeAd.js, requires-body=true, binary-body-mode=true, timeout=10, argument=[{hide_podcast_recs}], tag=Spotify 首页去广告
+http-response ^https:\/\/(spclient\.wg\.spotify\.com|.*-spclient\.spotify\.com(:443)?)\/scrollsita\/v.\/scroll\/spotify script-path=https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/scripts/shared/devchristian1337/spot-NoScrollAd.js, requires-body=true, binary-body-mode=true, timeout=10, tag=Spotify 滚动流去广告
+http-response ^https:\/\/(spclient\.wg\.spotify\.com|.*-spclient\.spotify\.com(:443)?)\/(bootstrap\/v1\/bootstrap|user-customization-service\/v1\/customize)(\?.*)?$ script-path=https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/scripts/loon/devchristian1337/spot-proto-ev3.js, requires-body=true, binary-body-mode=true, timeout=10, tag=Spotify Protobuf 修补（bootstrap/customize）
+http-response ^https:\/\/(?:spclient\.wg|[\w-]+-spclient)\.spotify\.com(?::443)?\/(?:remote-config-resolver\/v\d+\/configuration|nebula\/v\d+\/configuration\/attributes)(?:\?[^#]*)?$ script-path=https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/scripts/loon/devchristian1337/spot-proto-ev3.js, requires-body=true, binary-body-mode=true, timeout=10, tag=Spotify Protobuf 修补（9.1.98+ 配置与属性）

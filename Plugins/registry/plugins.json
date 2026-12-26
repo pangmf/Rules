@@ -1542,8 +1542,9 @@
    "loon": {
     "kind": "native",
     "path": "Plugins/loon/Spotify_CN.lpx",
-    "source_url": "https://loon.103516.xyz/Plugin/Spotify_CN.lpx",
-    "upstream_sha256": null
+    "source_url": "https://raw.githubusercontent.com/devchristian1337/loon-plugins/main/Plugins/Spotify.lpx",
+    "upstream_sha256": "05dac790ee64aa32c399be8149b295df51c9e72ad4d00de5c710f043bf09e223",
+    "note": "devchristian1337 Loon 原版汉化（2026-12-27 入库，替代 loonlab 转载版），脚本镜像本仓库"
    },
    "egern": {
     "kind": "reference",
@@ -1990,8 +1991,9 @@
    "loon": {
     "kind": "native",
     "path": "Plugins/loon/YouTube_CN.lpx",
-    "source_url": "https://loon.103516.xyz/Plugin/YouTube_CN.lpx",
-    "upstream_sha256": null
+    "source_url": "https://raw.githubusercontent.com/devchristian1337/loon-plugins/main/Plugins/YouTube.lpx",
+    "upstream_sha256": "855b8806249adc3ea6edbb1a572264f3b405ae2fe4a24622f16a4ddfe6c8f951",
+    "note": "devchristian1337 Loon 原版汉化（2026-12-27 入库，替代 loonlab 转载版），脚本镜像本仓库"
    },
    "egern": {
     "kind": "reference",

@@ -1789,25 +1789,6 @@
    "filename": "SourceCode.lpx"
   },
   {
-   "name": "Spotify",
-   "desc": "移除Spotify广告并解锁部分高级功能。音质无法设置为“极高（Very High）”。可选功能：隐藏正在播放页面的发现推荐信息流、设置页面的会员信息及AI DJ入口。启用插件后，请重新登录以应用完整配置。\\n该插件基于devchristian1337的Spotify插件汉化。",
-   "icon": "https://raw.githubusercontent.com/sooyaaabo/IconLibrary/main/App/Spotify.png",
-   "date": "2026-11-10 23:00",
-   "tags": [
-    "去广告",
-    "会员解锁"
-   ],
-   "authors": [
-    {
-     "name": "devchristian1337",
-     "url": "https://github.com/devchristian1337",
-     "avatar": "https://github.com/devchristian1337.png"
-    }
-   ],
-   "url": "https://loon.103516.xyz/Plugin/Spotify_CN.lpx",
-   "filename": "Spotify_CN.lpx"
-  },
-  {
    "name": "墨鱼去开屏2.0",
    "desc": "去除开屏广告，部分APP要清除缓存或者重新安装拦截广告才会生效!",
    "icon": "https://raw.githubusercontent.com/sooyaaabo/IconLibrary/main/Other/AdReject.png",
@@ -2326,25 +2307,6 @@
    ],
    "url": "https://loon.103516.xyz/Plugin/XueQiu.lpx",
    "filename": "XueQiu.lpx"
-  },
-  {
-   "name": "YouTube",
-   "desc": "移除YouTube应用中的广告，包括首页信息流、搜索、Shorts和播放器广告；支持可选的后台播放、隐藏Shorts栏目及底部栏按钮、手动或远程频道屏蔽列表，以及将字幕翻译为简体中文或美式英语。日志工具默认仅记录媒体响应头，完整采样可能增加延迟。\\n该插件基于devchristian1337的YouTube插件汉化。",
-   "icon": "https://raw.githubusercontent.com/sooyaaabo/IconLibrary/main/App/YouTube.png",
-   "date": "2026-11-10 23:00",
-   "tags": [
-    "去广告",
-    "功能增强"
-   ],
-   "authors": [
-    {
-     "name": "devchristian1337",
-     "url": "https://github.com/devchristian1337",
-     "avatar": "https://github.com/devchristian1337.png"
-    }
-   ],
-   "url": "https://loon.103516.xyz/Plugin/YouTube_CN.lpx",
-   "filename": "YouTube_CN.lpx"
   },
   {
    "name": "优酷视频",

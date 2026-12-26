@@ -1,18 +1,19 @@
 #!name = Hey闲鱼！
-#!desc = v7：支持闲鱼 7.29.60。优化：撤除全部大网段拦截以恢复图片刷新与启动速度，仅保留关键单点裸 IP 与 AMDC 调度拦截。自定义：我的 → 去广告设置。
+#!desc = v9：支持闲鱼 7.29.60。修复：「去广告设置」可能命中私有协议或 302 缓存导致跳 404 打不开。自定义：我的 → 去广告设置。
 #!author = Hey-sayiwanna
 #!icon = https://raw.githubusercontent.com/sooyaaabo/IconLibrary/main/App/Goofish.png
 #!homepage = https://github.com/Hey-sayiwanna/Surge-Modules
 #!system = iOS,iPadOS
 #!loon_version = 3.2.1(734)
 #!tag = 去广告
-#!date = 2026-12-19
+#!date = 2026-12-26
 
 [Rule]
 # 1. 核心 MTOP 网关域名置顶阻断 QUIC 与 443 非 HTTPS 私有协议
 AND,((DOMAIN-SUFFIX,goofish.com),(PROTOCOL,QUIC)),REJECT-NO-DROP
 AND,((DOMAIN,acs.m.goofish.com),(DEST-PORT,443),(NOT,((PROTOCOL,HTTPS)))),REJECT-NO-DROP
 AND,((DOMAIN,g-acs.m.goofish.com),(DEST-PORT,443),(NOT,((PROTOCOL,HTTPS)))),REJECT-NO-DROP
+AND,((DOMAIN,h5.m.goofish.com),(DEST-PORT,443),(NOT,((PROTOCOL,HTTPS)))),REJECT-NO-DROP
 
 # 2. 阿里调度中心（AMDC）、HTTPDNS 与埋点拦截
 DOMAIN,amdc.m.goofish.com,REJECT-NO-DROP
@@ -47,8 +48,8 @@ IP-CIDR,59.82.121.221/32,REJECT-NO-DROP,no-resolve
 ^https?:\/\/(?:g-)?acs\.m\.goofish\.com\/gw\/mtop\.(?:idle\.idleadv\.scene\.restore|idle\.mini\.game\.recommend\.user\.profile)\/ mock-response-body data-type=text data="{\"api\":\"\",\"data\":{},\"ret\":[\"SUCCESS::调用成功\"],\"v\":\"1.0\"}" status-code=200
 
 [Script]
-http-request ^https?:\/\/h5\.m\.goofish\.com\/hey-xianyu-settings script-path = https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/scripts/shared/Hey-sayiwanna/XianyuPure.v5.js, requires-body = true, timeout = 10, tag = Hey闲鱼设置页
-http-response ^https?:\/\/(?:g-)?acs\.m\.goofish\.com\/gw\/mtop\.(?:taobao\.idlecommerce\.splash\.(?:async\.)?ads|taobao\.idlehome\.home\.(?:nextfresh|circle\.list)|taobao\.idle\.local\.home|taobao\.idle\.user\.strategy\.(?:list|get)|idle\.user\.page\.my\.adapter|taobao\.idle\.item\.buy\.feeds|taobao\.idle\.awesome\.detail\.unit|taobao\.idlemtopsearch\.(?:search|search\.shade|item\.search\.activate|search\.activate\.(?:tablist|trendlist)|search\.discover)|taobao\.idle\.ai\.apps\.(?:buyer\.agent\.gray|abtest\.buyer\.assistant\.hit\.check)|taobao\.idlemessage\.(?:super\.top\.session\.query|session\.sync|profile\.notice\.list)|taobao\.idle\.publish\.button\.list)\/ script-path = https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/scripts/shared/Hey-sayiwanna/XianyuPure.v5.js, requires-body = true, timeout = 10, tag = Hey闲鱼！
+http-request ^https?:\/\/h5\.m\.goofish\.com\/hey-xianyu-settings script-path = https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/scripts/shared/Hey-sayiwanna/XianyuPure.v9.js, requires-body = false, timeout = 10, tag = Hey闲鱼设置页
+http-response ^https?:\/\/(?:g-)?acs\.m\.goofish\.com\/gw\/mtop\.(?:taobao\.idlecommerce\.splash\.(?:async\.)?ads|taobao\.idlehome\.home\.(?:nextfresh|circle\.list)|taobao\.idle\.local\.home|taobao\.idle\.user\.strategy\.(?:list|get)|idle\.user\.page\.my\.adapter|taobao\.idle\.item\.buy\.feeds|taobao\.idle\.awesome\.detail\.unit|taobao\.idlemtopsearch\.(?:search|search\.shade|item\.search\.activate|search\.activate\.(?:tablist|trendlist)|search\.discover)|taobao\.idle\.ai\.apps\.(?:buyer\.agent\.gray|abtest\.buyer\.assistant\.hit\.check)|taobao\.idlemessage\.(?:super\.top\.session\.query|session\.sync|profile\.notice\.list)|taobao\.idle\.publish\.button\.list)\/ script-path = https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/scripts/shared/Hey-sayiwanna/XianyuPure.v9.js, requires-body = true, timeout = 10, tag = Hey闲鱼！
 
 [MitM]
 hostname = acs.m.goofish.com, g-acs.m.goofish.com, h5.m.goofish.com

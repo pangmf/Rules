@@ -1,6 +1,6 @@
 {
  "description": "Quantumult X 重写插件清单（与 Egern modules 对齐 + QX 独有保留组）。手动同步：python3 QuantumultX/sync_qx.py（--check 只检查）；不启用自动同步。",
- "updated_at": "2026-12-12T01:34:22.334647+00:00",
+ "updated_at": "2026-12-26T11:03:22.925333+00:00",
  "plugins": [
   {
    "id": "almanac",
@@ -416,21 +416,21 @@
    "update_interval": 2592000,
    "fetch_ua": null,
    "script_subdir": null,
-   "upstream_sha256": "91f3143e4abd45206414a5b6efdfffabb7f74a0a2d1aac5fded9b951e07027f1",
-   "local_sha256": "e98659e3a8a74f790aa8aecbcac355b9a6118f60fb5a431749c5975c57ae6fee",
-   "bytes": 2329,
-   "fetched_at": "2026-12-11T05:13:37.800953+00:00",
+   "upstream_sha256": "08f0a41af37465d47ddd3bf47d8df02f202bff24ab6a1ea4ed52d0ad2c31c552",
+   "local_sha256": "c7df74ee7efe88549dc92b16d2178005c081d56b6ec21f1a120021cc553f9df5",
+   "bytes": 2154,
+   "fetched_at": "2026-12-26T11:03:05.892450+00:00",
    "scripts": [
-    "https://raw.githubusercontent.com/Hey-sayiwanna/Surge-Modules/main/Amap/AmapPure.v6.js"
+    "https://raw.githubusercontent.com/Hey-sayiwanna/Surge-Modules/main/Amap/AmapPure.v7.js"
    ],
    "notes": "上游原生 QX 版，脚本镜像 Plugins/scripts/shared/Hey-sayiwanna/AmapPure.v6.js",
    "script_records": [
     {
-     "source_url": "https://raw.githubusercontent.com/Hey-sayiwanna/Surge-Modules/main/Amap/AmapPure.v6.js",
-     "local_path": "Plugins/scripts/shared/Hey-sayiwanna/AmapPure.v6.js",
+     "source_url": "https://raw.githubusercontent.com/Hey-sayiwanna/Surge-Modules/main/Amap/AmapPure.v7.js",
+     "local_path": "Plugins/scripts/shared/Hey-sayiwanna/AmapPure.v7.js",
      "author": "Hey-sayiwanna",
-     "sha256": "ccc5a6b12030ec089f0b07c1d2495df020417429eb9220757c142af63cfa2cf2",
-     "bytes": 13243
+     "sha256": "6a0eb8869cc24250c2b7ae83c12eab3e07df2f8898dcb0eef026c7a0075e4d2d",
+     "bytes": 13308
     }
    ]
   },
@@ -600,21 +600,21 @@
    "update_interval": 2592000,
    "fetch_ua": null,
    "script_subdir": null,
-   "upstream_sha256": "2f2453f8119f30688a744254eaa4c8c87aee4c6f99c1915d15dac56c88aa06a8",
-   "local_sha256": "7b1fc927c67c5996eb92feca9b8c266e49cfdfe116106b19da6d4fb6cc7dd0f0",
-   "bytes": 1600,
-   "fetched_at": "2026-12-11T05:13:43.384317+00:00",
+   "upstream_sha256": "a9bad378a988cf5d1391a2ca690234221ed34a9fa68ba9b6798f20905bdd4f65",
+   "local_sha256": "7b0232907b9cab343be0938df15f3c88a53da246ac69e68831262604b0bd5fd4",
+   "bytes": 1483,
+   "fetched_at": "2026-12-26T11:03:11.321684+00:00",
    "scripts": [
-    "https://raw.githubusercontent.com/Hey-sayiwanna/Surge-Modules/main/Xianyu/XianyuPure.v5.js"
+    "https://raw.githubusercontent.com/Hey-sayiwanna/Surge-Modules/main/Xianyu/XianyuPure.v9.js"
    ],
    "notes": "上游原生 QX 版，脚本镜像 Plugins/scripts/shared/Hey-sayiwanna/XianyuPure.v5.js",
    "script_records": [
     {
-     "source_url": "https://raw.githubusercontent.com/Hey-sayiwanna/Surge-Modules/main/Xianyu/XianyuPure.v5.js",
-     "local_path": "Plugins/scripts/shared/Hey-sayiwanna/XianyuPure.v5.js",
+     "source_url": "https://raw.githubusercontent.com/Hey-sayiwanna/Surge-Modules/main/Xianyu/XianyuPure.v9.js",
+     "local_path": "Plugins/scripts/shared/Hey-sayiwanna/XianyuPure.v9.js",
      "author": "Hey-sayiwanna",
-     "sha256": "677705f7f0db63b9fe5afef531ecddf3e42a0490eadb64bedd33815683224f3f",
-     "bytes": 32618
+     "sha256": "26049b0ce373d482e0f1c893a7366579e5e6adf792b4ddc05a148a48a4b2639f",
+     "bytes": 32961
     }
    ]
   },
@@ -1119,15 +1119,7 @@
    "bytes": 521,
    "fetched_at": "2026-12-15T00:25:00+08:00",
    "notes": "脚本源做漂移检测，QX 版手工维护",
-   "script_records": [
-    {
-     "source_url": "https://raw.githubusercontent.com/ZenmoFeiShi/Qx/refs/heads/main/NIO.js",
-     "local_path": "Plugins/scripts/shared/ZenmoFeiShi/NIO.js",
-     "author": "ZenmoFeiShi",
-     "sha256": "5fc4d6c670e20c1b073c5e94c0c7771aba7dec432374601686a19cd63a138040",
-     "bytes": 6274
-    }
-   ]
+   "script_records": []
   },
   {
    "id": "xiaocan",
@@ -1143,23 +1135,31 @@
    "source_format": "conf",
    "resolved_url": "https://raw.githubusercontent.com/Hey-sayiwanna/Surge-Modules/main/Xiaocan/XiaocanPure.qx.conf",
    "local_path": "Plugins/qx/XiaocanPure.qx.conf",
-   "upstream_sha256": "75394306a8162db9a4171029dc2f2ba837fcd026b6c5836b2c2c4ff5feccb427",
-   "local_sha256": "3e66f364f6cd0cd602d485b60715a2947f4e8613c68a4b1f1f32c27d76abb2f8",
-   "bytes": 5588,
+   "upstream_sha256": "dcbd2e0550fd341dadd47de41a80a8d6ab7ae4c5cfc618c2419b32f218b2091a",
+   "local_sha256": "c722689067a5aa5a90381fa63d0af0a588d00b16e986a37229c05411c41892cd",
+   "bytes": 4458,
    "scripts": [
-    "https://raw.githubusercontent.com/Hey-sayiwanna/Surge-Modules/main/Xiaocan/XiaocanPure.v12.js"
+    "https://raw.githubusercontent.com/Hey-sayiwanna/Surge-Modules/main/Xiaocan/XiaocanPure.Gate.v13.js",
+    "https://raw.githubusercontent.com/Hey-sayiwanna/Surge-Modules/main/Xiaocan/XiaocanPure.v16.js"
    ],
    "notes": "上游原生 QX 版，脚本镜像 Plugins/scripts/shared/Hey-sayiwanna/XiaocanPure.v12.js",
    "script_records": [
     {
-     "source_url": "https://raw.githubusercontent.com/Hey-sayiwanna/Surge-Modules/main/Xiaocan/XiaocanPure.v12.js",
-     "local_path": "Plugins/scripts/shared/Hey-sayiwanna/XiaocanPure.v12.js",
+     "source_url": "https://raw.githubusercontent.com/Hey-sayiwanna/Surge-Modules/main/Xiaocan/XiaocanPure.Gate.v13.js",
+     "local_path": "Plugins/scripts/shared/Hey-sayiwanna/XiaocanPure.Gate.v13.js",
      "author": "Hey-sayiwanna",
-     "sha256": "6c3ea0c45e9ee4033736690b8a1659d85e3bb6527b8ff18b5b4a1d11003110d2",
-     "bytes": 37516
+     "sha256": "7871558cbc95768e678b8f061abef48aba413c05935900457f9653000fa49606",
+     "bytes": 2618
+    },
+    {
+     "source_url": "https://raw.githubusercontent.com/Hey-sayiwanna/Surge-Modules/main/Xiaocan/XiaocanPure.v16.js",
+     "local_path": "Plugins/scripts/shared/Hey-sayiwanna/XiaocanPure.v16.js",
+     "author": "Hey-sayiwanna",
+     "sha256": "64a8746f1344b2667403a7e0b27adbae836a0bb215df04ad553e013128303eeb",
+     "bytes": 20377
     }
    ],
-   "fetched_at": "2026-12-20T20:48:00+08:00"
+   "fetched_at": "2026-12-26T11:03:22.925234+00:00"
   }
  ]
 }

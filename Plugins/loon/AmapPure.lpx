@@ -1,10 +1,10 @@
 #!name = Hey高德地图！
-#!desc = v5：支持高德地图 17.06.0。主要功能：去除开屏广告及各类弹窗广告，精简首页、打车页和我的页面；探索页和导航、打车等正常功能不动。
+#!desc = v6：支持高德地图 17.06.0。修复：Loon 上部分页面内容可能加载失败。
 #!author = Hey-sayiwanna
 #!icon = https://raw.githubusercontent.com/sooyaaabo/IconLibrary/main/App/Amap.png
 #!homepage = https://github.com/Hey-sayiwanna/Surge-Modules
 #!system = iOS,iPadOS
-#!date = 2026-12-13
+#!date = 2026-12-25
 #!tag = 去广告
 
 [Rule]
@@ -22,9 +22,9 @@ DOMAIN,amdc.m.taobao.com,REJECT-NO-DROP
 
 [Script]
 # 开屏广告：固定回「没有开屏」（脚本在请求阶段直接回应，不经过高德服务器）
-http-request ^https?:\/\/m5\.amap\.com\/ws\/valueadded\/alimama\/splash_screen script-path=https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/scripts/shared/Hey-sayiwanna/AmapPure.v6.js, requires-body=false, timeout=5, tag=高德开屏秒空
-http-response ^https?:\/\/ai\.amap\.com\/v1\/ai_rec\/home_qs(?:\?|$) script-path=https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/scripts/shared/Hey-sayiwanna/AmapPure.v6.js, requires-body=true, timeout=10, tag=高德首页卡片净化
-http-response ^https?:\/\/m5(?:-zb)?\.amap\.com\/ws\/(?:promotion-web\/resource(?:\/home)?|boss\/car\/order\/content_info|shield\/dsp\/profile\/index\/nodefaasv3|faas\/amap-navigation\/main-page-(?:aiqs|assets))(?:\?|$) script-path=https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/scripts/shared/Hey-sayiwanna/AmapPure.v6.js, requires-body=true, timeout=10, tag=高德打车页我的页首页图层净化
+http-request ^https?:\/\/m5\.amap\.com\/ws\/valueadded\/alimama\/splash_screen script-path=https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/scripts/shared/Hey-sayiwanna/AmapPure.v7.js, requires-body=false, timeout=5, tag=高德开屏秒空
+http-response ^https?:\/\/ai\.amap\.com\/v1\/ai_rec\/home_qs(?:\?|$) script-path=https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/scripts/shared/Hey-sayiwanna/AmapPure.v7.js, requires-body=true, timeout=10, tag=高德首页卡片净化
+http-response ^https?:\/\/m5(?:-zb)?\.amap\.com\/ws\/(?:promotion-web\/resource(?:\/home)?|boss\/car\/order\/content_info|shield\/dsp\/profile\/index\/nodefaasv3|faas\/amap-navigation\/main-page-(?:aiqs|assets))(?:\?|$) script-path=https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/scripts/shared/Hey-sayiwanna/AmapPure.v7.js, requires-body=true, timeout=10, tag=高德打车页我的页首页图层净化
 
 [Mitm]
 hostname = ai.amap.com, m5.amap.com, m5-zb.amap.com, amap-aos-info-nogw.amap.com

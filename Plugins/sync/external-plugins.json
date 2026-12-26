@@ -1,6 +1,6 @@
 {
  "description": "Loon.conf 引用的外部插件清单（非 loonlab 上游）。由 sync_external.py 维护，手动同步：python3 Loon/sync_external.py && python3 Loon/localize.py --update && python3 Loon/rewrite.py",
- "updated_at": "2026-12-11T15:17:42+08:00",
+ "updated_at": "2026-12-26T11:04:46+00:00",
  "plugins": [
   {
    "name": "Paperclip · Cookie 抓取合集",
@@ -60,9 +60,9 @@
    "resolved_url": "https://raw.githubusercontent.com/MaYIHEI/paperclip/refs/heads/main/loon/paperclip-checkin/paperclip-checkin.lpx",
    "version": null,
    "local_path": "Plugins/loon/paperclip-checkin.lpx",
-   "upstream_sha256": "f1adc083385aba61736af6d359cc0ca239c4205b369c2349edf25a426ff07b39",
-   "bytes": 30395,
-   "fetched_at": "2026-12-11T15:17:32+08:00",
+   "upstream_sha256": "b4e752fcefd0ce851f92ff01949c7ce1e070feb947f7b4a68daec387a8736e7a",
+   "bytes": 30397,
+   "fetched_at": "2026-12-26T11:03:34+00:00",
    "enabled_in_conf": false,
    "refs": [
     "https://raw.githubusercontent.com/MaYIHEI/paperclip/refs/heads/main/app/agentrouter/agentrouter.js",
@@ -205,9 +205,9 @@
    "resolved_url": "https://kelee.one/Tool/Loon/Lpx/QQMusic_remove_ads.lpx",
    "version": null,
    "local_path": "Plugins/loon/QQMusic_remove_ads.lpx",
-   "upstream_sha256": "cdf745f6baa1872216ca1a1b1146d97c5f1ee38fd7ce493729dc1fe3c412f80e",
-   "bytes": 823,
-   "fetched_at": "2026-12-11T03:05:29+00:00",
+   "upstream_sha256": "588b8039afa34bd3ae2be7621fefd1361328cc714ef30af7ab2ae4ea29e01c4b",
+   "bytes": 830,
+   "fetched_at": "2026-12-26T11:04:36+00:00",
    "enabled_in_conf": true,
    "refs": []
   },
@@ -259,9 +259,9 @@
    "resolved_url": "https://raw.githubusercontent.com/MaYIHEI/paperclip/refs/heads/main/loon/cmcc/cmcc.lpx",
    "version": null,
    "local_path": "Plugins/loon/cmcc.lpx",
-   "upstream_sha256": "7a2ea730df841e843293234fb82831e1736c6f5b1387a7dc5d86bfe3d9dc33ff",
-   "bytes": 2233,
-   "fetched_at": "2026-12-20T15:11:50.144578+00:00",
+   "upstream_sha256": "f506815458e4c780f8f102c716a5b272b2f1c7094ab39d2e4b75ce6943c25e1e",
+   "bytes": 2295,
+   "fetched_at": "2026-12-26T11:04:42+00:00",
    "enabled_in_conf": false,
    "refs": [
     "https://raw.githubusercontent.com/MaYIHEI/paperclip/refs/heads/main/app/cmcc/cmcc.js"

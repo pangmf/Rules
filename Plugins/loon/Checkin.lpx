@@ -2,7 +2,7 @@
 #!desc=极氪、PingMe、WeTalk、拼多多打卡、一点点五个签到脚本的定时签到，每个脚本一个签到开关；打开统一通知后每天只弹一条汇总（默认 11:30，可改）；战报页打开 http://1.1.1.1/checkin/myreport。Cookie 用「自用 · Cookie 获取合集」插件获取，抓完关掉即可。
 #!author=pangmf
 #!homepage=https://github.com/pangmf/Rules
-#!icon = https://cdn.jsdelivr.net/gh/sooyaaabo/IconLibrary@main/Other/FlameFill.png
+#!icon = https://cdn.jsdelivr.net/gh/sooyaaabo/IconLibrary@main/App/Hills.png
 #!loon_version = 3.5.1(983)
 #!tag = 签到
 

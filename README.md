@@ -28,7 +28,7 @@
 | Shadowrocket | 手动导入 raw 地址 | https://raw.githubusercontent.com/pangmf/Rules/master/Shadowrocket/Shadowrocket.conf |
 | Reka | 手动导入 raw 地址 | https://raw.githubusercontent.com/pangmf/Rules/master/Reka/Reka.yaml |
 
-单个插件按各端原生模块分组（Loon / Quantumult X / Egern / Surge / Reka / Scripting 逐条导入链接）见 [插件列表](Plugins/README.md)。
+单个插件按各端原生模块分组（Loon / Quantumult X / Egern / Surge / Reka / Scripting 逐条导入链接）见 [插件列表](Plugins/README.md)，或打开模块站 https://pangmf.github.io/Rules/ 搜索一键导入（数据 `site-data.json` 由 `python3 Plugins/sync/gen_site.py` 生成，增删插件后重跑）。
 
 
 ## 仓库现状

@@ -31,6 +31,7 @@
 ## README 维护
 - `Plugins/README.md` 按各端原生模块分组（Loon/QX/Egern/Surge/Reka/Scripting，只列原生版），节内按 App 首字母（拼音）A-Z 排序。由 `python3 Plugins/sync/gen_readme_by_client.py` 生成，不要手改表格；增删插件后重跑并核对计数。
 - 根 README 计数（Loon/QX/Surge 插件数、registry 条数、脚本数）每次增删都要同步改。
+- 模块站：根目录 `index.html` + `site-data.json`（GitHub Pages，master 根目录发布）；增删/同步插件后重跑 `python3 Plugins/sync/gen_site.py` 更新数据，与 README 同批提交。
 
 ## 隐私
 - 仓库是公开的。订阅链接、账号密码、token、cookie 一律不许写入仓库、提交信息或日志。配置文件里不放个人订阅，订阅在设备端自行添加。

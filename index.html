@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Rules 模块库 · pangmf</title>
+<meta name="description" content="pangmf/Rules 各端原生模块：Loon / Quantumult X / Egern / Surge / Reka / Scripting，搜索、一键导入。仅个人自用，禁止一切网络分发。">
+<meta name="theme-color" content="#f2f2f7" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
+<style>
+:root{--bg:#f2f2f7;--card:#fff;--text:#000;--muted:#6e6e73;--border:#d1d1d6;--accent:#007aff;--chip:#e3e3e8;--shadow:0 1px 3px rgba(0,0,0,.08)}
+@media(prefers-color-scheme:dark){:root{--bg:#000;--card:#1c1c1e;--text:#fff;--muted:#98989f;--border:#38383a;--accent:#0a84ff;--chip:#2c2c2e;--shadow:none}}
+*{box-sizing:border-box;margin:0}
+body{background:var(--bg);color:var(--text);font:15px/1.45 -apple-system,BlinkMacSystemFont,"PingFang SC","Helvetica Neue",sans-serif;-webkit-font-smoothing:antialiased}
+header{max-width:960px;margin:0 auto;padding:28px 16px 8px}
+h1{font-size:28px;font-weight:700;letter-spacing:-.02em}
+.sub{color:var(--muted);margin-top:4px;font-size:13px}
+main{max-width:960px;margin:0 auto;padding:12px 16px 40px}
+.search{position:sticky;top:0;z-index:2;background:var(--bg);padding:8px 0}
+.search input{width:100%;padding:10px 14px;border:none;border-radius:10px;background:var(--chip);color:var(--text);font-size:16px;outline:none}
+.search input::placeholder{color:var(--muted)}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:8px 0;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:none;border:none;border-radius:99px;padding:6px 14px;background:var(--chip);color:var(--text);font-size:14px;cursor:pointer}
+.chip.on{background:var(--accent);color:#fff}
+.chip .n{opacity:.65;font-size:12px;margin-left:4px}
+.count{color:var(--muted);font-size:13px;padding:4px 2px 12px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:12px}
+.card{background:var(--card);border-radius:16px;padding:14px 16px;box-shadow:var(--shadow);display:flex;flex-direction:column;gap:8px}
+.top{display:flex;gap:12px;align-items:center}
+.icon{width:44px;height:44px;border-radius:10px;flex:none;background:var(--chip);object-fit:cover}
+.icon.ph{display:flex;align-items:center;justify-content:center;font-size:19px;font-weight:600;color:var(--muted)}
+.name{font-size:16px;font-weight:600;line-height:1.3;word-break:break-all}
+.meta{color:var(--muted);font-size:12px;margin-top:2px}
+.desc{color:var(--muted);font-size:13px;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;flex:1}
+.actions{display:flex;gap:8px}
+.btn{flex:1;text-align:center;border:none;border-radius:10px;padding:9px 0;font-size:14px;font-weight:600;cursor:pointer;text-decoration:none}
+.btn.primary{background:var(--accent);color:#fff}
+.btn.plain{background:var(--chip);color:var(--accent)}
+.empty{text-align:center;color:var(--muted);padding:48px 0}
+footer{max-width:960px;margin:0 auto;padding:0 16px 32px;color:var(--muted);font-size:12px}
+footer a{color:var(--accent);text-decoration:none}
+.toast{position:fixed;left:50%;bottom:32px;transform:translate(-50%,16px);background:rgba(28,28,30,.92);color:#fff;padding:10px 18px;border-radius:99px;font-size:14px;opacity:0;pointer-events:none;transition:.25s;z-index:9}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+</style>
+</head>
+<body>
+<header>
+  <h1>Rules 模块库</h1>
+  <p class="sub" id="subtitle">加载中…</p>
+</header>
+<main>
+  <div class="search"><input id="q" type="search" placeholder="搜索模块、作者…" autocomplete="off"></div>
+  <div class="chips" id="clients"></div>
+  <div class="chips" id="cats"></div>
+  <p class="count" id="count"></p>
+  <div class="grid" id="grid"></div>
+  <p class="empty" id="empty" hidden>没有匹配的模块</p>
+</main>
+<footer>
+  仅个人自用，禁止一切网络分发。QX 导入后默认禁用，按需启用；同 App 多版本二选一，勿同时开启。
+  数据源 <a href="https://github.com/pangmf/Rules">pangmf/Rules</a>，由 <code>Plugins/sync/gen_site.py</code> 生成。
+</footer>
+<div class="toast" id="toast">已复制链接</div>
+<script>
+const CLIENTS=[["all","全部"],["loon","Loon"],["qx","Quantumult X"],["egern","Egern"],["surge","Surge"],["reka","Reka"],["scripting","Scripting"]];
+const CATS=["全部","去广告","签到","解锁会员","功能增强","工具","其他"];
+let data=null,client="all",cat="全部",query="";
+const $=id=>document.getElementById(id);
+function esc(s){return String(s||"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+function chips(el,items,cur,fn){
+  el.innerHTML=items.map(([v,label,n])=>
+    `<button class="chip${v===cur?" on":""}" data-v="${esc(v)}">${esc(label)}${n!=null?`<span class="n">${n}</span>`:""}</button>`).join("");
+  el.querySelectorAll(".chip").forEach(b=>b.onclick=()=>{fn(b.dataset.v);render()});
+}
+function render(){
+  if(!data)return;
+  chips($("clients"),CLIENTS.map(([v,l])=>[v,l,v==="all"?data.total:data.counts[v]]),client,v=>client=v);
+  chips($("cats"),CATS.map(c=>[c,c]),cat,v=>cat=v);
+  const q=query.trim().toLowerCase();
+  const list=data.modules.filter(m=>
+    (client==="all"||m.client===client)&&
+    (cat==="全部"||m.category===cat)&&
+    (!q||(m.name+" "+m.desc+" "+m.author).toLowerCase().includes(q)));
+  $("count").textContent=`${list.length} 个模块`;
+  $("empty").hidden=list.length>0;
+  $("grid").innerHTML=list.map(m=>{
+    const label=CLIENTS.find(c=>c[0]===m.client)[1];
+    const icon=m.icon?`<img class="icon" src="${esc(m.icon)}" alt="" loading="lazy" onerror="this.outerHTML='<div class=&quot;icon ph&quot;>${esc(m.name.slice(0,1))}</div>'">`
+                     :`<div class="icon ph">${esc(m.name.slice(0,1))}</div>`;
+    return `<article class="card"><div class="top">${icon}<div>
+      <div class="name">${esc(m.name)}</div>
+      <div class="meta">${esc(label)} · ${esc(m.category)}${m.author?" · "+esc(m.author):""}</div></div></div>
+      <p class="desc">${esc(m.desc)}</p>
+      <div class="actions">
+        <a class="btn primary" href="${esc(m.import)}">一键导入</a>
+        <button class="btn plain" data-copy="${esc(m.raw||m.import)}">复制链接</button>
+      </div></article>`;
+  }).join("");
+  document.querySelectorAll("[data-copy]").forEach(b=>b.onclick=async()=>{
+    try{await navigator.clipboard.writeText(b.dataset.copy)}catch(e){
+      const t=document.createElement("textarea");t.value=b.dataset.copy;
+      document.body.appendChild(t);t.select();document.execCommand("copy");t.remove();}
+    const toast=$("toast");toast.classList.add("show");
+    setTimeout(()=>toast.classList.remove("show"),1600);
+  });
+}
+$("q").addEventListener("input",e=>{query=e.target.value;render()});
+fetch("site-data.json").then(r=>r.json()).then(d=>{
+  data=d;
+  $("subtitle").textContent=`各端原生模块共 ${d.total} 条（注册表 ${d.registry} 条）· Loon ${d.counts.loon} / QX ${d.counts.qx} / Egern ${d.counts.egern} / Surge ${d.counts.surge} / Reka ${d.counts.reka} / Scripting ${d.counts.scripting}`;
+  render();
+}).catch(()=>{$("subtitle").textContent="数据加载失败，请刷新重试"});
+</script>
+</body>
+</html>

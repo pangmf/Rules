@@ -303,24 +303,6 @@
    "filename": "Bank.lpx"
   },
   {
-   "name": "哔哩哔哩VIP",
-   "desc": "哔哩哔哩大会员",
-   "icon": "https://raw.githubusercontent.com/sooyaaabo/IconLibrary/main/App/BilibiliBlue.png",
-   "date": "2026-11-02 21:00",
-   "tags": [
-    "去广告"
-   ],
-   "authors": [
-    {
-     "name": "ddgksf2013",
-     "url": "https://github.com/ddgksf2013",
-     "avatar": "https://github.com/ddgksf2013.png"
-    }
-   ],
-   "url": "https://loon.103516.xyz/Plugin/Bilibili_VIP.lpx",
-   "filename": "Bilibili_VIP.lpx"
-  },
-  {
    "name": "广告拦截合集",
    "desc": "针对部分APP和小程序广告进行拦截，某些APP要清除缓存或者重新安装拦截广告才会生效！",
    "icon": "https://raw.githubusercontent.com/sooyaaabo/IconLibrary/main/Other/ShieldReject.png",

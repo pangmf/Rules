@@ -3,24 +3,24 @@
  "generated_from": "master a986e0b",
  "note": "阶段1注册表：四端对照（Loon/Egern/QX/Surge），kind 判定见 README",
  "counts": {
-  "entries": 152,
+  "entries": 151,
   "loon": {
-   "native": 96,
+   "native": 95,
    "none": 54,
    "converted": 2
   },
   "qx": {
-   "none": 63,
+   "none": 62,
    "native": 89
   },
   "egern": {
-   "reference": 94,
+   "reference": 93,
    "native": 5,
    "none": 50,
    "exclusive": 3
   },
   "surge": {
-   "none": 119,
+   "none": 118,
    "native": 33
   }
  },
@@ -207,31 +207,6 @@
    "surge": {
     "kind": "native",
     "path": "Plugins/surge/BiliBili.ADBlock.sgmodule"
-   },
-   "exclusive": null
-  },
-  {
-   "id": "bilibilivip",
-   "name": "哔哩哔哩VIP",
-   "author": "ddgksf2013[https://github.com/ddgksf2013]",
-   "category": [],
-   "loon": {
-    "kind": "native",
-    "path": "Plugins/loon/Bilibili_VIP.lpx",
-    "source_url": "https://loon.103516.xyz/Plugin/Bilibili_VIP.lpx",
-    "upstream_sha256": null
-   },
-   "egern": {
-    "kind": "reference",
-    "note": "引用 Loon .lpx"
-   },
-   "qx": {
-    "kind": "none",
-    "note": "转写版已删，只留原生 QX 插件"
-   },
-   "surge": {
-    "kind": "none",
-    "note": "上游无 Surge 原版"
    },
    "exclusive": null
   },

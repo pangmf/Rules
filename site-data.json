@@ -1,8 +1,8 @@
 {
- "total": 226,
- "registry": 152,
+ "total": 225,
+ "registry": 151,
  "counts": {
-  "loon": 96,
+  "loon": 95,
   "qx": 89,
   "egern": 8,
   "surge": 33
@@ -151,18 +151,6 @@
    "raw": "https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/loon/dev-loopback.lpx",
    "import": "https://www.nsloon.com/openloon/import?plugin=https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/loon/dev-loopback.lpx",
    "source": "https://raw.githubusercontent.com/ios151/Rewrite/refs/heads/main/dev-loopback/modules/dev-loopback.lpx"
-  },
-  {
-   "client": "loon",
-   "name": "哔哩哔哩VIP",
-   "desc": "哔哩哔哩大会员",
-   "author": "ddgksf2013",
-   "category": "去广告",
-   "icon": "https://raw.githubusercontent.com/sooyaaabo/IconLibrary/main/App/BilibiliBlue.png",
-   "path": "Plugins/loon/Bilibili_VIP.lpx",
-   "raw": "https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/loon/Bilibili_VIP.lpx",
-   "import": "https://www.nsloon.com/openloon/import?plugin=https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/loon/Bilibili_VIP.lpx",
-   "source": "https://loon.103516.xyz/Plugin/Bilibili_VIP.lpx"
   },
   {
    "client": "loon",

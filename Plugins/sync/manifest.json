@@ -2,7 +2,7 @@
  "source": "https://loonlab.103516.xyz/Plugin/",
  "last_updated": "2026-12-02 21:07",
  "synced_at": "2026-12-02 15:52:49",
- "count": 51,
+ "count": 50,
  "plugins": [
   {
    "name": "123云盘",
@@ -130,27 +130,6 @@
    "local_path": "Plugins/loon/BaiduWenku.lpx",
    "bytes": 2112,
    "sha256": "ee562123a47877f5cb1abc7fa02cf8e52c1f2f4e0224c1e8ea794c4ae4f36476"
-  },
-  {
-   "name": "哔哩哔哩VIP",
-   "desc": "哔哩哔哩大会员",
-   "icon": "https://raw.githubusercontent.com/sooyaaabo/IconLibrary/main/App/BilibiliBlue.png",
-   "date": "2026-11-02 21:00",
-   "tags": [
-    "去广告"
-   ],
-   "authors": [
-    {
-     "name": "ddgksf2013",
-     "url": "https://github.com/ddgksf2013",
-     "avatar": "https://github.com/ddgksf2013.png"
-    }
-   ],
-   "url": "https://loon.103516.xyz/Plugin/Bilibili_VIP.lpx",
-   "filename": "Bilibili_VIP.lpx",
-   "local_path": "Plugins/loon/Bilibili_VIP.lpx",
-   "bytes": 1175,
-   "sha256": "b40f262d0dea337f84e53cb567026b455d7f9cbf552826c43416500ba32989c9"
   },
   {
    "name": "BoxJs",

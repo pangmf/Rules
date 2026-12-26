@@ -12,9 +12,9 @@
 
 ## 总览
 
-注册表共 152 条。各端原生：Loon 96 / Quantumult X 89 / Egern 8 / Surge 33。
+注册表共 151 条。各端原生：Loon 95 / Quantumult X 89 / Egern 8 / Surge 33。
 
-## Loon 原生（96）
+## Loon 原生（95）
 
 `Plugins/loon/` 共 98 个文件，另有 2 个转写版（拼多多打卡、蔚来）不在本节。
 
@@ -32,7 +32,6 @@
 | 百度网盘 | 过滤百度网盘广告，解锁部分SVIP功能。 | [导入](https://www.nsloon.com/openloon/import?plugin=https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/loon/BaiduNetDisk.lpx) | https://loon.103516.xyz/Plugin/BaiduNetDisk.lpx |
 | 百度文库 | 过滤百度文库广告 | [导入](https://www.nsloon.com/openloon/import?plugin=https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/loon/BaiduWenku.lpx) | https://loon.103516.xyz/Plugin/BaiduWenku.lpx |
 | 本机开发服务回环 | 配置[General]中添加参数 include-tun，与 bypass-tun 作用相反：让指定 IPv4 网段进入… | [导入](https://www.nsloon.com/openloon/import?plugin=https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/loon/dev-loopback.lpx) | https://raw.githubusercontent.com/ios151/Rewrite/refs/heads/main/dev-loopback/modules/dev-loopback.lpx |
-| 哔哩哔哩VIP | 哔哩哔哩大会员 | [导入](https://www.nsloon.com/openloon/import?plugin=https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/loon/Bilibili_VIP.lpx) | https://loon.103516.xyz/Plugin/Bilibili_VIP.lpx |
 | 📺 BiliBili: 🛡️ ADBlock | 哔哩哔哩：去广告 自定义去除APP内界面元素 | [导入](https://www.nsloon.com/openloon/import?plugin=https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/loon/BiliBili.ADBlock.lpx) | https://github.com/Biliverse/ADBlock/releases/latest/download/BiliBili.ADBlock.plugin |
 | 🪐 Biliverse: ⚙️ Enhanced | 哔哩哔哩：增强模式 中国站功能增强及UI自定义 | [导入](https://www.nsloon.com/openloon/import?plugin=https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/loon/Biliverse.Enhanced.lpx) | https://github.com/Biliverse/Enhanced/releases/latest/download/Biliverse.Enhanced.plugin |
 | BoxJs | Data manager，使用前请在本插件的详情页面为[PROXY]项分配代理策略。 | [导入](https://www.nsloon.com/openloon/import?plugin=https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/loon/BoxJs.lpx) | https://raw.githubusercontent.com/chavyleung/scripts/master/box/rewrite/boxjs.rewrite.loon.plugin |

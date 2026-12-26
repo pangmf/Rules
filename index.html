@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Rules 模块库 · pangmf</title>
-<meta name="description" content="pangmf/Rules 各端原生模块：Loon / Quantumult X / Egern / Surge / Reka / Scripting，搜索、一键导入。仅个人自用，禁止一切网络分发。">
+<meta name="description" content="pangmf/Rules 各端原生模块：Loon / Quantumult X / Egern / Surge，搜索、一键导入。仅个人自用，禁止一切网络分发。">
 <meta name="theme-color" content="#f2f2f7" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
 <style>
@@ -63,7 +63,7 @@ footer a{color:var(--accent);text-decoration:none}
 </footer>
 <div class="toast" id="toast">已复制链接</div>
 <script>
-const CLIENTS=[["all","全部"],["loon","Loon"],["qx","Quantumult X"],["egern","Egern"],["surge","Surge"],["reka","Reka"],["scripting","Scripting"]];
+const CLIENTS=[["all","全部"],["loon","Loon"],["qx","Quantumult X"],["egern","Egern"],["surge","Surge"]];
 const CATS=["全部","去广告","签到","解锁会员","功能增强","工具","其他"];
 let data=null,client="all",cat="全部",query="";
 const $=id=>document.getElementById(id);
@@ -108,7 +108,7 @@ function render(){
 $("q").addEventListener("input",e=>{query=e.target.value;render()});
 fetch("site-data.json").then(r=>r.json()).then(d=>{
   data=d;
-  $("subtitle").textContent=`各端原生模块共 ${d.total} 条（注册表 ${d.registry} 条）· Loon ${d.counts.loon} / QX ${d.counts.qx} / Egern ${d.counts.egern} / Surge ${d.counts.surge} / Reka ${d.counts.reka} / Scripting ${d.counts.scripting}`;
+  $("subtitle").textContent=`各端原生模块共 ${d.total} 条（注册表 ${d.registry} 条）· Loon ${d.counts.loon} / QX ${d.counts.qx} / Egern ${d.counts.egern} / Surge ${d.counts.surge}`;
   render();
 }).catch(()=>{$("subtitle").textContent="数据加载失败，请刷新重试"});
 </script>

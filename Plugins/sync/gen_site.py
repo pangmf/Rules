@@ -2,8 +2,7 @@
 """Generate site-data.json for the GitHub Pages module site (index.html).
 
 Data source: Plugins/registry/plugins.json (kind == native; Egern
-exclusive counts as Egern native) plus Plugins/reka/*.rkmod and
-Plugins/scripting/*/script.json, cross-checked against actual files.
+exclusive counts as Egern native), cross-checked against actual files.
 Descriptions/icons come from the plugin file headers, falling back to
 Plugins/README.md rows. Import URLs match gen_readme_by_client.py.
 Run from repo root after any plugin add/remove/sync:
@@ -20,7 +19,7 @@ RAW = "https://raw.githubusercontent.com/pangmf/Rules/master/"
 sys.path.insert(0, str(Path(__file__).parent))
 from gen_readme_by_client import clean, header_desc, old_descriptions, sort_key  # noqa: E402
 
-CLIENTS = ["loon", "qx", "egern", "surge", "reka", "scripting"]
+CLIENTS = ["loon", "qx", "egern", "surge"]
 CATEGORY_MAP = {
     "去广告": "去广告", "签到": "签到", "Cookie": "签到",
     "解锁会员": "解锁会员", "功能增强": "功能增强", "工具": "工具",
@@ -58,8 +57,6 @@ def import_url(client, name, path):
     if client == "egern":
         return (f"https://egernapp.com/modules/new"
                 f"?name={quote(name, safe='')}&url={raw}")
-    if client == "scripting":
-        return f"https://github.com/pangmf/Rules/tree/master/{path}"
     return raw
 
 
@@ -120,23 +117,8 @@ def main():
                     category_of(it, entry["path"]),
                     entry["path"], entry.get("source_url"))
 
-    for f in sorted((ROOT / "Plugins/reka").glob("*.rkmod")):
-        path = f"Plugins/reka/{f.name}"
-        text = f.read_text(encoding="utf-8", errors="ignore")
-        m = re.search(r"^\s+name:\s*(.+)$", text, re.M)
-        add("reka", m.group(1).strip() if m else f.stem,
-            header_desc(path), "pangmf", "功能增强", path, "")
-
-    for d in sorted((ROOT / "Plugins/scripting").iterdir()):
-        meta_file = d / "script.json"
-        if d.is_dir() and meta_file.exists():
-            meta = json.loads(meta_file.read_text(encoding="utf-8"))
-            add("scripting", meta.get("name", d.name),
-                meta.get("description", ""), "pangmf", "功能增强",
-                f"Plugins/scripting/{d.name}", "")
-
     missing = [m["path"] for m in modules
-               if m["client"] != "scripting" and not (ROOT / m["path"]).exists()]
+               if not (ROOT / m["path"]).exists()]
     if missing:
         sys.exit(f"missing files: {missing}")
 

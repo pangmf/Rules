@@ -6,13 +6,13 @@
 
 ## 导入说明
 
-- Loon / Quantumult X / Egern 为一键导入链接（在 iOS 设备上点开）；Surge / Reka 为 raw 地址，复制到对应 App 添加模块
+- Loon / Quantumult X / Egern 为一键导入链接（在 iOS 设备上点开）；Surge 为 raw 地址，复制到对应 App 添加模块
 - QX 重写导入后默认禁用，按需启用；QX 只保留原生版，转写版已删除
 - 同 App 多版本二选一，不要同时开启
 
 ## 总览
 
-注册表共 144 条。各端原生：Loon 88 / Quantumult X 87 / Egern 8 / Surge 26 / Reka 1 / Scripting 1。
+注册表共 144 条。各端原生：Loon 88 / Quantumult X 87 / Egern 8 / Surge 26。
 
 ## Loon 原生（88）
 
@@ -249,21 +249,6 @@
 | YouTube | 移除YouTube应用广告、启用后台播放，并翻译现有字幕轨道（目标语言为zh-CN或en-US；没有字幕的视频无法翻译）… | [raw](https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/surge/YouTube.sgmodule) | https://raw.githubusercontent.com/Maasea/sgmodule/master/YouTube.Enhance.sgmodule |
 | 知乎去广告 | 移除开屏/首页Banner/信息流/搜索/回答等全场景广告，59项细分开关 | [raw](https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/surge/Zhihu.sgmodule) | — |
 
-## Reka 原生（1）
-
-Reka 其余模块引用 Surge/Loon 版，清单见 `Reka/Modules.json`。
-
-| 名称 | 用途简述 | 导入 | 源地址 |
-|---|---|---|---|
-| 岁时黄历 | 农历、干支、宜忌、冲煞、运势与节气（由 Egern 小组件转 Reka panel，纯文本） | [raw](https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/reka/Almanac.rkmod) | —（自制） |
-
-## Scripting（1）
-
-下载 `.scripting` 包用 Scripting 打开导入，或建项目放入目录内文件，详见各目录 README。
-
-| 名称 | 用途简述 | 导入 | 源地址 |
-|---|---|---|---|
-| 岁时黄历 | 农历干支节气宜忌冲煞运势小组件，iOS 液态玻璃 UI | [目录](https://github.com/pangmf/Rules/tree/master/Plugins/scripting/Almanac) | —（自制） |
 
 ## 维护说明
 

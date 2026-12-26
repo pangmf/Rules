@@ -3,7 +3,7 @@
 
 Data source: Plugins/registry/plugins.json (kind == native; Egern
 exclusive counts as Egern native) cross-checked against the actual
-files in Plugins/{loon,qx,egern/module,surge,reka,scripting}.
+files in Plugins/{loon,qx,egern/module,surge}.
 Descriptions are taken from the previous README rows when available,
 else from the plugin file header (#!desc / yaml description).
 Run from repo root: python3 Plugins/sync/gen_readme_by_client.py
@@ -114,34 +114,14 @@ def main():
     egern = sorted(egern, key=sort_key)
     surge = rows_for("surge")
 
-    reka = []
-    for f in sorted((ROOT / "Plugins/reka").glob("*.rkmod")):
-        path = f"Plugins/reka/{f.name}"
-        text = f.read_text(encoding="utf-8", errors="ignore")
-        name = (re.search(r"^\s+name:\s*(.+)$", text, re.M) or [None, f.stem])[1].strip()
-        reka.append((name, clean(header_desc(path)),
-                     import_link("reka", name, path), "—（自制）"))
-    scripting = []
-    for d in sorted((ROOT / "Plugins/scripting").iterdir()):
-        meta_file = d / "script.json"
-        if d.is_dir() and meta_file.exists():
-            meta = json.loads(meta_file.read_text(encoding="utf-8"))
-            link = (f"[目录](https://github.com/pangmf/Rules/tree/master"
-                    f"/Plugins/scripting/{d.name})")
-            scripting.append((meta.get("name", d.name),
-                              clean(meta.get("description", "")), link,
-                              "—（自制）"))
-
     counts = {"loon": len(loon), "qx": len(qx), "egern": len(egern),
-              "surge": len(surge), "reka": len(reka),
-              "scripting": len(scripting)}
+              "surge": len(surge)}
     # 与实际文件数对齐核对
     file_counts = {
         "loon": len(list((ROOT / "Plugins/loon").glob("*"))),
         "qx": len(list((ROOT / "Plugins/qx").glob("*"))),
         "egern": len(list((ROOT / "Plugins/egern/module").glob("*"))),
         "surge": len(list((ROOT / "Plugins/surge").glob("*"))),
-        "reka": len(list((ROOT / "Plugins/reka").glob("*"))),
     }
     print("rows", counts, "files", file_counts)
 
@@ -158,13 +138,13 @@ def main():
 
 ## 导入说明
 
-- Loon / Quantumult X / Egern 为一键导入链接（在 iOS 设备上点开）；Surge / Reka 为 raw 地址，复制到对应 App 添加模块
+- Loon / Quantumult X / Egern 为一键导入链接（在 iOS 设备上点开）；Surge 为 raw 地址，复制到对应 App 添加模块
 - QX 重写导入后默认禁用，按需启用；QX 只保留原生版，转写版已删除
 - 同 App 多版本二选一，不要同时开启
 
 ## 总览
 
-注册表共 {len(items)} 条。各端原生：Loon {counts['loon']} / Quantumult X {counts['qx']} / Egern {counts['egern']} / Surge {counts['surge']} / Reka {counts['reka']} / Scripting {counts['scripting']}。
+注册表共 {len(items)} 条。各端原生：Loon {counts['loon']} / Quantumult X {counts['qx']} / Egern {counts['egern']} / Surge {counts['surge']}。
 
 ## Loon 原生（{counts['loon']}）
 
@@ -188,17 +168,6 @@ def main():
 
 {table(surge)}
 
-## Reka 原生（{counts['reka']}）
-
-Reka 其余模块引用 Surge/Loon 版，清单见 `Reka/Modules.json`。
-
-{table(reka)}
-
-## Scripting（{counts['scripting']}）
-
-下载 `.scripting` 包用 Scripting 打开导入，或建项目放入目录内文件，详见各目录 README。
-
-{table(scripting)}
 
 ## 维护说明
 

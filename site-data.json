@@ -1,13 +1,11 @@
 {
- "total": 211,
+ "total": 209,
  "registry": 144,
  "counts": {
   "loon": 88,
   "qx": 87,
   "egern": 8,
-  "surge": 26,
-  "reka": 1,
-  "scripting": 1
+  "surge": 26
  },
  "modules": [
   {
@@ -2516,30 +2514,6 @@
    "path": "Plugins/surge/Zhihu.sgmodule",
    "raw": "https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/surge/Zhihu.sgmodule",
    "import": "https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/surge/Zhihu.sgmodule",
-   "source": ""
-  },
-  {
-   "client": "reka",
-   "name": "岁时黄历",
-   "desc": "农历、干支、宜忌、冲煞、运势与节气（由 Egern 小组件转 Reka panel，纯文本）",
-   "author": "pangmf",
-   "category": "功能增强",
-   "icon": "",
-   "path": "Plugins/reka/Almanac.rkmod",
-   "raw": "https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/reka/Almanac.rkmod",
-   "import": "https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/reka/Almanac.rkmod",
-   "source": ""
-  },
-  {
-   "client": "scripting",
-   "name": "岁时黄历",
-   "desc": "农历干支节气宜忌冲煞运势小组件，iOS 液态玻璃 UI",
-   "author": "pangmf",
-   "category": "功能增强",
-   "icon": "",
-   "path": "Plugins/scripting/Almanac",
-   "raw": "https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/scripting/Almanac",
-   "import": "https://github.com/pangmf/Rules/tree/master/Plugins/scripting/Almanac",
    "source": ""
   }
  ]

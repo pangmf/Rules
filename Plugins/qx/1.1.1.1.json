@@ -1,7 +1,0 @@
-{
-  "name": "1.1.1.1 with WARP",
-  "description": "WARP检测面板与节点提取，点击下方主页链接前往配置1.1.1.1的BoxJs配置。（Quantumult X 任务仓库，手工转写自 Loon 插件 1.1.1.1.lpx；定时任务默认禁用，启用前确认脚本参数；图标为上游外链，非 144px 时可能不显示）",
-  "task": [
-    "event-interaction https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/scripts/shared/VirgilClyne/1.1.1.1.panel.js, tag=WARP Panel, img-url=https://raw.githubusercontent.com/sooyaaabo/IconLibrary/main/App/1.1.1.1-01.png, enabled=true"
-  ]
-}

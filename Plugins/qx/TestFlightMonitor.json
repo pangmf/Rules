@@ -1,8 +1,0 @@
-{
-  "name": "TestFlight Monitor",
-  "description": "1.自动监控TestFlight，手动填写应用APP_ID，一旦有空余名额会自动通知，点击通知即可跳转加入；\\n2.自动加入TestFlight，需先获取账号令牌[添加主机名testflight.apple.com]，一旦有空余名额会自动加入。（Quantumult X 任务仓库，手工转写自 Loon 插件 TestFlightMonitor.lpx；定时任务默认禁用，启用前确认脚本参数；图标为上游外链，非 144px 时可能不显示）",
-  "task": [
-    "0/3 * * * ? https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/scripts/shared/loonlab/AutoJoinTF.js, tag=TestFlight自动加入, img-url=https://raw.githubusercontent.com/sooyaaabo/IconLibrary/main/App/TestFlight-04.png, enabled=false",
-    "* * * * ? https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/scripts/shared/loonlab/AutoMonitorTF.js, tag=TestFlight自动监控, img-url=https://raw.githubusercontent.com/sooyaaabo/IconLibrary/main/App/TestFlight-04.png, enabled=false"
-  ]
-}

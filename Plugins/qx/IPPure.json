@@ -1,7 +1,0 @@
-{
-  "name": "IPPure",
-  "description": "通过IPPure接口检测IP质量。（Quantumult X 任务仓库，手工转写自 Loon 插件 IPPure.lpx；定时任务默认禁用，启用前确认脚本参数；图标为上游外链，非 144px 时可能不显示）",
-  "task": [
-    "event-interaction https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/scripts/loon/loonlab/IPPure.js, tag=IPPure, img-url=https://raw.githubusercontent.com/sooyaaabo/IconLibrary/main/App/IPPure.png, enabled=true"
-  ]
-}

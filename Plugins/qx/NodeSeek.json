@@ -1,8 +1,0 @@
-{
-  "name": "NodeSeek & DeepFlood",
-  "description": "NodeSeek、DeepFlood每日签到。\\n登录账号进入个人页面以获取Cookie，成功后关闭Cookie脚本。\\n支持设置签到鸡腿奖励模式，默认为固定5个鸡腿。（Quantumult X 任务仓库，手工转写自 Loon 插件 NodeSeek.lpx；定时任务默认禁用，启用前确认脚本参数；图标为上游外链，非 144px 时可能不显示）",
-  "task": [
-    "0 1 * * * https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/scripts/shared/loonlab/NodeSeek.checkin.js, tag=[NodeSeek]定时签到, img-url=https://raw.githubusercontent.com/sooyaaabo/IconLibrary/main/App/NodeSeek.png, enabled=false",
-    "0 1 * * * https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/scripts/shared/loonlab/DeepFlood.checkin.js, tag=[DeepFlood]定时签到, img-url=https://raw.githubusercontent.com/sooyaaabo/IconLibrary/main/App/NodeSeek.png, enabled=false"
-  ]
-}

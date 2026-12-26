@@ -2,34 +2,8 @@
  "source": "https://loonlab.103516.xyz/Plugin/",
  "last_updated": "2026-12-02 21:07",
  "synced_at": "2026-12-02 15:52:49",
- "count": 110,
+ "count": 51,
  "plugins": [
-  {
-   "name": "1.1.1.1 with WARP",
-   "desc": "WARP检测面板与节点提取，点击下方主页链接前往配置1.1.1.1的BoxJs配置。",
-   "icon": "https://raw.githubusercontent.com/sooyaaabo/IconLibrary/main/App/1.1.1.1-01.png",
-   "date": "2026-11-02 21:00",
-   "tags": [
-    "功能增强"
-   ],
-   "authors": [
-    {
-     "name": "VirgilClyne",
-     "url": "https://github.com/VirgilClyne",
-     "avatar": "https://github.com/VirgilClyne.png"
-    },
-    {
-     "name": "I-am-R-E",
-     "url": "https://github.com/I-am-R-E",
-     "avatar": "https://github.com/I-am-R-E.png"
-    }
-   ],
-   "url": "https://loon.103516.xyz/Plugin/1.1.1.1.lpx",
-   "filename": "1.1.1.1.lpx",
-   "local_path": "Plugins/loon/1.1.1.1.lpx",
-   "bytes": 2608,
-   "sha256": "08c8d42e790383c80fcf9ec175f56833166dc9408076872614280ee16ec07445"
-  },
   {
    "name": "123云盘",
    "desc": "过滤123云盘应用端及网页端广告，解除网页端流量1G下载限制（请单文件下载，不要文件夹或多文件下载）。",
@@ -58,27 +32,6 @@
    "sha256": "629ec01275ce35bd537e47a007b594ce714b9c6555f80e9f51716023092e2593"
   },
   {
-   "name": "爱回收",
-   "desc": "过滤爱回收广告",
-   "icon": "https://raw.githubusercontent.com/sooyaaabo/IconLibrary/main/App/AiHuiShou.png",
-   "date": "2026-11-02 21:00",
-   "tags": [
-    "去广告"
-   ],
-   "authors": [
-    {
-     "name": "ddgksf2013",
-     "url": "https://github.com/ddgksf2013",
-     "avatar": "https://github.com/ddgksf2013.png"
-    }
-   ],
-   "url": "https://loon.103516.xyz/Plugin/AiHuiShou.lpx",
-   "filename": "AiHuiShou.lpx",
-   "local_path": "Plugins/loon/AiHuiShou.lpx",
-   "bytes": 6825,
-   "sha256": "75a3eb6c85ee08af2ba9b907095fa6a82463f73f65ff1bf42c2658bef9af648d"
-  },
-  {
    "name": "阿里云盘",
    "desc": "过滤阿里云盘广告",
    "icon": "https://raw.githubusercontent.com/sooyaaabo/IconLibrary/main/App/Alipan-01.png",
@@ -105,49 +58,6 @@
    "sha256": "02cfa66d1d13d536254bb738684b4e66d0f39358b54cfdf023aa4eb4a3d9a364"
   },
   {
-   "name": "DNS防污染",
-   "desc": "指定可靠DNS解析，防止被污染或劫持",
-   "icon": "https://raw.githubusercontent.com/sooyaaabo/IconLibrary/main/Other/Anti-DNS-Leaks.png",
-   "date": "2026-11-02 21:00",
-   "tags": [
-    "功能增强"
-   ],
-   "authors": [
-    {
-     "name": "sooyaaabo",
-     "url": "https://github.com/sooyaaabo",
-     "avatar": "https://github.com/sooyaaabo.png"
-    }
-   ],
-   "url": "https://loon.103516.xyz/Plugin/Anti-DNS-Leaks.lpx",
-   "filename": "Anti-DNS-Leaks.lpx",
-   "local_path": "Plugins/loon/Anti-DNS-Leaks.lpx",
-   "bytes": 1771,
-   "sha256": "52a622dae02b95ecc38b65d16e765782b0d9f8004975e67da9a7379a80f9a423"
-  },
-  {
-   "name": "AppleOS Monitor",
-   "desc": "定时监控Apple系统的版本更新。\\n可自定义选择需要监控的设备系统。\\n可输入多个OS版本，不填则默认所有OS版本，以逗号分隔。\\n可选择版本类型，默认为all即所有版本。\\n可填入Bark Group分组名称，默认为空值，无分组。\\n可填入Bark Key使用Bark推送通知，不填则默认使用Loon推送通知。",
-   "icon": "https://raw.githubusercontent.com/sooyaaabo/IconLibrary/main/App/iBetame.png",
-   "date": "2026-11-02 21:00",
-   "tags": [
-    "功能增强",
-    "定时任务"
-   ],
-   "authors": [
-    {
-     "name": "sooyaaabo",
-     "url": "https://github.com/sooyaaabo",
-     "avatar": "https://github.com/sooyaaabo.png"
-    }
-   ],
-   "url": "https://loon.103516.xyz/Plugin/AppleOSMonitor.lpx",
-   "filename": "AppleOSMonitor.lpx",
-   "local_path": "Plugins/loon/AppleOSMonitor.lpx",
-   "bytes": 2551,
-   "sha256": "77108b9ffa697e973852cf4a6c4bf0f4900a9679d4532631f94f47580bee2131"
-  },
-  {
    "name": "AppRaven",
    "desc": "AppRaven解锁会员",
    "icon": "https://raw.githubusercontent.com/sooyaaabo/IconLibrary/main/App/AppRaven.png",
@@ -167,70 +77,6 @@
    "local_path": "Plugins/loon/AppRaven.lpx",
    "bytes": 759,
    "sha256": "d5f964c8cea89b3a6d1d61d8959da5de911eeafb7cbc705b0cfccf00b741d5c4"
-  },
-  {
-   "name": "AppStore Monitor",
-   "desc": "定时监控App Store内App的更新状态。\\n可输入多个AppID，可自定义查询区域顺序（不填则为默认顺序），均以逗号分隔。\\n可填入Bark Key使用Bark推送通知，若不填则默认使用Loon推送通知。\\n可填入Bark Group分组名称，默认为空值，无分组。\\n可选择Bark推送通知音效，默认值为system，使用系统默认提醒音效。",
-   "icon": "https://raw.githubusercontent.com/sooyaaabo/IconLibrary/main/App/AppStore-02.png",
-   "date": "2026-11-02 21:00",
-   "tags": [
-    "功能增强",
-    "定时任务"
-   ],
-   "authors": [
-    {
-     "name": "sooyaaabo",
-     "url": "https://github.com/sooyaaabo",
-     "avatar": "https://github.com/sooyaaabo.png"
-    }
-   ],
-   "url": "https://loon.103516.xyz/Plugin/AppStoreMonitor.lpx",
-   "filename": "AppStoreMonitor.lpx",
-   "local_path": "Plugins/loon/AppStoreMonitor.lpx",
-   "bytes": 1934,
-   "sha256": "4c598207d94235f4ca8c0303853f546b811f9371c1bc16e63d11a48b238fec97"
-  },
-  {
-   "name": "阿基米德",
-   "desc": "过滤阿基米德广告",
-   "icon": "https://raw.githubusercontent.com/sooyaaabo/IconLibrary/main/App/ArchimedesFM.png",
-   "date": "2026-11-02 21:00",
-   "tags": [
-    "去广告"
-   ],
-   "authors": [
-    {
-     "name": "mist-whisper",
-     "url": "https://github.com/mist-whisper",
-     "avatar": "https://github.com/mist-whisper.png"
-    }
-   ],
-   "url": "https://loon.103516.xyz/Plugin/ArchimedesFM.lpx",
-   "filename": "ArchimedesFM.lpx",
-   "local_path": "Plugins/loon/ArchimedesFM.lpx",
-   "bytes": 2385,
-   "sha256": "94ca64cdd42971db8b3e359f9f07e655b2624c75d6043dedc887dd72ed27b035"
-  },
-  {
-   "name": "百度地图",
-   "desc": "过滤百度地图广告",
-   "icon": "https://raw.githubusercontent.com/sooyaaabo/IconLibrary/main/App/BaiduMap.png",
-   "date": "2026-11-02 21:00",
-   "tags": [
-    "去广告"
-   ],
-   "authors": [
-    {
-     "name": "ddgksf2013",
-     "url": "https://github.com/ddgksf2013",
-     "avatar": "https://github.com/ddgksf2013.png"
-    }
-   ],
-   "url": "https://loon.103516.xyz/Plugin/BaiduMap.lpx",
-   "filename": "BaiduMap.lpx",
-   "local_path": "Plugins/loon/BaiduMap.lpx",
-   "bytes": 2000,
-   "sha256": "11e957d36367d81cdb41c40b9bd8cf99a55ca8196f06d169a6f3f405b3ae6aaf"
   },
   {
    "name": "百度网盘",
@@ -286,32 +132,6 @@
    "sha256": "ee562123a47877f5cb1abc7fa02cf8e52c1f2f4e0224c1e8ea794c4ae4f36476"
   },
   {
-   "name": "银行App",
-   "desc": "过滤部分银行应用广告",
-   "icon": "https://raw.githubusercontent.com/sooyaaabo/IconLibrary/main/Other/CNY.png",
-   "date": "2026-11-02 21:00",
-   "tags": [
-    "去广告"
-   ],
-   "authors": [
-    {
-     "name": "可莉🅥",
-     "url": "https://github.com/luestr/ProxyResource/blob/main/README.md",
-     "avatar": "https://github.com/luestr.png"
-    },
-    {
-     "name": "fmz200",
-     "url": "https://github.com/fmz200",
-     "avatar": "https://github.com/fmz200.png"
-    }
-   ],
-   "url": "https://loon.103516.xyz/Plugin/Bank.lpx",
-   "filename": "Bank.lpx",
-   "local_path": "Plugins/loon/Bank.lpx",
-   "bytes": 11103,
-   "sha256": "9c8725d6fc2415bb8b09c047670d494731c9c7aa4d20add0ad02c9b0a01219e7"
-  },
-  {
    "name": "哔哩哔哩VIP",
    "desc": "哔哩哔哩大会员",
    "icon": "https://raw.githubusercontent.com/sooyaaabo/IconLibrary/main/App/BilibiliBlue.png",
@@ -331,69 +151,6 @@
    "local_path": "Plugins/loon/Bilibili_VIP.lpx",
    "bytes": 1175,
    "sha256": "b40f262d0dea337f84e53cb567026b455d7f9cbf552826c43416500ba32989c9"
-  },
-  {
-   "name": "广告拦截合集",
-   "desc": "针对部分APP和小程序广告进行拦截，某些APP要清除缓存或者重新安装拦截广告才会生效！",
-   "icon": "https://raw.githubusercontent.com/sooyaaabo/IconLibrary/main/Other/ShieldReject.png",
-   "date": "2026-11-16 23:00",
-   "tags": [
-    "去广告"
-   ],
-   "authors": [
-    {
-     "name": "fmz200",
-     "url": "https://github.com/fmz200",
-     "avatar": "https://github.com/fmz200.png"
-    },
-    {
-     "name": "zirawell",
-     "url": "https://github.com/zirawell",
-     "avatar": "https://github.com/zirawell.png"
-    }
-   ],
-   "url": "https://loon.103516.xyz/Plugin/BlockAds.lpx",
-   "filename": "BlockAds.lpx",
-   "local_path": "Plugins/loon/BlockAds.lpx",
-   "bytes": 174644,
-   "sha256": "3dfd457589bd0a71bd73d7b9b9c2b1710fd15d87429a91cb59cb833702c227d9"
-  },
-  {
-   "name": "波点音乐",
-   "desc": "过滤波点音乐广告，解锁会员功能。\\n使用前请在BoxJS中添加订阅https://raw.githubusercontent.com/Yuheng0101/X/main/Tasks/boxjs.json并同意相关免责声明，或添加持久化数据「KUWO_AGREE 我同意」。",
-   "icon": "https://raw.githubusercontent.com/sooyaaabo/IconLibrary/main/App/BodianMusic.png",
-   "date": "2026-11-02 21:00",
-   "tags": [
-    "去广告",
-    "解锁会员"
-   ],
-   "authors": [
-    {
-     "name": "可莉🅥",
-     "url": "https://github.com/luestr/ProxyResource/blob/main/README.md",
-     "avatar": "https://github.com/luestr.png"
-    },
-    {
-     "name": "ZenmoFeiShi",
-     "url": "https://github.com/ZenmoFeiShi",
-     "avatar": "https://github.com/ZenmoFeiShi.png"
-    },
-    {
-     "name": "mist-whisper",
-     "url": "https://github.com/mist-whisper",
-     "avatar": "https://github.com/mist-whisper.png"
-    },
-    {
-     "name": "GieGie777",
-     "url": "https://t.me/GieGie777",
-     "avatar": ""
-    }
-   ],
-   "url": "https://loon.103516.xyz/Plugin/BodianMusic.lpx",
-   "filename": "BodianMusic.lpx",
-   "local_path": "Plugins/loon/BodianMusic.lpx",
-   "bytes": 6727,
-   "sha256": "63ac88591ff3ab756c54358a86dcac56a98b0d14a22a3ea4d1dace46f800fe5a"
   },
   {
    "name": "BoxJs",
@@ -438,69 +195,6 @@
    "sha256": "2d67aa1be2d6dfe085b806bb6dc5931884cf145099072ac9a41e1742566bd962"
   },
   {
-   "name": "超格教育",
-   "desc": "过滤超格教育广告",
-   "icon": "https://raw.githubusercontent.com/sooyaaabo/IconLibrary/main/App/ChaoGeJiaoYu.png",
-   "date": "2026-11-02 21:00",
-   "tags": [
-    "去广告"
-   ],
-   "authors": [
-    {
-     "name": "sooyaaabo",
-     "url": "https://github.com/sooyaaabo",
-     "avatar": "https://github.com/sooyaaabo.png"
-    }
-   ],
-   "url": "https://loon.103516.xyz/Plugin/ChaoGeJiaoYu.lpx",
-   "filename": "ChaoGeJiaoYu.lpx",
-   "local_path": "Plugins/loon/ChaoGeJiaoYu.lpx",
-   "bytes": 1895,
-   "sha256": "c341091f849545d61a6b78373de40973e161371ca462f98a05513d9b692ee4c4"
-  },
-  {
-   "name": "车来了",
-   "desc": "过滤车来了广告",
-   "icon": "https://raw.githubusercontent.com/sooyaaabo/IconLibrary/main/App/CheLaiLe.png",
-   "date": "2026-11-02 21:00",
-   "tags": [
-    "去广告"
-   ],
-   "authors": [
-    {
-     "name": "CaoXiaoMann",
-     "url": "https://github.com/CaoXiaoMann",
-     "avatar": "https://github.com/CaoXiaoMann.png"
-    }
-   ],
-   "url": "https://loon.103516.xyz/Plugin/CheLaiLe.lpx",
-   "filename": "CheLaiLe.lpx",
-   "local_path": "Plugins/loon/CheLaiLe.lpx",
-   "bytes": 1756,
-   "sha256": "6e90e94469deb724eb9e7933cd4264228bc60a76189ad8af4ae83873182dede8"
-  },
-  {
-   "name": "中国广电",
-   "desc": "过滤中国广电广告",
-   "icon": "https://raw.githubusercontent.com/sooyaaabo/IconLibrary/main/App/ChinaBroadnet.png",
-   "date": "2026-11-02 21:00",
-   "tags": [
-    "去广告"
-   ],
-   "authors": [
-    {
-     "name": "ddgksf2013",
-     "url": "https://github.com/ddgksf2013",
-     "avatar": "https://github.com/ddgksf2013.png"
-    }
-   ],
-   "url": "https://loon.103516.xyz/Plugin/ChinaBroadnet.lpx",
-   "filename": "ChinaBroadnet.lpx",
-   "local_path": "Plugins/loon/ChinaBroadnet.lpx",
-   "bytes": 1195,
-   "sha256": "d1f016408b4099b1988fea63076bb852f864258b32bdd68df00d0dbc0a71c243"
-  },
-  {
    "name": "中国移动",
    "desc": "过滤中国移动广告，可自定义。\\n支持Scripting中国移动小组件（https://www.imarkr.com/api/github/download/MaYIHEI/patch/scripting/cmcc.zip），使用前需获取Cookie，获取成功后可关闭Cookie脚本。",
    "icon": "https://raw.githubusercontent.com/sooyaaabo/IconLibrary/main/App/ChinaMobile.png",
@@ -531,89 +225,6 @@
    "local_path": "Plugins/loon/ChinaMobile.lpx",
    "bytes": 9016,
    "sha256": "c69de775e942cc3c0f95b15230d623520d30bd9d0b15c1a0b67ccddc0e950443"
-  },
-  {
-   "name": "中国联通",
-   "desc": "过滤中国联通广告",
-   "icon": "https://raw.githubusercontent.com/sooyaaabo/IconLibrary/main/App/ChinaUnicom.png",
-   "date": "2026-11-02 21:00",
-   "tags": [
-    "去广告"
-   ],
-   "authors": [
-    {
-     "name": "mist-whisper",
-     "url": "https://github.com/mist-whisper",
-     "avatar": "https://github.com/mist-whisper.png"
-    }
-   ],
-   "url": "https://loon.103516.xyz/Plugin/ChinaUnicom.lpx",
-   "filename": "ChinaUnicom.lpx",
-   "local_path": "Plugins/loon/ChinaUnicom.lpx",
-   "bytes": 2405,
-   "sha256": "3aa0faf0f56581343c7d4f23afbb440922c0389a6c1804477835f44cc863eaba"
-  },
-  {
-   "name": "CMS Adblocker",
-   "desc": "过滤CMS资源插入式广告",
-   "icon": "https://raw.githubusercontent.com/sooyaaabo/IconLibrary/main/App/CMSPlayer.png",
-   "date": "2026-11-02 21:00",
-   "tags": [
-    "去广告"
-   ],
-   "authors": [
-    {
-     "name": "Yswag",
-     "url": "https://github.com/Yswag",
-     "avatar": "https://github.com/Yswag.png"
-    }
-   ],
-   "url": "https://loon.103516.xyz/Plugin/CMS_Adblock.lpx",
-   "filename": "CMS_Adblock.lpx",
-   "local_path": "Plugins/loon/CMS_Adblock.lpx",
-   "bytes": 6696,
-   "sha256": "49951834fda2bb59b2f7b2c1630ad81fb2e40fb36e1e6901244813f83da0022c"
-  },
-  {
-   "name": "Cookie & Task",
-   "desc": "定时每日签到任务，按需开启相应功能即可。",
-   "icon": "https://raw.githubusercontent.com/sooyaaabo/IconLibrary/main/App/Notifyman.png",
-   "date": "2026-11-02 21:00",
-   "tags": [
-    "定时任务"
-   ],
-   "authors": [
-    {
-     "name": "FoKit",
-     "url": "https://github.com/FoKit",
-     "avatar": "https://github.com/FoKit.png"
-    },
-    {
-     "name": "GoodHolidays",
-     "url": "https://github.com/GoodHolidays",
-     "avatar": "https://github.com/GoodHolidays.png"
-    },
-    {
-     "name": "ClydeTime",
-     "url": "https://github.com/ClydeTime",
-     "avatar": "https://github.com/ClydeTime.png"
-    },
-    {
-     "name": "MaYIHEI",
-     "url": "https://github.com/MaYIHEI",
-     "avatar": "https://github.com/MaYIHEI.png"
-    },
-    {
-     "name": "sooyaaabo",
-     "url": "https://github.com/sooyaaabo",
-     "avatar": "https://github.com/sooyaaabo.png"
-    }
-   ],
-   "url": "https://loon.103516.xyz/Plugin/CookieTask.lpx",
-   "filename": "CookieTask.lpx",
-   "local_path": "Plugins/loon/CookieTask.lpx",
-   "bytes": 7233,
-   "sha256": "be335bc2f37cf2f6cb5471c7b7063da73588f8b6adb56c389675116e9b2975c0"
   },
   {
    "name": "酷安",
@@ -673,27 +284,6 @@
    "sha256": "e09278723d1a1ae52934ccc06a59234b8925f62bff855c3eb18262f09284a2c8"
   },
   {
-   "name": "得物",
-   "desc": "过滤得物广告",
-   "icon": "https://raw.githubusercontent.com/sooyaaabo/IconLibrary/main/App/DeWu.png",
-   "date": "2026-11-02 21:00",
-   "tags": [
-    "去广告"
-   ],
-   "authors": [
-    {
-     "name": "可莉🅥",
-     "url": "https://github.com/luestr/ProxyResource/blob/main/README.md",
-     "avatar": "https://github.com/luestr.png"
-    }
-   ],
-   "url": "https://loon.103516.xyz/Plugin/DeWu.lpx",
-   "filename": "DeWu.lpx",
-   "local_path": "Plugins/loon/DeWu.lpx",
-   "bytes": 2478,
-   "sha256": "60e80e12db4f7541de647fdb1cadb402576a30c8845e403ea505a592db3b10ba"
-  },
-  {
    "name": "滴滴",
    "desc": "过滤滴滴广告",
    "icon": "https://raw.githubusercontent.com/sooyaaabo/IconLibrary/main/App/DiDi.png",
@@ -730,37 +320,6 @@
    "sha256": "950bd56c825630da2650af967e61ab72f5de3a2b65bc6c331c8e17c8e15d1ac7"
   },
   {
-   "name": "叮咚买菜",
-   "desc": "过滤叮咚买菜广告",
-   "icon": "https://raw.githubusercontent.com/sooyaaabo/IconLibrary/main/App/DingDongMaiCai.png",
-   "date": "2026-11-02 21:00",
-   "tags": [
-    "去广告"
-   ],
-   "authors": [
-    {
-     "name": "mist-whisper",
-     "url": "https://github.com/mist-whisper",
-     "avatar": "https://github.com/mist-whisper.png"
-    },
-    {
-     "name": "zirawell",
-     "url": "https://github.com/zirawell",
-     "avatar": "https://github.com/zirawell.png"
-    },
-    {
-     "name": "可莉🅥",
-     "url": "https://github.com/luestr/ProxyResource/blob/main/README.md",
-     "avatar": "https://github.com/luestr.png"
-    }
-   ],
-   "url": "https://loon.103516.xyz/Plugin/DingDongMaiCai.lpx",
-   "filename": "DingDongMaiCai.lpx",
-   "local_path": "Plugins/loon/DingDongMaiCai.lpx",
-   "bytes": 5069,
-   "sha256": "b9f07f485cf0b927c5c7ad3da45d2c7ad47c00819944ef019bdcba26c1229fc6"
-  },
-  {
    "name": "豆瓣",
    "desc": "过滤豆瓣广告，仅去除开屏广告",
    "icon": "https://raw.githubusercontent.com/sooyaaabo/IconLibrary/main/App/DouBan.png",
@@ -785,27 +344,6 @@
    "local_path": "Plugins/loon/DouBan.lpx",
    "bytes": 974,
    "sha256": "ed19c265b39ed038238c76b56bcc44aa51414e2bfd148b812fb3bb99d6129419"
-  },
-  {
-   "name": "香港抖音",
-   "desc": "过滤香港抖音广告",
-   "icon": "https://raw.githubusercontent.com/sooyaaabo/IconLibrary/main/App/TikTok-01.png",
-   "date": "2026-11-02 21:00",
-   "tags": [
-    "去广告"
-   ],
-   "authors": [
-    {
-     "name": "可莉🅥",
-     "url": "https://github.com/luestr/ProxyResource/blob/main/README.md",
-     "avatar": "https://github.com/luestr.png"
-    }
-   ],
-   "url": "https://loon.103516.xyz/Plugin/Douyin_HK.lpx",
-   "filename": "Douyin_HK.lpx",
-   "local_path": "Plugins/loon/Douyin_HK.lpx",
-   "bytes": 3266,
-   "sha256": "56f509e3a09090c94889b8179771956926fbd5c97bfc97c9574d604e600af67e"
   },
   {
    "name": "萤石云视频",
@@ -850,32 +388,6 @@
    "sha256": "3cf287ef2065285f103d66ca4f2d3eaf36edfccf44931bbb6212585acccc2332"
   },
   {
-   "name": "粉笔",
-   "desc": "过滤粉笔广告",
-   "icon": "https://raw.githubusercontent.com/sooyaaabo/IconLibrary/main/App/FenBi.png",
-   "date": "2026-11-02 21:00",
-   "tags": [
-    "去广告"
-   ],
-   "authors": [
-    {
-     "name": "可莉🅥",
-     "url": "https://github.com/luestr/ProxyResource/blob/main/README.md",
-     "avatar": "https://github.com/luestr.png"
-    },
-    {
-     "name": "sooyaaabo",
-     "url": "https://github.com/sooyaaabo",
-     "avatar": "https://github.com/sooyaaabo.png"
-    }
-   ],
-   "url": "https://loon.103516.xyz/Plugin/FenBi.lpx",
-   "filename": "FenBi.lpx",
-   "local_path": "Plugins/loon/FenBi.lpx",
-   "bytes": 3313,
-   "sha256": "5e42f14a6178e4acda1e41ca5f0263271bde0ba871fdda5c8adcf505a2522677"
-  },
-  {
    "name": "Forward",
    "desc": "解锁Forward Pro，适用于1.3.13及以下版本。",
    "icon": "https://raw.githubusercontent.com/sooyaaabo/IconLibrary/main/App/Forward.png",
@@ -895,27 +407,6 @@
    "local_path": "Plugins/loon/Forward.lpx",
    "bytes": 803,
    "sha256": "fe393f83a742e7f9ba25edb5d7b094dc898bbfc039490b8be56850e456bb3a2b"
-  },
-  {
-   "name": "盒马",
-   "desc": "过滤盒马广告",
-   "icon": "https://raw.githubusercontent.com/sooyaaabo/IconLibrary/main/App/Freshippo.png",
-   "date": "2026-11-02 21:00",
-   "tags": [
-    "去广告"
-   ],
-   "authors": [
-    {
-     "name": "可莉🅥",
-     "url": "https://github.com/luestr/ProxyResource/blob/main/README.md",
-     "avatar": "https://github.com/luestr.png"
-    }
-   ],
-   "url": "https://loon.103516.xyz/Plugin/Freshippo.lpx",
-   "filename": "Freshippo.lpx",
-   "local_path": "Plugins/loon/Freshippo.lpx",
-   "bytes": 3227,
-   "sha256": "9ea26f09aa81764e407d09356f27bfcda2ffe2929566f781ec340f19d878f992"
   },
   {
    "name": "GitHub",
@@ -965,27 +456,6 @@
    "sha256": "75aaf5f436c9da0cb65c1e846c58211f7d33e078119dfe76af359d723d8c1e93"
   },
   {
-   "name": "Google",
-   "desc": "将Google搜索重定向至.com域名，如遇频繁跳转请禁用本插件。",
-   "icon": "https://raw.githubusercontent.com/sooyaaabo/IconLibrary/main/App/Google.png",
-   "date": "2026-11-02 21:00",
-   "tags": [
-    "功能增强"
-   ],
-   "authors": [
-    {
-     "name": "sooyaaabo",
-     "url": "https://github.com/sooyaaabo",
-     "avatar": "https://github.com/sooyaaabo.png"
-    }
-   ],
-   "url": "https://loon.103516.xyz/Plugin/Google.lpx",
-   "filename": "Google.lpx",
-   "local_path": "Plugins/loon/Google.lpx",
-   "bytes": 944,
-   "sha256": "55e9393307b4b72b7924f15b90b6c0345fe81a44e0a4909e5b6c9deebbf89daa"
-  },
-  {
    "name": "喜马拉雅",
    "desc": "过滤喜马拉雅广告",
    "icon": "https://raw.githubusercontent.com/sooyaaabo/IconLibrary/main/App/HimalayaFM.png",
@@ -1007,27 +477,6 @@
    "sha256": "0ed4f3ea36b454bc3165186f43ceb4361a811b28e50ff5967ee6edf47d1845c9"
   },
   {
-   "name": "王者营地",
-   "desc": "过滤王者营地广告",
-   "icon": "https://raw.githubusercontent.com/sooyaaabo/IconLibrary/main/App/HOK_GameHelper.png",
-   "date": "2026-11-02 21:00",
-   "tags": [
-    "去广告"
-   ],
-   "authors": [
-    {
-     "name": "可莉🅥",
-     "url": "https://github.com/luestr/ProxyResource/blob/main/README.md",
-     "avatar": "https://github.com/luestr.png"
-    }
-   ],
-   "url": "https://loon.103516.xyz/Plugin/HOK_GameHelper.lpx",
-   "filename": "HOK_GameHelper.lpx",
-   "local_path": "Plugins/loon/HOK_GameHelper.lpx",
-   "bytes": 1013,
-   "sha256": "db82bb2678ba09ba8e496b2db842576818d74729c6f5a3fa8eb2e4d97d8060cc"
-  },
-  {
    "name": "虎扑",
    "desc": "过滤虎扑广告",
    "icon": "https://raw.githubusercontent.com/sooyaaabo/IconLibrary/main/App/HUPU-01.png",
@@ -1047,27 +496,6 @@
    "local_path": "Plugins/loon/HUPU.lpx",
    "bytes": 3369,
    "sha256": "b7cfa975471fb02827965ceaa77158ce68179fb0936f7b33eff8323b01e28e6e"
-  },
-  {
-   "name": "IPA Manager",
-   "desc": "下载IPA文件实现降级应用安装、已购下架应用安装。\\n本插件依赖Scripting App且需解锁Pro权限。",
-   "icon": "https://raw.githubusercontent.com/sooyaaabo/IconLibrary/main/App/iAppStore-03.png",
-   "date": "2026-11-02 21:00",
-   "tags": [
-    "功能增强"
-   ],
-   "authors": [
-    {
-     "name": "githubdulong",
-     "url": "https://github.com/githubdulong",
-     "avatar": "https://github.com/githubdulong.png"
-    }
-   ],
-   "url": "https://loon.103516.xyz/Plugin/IPAManager.lpx",
-   "filename": "IPAManager.lpx",
-   "local_path": "Plugins/loon/IPAManager.lpx",
-   "bytes": 1121,
-   "sha256": "18ebc4828949211fc6d7a6cad7a39e049e20a6177d3acd41aa13892067809cd1"
   },
   {
    "name": "IPPure",
@@ -1180,27 +608,6 @@
    "sha256": "aabceb79883476e0f7eeaa31fc0017fc3eb2282b00af9960888db71ab602d37d"
   },
   {
-   "name": "京东外卖",
-   "desc": "过滤京东外卖广告",
-   "icon": "https://raw.githubusercontent.com/sooyaaabo/IconLibrary/main/App/JingdongWaimai.png",
-   "date": "2026-11-02 21:00",
-   "tags": [
-    "去广告"
-   ],
-   "authors": [
-    {
-     "name": "可莉🅥",
-     "url": "https://github.com/luestr/ProxyResource/blob/main/README.md",
-     "avatar": "https://github.com/luestr.png"
-    }
-   ],
-   "url": "https://loon.103516.xyz/Plugin/JingdongWaimai.lpx",
-   "filename": "JingdongWaimai.lpx",
-   "local_path": "Plugins/loon/JingdongWaimai.lpx",
-   "bytes": 2112,
-   "sha256": "23791d69210ba8bfd95fe9c3ac09356f590de7095605439f700ccb5ec01b3aae"
-  },
-  {
    "name": "金山文档",
    "desc": "过滤金山文档广告",
    "icon": "https://raw.githubusercontent.com/sooyaaabo/IconLibrary/main/App/KDocs.png",
@@ -1280,27 +687,6 @@
    "sha256": "728d11e5062020a09d27833245f88bd66e97b7d9e5eb2967ead0279be12f85b6"
   },
   {
-   "name": "快手",
-   "desc": "过滤快手广告",
-   "icon": "https://raw.githubusercontent.com/sooyaaabo/IconLibrary/main/App/Kwai.png",
-   "date": "2026-11-02 21:00",
-   "tags": [
-    "去广告"
-   ],
-   "authors": [
-    {
-     "name": "可莉🅥",
-     "url": "https://github.com/luestr/ProxyResource/blob/main/README.md",
-     "avatar": "https://github.com/luestr.png"
-    }
-   ],
-   "url": "https://loon.103516.xyz/Plugin/Kwai.lpx",
-   "filename": "Kwai.lpx",
-   "local_path": "Plugins/loon/Kwai.lpx",
-   "bytes": 3108,
-   "sha256": "a5ced8e2a9c407b6ec539dda0ad6ff51898c6b546017148bc28fcef1c0b89571"
-  },
-  {
    "name": "Listenify",
    "desc": "从网易云音乐获取歌词与艺人封面",
    "icon": "https://raw.githubusercontent.com/sooyaaabo/IconLibrary/main/App/Listenify.png",
@@ -1320,95 +706,6 @@
    "local_path": "Plugins/loon/Listenify.lpx",
    "bytes": 791,
    "sha256": "9d6634c849b3a69e6957b755d8098144d2e4dc60e581da57df17b63ec9e447a4"
-  },
-  {
-   "name": "Loon Gallery",
-   "desc": "Loon插件仓库，一键安装。使用前请在本插件的详情页面为[PROXY]项分配代理策略。",
-   "icon": "https://raw.githubusercontent.com/sooyaaabo/IconLibrary/main/App/Loon.png",
-   "date": "2026-11-02 21:00",
-   "tags": [
-    "功能增强"
-   ],
-   "authors": [
-    {
-     "name": "Peng-YM",
-     "url": "https://github.com/Peng-YM",
-     "avatar": "https://github.com/Peng-YM.png"
-    }
-   ],
-   "url": "https://loon.103516.xyz/Plugin/LoonGallery.lpx",
-   "filename": "LoonGallery.lpx",
-   "local_path": "Plugins/loon/LoonGallery.lpx",
-   "bytes": 907,
-   "sha256": "23a68ec2eaa8c74b51de9f822d03d20111158896334d2641bb79922efa5f12b0"
-  },
-  {
-   "name": "瑞幸咖啡",
-   "desc": "过滤瑞幸咖啡广告",
-   "icon": "https://raw.githubusercontent.com/sooyaaabo/IconLibrary/main/App/LuckinCoffee.png",
-   "date": "2026-11-02 21:00",
-   "tags": [
-    "去广告"
-   ],
-   "authors": [
-    {
-     "name": "Sliverkiss",
-     "url": "https://github.com/Sliverkiss",
-     "avatar": "https://github.com/Sliverkiss.png"
-    },
-    {
-     "name": "可莉🅥",
-     "url": "https://github.com/luestr/ProxyResource/blob/main/README.md",
-     "avatar": "https://github.com/luestr.png"
-    }
-   ],
-   "url": "https://loon.103516.xyz/Plugin/LuckinCoffee.lpx",
-   "filename": "LuckinCoffee.lpx",
-   "local_path": "Plugins/loon/LuckinCoffee.lpx",
-   "bytes": 1641,
-   "sha256": "b9fa2ae4dae0dc59e1e7dad3200aec3f4815860375b2411cb4befaadc58c2212"
-  },
-  {
-   "name": "马蜂窝",
-   "desc": "过滤马蜂窝广告",
-   "icon": "https://raw.githubusercontent.com/sooyaaabo/IconLibrary/main/App/MaFengWo.png",
-   "date": "2026-11-02 21:00",
-   "tags": [
-    "去广告"
-   ],
-   "authors": [
-    {
-     "name": "可莉🅥",
-     "url": "https://github.com/luestr/ProxyResource/blob/main/README.md",
-     "avatar": "https://github.com/luestr.png"
-    }
-   ],
-   "url": "https://loon.103516.xyz/Plugin/MaFengWo.lpx",
-   "filename": "MaFengWo.lpx",
-   "local_path": "Plugins/loon/MaFengWo.lpx",
-   "bytes": 1110,
-   "sha256": "583c5d8438e908c67a2688d1bf284a327b4a687ec3f32e5815b7d2c7600a6fa3"
-  },
-  {
-   "name": "埋堆堆",
-   "desc": "过滤埋堆堆广告",
-   "icon": "https://raw.githubusercontent.com/sooyaaabo/IconLibrary/main/App/MaiDuiDui.png",
-   "date": "2026-11-02 21:00",
-   "tags": [
-    "去广告"
-   ],
-   "authors": [
-    {
-     "name": "ddgksf2013",
-     "url": "https://github.com/ddgksf2013",
-     "avatar": "https://github.com/ddgksf2013.png"
-    }
-   ],
-   "url": "https://loon.103516.xyz/Plugin/MaiDuiDui.lpx",
-   "filename": "MaiDuiDui.lpx",
-   "local_path": "Plugins/loon/MaiDuiDui.lpx",
-   "bytes": 1783,
-   "sha256": "9348a0d4e3cb1bb5a6e42ccb58c5cb779568a76eeac3833a055cc2d775af7adc"
   },
   {
    "name": "美柚",
@@ -1435,91 +732,6 @@
    "local_path": "Plugins/loon/MeetYou.lpx",
    "bytes": 1679,
    "sha256": "e5fa4c3b78014b62afe3c9695608a1d4085078732adf74907aad868a1d57d8f7"
-  },
-  {
-   "name": "咪咕视频",
-   "desc": "过滤咪咕视频广告",
-   "icon": "https://raw.githubusercontent.com/sooyaaabo/IconLibrary/main/App/MiguVideo.png",
-   "date": "2026-11-02 21:00",
-   "tags": [
-    "去广告",
-    "解锁会员"
-   ],
-   "authors": [
-    {
-     "name": "ddgksf2013",
-     "url": "https://github.com/ddgksf2013",
-     "avatar": "https://github.com/ddgksf2013.png"
-    }
-   ],
-   "url": "https://loon.103516.xyz/Plugin/MiguVideo.lpx",
-   "filename": "MiguVideo.lpx",
-   "local_path": "Plugins/loon/MiguVideo.lpx",
-   "bytes": 2429,
-   "sha256": "8870d96b48a132b3f5918350b40c0bf5e575423334c0225d05d78738528c2190"
-  },
-  {
-   "name": "米游社",
-   "desc": "过滤米游社广告",
-   "icon": "https://raw.githubusercontent.com/sooyaaabo/IconLibrary/main/App/miHoYoBBS.png",
-   "date": "2026-11-02 21:00",
-   "tags": [
-    "去广告"
-   ],
-   "authors": [
-    {
-     "name": "可莉🅥",
-     "url": "https://github.com/luestr/ProxyResource/blob/main/README.md",
-     "avatar": "https://github.com/luestr.png"
-    }
-   ],
-   "url": "https://loon.103516.xyz/Plugin/miHoYoBBS.lpx",
-   "filename": "miHoYoBBS.lpx",
-   "local_path": "Plugins/loon/miHoYoBBS.lpx",
-   "bytes": 1809,
-   "sha256": "a3b2ef1775b55fecb03fa82c4aee18973d8c6dc2b9f315f5f1d7f068729ffd7d"
-  },
-  {
-   "name": "MyBlockAds",
-   "desc": "Walalala自用去广告合集",
-   "icon": "https://raw.githubusercontent.com/sooyaaabo/IconLibrary/main/Other/MyBlockAds.png",
-   "date": "2026-11-02 21:00",
-   "tags": [
-    "去广告"
-   ],
-   "authors": [
-    {
-     "name": "RuCu6",
-     "url": "https://github.com/RuCu6",
-     "avatar": "https://github.com/RuCu6.png"
-    }
-   ],
-   "url": "https://loon.103516.xyz/Plugin/MyBlockAds.lpx",
-   "filename": "MyBlockAds.lpx",
-   "local_path": "Plugins/loon/MyBlockAds.lpx",
-   "bytes": 27512,
-   "sha256": "0d24d4d8acd1a060ab317eedddb3e04b484d918ba14cf9b42b0fd6874fc72974"
-  },
-  {
-   "name": "九号出行",
-   "desc": "九号出行每日签到。首次使用需进入「我的-签到中心」，手动签到一次以获取凭证。获取成功后，可关闭获取凭证脚本。",
-   "icon": "https://raw.githubusercontent.com/sooyaaabo/IconLibrary/main/App/Ninebot-03.png",
-   "date": "2026-11-20 00:00",
-   "tags": [
-    "功能增强"
-   ],
-   "authors": [
-    {
-     "name": "sooyaaabo",
-     "url": "https://github.com/sooyaaabo",
-     "avatar": "https://github.com/sooyaaabo.png"
-    }
-   ],
-   "url": "https://loon.103516.xyz/Plugin/Ninebot.lpx",
-   "filename": "Ninebot.lpx",
-   "local_path": "Plugins/loon/Ninebot.lpx",
-   "bytes": 1538,
-   "sha256": "496c70ef0cbfbf491734b14ba92a53355c1a2cd27c4161843d227497644e61d9"
   },
   {
    "name": "NodeSeek & DeepFlood",
@@ -1605,48 +817,6 @@
    "sha256": "0502d42a5a90a8f9c3f1e10c9b502258d3e1115143e9968759ab3e6cd4780c3a"
   },
   {
-   "name": "QQ",
-   "desc": "QQ链接解锁，解除QQ内访问非白名单之外的地址提示停止访问该页面的限制，并移除跟踪参数。使用前需要清除QQ的缓存数据。",
-   "icon": "https://raw.githubusercontent.com/sooyaaabo/IconLibrary/main/App/QQ.png",
-   "date": "2026-11-02 21:00",
-   "tags": [
-    "功能增强"
-   ],
-   "authors": [
-    {
-     "name": "可莉🅥",
-     "url": "https://github.com/luestr/ProxyResource/blob/main/README.md",
-     "avatar": "https://github.com/luestr.png"
-    }
-   ],
-   "url": "https://loon.103516.xyz/Plugin/QQ.lpx",
-   "filename": "QQ.lpx",
-   "local_path": "Plugins/loon/QQ.lpx",
-   "bytes": 2028,
-   "sha256": "83089925351904683f171249882b221983918ef1b621802070d4e80e8bc9f735"
-  },
-  {
-   "name": "夸克",
-   "desc": "过滤夸克广告",
-   "icon": "https://raw.githubusercontent.com/sooyaaabo/IconLibrary/main/App/QuarkBrowser.png",
-   "date": "2026-11-02 21:00",
-   "tags": [
-    "去广告"
-   ],
-   "authors": [
-    {
-     "name": "可莉🅥",
-     "url": "https://github.com/luestr/ProxyResource/blob/main/README.md",
-     "avatar": "https://github.com/luestr.png"
-    }
-   ],
-   "url": "https://loon.103516.xyz/Plugin/QuarkBrowser.lpx",
-   "filename": "QuarkBrowser.lpx",
-   "local_path": "Plugins/loon/QuarkBrowser.lpx",
-   "bytes": 28786,
-   "sha256": "680e17dd5be7d46007782a4fb241e9407072d473b08c551abc2b902db4c7458a"
-  },
-  {
    "name": "夸克扫描王",
    "desc": "过滤夸克扫描王广告",
    "icon": "https://raw.githubusercontent.com/sooyaaabo/IconLibrary/main/App/QuarkScanKing.png",
@@ -1666,53 +836,6 @@
    "local_path": "Plugins/loon/QuarkScanKing.lpx",
    "bytes": 6101,
    "sha256": "810558473a479b21b3b458cee7466164ecce1273a2cb127d1386341a444267ca"
-  },
-  {
-   "name": "和风天气",
-   "desc": "过滤和风天气广告",
-   "icon": "https://raw.githubusercontent.com/sooyaaabo/IconLibrary/main/App/QWeather.png",
-   "date": "2026-11-02 21:00",
-   "tags": [
-    "去广告"
-   ],
-   "authors": [
-    {
-     "name": "ddgksf2013",
-     "url": "https://github.com/ddgksf2013",
-     "avatar": "https://github.com/ddgksf2013.png"
-    }
-   ],
-   "url": "https://loon.103516.xyz/Plugin/QWeather.lpx",
-   "filename": "QWeather.lpx",
-   "local_path": "Plugins/loon/QWeather.lpx",
-   "bytes": 659,
-   "sha256": "7c225e5baff09e27d587a7999c982bf6ab08f91fbc6a2c59440a4c4ef1c1e994"
-  },
-  {
-   "name": "铁路12306",
-   "desc": "过滤铁路12306广告",
-   "icon": "https://raw.githubusercontent.com/sooyaaabo/IconLibrary/main/App/Railway12306.png",
-   "date": "2026-11-02 21:00",
-   "tags": [
-    "去广告"
-   ],
-   "authors": [
-    {
-     "name": "RuCu6",
-     "url": "https://github.com/RuCu6",
-     "avatar": "https://github.com/RuCu6.png"
-    },
-    {
-     "name": "kokoryh",
-     "url": "https://github.com/kokoryh",
-     "avatar": "https://github.com/kokoryh.png"
-    }
-   ],
-   "url": "https://loon.103516.xyz/Plugin/Railway12306.lpx",
-   "filename": "Railway12306.lpx",
-   "local_path": "Plugins/loon/Railway12306.lpx",
-   "bytes": 1206,
-   "sha256": "7d436a50d688ad09886aec908b602d40b40e927a0557ee82a06e2828ba21d126"
   },
   {
    "name": "Reddit",
@@ -1840,105 +963,6 @@
    "sha256": "8a974adaeabb94cbb1998ec10904c5f0aa63257d5b7c7a186b17419e8290f172"
   },
   {
-   "name": "Skip Proxy and Real-IP Lists",
-   "desc": "跳过部分应用的代理检测",
-   "icon": "https://raw.githubusercontent.com/sooyaaabo/IconLibrary/main/Other/SkipProxy.png",
-   "date": "2026-11-02 21:00",
-   "tags": [
-    "功能增强"
-   ],
-   "authors": [
-    {
-     "name": "mieqq",
-     "url": "https://github.com/mieqq",
-     "avatar": "https://github.com/mieqq.png"
-    }
-   ],
-   "url": "https://loon.103516.xyz/Plugin/SkipProxy.lpx",
-   "filename": "SkipProxy.lpx",
-   "local_path": "Plugins/loon/SkipProxy.lpx",
-   "bytes": 1561,
-   "sha256": "abc8a9131cc109afa8dd169e765e903ccea142016bbfd5f431afc41b8ad6e774"
-  },
-  {
-   "name": "汽水音乐",
-   "desc": "过滤汽水音乐广告",
-   "icon": "https://raw.githubusercontent.com/sooyaaabo/IconLibrary/main/App/SodaMusic.png",
-   "date": "2026-11-02 21:00",
-   "tags": [
-    "去广告"
-   ],
-   "authors": [
-    {
-     "name": "可莉🅥",
-     "url": "https://github.com/luestr/ProxyResource/blob/main/README.md",
-     "avatar": "https://github.com/luestr.png"
-    }
-   ],
-   "url": "https://loon.103516.xyz/Plugin/SodaMusic.lpx",
-   "filename": "SodaMusic.lpx",
-   "local_path": "Plugins/loon/SodaMusic.lpx",
-   "bytes": 4396,
-   "sha256": "92d5f02d83e55499e2805da6d2b18b6ef11646f79587429b4d85490303f741ca"
-  },
-  {
-   "name": "Soul",
-   "desc": "Soul全面净化",
-   "icon": "https://raw.githubusercontent.com/sooyaaabo/IconLibrary/main/App/Soul.png",
-   "date": "2026-11-02 21:00",
-   "tags": [
-    "去广告"
-   ],
-   "authors": [
-    {
-     "name": "ZenmoFeiShi",
-     "url": "https://github.com/ZenmoFeiShi",
-     "avatar": "https://github.com/ZenmoFeiShi.png"
-    },
-    {
-     "name": "ishowshu",
-     "url": "https://github.com/ishowshu",
-     "avatar": "https://github.com/ishowshu.png"
-    },
-    {
-     "name": "RuCu6",
-     "url": "https://github.com/RuCu6",
-     "avatar": "https://github.com/RuCu6.png"
-    },
-    {
-     "name": "可莉🅥",
-     "url": "https://github.com/luestr/ProxyResource/blob/main/README.md",
-     "avatar": "https://github.com/luestr.png"
-    }
-   ],
-   "url": "https://loon.103516.xyz/Plugin/Soul.lpx",
-   "filename": "Soul.lpx",
-   "local_path": "Plugins/loon/Soul.lpx",
-   "bytes": 11100,
-   "sha256": "569b104490e314923c4c6524518910d78aaca01b6a48c9c6faf03617559c92fe"
-  },
-  {
-   "name": "SourceCode",
-   "desc": "支持浏览器内查看非公开插件源码，支持将插件转换为其他代理客户端所支持的格式。",
-   "icon": "https://raw.githubusercontent.com/sooyaaabo/IconLibrary/main/Other/SourceCodeSandbox.png",
-   "date": "2026-11-02 21:00",
-   "tags": [
-    "功能增强"
-   ],
-   "authors": [
-    {
-     "name": "sooyaaabo",
-     "url": "https://github.com/sooyaaabo",
-     "avatar": "https://github.com/sooyaaabo.png"
-    }
-   ],
-   "url": "https://loon.103516.xyz/Plugin/SourceCode.lpx",
-   "filename": "SourceCode.lpx",
-   "local_path": "Plugins/loon/SourceCode.lpx",
-   "bytes": 8090,
-   "sha256": "c6b2885882c814e11e8acadc313160b030575952a17160c05c0da540e8274830"
-  },
-  {
    "name": "Spotify",
    "desc": "移除Spotify广告并解锁部分高级功能。音质无法设置为“极高（Very High）”。可选功能：隐藏正在播放页面的发现推荐信息流、设置页面的会员信息及AI DJ入口。启用插件后，请重新登录以应用完整配置。\\n该插件基于devchristian1337的Spotify插件汉化。",
    "icon": "https://raw.githubusercontent.com/sooyaaabo/IconLibrary/main/App/Spotify.png",
@@ -2001,69 +1025,6 @@
    "local_path": "Plugins/loon/StreamingMedia.lpx",
    "bytes": 8354,
    "sha256": "cc610ff25bcfc7a4fd3453d30dc03cbed2643a11e3cf080479960d694808f176"
-  },
-  {
-   "name": "Sub-Store",
-   "desc": "高级订阅管理工具。使用前请在本插件的详情页面为[PROXY]项分配代理策略。定时任务默认为每天23点55分，可在插件设置中自定义。定时任务指定时将订阅/文件上传到私有Gist。在前端，叫做'同步'或'同步配置'。",
-   "icon": "https://raw.githubusercontent.com/sooyaaabo/IconLibrary/main/App/Sub-Store.png",
-   "date": "2026-11-14 00:00",
-   "tags": [
-    "功能增强"
-   ],
-   "authors": [
-    {
-     "name": "Peng-YM",
-     "url": "https://github.com/Peng-YM",
-     "avatar": "https://github.com/Peng-YM.png"
-    }
-   ],
-   "url": "https://loon.103516.xyz/Plugin/Sub-Store.lpx",
-   "filename": "Sub-Store.lpx",
-   "local_path": "Plugins/loon/Sub-Store.lpx",
-   "bytes": 2145,
-   "sha256": "648093adca187d758fb07bef0eb5103a9eacf6be614751678119c907b783015f"
-  },
-  {
-   "name": "飞猪旅行",
-   "desc": "过滤飞猪旅行广告",
-   "icon": "https://raw.githubusercontent.com/sooyaaabo/IconLibrary/main/App/TaobaoTravel.png",
-   "date": "2026-11-02 21:00",
-   "tags": [
-    "去广告"
-   ],
-   "authors": [
-    {
-     "name": "可莉🅥",
-     "url": "https://github.com/luestr/ProxyResource/blob/main/README.md",
-     "avatar": "https://github.com/luestr.png"
-    }
-   ],
-   "url": "https://loon.103516.xyz/Plugin/TaobaoTravel.lpx",
-   "filename": "TaobaoTravel.lpx",
-   "local_path": "Plugins/loon/TaobaoTravel.lpx",
-   "bytes": 1358,
-   "sha256": "8946a68adb56968cdd7f1b951a1284272870f06e400c09d23e5de10d2d1b9710"
-  },
-  {
-   "name": "淘票票",
-   "desc": "过滤淘票票广告",
-   "icon": "https://raw.githubusercontent.com/sooyaaabo/IconLibrary/main/App/TaoPiaoPiao.png",
-   "date": "2026-11-02 21:00",
-   "tags": [
-    "去广告"
-   ],
-   "authors": [
-    {
-     "name": "可莉🅥",
-     "url": "https://github.com/luestr/ProxyResource/blob/main/README.md",
-     "avatar": "https://github.com/luestr.png"
-    }
-   ],
-   "url": "https://loon.103516.xyz/Plugin/TaoPiaoPiao.lpx",
-   "filename": "TaoPiaoPiao.lpx",
-   "local_path": "Plugins/loon/TaoPiaoPiao.lpx",
-   "bytes": 2026,
-   "sha256": "e5b7da4ead4e6141ca80d78bb1f43a79f94088e428cd765a516862c8faca70a4"
   },
   {
    "name": "Telegram",
@@ -2135,48 +1096,6 @@
    "sha256": "24007d041d61d3f3abf253079dc94384367fe4d9e22a6b9bd4703e8e246fc92c"
   },
   {
-   "name": "UAPI热榜聚合",
-   "desc": "基于UAPI热榜接口定时推送多平台热榜数据。\\n可选填UAPI Token，使用个人密钥将消耗积分。\\n可设置热榜平台，建议避免配置过多以减少请求频率。\\n可设置榜单条数，默认5条，最大10条。\\n支持平台：哔哩哔哩 bilibili、A站 acfun、微博热搜 weibo、知乎热榜 zhihu、知乎日报 zhihu-daily、抖音 douyin、小红书 xiaohongshu、快手 kuaishou、豆瓣电影 douban-movie、豆瓣小组 douban-group、百度贴吧 tieba、虎扑 hupu、NGA论坛 ngabbs、V2EX v2ex、吾爱破解 52pojie、全球主机交流 hostloc、酷安 coolapk、百度热搜 baidu、澎湃新闻 thepaper、今日头条 toutiao、腾讯新闻 qq-news、新浪热搜 sina、新浪新闻 sina-news、网易新闻 netease-news、虎嗅 huxiu、爱范儿 ifanr、少数派 sspai、IT之家 ithome、IT之家喜加一 ithome-xijiayi、掘金 juejin、简书 jianshu、果壳 guokr、36氪 36kr、51CTO 51cto、CSDN csdn、NodeSeek nodeseek、HelloGitHub hellogithub、英雄联盟 lol、原神 genshin、崩坏3 honkai、星穹铁道 starrail、网易云音乐热歌榜 netease-music、QQ音乐热歌榜 qq-music、微信读书 weread、天气预警 weatheralarm、地震速报 earthquake、历史上的今天 history",
-   "icon": "https://raw.githubusercontent.com/sooyaaabo/IconLibrary/main/Other/FlameFill.png",
-   "date": "2026-11-02 21:00",
-   "tags": [
-    "定时任务"
-   ],
-   "authors": [
-    {
-     "name": "sooyaaabo",
-     "url": "https://github.com/sooyaaabo",
-     "avatar": "https://github.com/sooyaaabo.png"
-    }
-   ],
-   "url": "https://loon.103516.xyz/Plugin/UAPI_HotBoard.lpx",
-   "filename": "UAPI_HotBoard.lpx",
-   "local_path": "Plugins/loon/UAPI_HotBoard.lpx",
-   "bytes": 2257,
-   "sha256": "4da13d5c4464c62361d57d2c17bd315d8f04b210716a521b2e502307c34a489c"
-  },
-  {
-   "name": "航旅纵横",
-   "desc": "过滤航旅纵横广告",
-   "icon": "https://raw.githubusercontent.com/sooyaaabo/IconLibrary/main/App/Umetrip.png",
-   "date": "2026-11-05 23:00",
-   "tags": [
-    "去广告"
-   ],
-   "authors": [
-    {
-     "name": "xingjiu29",
-     "url": "https://github.com/xingjiu29",
-     "avatar": "https://github.com/xingjiu29.png"
-    }
-   ],
-   "url": "https://loon.103516.xyz/Plugin/Umetrip.lpx",
-   "filename": "Umetrip.lpx",
-   "local_path": "Plugins/loon/Umetrip.lpx",
-   "bytes": 1712,
-   "sha256": "ea5758c275bf0662cc2892a346755cd9237b039576f06854a39c31489c0d532f"
-  },
-  {
    "name": "V2EX",
    "desc": "过滤V2EX社区广告；V2EX每日签到，访问V2EX个人主页自动获取保存Cookie。",
    "icon": "https://raw.githubusercontent.com/sooyaaabo/IconLibrary/main/App/V2EX-03.png",
@@ -2230,58 +1149,6 @@
    "sha256": "3c81963c240de415434c46c91f53f08f0afe0de1f4d2d6e1294a97a69363fed7"
   },
   {
-   "name": "VVebo",
-   "desc": "修复用户主页时间线问题，需禁用[微博]插件和[微博轻享版]插件，以避免本插件不生效。",
-   "icon": "https://raw.githubusercontent.com/sooyaaabo/IconLibrary/main/App/VVebo.png",
-   "date": "2026-11-02 21:00",
-   "tags": [
-    "功能增强"
-   ],
-   "authors": [
-    {
-     "name": "suiyuran",
-     "url": "https://github.com/suiyuran",
-     "avatar": "https://github.com/suiyuran.png"
-    },
-    {
-     "name": "androidcn",
-     "url": "https://github.com/androidcn",
-     "avatar": "https://github.com/androidcn.png"
-    }
-   ],
-   "url": "https://loon.103516.xyz/Plugin/VVebo.lpx",
-   "filename": "VVebo.lpx",
-   "local_path": "Plugins/loon/VVebo.lpx",
-   "bytes": 1806,
-   "sha256": "4e452a66163ba4e7c2597f3e3fd5243232d8cfe78bd04b018dc8d6689575c560"
-  },
-  {
-   "name": "WebPage",
-   "desc": "过滤部分网页广告",
-   "icon": "https://raw.githubusercontent.com/sooyaaabo/IconLibrary/main/App/Alook.png",
-   "date": "2026-12-02 00:00",
-   "tags": [
-    "去广告"
-   ],
-   "authors": [
-    {
-     "name": "RuCu6",
-     "url": "https://github.com/RuCu6",
-     "avatar": "https://github.com/RuCu6.png"
-    },
-    {
-     "name": "kokoryh",
-     "url": "https://github.com/kokoryh",
-     "avatar": "https://github.com/kokoryh.png"
-    }
-   ],
-   "url": "https://loon.103516.xyz/Plugin/WebPage.lpx",
-   "filename": "WebPage.lpx",
-   "local_path": "Plugins/loon/WebPage.lpx",
-   "bytes": 8214,
-   "sha256": "4692c2831dee2614f6940b8481164bb587f8ef5d6a8f641d7f521b2b1b0f5a91"
-  },
-  {
    "name": "微信",
    "desc": "微信公众号、小程序去广告以及微信外部链接解锁",
    "icon": "https://raw.githubusercontent.com/sooyaaabo/IconLibrary/main/App/WeChat.png",
@@ -2323,27 +1190,6 @@
    "sha256": "f8fcd1cdf81e47695af02b556347a3ad0ae890d0ea92291bbdc403829a759f33"
   },
   {
-   "name": "微店",
-   "desc": "过滤微店广告",
-   "icon": "https://raw.githubusercontent.com/sooyaaabo/IconLibrary/main/App/WeiDian.png",
-   "date": "2026-11-02 21:00",
-   "tags": [
-    "去广告"
-   ],
-   "authors": [
-    {
-     "name": "可莉🅥",
-     "url": "https://github.com/luestr/ProxyResource/blob/main/README.md",
-     "avatar": "https://github.com/luestr.png"
-    }
-   ],
-   "url": "https://loon.103516.xyz/Plugin/WeiDian.lpx",
-   "filename": "WeiDian.lpx",
-   "local_path": "Plugins/loon/WeiDian.lpx",
-   "bytes": 2586,
-   "sha256": "4784ad918165aa037b9224b02358bdccac61d4602b3ad4f37d52eed1a071287d"
-  },
-  {
    "name": "X（Twitter）",
    "desc": "过滤网页版X（Twitter）广告，支持自定义标签。\\n所有标签：政治, 股票, 商业, 科学, AI, 加密, 新闻, 金融, 软件, 体育, 科技, 艺术, 电影与电视, 游戏, 橄榄球, 动漫, 旅行, 美食, 棒球, 篮球, 美妆, 拳击, 足球, 职业, 汽车, 宠物, 名人, 音乐, 乡村音乐, 舞蹈, 恋爱, 设计, 教育, 电音, 创业公司, 电子竞技, 家庭, 时尚, 流行音乐, 高尔夫, 韩流音乐, 表情包, 健康, 摔跤, 赛车, 摩托车, 自然, 曲棍球, 奥运会, 照片, 播客, 房地产, 机器人, 摇滚, 橄榄球, 购物, 冰雪运动, 太空, 网球, 首页, 板球, F1, 骑行, J-Pop, 音乐会, 嘻哈, 爵士乐, 犯罪, 选举, 生物技术, 心理健康, 数字艺术",
    "icon": "https://raw.githubusercontent.com/sooyaaabo/IconLibrary/main/App/X-01.png",
@@ -2370,48 +1216,6 @@
    "sha256": "187a24a0deb23f40c8df6f65398ff1f489a1db1d88de58a790ca4fd60908cfed"
   },
   {
-   "name": "小黑盒",
-   "desc": "过滤小黑盒广告",
-   "icon": "https://raw.githubusercontent.com/sooyaaabo/IconLibrary/main/App/XiaoHeiHe.png",
-   "date": "2026-11-02 21:00",
-   "tags": [
-    "去广告"
-   ],
-   "authors": [
-    {
-     "name": "可莉🅥",
-     "url": "https://github.com/luestr/ProxyResource/blob/main/README.md",
-     "avatar": "https://github.com/luestr.png"
-    }
-   ],
-   "url": "https://loon.103516.xyz/Plugin/XiaoHeiHe.lpx",
-   "filename": "XiaoHeiHe.lpx",
-   "local_path": "Plugins/loon/XiaoHeiHe.lpx",
-   "bytes": 1014,
-   "sha256": "50805ff14508526ea41ae60733be1f6ba97a65a137cbf3d2416de9468f9355d2"
-  },
-  {
-   "name": "小象超市",
-   "desc": "过滤小象超市广告",
-   "icon": "https://raw.githubusercontent.com/sooyaaabo/IconLibrary/main/App/XiaoxiangSupermarket.png",
-   "date": "2026-11-02 21:00",
-   "tags": [
-    "去广告"
-   ],
-   "authors": [
-    {
-     "name": "可莉🅥",
-     "url": "https://github.com/luestr/ProxyResource/blob/main/README.md",
-     "avatar": "https://github.com/luestr.png"
-    }
-   ],
-   "url": "https://loon.103516.xyz/Plugin/XiaoxiangSupermarket.lpx",
-   "filename": "XiaoxiangSupermarket.lpx",
-   "local_path": "Plugins/loon/XiaoxiangSupermarket.lpx",
-   "bytes": 1781,
-   "sha256": "138e2f7bfd17ab5c8b8c1472a23ec65d0ec94cc46e2f410da3cf661888914efa"
-  },
-  {
    "name": "XPTV",
    "desc": "伪CMS源，安装此插件后在XPTV内添加订阅地址：https://ykusu.ykusu/getJSON/cmsbeta.json",
    "icon": "https://raw.githubusercontent.com/sooyaaabo/IconLibrary/main/App/XPTV.png",
@@ -2431,32 +1235,6 @@
    "local_path": "Plugins/loon/XPTV.lpx",
    "bytes": 4280,
    "sha256": "bb15493bf4fbc79b02ccb5380fa129b366ad4dd5748ec551251895216ae6efd5"
-  },
-  {
-   "name": "雪球",
-   "desc": "过滤雪球广告",
-   "icon": "https://raw.githubusercontent.com/sooyaaabo/IconLibrary/main/App/XueQiu.png",
-   "date": "2026-11-02 21:00",
-   "tags": [
-    "去广告"
-   ],
-   "authors": [
-    {
-     "name": "可莉🅥",
-     "url": "https://github.com/luestr/ProxyResource/blob/main/README.md",
-     "avatar": "https://github.com/luestr.png"
-    },
-    {
-     "name": "ddgksf2013",
-     "url": "https://github.com/ddgksf2013",
-     "avatar": "https://github.com/ddgksf2013.png"
-    }
-   ],
-   "url": "https://loon.103516.xyz/Plugin/XueQiu.lpx",
-   "filename": "XueQiu.lpx",
-   "local_path": "Plugins/loon/XueQiu.lpx",
-   "bytes": 4304,
-   "sha256": "7942625ef551fd2525b9d069f3e24ee10c16af5c775c851766f449b111296761"
   },
   {
    "name": "YouTube",
@@ -2479,27 +1257,6 @@
    "local_path": "Plugins/loon/YouTube_CN.lpx",
    "bytes": 11279,
    "sha256": "a6e5cd98f1714dadb06e68d6dd4be91bd925227db046ed78d0b1cf4f7718a731"
-  },
-  {
-   "name": "转转",
-   "desc": "过滤转转广告",
-   "icon": "https://raw.githubusercontent.com/sooyaaabo/IconLibrary/main/App/ZhuanZhuan.png",
-   "date": "2026-11-02 21:00",
-   "tags": [
-    "去广告"
-   ],
-   "authors": [
-    {
-     "name": "ddgksf2013",
-     "url": "https://github.com/ddgksf2013",
-     "avatar": "https://github.com/ddgksf2013.png"
-    }
-   ],
-   "url": "https://loon.103516.xyz/Plugin/ZhuanZhuan.lpx",
-   "filename": "ZhuanZhuan.lpx",
-   "local_path": "Plugins/loon/ZhuanZhuan.lpx",
-   "bytes": 4756,
-   "sha256": "f149bdb04490d897d5519290b120a5d0b752c58be516875f2be1d51eeba61097"
   }
  ],
  "mirrored_from": "harmonizr/loon-plugins@31ab59346aba43c92c469b2057f5c634a40afa21"

@@ -1,8 +1,8 @@
 {
- "total": 266,
- "registry": 194,
+ "total": 210,
+ "registry": 144,
  "counts": {
-  "loon": 144,
+  "loon": 88,
   "qx": 87,
   "egern": 8,
   "surge": 25,
@@ -10,18 +10,6 @@
   "scripting": 1
  },
  "modules": [
-  {
-   "client": "loon",
-   "name": "1.1.1.1 with WARP",
-   "desc": "WARP检测面板与节点提取，点击下方主页链接前往配置1.1.1.1的BoxJs配置。",
-   "author": "VirgilClyne, I-am-R-E",
-   "category": "功能增强",
-   "icon": "https://raw.githubusercontent.com/sooyaaabo/IconLibrary/main/App/1.1.1.1-01.png",
-   "path": "Plugins/loon/1.1.1.1.lpx",
-   "raw": "https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/loon/1.1.1.1.lpx",
-   "import": "https://www.nsloon.com/openloon/import?plugin=https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/loon/1.1.1.1.lpx",
-   "source": "https://loon.103516.xyz/Plugin/1.1.1.1.lpx"
-  },
   {
    "client": "loon",
    "name": "123云盘",
@@ -45,18 +33,6 @@
    "raw": "https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/loon/agentrouter.lpx",
    "import": "https://www.nsloon.com/openloon/import?plugin=https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/loon/agentrouter.lpx",
    "source": "https://raw.githubusercontent.com/MaYIHEI/paperclip/refs/heads/main/loon/agentrouter/agentrouter.lpx"
-  },
-  {
-   "client": "loon",
-   "name": "爱回收",
-   "desc": "过滤爱回收广告",
-   "author": "ddgksf2013",
-   "category": "去广告",
-   "icon": "https://raw.githubusercontent.com/sooyaaabo/IconLibrary/main/App/AiHuiShou.png",
-   "path": "Plugins/loon/AiHuiShou.lpx",
-   "raw": "https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/loon/AiHuiShou.lpx",
-   "import": "https://www.nsloon.com/openloon/import?plugin=https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/loon/AiHuiShou.lpx",
-   "source": "https://loon.103516.xyz/Plugin/AiHuiShou.lpx"
   },
   {
    "client": "loon",
@@ -84,18 +60,6 @@
   },
   {
    "client": "loon",
-   "name": "阿基米德",
-   "desc": "过滤阿基米德广告",
-   "author": "mist-whisper",
-   "category": "去广告",
-   "icon": "https://raw.githubusercontent.com/sooyaaabo/IconLibrary/main/App/ArchimedesFM.png",
-   "path": "Plugins/loon/ArchimedesFM.lpx",
-   "raw": "https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/loon/ArchimedesFM.lpx",
-   "import": "https://www.nsloon.com/openloon/import?plugin=https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/loon/ArchimedesFM.lpx",
-   "source": "https://loon.103516.xyz/Plugin/ArchimedesFM.lpx"
-  },
-  {
-   "client": "loon",
    "name": "阿里云盘",
    "desc": "过滤阿里云盘广告",
    "author": "RuCu6, 可莉🅥",
@@ -108,18 +72,6 @@
   },
   {
    "client": "loon",
-   "name": "AppleOS Monitor",
-   "desc": "定时监控Apple系统的版本更新。 可自定义选择需要监控的设备系统。 可输入多个OS版本，不填则默认所有OS版本，以逗号…",
-   "author": "sooyaaabo",
-   "category": "功能增强",
-   "icon": "https://raw.githubusercontent.com/sooyaaabo/IconLibrary/main/App/iBetame.png",
-   "path": "Plugins/loon/AppleOSMonitor.lpx",
-   "raw": "https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/loon/AppleOSMonitor.lpx",
-   "import": "https://www.nsloon.com/openloon/import?plugin=https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/loon/AppleOSMonitor.lpx",
-   "source": "https://loon.103516.xyz/Plugin/AppleOSMonitor.lpx"
-  },
-  {
-   "client": "loon",
    "name": "AppRaven",
    "desc": "AppRaven解锁会员",
    "author": "Yu9191",
@@ -129,30 +81,6 @@
    "raw": "https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/loon/AppRaven.lpx",
    "import": "https://www.nsloon.com/openloon/import?plugin=https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/loon/AppRaven.lpx",
    "source": "https://loon.103516.xyz/Plugin/AppRaven.lpx"
-  },
-  {
-   "client": "loon",
-   "name": "AppStore Monitor",
-   "desc": "定时监控App Store内App的更新状态。 可输入多个AppID，可自定义查询区域顺序（不填则为默认顺序），均以逗号…",
-   "author": "sooyaaabo",
-   "category": "功能增强",
-   "icon": "https://raw.githubusercontent.com/sooyaaabo/IconLibrary/main/App/AppStore-02.png",
-   "path": "Plugins/loon/AppStoreMonitor.lpx",
-   "raw": "https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/loon/AppStoreMonitor.lpx",
-   "import": "https://www.nsloon.com/openloon/import?plugin=https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/loon/AppStoreMonitor.lpx",
-   "source": "https://loon.103516.xyz/Plugin/AppStoreMonitor.lpx"
-  },
-  {
-   "client": "loon",
-   "name": "百度地图",
-   "desc": "过滤百度地图广告",
-   "author": "ddgksf2013",
-   "category": "去广告",
-   "icon": "https://raw.githubusercontent.com/sooyaaabo/IconLibrary/main/App/BaiduMap.png",
-   "path": "Plugins/loon/BaiduMap.lpx",
-   "raw": "https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/loon/BaiduMap.lpx",
-   "import": "https://www.nsloon.com/openloon/import?plugin=https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/loon/BaiduMap.lpx",
-   "source": "https://loon.103516.xyz/Plugin/BaiduMap.lpx"
   },
   {
    "client": "loon",
@@ -240,18 +168,6 @@
   },
   {
    "client": "loon",
-   "name": "波点音乐",
-   "desc": "过滤波点音乐广告，解锁会员功能。 使用前请在BoxJS中添加订阅https://raw.githubuserconten…",
-   "author": "可莉🅥, ZenmoFeiShi, mist-whisper, GieGie777",
-   "category": "去广告",
-   "icon": "https://raw.githubusercontent.com/sooyaaabo/IconLibrary/main/App/BodianMusic.png",
-   "path": "Plugins/loon/BodianMusic.lpx",
-   "raw": "https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/loon/BodianMusic.lpx",
-   "import": "https://www.nsloon.com/openloon/import?plugin=https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/loon/BodianMusic.lpx",
-   "source": "https://loon.103516.xyz/Plugin/BodianMusic.lpx"
-  },
-  {
-   "client": "loon",
    "name": "BoxJs",
    "desc": "Data manager，使用前请在本插件的详情页面为[PROXY]项分配代理策略。",
    "author": "chavyleung",
@@ -300,54 +216,6 @@
   },
   {
    "client": "loon",
-   "name": "超格教育",
-   "desc": "过滤超格教育广告",
-   "author": "sooyaaabo",
-   "category": "去广告",
-   "icon": "https://raw.githubusercontent.com/sooyaaabo/IconLibrary/main/App/ChaoGeJiaoYu.png",
-   "path": "Plugins/loon/ChaoGeJiaoYu.lpx",
-   "raw": "https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/loon/ChaoGeJiaoYu.lpx",
-   "import": "https://www.nsloon.com/openloon/import?plugin=https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/loon/ChaoGeJiaoYu.lpx",
-   "source": "https://loon.103516.xyz/Plugin/ChaoGeJiaoYu.lpx"
-  },
-  {
-   "client": "loon",
-   "name": "车来了",
-   "desc": "过滤车来了广告",
-   "author": "CaoXiaoMann",
-   "category": "去广告",
-   "icon": "https://raw.githubusercontent.com/sooyaaabo/IconLibrary/main/App/CheLaiLe.png",
-   "path": "Plugins/loon/CheLaiLe.lpx",
-   "raw": "https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/loon/CheLaiLe.lpx",
-   "import": "https://www.nsloon.com/openloon/import?plugin=https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/loon/CheLaiLe.lpx",
-   "source": "https://loon.103516.xyz/Plugin/CheLaiLe.lpx"
-  },
-  {
-   "client": "loon",
-   "name": "CMS Adblocker",
-   "desc": "过滤CMS资源插入式广告",
-   "author": "Yswag",
-   "category": "去广告",
-   "icon": "https://raw.githubusercontent.com/sooyaaabo/IconLibrary/main/App/CMSPlayer.png",
-   "path": "Plugins/loon/CMS_Adblock.lpx",
-   "raw": "https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/loon/CMS_Adblock.lpx",
-   "import": "https://www.nsloon.com/openloon/import?plugin=https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/loon/CMS_Adblock.lpx",
-   "source": "https://loon.103516.xyz/Plugin/CMS_Adblock.lpx"
-  },
-  {
-   "client": "loon",
-   "name": "Cookie & Task",
-   "desc": "定时每日签到任务，按需开启相应功能即可。",
-   "author": "FoKit, GoodHolidays, ClydeTime, MaYIHEI, sooyaaabo",
-   "category": "签到",
-   "icon": "https://raw.githubusercontent.com/sooyaaabo/IconLibrary/main/App/Notifyman.png",
-   "path": "Plugins/loon/CookieTask.lpx",
-   "raw": "https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/loon/CookieTask.lpx",
-   "import": "https://www.nsloon.com/openloon/import?plugin=https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/loon/CookieTask.lpx",
-   "source": "https://loon.103516.xyz/Plugin/CookieTask.lpx"
-  },
-  {
-   "client": "loon",
    "name": "大麦去广告",
    "desc": "移除开屏广告、弹窗广告、更新提示、精简首页、精简影院·场馆页、精简我的页、精简搜索页，支持自定义首页",
    "author": "杏九",
@@ -372,18 +240,6 @@
   },
   {
    "client": "loon",
-   "name": "得物",
-   "desc": "过滤得物广告",
-   "author": "可莉🅥",
-   "category": "去广告",
-   "icon": "https://raw.githubusercontent.com/sooyaaabo/IconLibrary/main/App/DeWu.png",
-   "path": "Plugins/loon/DeWu.lpx",
-   "raw": "https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/loon/DeWu.lpx",
-   "import": "https://www.nsloon.com/openloon/import?plugin=https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/loon/DeWu.lpx",
-   "source": "https://loon.103516.xyz/Plugin/DeWu.lpx"
-  },
-  {
-   "client": "loon",
    "name": "滴滴",
    "desc": "过滤滴滴广告",
    "author": "sooyaaabo, ishowshu, ZenmoFeiShi, 可莉🅥",
@@ -393,30 +249,6 @@
    "raw": "https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/loon/DiDi.lpx",
    "import": "https://www.nsloon.com/openloon/import?plugin=https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/loon/DiDi.lpx",
    "source": "https://loon.103516.xyz/Plugin/DiDi.lpx"
-  },
-  {
-   "client": "loon",
-   "name": "叮咚买菜",
-   "desc": "过滤叮咚买菜广告",
-   "author": "mist-whisper, zirawell, 可莉🅥",
-   "category": "去广告",
-   "icon": "https://raw.githubusercontent.com/sooyaaabo/IconLibrary/main/App/DingDongMaiCai.png",
-   "path": "Plugins/loon/DingDongMaiCai.lpx",
-   "raw": "https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/loon/DingDongMaiCai.lpx",
-   "import": "https://www.nsloon.com/openloon/import?plugin=https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/loon/DingDongMaiCai.lpx",
-   "source": "https://loon.103516.xyz/Plugin/DingDongMaiCai.lpx"
-  },
-  {
-   "client": "loon",
-   "name": "DNS防污染",
-   "desc": "指定可靠DNS解析，防止被污染或劫持",
-   "author": "sooyaaabo",
-   "category": "功能增强",
-   "icon": "https://raw.githubusercontent.com/sooyaaabo/IconLibrary/main/Other/Anti-DNS-Leaks.png",
-   "path": "Plugins/loon/Anti-DNS-Leaks.lpx",
-   "raw": "https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/loon/Anti-DNS-Leaks.lpx",
-   "import": "https://www.nsloon.com/openloon/import?plugin=https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/loon/Anti-DNS-Leaks.lpx",
-   "source": "https://loon.103516.xyz/Plugin/Anti-DNS-Leaks.lpx"
   },
   {
    "client": "loon",
@@ -441,30 +273,6 @@
    "raw": "https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/loon/FanShu.lpx",
    "import": "https://www.nsloon.com/openloon/import?plugin=https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/loon/FanShu.lpx",
    "source": "https://loon.103516.xyz/Plugin/FanShu.lpx"
-  },
-  {
-   "client": "loon",
-   "name": "飞猪旅行",
-   "desc": "过滤飞猪旅行广告",
-   "author": "可莉🅥",
-   "category": "去广告",
-   "icon": "https://raw.githubusercontent.com/xingjiu29/Taobao/refs/heads/main/IMG_1502.png",
-   "path": "Plugins/loon/TaobaoTravel.lpx",
-   "raw": "https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/loon/TaobaoTravel.lpx",
-   "import": "https://www.nsloon.com/openloon/import?plugin=https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/loon/TaobaoTravel.lpx",
-   "source": "https://loon.103516.xyz/Plugin/TaobaoTravel.lpx"
-  },
-  {
-   "client": "loon",
-   "name": "粉笔",
-   "desc": "过滤粉笔广告",
-   "author": "可莉🅥, sooyaaabo",
-   "category": "去广告",
-   "icon": "https://raw.githubusercontent.com/sooyaaabo/IconLibrary/main/App/FenBi.png",
-   "path": "Plugins/loon/FenBi.lpx",
-   "raw": "https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/loon/FenBi.lpx",
-   "import": "https://www.nsloon.com/openloon/import?plugin=https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/loon/FenBi.lpx",
-   "source": "https://loon.103516.xyz/Plugin/FenBi.lpx"
   },
   {
    "client": "loon",
@@ -504,18 +312,6 @@
   },
   {
    "client": "loon",
-   "name": "Google",
-   "desc": "将Google搜索重定向至.com域名，如遇频繁跳转请禁用本插件。",
-   "author": "sooyaaabo",
-   "category": "功能增强",
-   "icon": "https://raw.githubusercontent.com/sooyaaabo/IconLibrary/main/App/Google.png",
-   "path": "Plugins/loon/Google.lpx",
-   "raw": "https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/loon/Google.lpx",
-   "import": "https://www.nsloon.com/openloon/import?plugin=https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/loon/Google.lpx",
-   "source": "https://loon.103516.xyz/Plugin/Google.lpx"
-  },
-  {
-   "client": "loon",
    "name": "Google区域搜索重定向",
    "desc": "将Google各地区域名自动重定向至Google主站，并保留完整搜索参数",
    "author": "pangmf",
@@ -528,30 +324,6 @@
   },
   {
    "client": "loon",
-   "name": "广告拦截合集",
-   "desc": "针对部分APP和小程序广告进行拦截，某些APP要清除缓存或者重新安装拦截广告才会生效！",
-   "author": "fmz200, zirawell",
-   "category": "去广告",
-   "icon": "https://raw.githubusercontent.com/sooyaaabo/IconLibrary/main/Other/ShieldReject.png",
-   "path": "Plugins/loon/BlockAds.lpx",
-   "raw": "https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/loon/BlockAds.lpx",
-   "import": "https://www.nsloon.com/openloon/import?plugin=https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/loon/BlockAds.lpx",
-   "source": "https://loon.103516.xyz/Plugin/BlockAds.lpx"
-  },
-  {
-   "client": "loon",
-   "name": "航旅纵横",
-   "desc": "过滤航旅纵横广告",
-   "author": "ddgksf2013",
-   "category": "去广告",
-   "icon": "https://raw.githubusercontent.com/sooyaaabo/IconLibrary/main/App/Umetrip.png",
-   "path": "Plugins/loon/Umetrip.lpx",
-   "raw": "https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/loon/Umetrip.lpx",
-   "import": "https://www.nsloon.com/openloon/import?plugin=https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/loon/Umetrip.lpx",
-   "source": "https://loon.103516.xyz/Plugin/Umetrip.lpx"
-  },
-  {
-   "client": "loon",
    "name": "哈啰净化",
    "desc": "净化弹窗、首页推荐流、借钱入口与会员横条，隐藏我的页推广（ZenmoFeiShi 版）",
    "author": "ZenmoFeiShi",
@@ -561,30 +333,6 @@
    "raw": "https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/loon/hellobike.lpx",
    "import": "https://www.nsloon.com/openloon/import?plugin=https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/loon/hellobike.lpx",
    "source": "https://raw.githubusercontent.com/MaYIHEI/paperclip/refs/heads/main/loon/hellobike/hellobike.lpx"
-  },
-  {
-   "client": "loon",
-   "name": "和风天气",
-   "desc": "过滤和风天气广告",
-   "author": "ddgksf2013",
-   "category": "去广告",
-   "icon": "https://raw.githubusercontent.com/sooyaaabo/IconLibrary/main/App/QWeather.png",
-   "path": "Plugins/loon/QWeather.lpx",
-   "raw": "https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/loon/QWeather.lpx",
-   "import": "https://www.nsloon.com/openloon/import?plugin=https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/loon/QWeather.lpx",
-   "source": "https://loon.103516.xyz/Plugin/QWeather.lpx"
-  },
-  {
-   "client": "loon",
-   "name": "盒马",
-   "desc": "过滤盒马广告",
-   "author": "可莉🅥",
-   "category": "去广告",
-   "icon": "https://raw.githubusercontent.com/sooyaaabo/IconLibrary/main/App/Freshippo.png",
-   "path": "Plugins/loon/Freshippo.lpx",
-   "raw": "https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/loon/Freshippo.lpx",
-   "import": "https://www.nsloon.com/openloon/import?plugin=https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/loon/Freshippo.lpx",
-   "source": "https://loon.103516.xyz/Plugin/Freshippo.lpx"
   },
   {
    "client": "loon",
@@ -672,18 +420,6 @@
   },
   {
    "client": "loon",
-   "name": "IPA Manager",
-   "desc": "下载IPA文件实现降级应用安装、已购下架应用安装。 本插件依赖Scripting App且需解锁Pro权限。",
-   "author": "githubdulong",
-   "category": "功能增强",
-   "icon": "https://raw.githubusercontent.com/sooyaaabo/IconLibrary/main/App/iAppStore-03.png",
-   "path": "Plugins/loon/IPAManager.lpx",
-   "raw": "https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/loon/IPAManager.lpx",
-   "import": "https://www.nsloon.com/openloon/import?plugin=https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/loon/IPAManager.lpx",
-   "source": "https://loon.103516.xyz/Plugin/IPAManager.lpx"
-  },
-  {
-   "client": "loon",
    "name": "IPPure",
    "desc": "通过IPPure接口检测IP质量。",
    "author": "sooyaaabo",
@@ -768,18 +504,6 @@
   },
   {
    "client": "loon",
-   "name": "京东外卖",
-   "desc": "过滤京东外卖广告",
-   "author": "可莉🅥",
-   "category": "去广告",
-   "icon": "https://raw.githubusercontent.com/sooyaaabo/IconLibrary/main/App/JingdongWaimai.png",
-   "path": "Plugins/loon/JingdongWaimai.lpx",
-   "raw": "https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/loon/JingdongWaimai.lpx",
-   "import": "https://www.nsloon.com/openloon/import?plugin=https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/loon/JingdongWaimai.lpx",
-   "source": "https://loon.103516.xyz/Plugin/JingdongWaimai.lpx"
-  },
-  {
-   "client": "loon",
    "name": "今日水印相机",
    "desc": "今日水印专业版全局关广告开关。转自 TG@ZenMoFiShi",
    "author": "@ZenMoFiShi",
@@ -804,18 +528,6 @@
   },
   {
    "client": "loon",
-   "name": "九号出行",
-   "desc": "九号出行每日签到。首次使用需进入「我的-签到中心」，手动签到一次以获取凭证。获取成功后，可关闭获取凭证脚本。",
-   "author": "sooyaaabo",
-   "category": "功能增强",
-   "icon": "https://raw.githubusercontent.com/sooyaaabo/IconLibrary/main/App/Ninebot-03.png",
-   "path": "Plugins/loon/Ninebot.lpx",
-   "raw": "https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/loon/Ninebot.lpx",
-   "import": "https://www.nsloon.com/openloon/import?plugin=https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/loon/Ninebot.lpx",
-   "source": "https://loon.103516.xyz/Plugin/Ninebot.lpx"
-  },
-  {
-   "client": "loon",
    "name": "看理想",
    "desc": "过滤看理想部分广告，解锁会员广告及无限畅听，暂不支持数字图书馆。 视频解析：进入视频课程详情页，点击右上角分享并复制链接…",
    "author": "ios151, Aioneas",
@@ -837,30 +549,6 @@
    "raw": "https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/loon/Keep.lpx",
    "import": "https://www.nsloon.com/openloon/import?plugin=https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/loon/Keep.lpx",
    "source": "https://loon.103516.xyz/Plugin/Keep.lpx"
-  },
-  {
-   "client": "loon",
-   "name": "快手",
-   "desc": "过滤快手广告",
-   "author": "可莉🅥",
-   "category": "去广告",
-   "icon": "https://raw.githubusercontent.com/sooyaaabo/IconLibrary/main/App/Kwai.png",
-   "path": "Plugins/loon/Kwai.lpx",
-   "raw": "https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/loon/Kwai.lpx",
-   "import": "https://www.nsloon.com/openloon/import?plugin=https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/loon/Kwai.lpx",
-   "source": "https://loon.103516.xyz/Plugin/Kwai.lpx"
-  },
-  {
-   "client": "loon",
-   "name": "夸克",
-   "desc": "过滤夸克广告",
-   "author": "可莉🅥",
-   "category": "去广告",
-   "icon": "https://raw.githubusercontent.com/sooyaaabo/IconLibrary/main/App/QuarkBrowser.png",
-   "path": "Plugins/loon/QuarkBrowser.lpx",
-   "raw": "https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/loon/QuarkBrowser.lpx",
-   "import": "https://www.nsloon.com/openloon/import?plugin=https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/loon/QuarkBrowser.lpx",
-   "source": "https://loon.103516.xyz/Plugin/QuarkBrowser.lpx"
   },
   {
    "client": "loon",
@@ -924,42 +612,6 @@
   },
   {
    "client": "loon",
-   "name": "Loon Gallery",
-   "desc": "Loon插件仓库，一键安装。使用前请在本插件的详情页面为[PROXY]项分配代理策略。",
-   "author": "Peng-YM",
-   "category": "功能增强",
-   "icon": "https://raw.githubusercontent.com/sooyaaabo/IconLibrary/main/App/Loon.png",
-   "path": "Plugins/loon/LoonGallery.lpx",
-   "raw": "https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/loon/LoonGallery.lpx",
-   "import": "https://www.nsloon.com/openloon/import?plugin=https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/loon/LoonGallery.lpx",
-   "source": "https://loon.103516.xyz/Plugin/LoonGallery.lpx"
-  },
-  {
-   "client": "loon",
-   "name": "马蜂窝",
-   "desc": "过滤马蜂窝广告",
-   "author": "可莉🅥",
-   "category": "去广告",
-   "icon": "https://raw.githubusercontent.com/sooyaaabo/IconLibrary/main/App/MaFengWo.png",
-   "path": "Plugins/loon/MaFengWo.lpx",
-   "raw": "https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/loon/MaFengWo.lpx",
-   "import": "https://www.nsloon.com/openloon/import?plugin=https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/loon/MaFengWo.lpx",
-   "source": "https://loon.103516.xyz/Plugin/MaFengWo.lpx"
-  },
-  {
-   "client": "loon",
-   "name": "埋堆堆",
-   "desc": "过滤埋堆堆广告",
-   "author": "ddgksf2013",
-   "category": "去广告",
-   "icon": "https://raw.githubusercontent.com/sooyaaabo/IconLibrary/main/App/MaiDuiDui.png",
-   "path": "Plugins/loon/MaiDuiDui.lpx",
-   "raw": "https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/loon/MaiDuiDui.lpx",
-   "import": "https://www.nsloon.com/openloon/import?plugin=https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/loon/MaiDuiDui.lpx",
-   "source": "https://loon.103516.xyz/Plugin/MaiDuiDui.lpx"
-  },
-  {
-   "client": "loon",
    "name": "芒果TV去广告",
    "desc": "详情看芒果TV「我的」页面最下面「去广告设置」",
    "author": "Yu9191",
@@ -996,30 +648,6 @@
   },
   {
    "client": "loon",
-   "name": "咪咕视频",
-   "desc": "过滤咪咕视频广告",
-   "author": "ddgksf2013",
-   "category": "去广告",
-   "icon": "https://raw.githubusercontent.com/sooyaaabo/IconLibrary/main/App/MiguVideo.png",
-   "path": "Plugins/loon/MiguVideo.lpx",
-   "raw": "https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/loon/MiguVideo.lpx",
-   "import": "https://www.nsloon.com/openloon/import?plugin=https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/loon/MiguVideo.lpx",
-   "source": "https://loon.103516.xyz/Plugin/MiguVideo.lpx"
-  },
-  {
-   "client": "loon",
-   "name": "米游社",
-   "desc": "过滤米游社广告",
-   "author": "可莉🅥",
-   "category": "去广告",
-   "icon": "https://raw.githubusercontent.com/sooyaaabo/IconLibrary/main/App/miHoYoBBS.png",
-   "path": "Plugins/loon/miHoYoBBS.lpx",
-   "raw": "https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/loon/miHoYoBBS.lpx",
-   "import": "https://www.nsloon.com/openloon/import?plugin=https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/loon/miHoYoBBS.lpx",
-   "source": "https://loon.103516.xyz/Plugin/miHoYoBBS.lpx"
-  },
-  {
-   "client": "loon",
    "name": "墨鱼去开屏2.0",
    "desc": "去除开屏广告，部分APP要清除缓存或者重新安装拦截广告才会生效!",
    "author": "ddgksf2013",
@@ -1029,18 +657,6 @@
    "raw": "https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/loon/StartUpAds.lpx",
    "import": "https://www.nsloon.com/openloon/import?plugin=https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/loon/StartUpAds.lpx",
    "source": "https://loon.103516.xyz/Plugin/StartUpAds.lpx"
-  },
-  {
-   "client": "loon",
-   "name": "MyBlockAds",
-   "desc": "Walalala自用去广告合集",
-   "author": "RuCu6",
-   "category": "去广告",
-   "icon": "https://raw.githubusercontent.com/sooyaaabo/IconLibrary/main/Other/MyBlockAds.png",
-   "path": "Plugins/loon/MyBlockAds.lpx",
-   "raw": "https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/loon/MyBlockAds.lpx",
-   "import": "https://www.nsloon.com/openloon/import?plugin=https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/loon/MyBlockAds.lpx",
-   "source": "https://loon.103516.xyz/Plugin/MyBlockAds.lpx"
   },
   {
    "client": "loon",
@@ -1092,42 +708,6 @@
   },
   {
    "client": "loon",
-   "name": "PingMe&WeTalk抓取账号参数",
-   "desc": "打开PingMe/WeTalk停留1秒后自动获取Token，收到通知即成功。",
-   "author": "pangmf",
-   "category": "签到",
-   "icon": "https://raw.githubusercontent.com/axhani/icon/refs/heads/main/pingme&wetalk.png",
-   "path": "Plugins/loon/PingMe&WeTalk.lpx",
-   "raw": "https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/loon/PingMe&WeTalk.lpx",
-   "import": "https://www.nsloon.com/openloon/import?plugin=https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/loon/PingMe&WeTalk.lpx",
-   "source": "https://loon.103516.xyz/Plugin/PingMe&WeTalk.lpx"
-  },
-  {
-   "client": "loon",
-   "name": "汽水音乐",
-   "desc": "过滤汽水音乐广告",
-   "author": "可莉🅥",
-   "category": "去广告",
-   "icon": "https://raw.githubusercontent.com/sooyaaabo/IconLibrary/main/App/SodaMusic.png",
-   "path": "Plugins/loon/SodaMusic.lpx",
-   "raw": "https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/loon/SodaMusic.lpx",
-   "import": "https://www.nsloon.com/openloon/import?plugin=https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/loon/SodaMusic.lpx",
-   "source": "https://loon.103516.xyz/Plugin/SodaMusic.lpx"
-  },
-  {
-   "client": "loon",
-   "name": "QQ",
-   "desc": "QQ链接解锁，解除QQ内访问非白名单之外的地址提示停止访问该页面的限制，并移除跟踪参数。使用前需要清除QQ的缓存数据。",
-   "author": "可莉🅥",
-   "category": "功能增强",
-   "icon": "https://raw.githubusercontent.com/sooyaaabo/IconLibrary/main/App/QQ.png",
-   "path": "Plugins/loon/QQ.lpx",
-   "raw": "https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/loon/QQ.lpx",
-   "import": "https://www.nsloon.com/openloon/import?plugin=https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/loon/QQ.lpx",
-   "source": "https://loon.103516.xyz/Plugin/QQ.lpx"
-  },
-  {
-   "client": "loon",
    "name": "QQ音乐去广告",
    "desc": "过滤QQ音乐广告",
    "author": "可莉🅥",
@@ -1176,18 +756,6 @@
   },
   {
    "client": "loon",
-   "name": "瑞幸咖啡",
-   "desc": "过滤瑞幸咖啡广告",
-   "author": "Sliverkiss, 可莉🅥",
-   "category": "去广告",
-   "icon": "https://raw.githubusercontent.com/sooyaaabo/IconLibrary/main/App/LuckinCoffee.png",
-   "path": "Plugins/loon/LuckinCoffee.lpx",
-   "raw": "https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/loon/LuckinCoffee.lpx",
-   "import": "https://www.nsloon.com/openloon/import?plugin=https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/loon/LuckinCoffee.lpx",
-   "source": "https://loon.103516.xyz/Plugin/LuckinCoffee.lpx"
-  },
-  {
-   "client": "loon",
    "name": "扫描全能王",
    "desc": "解锁黄金会员",
    "author": "pangmf",
@@ -1212,42 +780,6 @@
   },
   {
    "client": "loon",
-   "name": "Skip Proxy and Real-IP Lists",
-   "desc": "跳过部分应用的代理检测",
-   "author": "mieqq",
-   "category": "功能增强",
-   "icon": "https://raw.githubusercontent.com/sooyaaabo/IconLibrary/main/Other/SkipProxy.png",
-   "path": "Plugins/loon/SkipProxy.lpx",
-   "raw": "https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/loon/SkipProxy.lpx",
-   "import": "https://www.nsloon.com/openloon/import?plugin=https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/loon/SkipProxy.lpx",
-   "source": "https://loon.103516.xyz/Plugin/SkipProxy.lpx"
-  },
-  {
-   "client": "loon",
-   "name": "Soul",
-   "desc": "Soul全面净化",
-   "author": "ZenmoFeiShi, ishowshu, RuCu6, 可莉🅥",
-   "category": "去广告",
-   "icon": "https://raw.githubusercontent.com/sooyaaabo/IconLibrary/main/App/Soul.png",
-   "path": "Plugins/loon/Soul.lpx",
-   "raw": "https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/loon/Soul.lpx",
-   "import": "https://www.nsloon.com/openloon/import?plugin=https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/loon/Soul.lpx",
-   "source": "https://loon.103516.xyz/Plugin/Soul.lpx"
-  },
-  {
-   "client": "loon",
-   "name": "SourceCode",
-   "desc": "支持浏览器内查看非公开插件源码，支持将插件转换为其他代理客户端所支持的格式。",
-   "author": "sooyaaabo",
-   "category": "功能增强",
-   "icon": "https://raw.githubusercontent.com/sooyaaabo/IconLibrary/main/Other/SourceCodeSandbox.png",
-   "path": "Plugins/loon/SourceCode.lpx",
-   "raw": "https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/loon/SourceCode.lpx",
-   "import": "https://www.nsloon.com/openloon/import?plugin=https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/loon/SourceCode.lpx",
-   "source": "https://loon.103516.xyz/Plugin/SourceCode.lpx"
-  },
-  {
-   "client": "loon",
    "name": "Spotify",
    "desc": "移除Spotify广告并解锁部分高级功能。音质无法设置为“极高（Very High）”。设置中Protobuf脚本只能启用其中一个，不能同时启用。启用插件后，请重新登录以应用完整配…",
    "author": "devchristian1337",
@@ -1260,18 +792,6 @@
   },
   {
    "client": "loon",
-   "name": "Sub-Store",
-   "desc": "高级订阅管理工具。使用前请在本插件的详情页面为[PROXY]项分配代理策略。定时任务默认为每天23点55分，可在插件设置…",
-   "author": "Peng-YM",
-   "category": "功能增强",
-   "icon": "https://raw.githubusercontent.com/sooyaaabo/IconLibrary/main/App/Sub-Store.png",
-   "path": "Plugins/loon/Sub-Store.lpx",
-   "raw": "https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/loon/Sub-Store.lpx",
-   "import": "https://www.nsloon.com/openloon/import?plugin=https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/loon/Sub-Store.lpx",
-   "source": "https://loon.103516.xyz/Plugin/Sub-Store.lpx"
-  },
-  {
-   "client": "loon",
    "name": "淘宝去广告",
    "desc": "移除开屏广告与弹窗广告 移除「首页」金刚区图标栏、信息流广告与营销卡片、支持自定义顶栏频道 移除底栏视频角标 移除「消息…",
    "author": "杏九",
@@ -1281,18 +801,6 @@
    "raw": "https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/loon/Taobao.lpx",
    "import": "https://www.nsloon.com/openloon/import?plugin=https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/loon/Taobao.lpx",
    "source": "https://raw.githubusercontent.com/xingjiu29/Taobao/refs/heads/main/Taobao.plugin"
-  },
-  {
-   "client": "loon",
-   "name": "淘票票",
-   "desc": "过滤淘票票广告",
-   "author": "可莉🅥",
-   "category": "去广告",
-   "icon": "https://raw.githubusercontent.com/sooyaaabo/IconLibrary/main/App/TaoPiaoPiao.png",
-   "path": "Plugins/loon/TaoPiaoPiao.lpx",
-   "raw": "https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/loon/TaoPiaoPiao.lpx",
-   "import": "https://www.nsloon.com/openloon/import?plugin=https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/loon/TaoPiaoPiao.lpx",
-   "source": "https://loon.103516.xyz/Plugin/TaoPiaoPiao.lpx"
   },
   {
    "client": "loon",
@@ -1320,30 +828,6 @@
   },
   {
    "client": "loon",
-   "name": "铁路12306",
-   "desc": "过滤铁路12306广告",
-   "author": "RuCu6, kokoryh",
-   "category": "去广告",
-   "icon": "https://raw.githubusercontent.com/sooyaaabo/IconLibrary/main/App/Railway12306.png",
-   "path": "Plugins/loon/Railway12306.lpx",
-   "raw": "https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/loon/Railway12306.lpx",
-   "import": "https://www.nsloon.com/openloon/import?plugin=https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/loon/Railway12306.lpx",
-   "source": "https://loon.103516.xyz/Plugin/Railway12306.lpx"
-  },
-  {
-   "client": "loon",
-   "name": "UAPI热榜聚合",
-   "desc": "基于UAPI热榜接口定时推送多平台热榜数据。 可选填UAPI Token，使用个人密钥将消耗积分。 可设置热榜平台，建议…",
-   "author": "sooyaaabo",
-   "category": "签到",
-   "icon": "https://raw.githubusercontent.com/sooyaaabo/IconLibrary/main/Other/FlameFill.png",
-   "path": "Plugins/loon/UAPI_HotBoard.lpx",
-   "raw": "https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/loon/UAPI_HotBoard.lpx",
-   "import": "https://www.nsloon.com/openloon/import?plugin=https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/loon/UAPI_HotBoard.lpx",
-   "source": "https://loon.103516.xyz/Plugin/UAPI_HotBoard.lpx"
-  },
-  {
-   "client": "loon",
    "name": "V2EX",
    "desc": "过滤V2EX社区广告；V2EX每日签到，访问V2EX个人主页自动获取保存Cookie。",
    "author": "ddgksf2013, curtinp118",
@@ -1353,18 +837,6 @@
    "raw": "https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/loon/V2EX.lpx",
    "import": "https://www.nsloon.com/openloon/import?plugin=https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/loon/V2EX.lpx",
    "source": "https://loon.103516.xyz/Plugin/V2EX.lpx"
-  },
-  {
-   "client": "loon",
-   "name": "VVebo",
-   "desc": "修复用户主页时间线问题，需禁用[微博]插件和[微博轻享版]插件，以避免本插件不生效。",
-   "author": "suiyuran, androidcn",
-   "category": "功能增强",
-   "icon": "https://raw.githubusercontent.com/sooyaaabo/IconLibrary/main/App/VVebo.png",
-   "path": "Plugins/loon/VVebo.lpx",
-   "raw": "https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/loon/VVebo.lpx",
-   "import": "https://www.nsloon.com/openloon/import?plugin=https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/loon/VVebo.lpx",
-   "source": "https://loon.103516.xyz/Plugin/VVebo.lpx"
   },
   {
    "client": "loon",
@@ -1392,42 +864,6 @@
   },
   {
    "client": "loon",
-   "name": "王者营地",
-   "desc": "过滤王者营地广告",
-   "author": "可莉🅥",
-   "category": "去广告",
-   "icon": "https://raw.githubusercontent.com/sooyaaabo/IconLibrary/main/App/HOK_GameHelper.png",
-   "path": "Plugins/loon/HOK_GameHelper.lpx",
-   "raw": "https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/loon/HOK_GameHelper.lpx",
-   "import": "https://www.nsloon.com/openloon/import?plugin=https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/loon/HOK_GameHelper.lpx",
-   "source": "https://loon.103516.xyz/Plugin/HOK_GameHelper.lpx"
-  },
-  {
-   "client": "loon",
-   "name": "WebPage",
-   "desc": "过滤部分网页广告",
-   "author": "RuCu6, kokoryh",
-   "category": "去广告",
-   "icon": "https://raw.githubusercontent.com/sooyaaabo/IconLibrary/main/App/Alook.png",
-   "path": "Plugins/loon/WebPage.lpx",
-   "raw": "https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/loon/WebPage.lpx",
-   "import": "https://www.nsloon.com/openloon/import?plugin=https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/loon/WebPage.lpx",
-   "source": "https://loon.103516.xyz/Plugin/WebPage.lpx"
-  },
-  {
-   "client": "loon",
-   "name": "微店",
-   "desc": "过滤微店广告",
-   "author": "可莉🅥",
-   "category": "去广告",
-   "icon": "https://raw.githubusercontent.com/sooyaaabo/IconLibrary/main/App/WeiDian.png",
-   "path": "Plugins/loon/WeiDian.lpx",
-   "raw": "https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/loon/WeiDian.lpx",
-   "import": "https://www.nsloon.com/openloon/import?plugin=https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/loon/WeiDian.lpx",
-   "source": "https://loon.103516.xyz/Plugin/WeiDian.lpx"
-  },
-  {
-   "client": "loon",
    "name": "微信",
    "desc": "微信公众号、小程序去广告以及微信外部链接解锁",
    "author": "RuCu6, zZPiglet, blackmatrix7, zirawell, 可莉🅥",
@@ -1452,30 +888,6 @@
   },
   {
    "client": "loon",
-   "name": "香港抖音",
-   "desc": "过滤香港抖音广告",
-   "author": "可莉🅥",
-   "category": "去广告",
-   "icon": "https://raw.githubusercontent.com/sooyaaabo/IconLibrary/main/App/TikTok-01.png",
-   "path": "Plugins/loon/Douyin_HK.lpx",
-   "raw": "https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/loon/Douyin_HK.lpx",
-   "import": "https://www.nsloon.com/openloon/import?plugin=https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/loon/Douyin_HK.lpx",
-   "source": "https://loon.103516.xyz/Plugin/Douyin_HK.lpx"
-  },
-  {
-   "client": "loon",
-   "name": "小黑盒",
-   "desc": "过滤小黑盒广告",
-   "author": "可莉🅥",
-   "category": "去广告",
-   "icon": "https://raw.githubusercontent.com/sooyaaabo/IconLibrary/main/App/XiaoHeiHe.png",
-   "path": "Plugins/loon/XiaoHeiHe.lpx",
-   "raw": "https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/loon/XiaoHeiHe.lpx",
-   "import": "https://www.nsloon.com/openloon/import?plugin=https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/loon/XiaoHeiHe.lpx",
-   "source": "https://loon.103516.xyz/Plugin/XiaoHeiHe.lpx"
-  },
-  {
-   "client": "loon",
    "name": "小红书",
    "desc": "过滤小红书广告，去除水印",
    "author": "RuCu6, fmz200, meichiny, 可莉🅥",
@@ -1485,18 +897,6 @@
    "raw": "https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/loon/RedNote.lpx",
    "import": "https://www.nsloon.com/openloon/import?plugin=https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/loon/RedNote.lpx",
    "source": "https://loon.103516.xyz/Plugin/RedNote.lpx"
-  },
-  {
-   "client": "loon",
-   "name": "小象超市",
-   "desc": "过滤小象超市广告",
-   "author": "可莉🅥",
-   "category": "去广告",
-   "icon": "https://raw.githubusercontent.com/sooyaaabo/IconLibrary/main/App/XiaoxiangSupermarket.png",
-   "path": "Plugins/loon/XiaoxiangSupermarket.lpx",
-   "raw": "https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/loon/XiaoxiangSupermarket.lpx",
-   "import": "https://www.nsloon.com/openloon/import?plugin=https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/loon/XiaoxiangSupermarket.lpx",
-   "source": "https://loon.103516.xyz/Plugin/XiaoxiangSupermarket.lpx"
   },
   {
    "client": "loon",
@@ -1548,18 +948,6 @@
   },
   {
    "client": "loon",
-   "name": "雪球",
-   "desc": "过滤雪球广告",
-   "author": "可莉🅥, ddgksf2013",
-   "category": "去广告",
-   "icon": "https://raw.githubusercontent.com/sooyaaabo/IconLibrary/main/App/XueQiu.png",
-   "path": "Plugins/loon/XueQiu.lpx",
-   "raw": "https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/loon/XueQiu.lpx",
-   "import": "https://www.nsloon.com/openloon/import?plugin=https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/loon/XueQiu.lpx",
-   "source": "https://loon.103516.xyz/Plugin/XueQiu.lpx"
-  },
-  {
-   "client": "loon",
    "name": "迅雷",
    "desc": "过滤迅雷广告，解锁部分会员功能。",
    "author": "可莉🅥, Marol62926",
@@ -1581,18 +969,6 @@
    "raw": "https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/loon/Ezviz.lpx",
    "import": "https://www.nsloon.com/openloon/import?plugin=https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/loon/Ezviz.lpx",
    "source": "https://loon.103516.xyz/Plugin/Ezviz.lpx"
-  },
-  {
-   "client": "loon",
-   "name": "银行App",
-   "desc": "过滤部分银行应用广告",
-   "author": "可莉🅥, fmz200",
-   "category": "去广告",
-   "icon": "https://raw.githubusercontent.com/sooyaaabo/IconLibrary/main/Other/CNY.png",
-   "path": "Plugins/loon/Bank.lpx",
-   "raw": "https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/loon/Bank.lpx",
-   "import": "https://www.nsloon.com/openloon/import?plugin=https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/loon/Bank.lpx",
-   "source": "https://loon.103516.xyz/Plugin/Bank.lpx"
   },
   {
    "client": "loon",
@@ -1620,18 +996,6 @@
   },
   {
    "client": "loon",
-   "name": "掌上英雄联盟",
-   "desc": "过滤掌上英雄联盟广告",
-   "author": "可莉🅥",
-   "category": "去广告",
-   "icon": "https://raw.githubusercontent.com/sooyaaabo/IconLibrary/main/App/LOL_Bible.png",
-   "path": "Plugins/loon/LOL_Bible.lpx",
-   "raw": "https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/loon/LOL_Bible.lpx",
-   "import": "https://www.nsloon.com/openloon/import?plugin=https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/loon/LOL_Bible.lpx",
-   "source": "https://loon.103516.xyz/Plugin/LOL_Bible.lpx"
-  },
-  {
-   "client": "loon",
    "name": "知乎去广告",
    "desc": "移除开屏/首页Banner/信息流/搜索/回答等全场景广告，59项细分开关",
    "author": "杏九",
@@ -1641,30 +1005,6 @@
    "raw": "https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/loon/Zhihu.lpx",
    "import": "https://www.nsloon.com/openloon/import?plugin=https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/loon/Zhihu.lpx",
    "source": "https://raw.githubusercontent.com/xingjiu29/Zhihu/refs/heads/main/Zhihu.plugin"
-  },
-  {
-   "client": "loon",
-   "name": "中国广电",
-   "desc": "过滤中国广电广告",
-   "author": "ddgksf2013",
-   "category": "去广告",
-   "icon": "https://raw.githubusercontent.com/sooyaaabo/IconLibrary/main/App/ChinaBroadnet.png",
-   "path": "Plugins/loon/ChinaBroadnet.lpx",
-   "raw": "https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/loon/ChinaBroadnet.lpx",
-   "import": "https://www.nsloon.com/openloon/import?plugin=https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/loon/ChinaBroadnet.lpx",
-   "source": "https://loon.103516.xyz/Plugin/ChinaBroadnet.lpx"
-  },
-  {
-   "client": "loon",
-   "name": "中国联通",
-   "desc": "过滤中国联通广告",
-   "author": "mist-whisper",
-   "category": "去广告",
-   "icon": "https://raw.githubusercontent.com/sooyaaabo/IconLibrary/main/App/ChinaUnicom.png",
-   "path": "Plugins/loon/ChinaUnicom.lpx",
-   "raw": "https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/loon/ChinaUnicom.lpx",
-   "import": "https://www.nsloon.com/openloon/import?plugin=https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/loon/ChinaUnicom.lpx",
-   "source": "https://loon.103516.xyz/Plugin/ChinaUnicom.lpx"
   },
   {
    "client": "loon",
@@ -1701,18 +1041,6 @@
    "raw": "https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/loon/cmcc.lpx",
    "import": "https://www.nsloon.com/openloon/import?plugin=https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/loon/cmcc.lpx",
    "source": "https://raw.githubusercontent.com/MaYIHEI/paperclip/refs/heads/main/loon/cmcc/cmcc.lpx"
-  },
-  {
-   "client": "loon",
-   "name": "转转",
-   "desc": "过滤转转广告",
-   "author": "ddgksf2013",
-   "category": "去广告",
-   "icon": "https://raw.githubusercontent.com/sooyaaabo/IconLibrary/main/App/ZhuanZhuan.png",
-   "path": "Plugins/loon/ZhuanZhuan.lpx",
-   "raw": "https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/loon/ZhuanZhuan.lpx",
-   "import": "https://www.nsloon.com/openloon/import?plugin=https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/loon/ZhuanZhuan.lpx",
-   "source": "https://loon.103516.xyz/Plugin/ZhuanZhuan.lpx"
   },
   {
    "client": "loon",

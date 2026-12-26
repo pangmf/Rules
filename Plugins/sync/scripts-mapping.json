@@ -19,11 +19,6 @@
   "bytes": 1584,
   "sha256": "373b08e83a4727826a35df50ff889c95088783cc4a9d299f57c47d40be8a575f"
  },
- "https://ddgksf2013.top/scripts/web.loon.js": {
-  "path": "Plugins/scripts/shared/ddgksf2013/web.loon.js",
-  "bytes": 121,
-  "sha256": "e51ec562ddec8d8d8504254da63ea5f895f8224af03f0a8fea6b3c51f2bffef9"
- },
  "https://github.com/Biliverse/ADBlock/releases/download/v0.7.5/BiliBili.ADBlock.boxjs.json": {
   "path": "Plugins/scripts/shared/Biliverse/BiliBili.ADBlock.boxjs.json",
   "bytes": 5981,
@@ -315,11 +310,6 @@
    "Plugins/scripts/shared/NSRingo/request.bundle.2.js",
    "Plugins/scripts/shared/NSRingo/response.bundle.2.js"
   ]
- },
- "https://ddgksf2013.top/scripts/weibo_json.js": {
-  "path": "Plugins/scripts/shared/ddgksf2013/weibo_json.js",
-  "bytes": 223069,
-  "sha256": "08d0bbc6a2e1dfbab50a5e45a86c65598c32a7658a6f756a6b20ab8b3cb274f5"
  },
  "https://raw.githubusercontent.com/NobyDa/Script/master/Surge/JS/CamScanner.js": {
   "path": "Plugins/scripts/shared/NobyDa/CamScanner.js",

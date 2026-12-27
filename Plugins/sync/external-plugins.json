@@ -8,8 +8,8 @@
    "resolved_url": "https://raw.githubusercontent.com/MaYIHEI/paperclip/refs/heads/main/loon/paperclip-cookie/paperclip-cookie.lpx",
    "version": null,
    "local_path": "Plugins/loon/paperclip-cookie.lpx",
-   "upstream_sha256": "c836689ef05834a7580c90bc831b8896c92ad7c04e376704ffd59047ae3b6aa3",
-   "bytes": 16258,
+   "upstream_sha256": "04dcb9d1a8c4e4145bf876451d86b019f358544cf9a98bc38f7442ceeae2bdce",
+   "bytes": 16594,
    "fetched_at": "2026-12-11T15:17:30+08:00",
    "enabled_in_conf": false,
    "refs": [
@@ -60,8 +60,8 @@
    "resolved_url": "https://raw.githubusercontent.com/MaYIHEI/paperclip/refs/heads/main/loon/paperclip-checkin/paperclip-checkin.lpx",
    "version": null,
    "local_path": "Plugins/loon/paperclip-checkin.lpx",
-   "upstream_sha256": "b4e752fcefd0ce851f92ff01949c7ce1e070feb947f7b4a68daec387a8736e7a",
-   "bytes": 30397,
+   "upstream_sha256": "cc27c7f0327f49015b96b2c942fc06e3b075ca7cd9962572d640543b7cc722a2",
+   "bytes": 31124,
    "fetched_at": "2026-12-26T11:03:34+00:00",
    "enabled_in_conf": false,
    "refs": [

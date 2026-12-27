@@ -91,8 +91,8 @@
  },
  "https://raw.githubusercontent.com/MaYIHEI/paperclip/refs/heads/main/app/cmcc/cmcc.js": {
   "path": "Plugins/scripts/shared/MaYIHEI/cmcc.js",
-  "bytes": 574324,
-  "sha256": "208b8ba2b561df0ad2df41ff2bcd7b0923f5300f33b722986c37bc0e26aed822"
+  "bytes": 576687,
+  "sha256": "49e3c44c45b790d704ac2ed84cb9fc693e14e13ab080d98f8a89a1054ff42beb"
  },
  "https://raw.githubusercontent.com/MaYIHEI/paperclip/refs/heads/main/app/dreame/dreame.js": {
   "path": "Plugins/scripts/shared/MaYIHEI/dreame.2.js",
@@ -181,8 +181,8 @@
  },
  "https://raw.githubusercontent.com/MaYIHEI/paperclip/refs/heads/main/app/summary/summary.js": {
   "path": "Plugins/scripts/shared/MaYIHEI/summary.2.js",
-  "bytes": 30668,
-  "sha256": "ec6fdd564a490681f08757951bd46bbb469d1c3744c092029ad9da04cc2dea7a"
+  "bytes": 30752,
+  "sha256": "ab9bbde678ad7ae4bb0760faf9d8d52e71fa3d7566fa4ab254a50e5de21cef3c"
  },
  "https://raw.githubusercontent.com/MaYIHEI/paperclip/refs/heads/main/app/tenvideo/tenvideo.js": {
   "path": "Plugins/scripts/shared/MaYIHEI/tenvideo.2.js",
@@ -221,8 +221,8 @@
  },
  "https://raw.githubusercontent.com/MaYIHEI/paperclip/refs/heads/main/app/wps/wps.js": {
   "path": "Plugins/scripts/shared/MaYIHEI/wps.2.js",
-  "bytes": 62785,
-  "sha256": "34403c91ce33fada313eac071f71d373c84b0ec4f495f8cb1d7182b21024548d"
+  "bytes": 62550,
+  "sha256": "38ece7197bd128fb1a3154bc05771277207e2fab3accecdca401df201a05e05f"
  },
  "https://raw.githubusercontent.com/MaYIHEI/paperclip/refs/heads/main/app/youpin/youpin.js": {
   "path": "Plugins/scripts/shared/MaYIHEI/youpin.2.js",
@@ -333,8 +333,8 @@
  },
  "https://raw.githubusercontent.com/MaYIHEI/paperclip/refs/heads/main/app/amap/amap.js": {
   "path": "Plugins/scripts/shared/MaYIHEI/amap.js",
-  "bytes": 28568,
-  "sha256": "1f0c1bcd76d14c12ac66f00eee1f39c5ad7f4c9b2fa84d5260cc28cddeb993cc"
+  "bytes": 28741,
+  "sha256": "4971bb2ab8c2623ac44b9f887cdca9a20a912d8021cabbbd97945ee9915a0b4b"
  },
  "https://raw.githubusercontent.com/MaYIHEI/paperclip/refs/heads/main/app/hellobike/hellobike.js": {
   "path": "Plugins/scripts/shared/MaYIHEI/hellobike.js",
@@ -450,5 +450,10 @@
   "path": "Plugins/scripts/shared/MaYIHEI/easybike-ad.js",
   "bytes": 120841,
   "sha256": "48bd012c7a98c804c6a4d0608ffe00034bec7ed8c52921f96c451968fece53dd"
+ },
+ "https://raw.githubusercontent.com/MaYIHEI/paperclip/refs/heads/main/app/pinduoduo/pinduoduo.js": {
+  "path": "Plugins/scripts/shared/MaYIHEI/pinduoduo.2.js",
+  "bytes": 16429,
+  "sha256": "31140036d18a92af3025c0e07817442f1294689bf50f9dd3dd3a9a79f7223e3c"
  }
 }

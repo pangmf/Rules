@@ -95,7 +95,7 @@
   {
    "client": "loon",
    "name": "百度地图去广告",
-   "desc": "移除开屏广告、首页横幅广告、底栏「想出门先问我」引导气泡、首页横幅广告、底栏打车「六折起」/详情页底部「特惠」角标与「一键打车立享优惠/酒店预订7折起」浮条/搜索联想「特惠打车领券…",
+   "desc": "移除开屏广告、首页横幅广告、底栏「出行问想想」、底栏「打车」、首页横幅广告、底栏打车「六折起」/详情页底部「特惠」角标与「一键打车立享优惠/酒店预订7折起」浮条/搜索联想「特惠打车…",
    "author": "杏九",
    "category": "去广告",
    "icon": "https://raw.githubusercontent.com/xingjiu29/BaiduMap/main/BaiduMap.png",
@@ -383,7 +383,7 @@
   {
    "client": "loon",
    "name": "Hey高德地图！",
-   "desc": "v5：支持高德地图 17.06.0。主要功能：去除开屏广告及各类弹窗广告，精简首页、打车页和我的页面；探索页和导航、打车等正常功能不动。",
+   "desc": "v7：支持高德地图 17.06.0。新增：去掉「我的」页水豚噜噜这类活动横幅。",
    "author": "Hey-sayiwanna",
    "category": "去广告",
    "icon": "https://raw.githubusercontent.com/sooyaaabo/IconLibrary/main/App/Amap.png",
@@ -431,7 +431,7 @@
   {
    "client": "loon",
    "name": "Hey闲鱼！",
-   "desc": "v7：支持闲鱼 7.29.60。优化：撤除全部大网段拦截以恢复图片刷新与启动速度，仅保留关键单点裸 IP 与 AMDC 调度拦截。自定义：我的 → 去广告设置。",
+   "desc": "v10：支持闲鱼 7.29.60。新增：去掉消息页底部「你感兴趣」推荐玩家。自定义：我的 → 去广告设置。",
    "author": "Hey-sayiwanna",
    "category": "去广告",
    "icon": "https://raw.githubusercontent.com/sooyaaabo/IconLibrary/main/App/Goofish.png",
@@ -443,7 +443,7 @@
   {
    "client": "loon",
    "name": "Hey小蚕霸王餐！",
-   "desc": "v12：支持小蚕霸王餐 3.23.8。修复：放行开屏聚合初始化消除广告拦截器引发的早撤幕布掉登录与 0.2 秒切游客，修正日志响应并加速预热。自定义：插件参数「去掉首页金刚区」「金…",
+   "desc": "v17：支持小蚕霸王餐 3.23.8。修复：收窄拦截范围，避免影响地铁乘车码等其他 App，补上 QuanX 漏拦的广告图。自定义：插件参数「去掉首页金刚区」「金刚区保留」。",
    "author": "Hey-sayiwanna",
    "category": "去广告",
    "icon": "https://raw.githubusercontent.com/sooyaaabo/IconLibrary/main/App/XiaoCan.png",
@@ -1319,7 +1319,7 @@
   {
    "client": "qx",
    "name": "Hey高德地图！",
-   "desc": "v5：支持高德地图 17.06.0。主要功能：去除开屏广告及各类弹窗广告，精简首页、打车页和我的页面；探索页和导航、打车等正常功能不动。",
+   "desc": "v7：支持高德地图 17.06.0。新增：去掉「我的」页水豚噜噜这类活动横幅。",
    "author": "Hey-sayiwanna",
    "category": "其他",
    "icon": "https://raw.githubusercontent.com/sooyaaabo/IconLibrary/main/App/Amap.png",
@@ -1355,7 +1355,7 @@
   {
    "client": "qx",
    "name": "Hey闲鱼！",
-   "desc": "v7：支持闲鱼 7.29.60。优化：撤除全部大网段拦截以恢复图片刷新与启动速度，仅保留关键单点裸 IP 与 AMDC 调度拦截。自定义：我的 → 去广告设置。",
+   "desc": "v10：支持闲鱼 7.29.60。新增：去掉消息页底部「你感兴趣」推荐玩家。自定义：我的 → 去广告设置。",
    "author": "Hey-sayiwanna",
    "category": "其他",
    "icon": "https://raw.githubusercontent.com/sooyaaabo/IconLibrary/main/App/Goofish.png",
@@ -1367,7 +1367,7 @@
   {
    "client": "qx",
    "name": "Hey小蚕霸王餐！",
-   "desc": "v12：支持小蚕霸王餐 3.23.8。修复：放行开屏聚合初始化消除广告拦截器引发的早撤幕布掉登录与 0.2 秒切游客，修正日志响应并加速预热。自定义：插件参数「去掉首页金刚区」「金…",
+   "desc": "v17：支持小蚕霸王餐 3.23.8。修复：收窄拦截范围，避免影响地铁乘车码等其他 App，补上 QuanX 漏拦的广告图。自定义：插件参数「去掉首页金刚区」「金刚区保留」。",
    "author": "Hey-sayiwanna",
    "category": "其他",
    "icon": "https://raw.githubusercontent.com/sooyaaabo/IconLibrary/main/App/XiaoCan.png",
@@ -2339,7 +2339,7 @@
   {
    "client": "surge",
    "name": "百度地图去广告",
-   "desc": "移除开屏广告、首页横幅广告、底栏「想出门先问我」引导气泡、首页横幅广告、底栏打车「六折起」/详情页底部「特惠」角标与「一键打车立享优惠/酒店预订7折起」浮条/搜索联想「特惠打车领券…",
+   "desc": "移除开屏广告、首页横幅广告、底栏「出行问想想」、底栏「打车」、首页横幅广告、底栏打车「六折起」/详情页底部「特惠」角标与「一键打车立享优惠/酒店预订7折起」浮条/搜索联想「特惠打车…",
    "author": "杏九",
    "category": "去广告",
    "icon": "https://raw.githubusercontent.com/xingjiu29/BaiduMap/main/BaiduMap.png",
@@ -2435,7 +2435,7 @@
   {
    "client": "surge",
    "name": "Hey高德地图！",
-   "desc": "v5：支持高德地图 17.06.0。主要功能：去除开屏广告及各类弹窗广告，精简首页、打车页和我的页面；探索页和导航、打车等正常功能不动。",
+   "desc": "v7：支持高德地图 17.06.0。新增：去掉「我的」页水豚噜噜这类活动横幅。",
    "author": "Hey-sayiwanna",
    "category": "去广告",
    "icon": "https://raw.githubusercontent.com/sooyaaabo/IconLibrary/main/App/Amap.png",
@@ -2495,7 +2495,7 @@
   {
    "client": "surge",
    "name": "Hey闲鱼！",
-   "desc": "v7：支持闲鱼 7.29.60。优化：撤除全部大网段拦截以恢复图片刷新与启动速度，仅保留关键单点裸 IP 与 AMDC 调度拦截。自定义：我的 → 去广告设置。",
+   "desc": "v10：支持闲鱼 7.29.60。新增：去掉消息页底部「你感兴趣」推荐玩家。自定义：我的 → 去广告设置。",
    "author": "Hey-sayiwanna",
    "category": "去广告",
    "icon": "https://raw.githubusercontent.com/sooyaaabo/IconLibrary/main/App/Goofish.png",
@@ -2507,7 +2507,7 @@
   {
    "client": "surge",
    "name": "Hey小蚕霸王餐！",
-   "desc": "v12：支持小蚕霸王餐 3.23.8。修复：放行开屏聚合初始化消除广告拦截器引发的早撤幕布掉登录与 0.2 秒切游客，修正日志响应并加速预热。自定义：插件参数「去掉首页金刚区」「金…",
+   "desc": "v17：支持小蚕霸王餐 3.23.8。修复：收窄拦截范围，避免影响地铁乘车码等其他 App，补上 QuanX 漏拦的广告图。自定义：插件参数「去掉首页金刚区」「金刚区保留」。",
    "author": "Hey-sayiwanna",
    "category": "去广告",
    "icon": "https://raw.githubusercontent.com/sooyaaabo/IconLibrary/main/App/XiaoCan.png",

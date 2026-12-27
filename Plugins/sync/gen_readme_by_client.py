@@ -35,6 +35,12 @@ def old_descriptions():
 
 def header_desc(path):
     p = ROOT / path
+    if p.is_dir():
+        sj = p / "script.json"
+        if sj.exists():
+            return json.loads(sj.read_text(encoding="utf-8")).get(
+                "localizedDescriptions", {}).get("zh", "")
+        return ""
     if not p.exists():
         return ""
     text = p.read_text(encoding="utf-8", errors="ignore")[:4000]
@@ -81,6 +87,12 @@ def import_link(client, name, path):
     if client == "egern":
         return (f"[导入](https://egernapp.com/modules/new"
                 f"?name={quote(name, safe='')}&url={raw})")
+    if client == "scripting":
+        pkg = path.rstrip("/").rsplit("/", 1)[-1]
+        zip_url = ("https://www.imarkr.com/api/github/download/"
+                   f"pangmf/Rules/Plugins/scripting/{pkg}.zip")
+        return (f"[导入](scripting://import_scripts"
+                f"?urls={quote(json.dumps([zip_url]), safe='')})")
     return f"[raw]({raw})"
 
 
@@ -113,15 +125,18 @@ def main():
              for n, d, i, s in egern]
     egern = sorted(egern, key=sort_key)
     surge = rows_for("surge")
+    scripting = rows_for("scripting")
 
     counts = {"loon": len(loon), "qx": len(qx), "egern": len(egern),
-              "surge": len(surge)}
+              "surge": len(surge), "scripting": len(scripting)}
     # 与实际文件数对齐核对
     file_counts = {
         "loon": len(list((ROOT / "Plugins/loon").glob("*"))),
         "qx": len(list((ROOT / "Plugins/qx").glob("*"))),
         "egern": len(list((ROOT / "Plugins/egern/module").glob("*"))),
         "surge": len(list((ROOT / "Plugins/surge").glob("*"))),
+        "scripting": len([d for d in (ROOT / "Plugins/scripting").glob("*")
+                          if d.is_dir()]) if (ROOT / "Plugins/scripting").exists() else 0,
     }
     print("rows", counts, "files", file_counts)
 
@@ -138,13 +153,13 @@ def main():
 
 ## 导入说明
 
-- Loon / Quantumult X / Egern 为一键导入链接（在 iOS 设备上点开）；Surge 为 raw 地址，复制到对应 App 添加模块
+- Loon / Quantumult X / Egern / Scripting 为一键导入链接（在 iOS 设备上点开）；Surge 为 raw 地址，复制到对应 App 添加模块
 - QX 重写导入后默认禁用，按需启用；QX 只保留原生版，转写版已删除
 - 同 App 多版本二选一，不要同时开启
 
 ## 总览
 
-注册表共 {len(items)} 条。各端原生：Loon {counts['loon']} / Quantumult X {counts['qx']} / Egern {counts['egern']} / Surge {counts['surge']}。
+注册表共 {len(items)} 条。各端原生：Loon {counts['loon']} / Quantumult X {counts['qx']} / Egern {counts['egern']} / Surge {counts['surge']} / Scripting {counts['scripting']}。
 
 ## Loon 原生（{counts['loon']}）
 
@@ -167,6 +182,13 @@ def main():
 ## Surge 原生（{counts['surge']}）
 
 {table(surge)}
+
+## Scripting 原生（{counts['scripting']}）
+
+Scripting 组件包在 `Plugins/scripting/<组件>/`，导入链接经 imarkr 把本仓库子目录打包成 zip；更新在 Scripting 里重新加载，不要重新导入。
+`Plugins/scripting/` 共 {file_counts['scripting']} 个组件。
+
+{table(scripting)}
 
 
 ## 维护说明

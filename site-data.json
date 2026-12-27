@@ -1,11 +1,12 @@
 {
- "total": 224,
- "registry": 151,
+ "total": 228,
+ "registry": 154,
  "counts": {
-  "loon": 95,
+  "loon": 96,
   "qx": 89,
   "egern": 8,
-  "surge": 32
+  "surge": 32,
+  "scripting": 3
  },
  "modules": [
   {
@@ -655,6 +656,18 @@
    "raw": "https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/loon/StreamingMedia.lpx",
    "import": "https://www.nsloon.com/openloon/import?plugin=https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/loon/StreamingMedia.lpx",
    "source": "https://loon.103516.xyz/Plugin/StreamingMedia.lpx"
+  },
+  {
+   "client": "loon",
+   "name": "Loon 面板",
+   "desc": "给 Scripting「Loon 面板」小组件提供数据：定时体检节点（延迟、出口、解锁），网络切换后自动复测，节点挂了发通知或自动切换，锁定的策略组被还原时改回来；小组件可切换模式…",
+   "author": "MaYIHEI",
+   "category": "工具",
+   "icon": "https://raw.githubusercontent.com/MaYIHEI/patch/refs/heads/main/scripting/loon-panel/loon/icon.png",
+   "path": "Plugins/loon/LoonPanel.lpx",
+   "raw": "https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/loon/LoonPanel.lpx",
+   "import": "https://www.nsloon.com/openloon/import?plugin=https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/loon/LoonPanel.lpx",
+   "source": "https://raw.githubusercontent.com/MaYIHEI/patch/refs/heads/main/scripting/loon-panel/loon/loon-panel.lpx"
   },
   {
    "client": "loon",
@@ -2695,6 +2708,42 @@
    "raw": "https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/surge/BTGHomeinns.sgmodule",
    "import": "https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/surge/BTGHomeinns.sgmodule",
    "source": "https://raw.githubusercontent.com/xingjiu29/BTG-Homeinns/refs/heads/main/BTG-Homeinns.sgmodule"
+  },
+  {
+   "client": "scripting",
+   "name": "快递取件",
+   "desc": "淘宝、京东、拼多多、抖音、顺丰、丰巢和小米、华为商城的包裹放在一起，有取件码、物流和桌面小组件。",
+   "author": "MaYIHEI",
+   "category": "工具",
+   "icon": "",
+   "path": "Plugins/scripting/express/",
+   "raw": "",
+   "import": "scripting://import_scripts?urls=%5B%22https%3A%2F%2Fwww.imarkr.com%2Fapi%2Fgithub%2Fdownload%2Fpangmf%2FRules%2FPlugins%2Fscripting%2Fexpress.zip%22%5D",
+   "source": "https://github.com/MaYIHEI/patch/tree/main/scripting/express"
+  },
+  {
+   "client": "scripting",
+   "name": "Loon 面板",
+   "desc": "给 Scripting「Loon 面板」小组件提供数据：定时体检节点（延迟、出口、解锁），网络切换后自动复测，节点挂了发通知或自动切换，锁定的策略组被还原时改回来；小组件可切换模式…",
+   "author": "MaYIHEI",
+   "category": "工具",
+   "icon": "",
+   "path": "Plugins/scripting/loon-panel/",
+   "raw": "",
+   "import": "scripting://import_scripts?urls=%5B%22https%3A%2F%2Fwww.imarkr.com%2Fapi%2Fgithub%2Fdownload%2Fpangmf%2FRules%2FPlugins%2Fscripting%2Floon-panel.zip%22%5D",
+   "source": "https://github.com/MaYIHEI/patch/tree/main/scripting/loon-panel"
+  },
+  {
+   "client": "scripting",
+   "name": "三网组件",
+   "desc": "在桌面显示中国移动、联通、电信的话费余额和流量剩余。",
+   "author": "MaYIHEI",
+   "category": "工具",
+   "icon": "",
+   "path": "Plugins/scripting/sanwang/",
+   "raw": "",
+   "import": "scripting://import_scripts?urls=%5B%22https%3A%2F%2Fwww.imarkr.com%2Fapi%2Fgithub%2Fdownload%2Fpangmf%2FRules%2FPlugins%2Fscripting%2Fsanwang.zip%22%5D",
+   "source": "https://github.com/MaYIHEI/patch/tree/main/scripting/sanwang"
   }
  ]
 }

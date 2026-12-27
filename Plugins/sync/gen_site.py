@@ -19,7 +19,7 @@ RAW = "https://raw.githubusercontent.com/pangmf/Rules/master/"
 sys.path.insert(0, str(Path(__file__).parent))
 from gen_readme_by_client import clean, header_desc, old_descriptions, sort_key  # noqa: E402
 
-CLIENTS = ["loon", "qx", "egern", "surge"]
+CLIENTS = ["loon", "qx", "egern", "surge", "scripting"]
 CATEGORY_MAP = {
     "去广告": "去广告", "签到": "签到", "Cookie": "签到",
     "解锁会员": "解锁会员", "功能增强": "功能增强", "工具": "工具",
@@ -57,6 +57,12 @@ def import_url(client, name, path):
     if client == "egern":
         return (f"https://egernapp.com/modules/new"
                 f"?name={quote(name, safe='')}&url={raw}")
+    if client == "scripting":
+        pkg = path.rstrip("/").rsplit("/", 1)[-1]
+        zip_url = ("https://www.imarkr.com/api/github/download/"
+                   f"pangmf/Rules/Plugins/scripting/{pkg}.zip")
+        return ("scripting://import_scripts?urls="
+                + quote(json.dumps([zip_url]), safe=""))
     return raw
 
 
@@ -101,7 +107,7 @@ def main():
             "_sort": sort_key((name,))[1],
         })
 
-    for client in ["loon", "qx", "egern", "surge"]:
+    for client in CLIENTS:
         kinds = ("native", "exclusive") if client == "egern" else ("native",)
         for it in items:
             entry = it.get(client) or {}
@@ -111,8 +117,13 @@ def main():
                     name = {"Almanac.yaml": "岁时黄历",
                             "ChinaMobile.yaml": "中国移动",
                             "Oil_Widget.yaml": "油价"}.get(name, name)
-                add(client, name,
-                    desc_old.get(it["name"]) or header_desc(entry["path"]),
+                desc = desc_old.get(it["name"]) or header_desc(entry["path"])
+                if client == "scripting" and not desc:
+                    sj = ROOT / entry["path"] / "script.json"
+                    if sj.exists():
+                        desc = json.loads(sj.read_text(encoding="utf-8")).get(
+                            "localizedDescriptions", {}).get("zh", "")
+                add(client, name, desc,
                     author_of(it, entry["path"]),
                     category_of(it, entry["path"]),
                     entry["path"], entry.get("source_url"))

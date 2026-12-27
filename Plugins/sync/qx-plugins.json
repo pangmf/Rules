@@ -416,21 +416,21 @@
    "update_interval": 2592000,
    "fetch_ua": null,
    "script_subdir": null,
-   "upstream_sha256": "08f0a41af37465d47ddd3bf47d8df02f202bff24ab6a1ea4ed52d0ad2c31c552",
-   "local_sha256": "c7df74ee7efe88549dc92b16d2178005c081d56b6ec21f1a120021cc553f9df5",
-   "bytes": 2154,
+   "upstream_sha256": "0b19631659db37bf055cc53a34f6ec980dc1e9ee1cf4d2cac3f14e80abcf1b81",
+   "local_sha256": "362b09dc00b232acf055760cb07ebf8ba7848473d73eaed33d1da47ff13af238",
+   "bytes": 2104,
    "fetched_at": "2026-12-26T11:03:05.892450+00:00",
    "scripts": [
-    "https://raw.githubusercontent.com/Hey-sayiwanna/Surge-Modules/main/Amap/AmapPure.v7.js"
+    "https://raw.githubusercontent.com/Hey-sayiwanna/Surge-Modules/main/Amap/AmapPure.v8.js"
    ],
    "notes": "上游原生 QX 版，脚本镜像 Plugins/scripts/shared/Hey-sayiwanna/AmapPure.v6.js",
    "script_records": [
     {
-     "source_url": "https://raw.githubusercontent.com/Hey-sayiwanna/Surge-Modules/main/Amap/AmapPure.v7.js",
-     "local_path": "Plugins/scripts/shared/Hey-sayiwanna/AmapPure.v7.js",
+     "source_url": "https://raw.githubusercontent.com/Hey-sayiwanna/Surge-Modules/main/Amap/AmapPure.v8.js",
+     "local_path": "Plugins/scripts/shared/Hey-sayiwanna/AmapPure.v8.js",
      "author": "Hey-sayiwanna",
-     "sha256": "6a0eb8869cc24250c2b7ae83c12eab3e07df2f8898dcb0eef026c7a0075e4d2d",
-     "bytes": 13308
+     "sha256": "1e95b7f7051029d7c890508174c0ecb14e4968b41d2d45d4fb711763ad1c0bb1",
+     "bytes": 13503
     }
    ]
   },
@@ -600,21 +600,21 @@
    "update_interval": 2592000,
    "fetch_ua": null,
    "script_subdir": null,
-   "upstream_sha256": "a9bad378a988cf5d1391a2ca690234221ed34a9fa68ba9b6798f20905bdd4f65",
-   "local_sha256": "7b0232907b9cab343be0938df15f3c88a53da246ac69e68831262604b0bd5fd4",
-   "bytes": 1483,
+   "upstream_sha256": "25ea4ca680fc29513badd004ac0aa800a840ac04c6a4d1bd71886758f07b00eb",
+   "local_sha256": "1ae3689bf22c32e515c0f0a51f2d694a760307d8a0b4df4b4f150e1e838fcd4f",
+   "bytes": 1454,
    "fetched_at": "2026-12-26T11:03:11.321684+00:00",
    "scripts": [
-    "https://raw.githubusercontent.com/Hey-sayiwanna/Surge-Modules/main/Xianyu/XianyuPure.v9.js"
+    "https://raw.githubusercontent.com/Hey-sayiwanna/Surge-Modules/main/Xianyu/XianyuPure.v10.js"
    ],
    "notes": "上游原生 QX 版，脚本镜像 Plugins/scripts/shared/Hey-sayiwanna/XianyuPure.v5.js",
    "script_records": [
     {
-     "source_url": "https://raw.githubusercontent.com/Hey-sayiwanna/Surge-Modules/main/Xianyu/XianyuPure.v9.js",
-     "local_path": "Plugins/scripts/shared/Hey-sayiwanna/XianyuPure.v9.js",
+     "source_url": "https://raw.githubusercontent.com/Hey-sayiwanna/Surge-Modules/main/Xianyu/XianyuPure.v10.js",
+     "local_path": "Plugins/scripts/shared/Hey-sayiwanna/XianyuPure.v10.js",
      "author": "Hey-sayiwanna",
-     "sha256": "26049b0ce373d482e0f1c893a7366579e5e6adf792b4ddc05a148a48a4b2639f",
-     "bytes": 32961
+     "sha256": "5a7f672b201479400fffa6ca5d0b0bfdaa26d6c5b91fc7fea96a929d67daf68e",
+     "bytes": 33352
     }
    ]
   },
@@ -1135,12 +1135,12 @@
    "source_format": "conf",
    "resolved_url": "https://raw.githubusercontent.com/Hey-sayiwanna/Surge-Modules/main/Xiaocan/XiaocanPure.qx.conf",
    "local_path": "Plugins/qx/XiaocanPure.qx.conf",
-   "upstream_sha256": "dcbd2e0550fd341dadd47de41a80a8d6ab7ae4c5cfc618c2419b32f218b2091a",
-   "local_sha256": "c722689067a5aa5a90381fa63d0af0a588d00b16e986a37229c05411c41892cd",
-   "bytes": 4458,
+   "upstream_sha256": "1a29b242084e4b60dfac83304294215fe3066f9f85e685cbf8e45ef46c6a8eb9",
+   "local_sha256": "b0ebef583eef6396d7d9775ecbdce8333ae1cdec1620b33033b8a945e45bfe0e",
+   "bytes": 4490,
    "scripts": [
     "https://raw.githubusercontent.com/Hey-sayiwanna/Surge-Modules/main/Xiaocan/XiaocanPure.Gate.v13.js",
-    "https://raw.githubusercontent.com/Hey-sayiwanna/Surge-Modules/main/Xiaocan/XiaocanPure.v16.js"
+    "https://raw.githubusercontent.com/Hey-sayiwanna/Surge-Modules/main/Xiaocan/XiaocanPure.v17.js"
    ],
    "notes": "上游原生 QX 版，脚本镜像 Plugins/scripts/shared/Hey-sayiwanna/XiaocanPure.v12.js",
    "script_records": [
@@ -1152,11 +1152,11 @@
      "bytes": 2618
     },
     {
-     "source_url": "https://raw.githubusercontent.com/Hey-sayiwanna/Surge-Modules/main/Xiaocan/XiaocanPure.v16.js",
-     "local_path": "Plugins/scripts/shared/Hey-sayiwanna/XiaocanPure.v16.js",
+     "source_url": "https://raw.githubusercontent.com/Hey-sayiwanna/Surge-Modules/main/Xiaocan/XiaocanPure.v17.js",
+     "local_path": "Plugins/scripts/shared/Hey-sayiwanna/XiaocanPure.v17.js",
      "author": "Hey-sayiwanna",
-     "sha256": "64a8746f1344b2667403a7e0b27adbae836a0bb215df04ad553e013128303eeb",
-     "bytes": 20377
+     "sha256": "79beb8c150609b9d86f1283d9fb2ec19a4b4f4ce4ab5177b490f52c0adf2f20b",
+     "bytes": 20565
     }
    ],
    "fetched_at": "2026-12-26T11:03:22.925234+00:00"

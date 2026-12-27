@@ -84,7 +84,7 @@
     "kind": "native",
     "path": "Plugins/loon/AmapPure.lpx",
     "source_url": "https://raw.githubusercontent.com/Hey-sayiwanna/Surge-Modules/main/Amap/AmapPure.plugin",
-    "upstream_sha256": "0b39da81b9e9ced1982b2805c8ed0cdce542296a4cb720e5fbdcd87f3158d589"
+    "upstream_sha256": "ebb04cefa0db71d4b59eb7fcfefee1a066a13358bff3945aaf944e0ab7d9522c"
    },
    "egern": {
     "kind": "reference",
@@ -94,12 +94,14 @@
     "kind": "native",
     "path": "Plugins/qx/AmapPure.qx.conf",
     "source_url": "https://raw.githubusercontent.com/Hey-sayiwanna/Surge-Modules/main/Amap/AmapPure.qx.conf",
-    "upstream_sha256": "08f0a41af37465d47ddd3bf47d8df02f202bff24ab6a1ea4ed52d0ad2c31c552",
+    "upstream_sha256": "0b19631659db37bf055cc53a34f6ec980dc1e9ee1cf4d2cac3f14e80abcf1b81",
     "manifest_type": "native"
    },
    "surge": {
     "kind": "native",
-    "path": "Plugins/surge/AmapPure.sgmodule"
+    "path": "Plugins/surge/AmapPure.sgmodule",
+    "upstream_sha256": "6c311285c7a7a8b4742bf3a6a7e379dbef426b897462cb4da234a2835189d984",
+    "source_url": "https://raw.githubusercontent.com/Hey-sayiwanna/Surge-Modules/main/Amap/AmapPure.sgmodule"
    },
    "exclusive": null
   },
@@ -667,7 +669,7 @@
     "kind": "native",
     "path": "Plugins/loon/XianyuPure.lpx",
     "source_url": "https://raw.githubusercontent.com/Hey-sayiwanna/Surge-Modules/main/Xianyu/XianyuPure.plugin",
-    "upstream_sha256": "772397b25ae646af9dcbc2a7aeece07bd61b5fa883a99f082221ba9a06776202"
+    "upstream_sha256": "5080cb83a4a934acba752f0062940b4f8c51ad6f6ef002949656bb1b68ee12f7"
    },
    "egern": {
     "kind": "reference",
@@ -677,12 +679,14 @@
     "kind": "native",
     "path": "Plugins/qx/XianyuPure.qx.conf",
     "source_url": "https://raw.githubusercontent.com/Hey-sayiwanna/Surge-Modules/main/Xianyu/XianyuPure.qx.conf",
-    "upstream_sha256": "a9bad378a988cf5d1391a2ca690234221ed34a9fa68ba9b6798f20905bdd4f65",
+    "upstream_sha256": "25ea4ca680fc29513badd004ac0aa800a840ac04c6a4d1bd71886758f07b00eb",
     "manifest_type": "native"
    },
    "surge": {
     "kind": "native",
-    "path": "Plugins/surge/XianyuPure.sgmodule"
+    "path": "Plugins/surge/XianyuPure.sgmodule",
+    "source_url": "https://raw.githubusercontent.com/Hey-sayiwanna/Surge-Modules/main/Xianyu/XianyuPure.sgmodule",
+    "upstream_sha256": "9330d75517699fad0dfb319d390e8c13b63099e46fa97f385ef70e92ba0ae720"
    },
    "exclusive": null
   },
@@ -1964,7 +1968,7 @@
     "kind": "native",
     "path": "Plugins/loon/XiaocanPure.lpx",
     "source_url": "https://raw.githubusercontent.com/Hey-sayiwanna/Surge-Modules/main/Xiaocan/XiaocanPure.plugin",
-    "upstream_sha256": "17937fc9b10d2ef1ef0337938246eb507c237552d834953fe266a968fd2b351a"
+    "upstream_sha256": "482b30a46d3296d6b09adb750d937ac0a3d7e3dcf86741c565462ec62ea71864"
    },
    "egern": {
     "kind": "reference",
@@ -1974,12 +1978,14 @@
     "kind": "native",
     "path": "Plugins/qx/XiaocanPure.qx.conf",
     "source_url": "https://raw.githubusercontent.com/Hey-sayiwanna/Surge-Modules/main/Xiaocan/XiaocanPure.qx.conf",
-    "upstream_sha256": "dcbd2e0550fd341dadd47de41a80a8d6ab7ae4c5cfc618c2419b32f218b2091a",
+    "upstream_sha256": "1a29b242084e4b60dfac83304294215fe3066f9f85e685cbf8e45ef46c6a8eb9",
     "manifest_type": "native"
    },
    "surge": {
     "kind": "native",
-    "path": "Plugins/surge/XiaocanPure.sgmodule"
+    "path": "Plugins/surge/XiaocanPure.sgmodule",
+    "upstream_sha256": "2765b52868e6d235b79ff76abc43fad1f2ac000158104ac0243b57c86d76f52b",
+    "source_url": "https://raw.githubusercontent.com/Hey-sayiwanna/Surge-Modules/main/Xiaocan/XiaocanPure.sgmodule"
    },
    "exclusive": null
   },
@@ -3935,7 +3941,7 @@
     "kind": "native",
     "path": "Plugins/loon/BaiduMap.lpx",
     "source_url": "https://raw.githubusercontent.com/xingjiu29/BaiduMap/refs/heads/main/BaiduMap.plugin",
-    "upstream_sha256": "9eb2c623358789b8a8db976b5bc8ea0b74063c546dadef8a8c67107cdfb7877c"
+    "upstream_sha256": "fb9ea5cd76958139752453b2da78981d6a0c76b96822dce3ec052cf9740853f8"
    },
    "egern": {
     "kind": "reference",
@@ -3950,7 +3956,7 @@
     "kind": "native",
     "path": "Plugins/surge/BaiduMap.sgmodule",
     "source_url": "https://raw.githubusercontent.com/xingjiu29/BaiduMap/refs/heads/main/BaiduMap.sgmodule",
-    "upstream_sha256": "5ece5ebbc5b6754804f538a046d6c343e230019015276c66366b245d8ac77da2"
+    "upstream_sha256": "9cf943a765344f90e6c1dc5e9a2345d0195043b29296b95a5b9989fadb2af40c"
    },
    "exclusive": null
   },
@@ -3998,7 +4004,7 @@
     "kind": "native",
     "path": "Plugins/loon/Cainiao.lpx",
     "source_url": "https://raw.githubusercontent.com/xingjiu29/Cainiao/refs/heads/main/Cainiao.plugin",
-    "upstream_sha256": "5ad94587f93bd1394e37c431f6c6a56ce4ccefa3faa1a87e199cf941bd149b68"
+    "upstream_sha256": "df404722a4835ce13cfa6aa97a6db40359f9a4994b3fbaf725cead345344a167"
    },
    "egern": {
     "kind": "reference",
@@ -4013,7 +4019,7 @@
     "kind": "native",
     "path": "Plugins/surge/Cainiao.sgmodule",
     "source_url": "https://raw.githubusercontent.com/xingjiu29/Cainiao/refs/heads/main/Cainiao.sgmodule",
-    "upstream_sha256": "b96caf6b738c35434b0433176af46135acc34a67735ad7b96c1ead5a62dfd152"
+    "upstream_sha256": "3fd10d44aa549dd5b4907be5b51d13482a557c9ae8adba4b9b50472ab8f0966f"
    },
    "exclusive": null
   },

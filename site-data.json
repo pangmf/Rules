@@ -2442,7 +2442,7 @@
    "path": "Plugins/surge/AmapPure.sgmodule",
    "raw": "https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/surge/AmapPure.sgmodule",
    "import": "https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/surge/AmapPure.sgmodule",
-   "source": ""
+   "source": "https://raw.githubusercontent.com/Hey-sayiwanna/Surge-Modules/main/Amap/AmapPure.sgmodule"
   },
   {
    "client": "surge",
@@ -2502,7 +2502,7 @@
    "path": "Plugins/surge/XianyuPure.sgmodule",
    "raw": "https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/surge/XianyuPure.sgmodule",
    "import": "https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/surge/XianyuPure.sgmodule",
-   "source": ""
+   "source": "https://raw.githubusercontent.com/Hey-sayiwanna/Surge-Modules/main/Xianyu/XianyuPure.sgmodule"
   },
   {
    "client": "surge",
@@ -2514,7 +2514,7 @@
    "path": "Plugins/surge/XiaocanPure.sgmodule",
    "raw": "https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/surge/XiaocanPure.sgmodule",
    "import": "https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/surge/XiaocanPure.sgmodule",
-   "source": ""
+   "source": "https://raw.githubusercontent.com/Hey-sayiwanna/Surge-Modules/main/Xiaocan/XiaocanPure.sgmodule"
   },
   {
    "client": "surge",

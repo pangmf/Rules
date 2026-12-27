@@ -1,0 +1,160 @@
+# pangmf Reka 远程策略池（24 组）
+schema-version: 1
+groups:
+  ads: select, reject, direct, name=ADs, category=策略组, card-image=https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Advertising.png
+
+  global:
+    name: Global
+    type: select
+    category: 策略组
+    members: [auto, manual, hk, tw, jp, kr, us, sg, eu, other]
+    card: { icon: { image: https://raw.githubusercontent.com/Orz-3/mini/master/Color/Global.png } }
+
+  appleai:
+    name: AppleAI
+    type: select
+    category: 策略组
+    members: [direct, hk, tw, jp, kr, us, sg, eu, other]
+    card:
+      icon: { image: https://raw.githubusercontent.com/fmz200/wool_scripts/main/icons/apps/Apple_GameCenter.png }
+
+  apple:
+    name: Apple
+    type: select
+    category: 策略组
+    members: [direct, hk, tw, jp, kr, us, sg, eu, other]
+    card: { icon: { image: https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Apple.png } }
+
+  microsoft:
+    name: Microsoft
+    type: select
+    category: 策略组
+    members: [direct, manual, hk, tw, jp, kr, us, sg, eu, other]
+    card: { icon: { image: https://raw.githubusercontent.com/Orz-3/mini/master/Color/Microsoft.png } }
+
+  ai: select, hk, tw, jp, kr, us, sg, eu, other, name=AI, category=策略组, card-image=https://raw.githubusercontent.com/fmz200/wool_scripts/main/icons/apps/ChatGPT4.png
+
+  paypal:
+    name: PayPal
+    type: select
+    category: 策略组
+    members: [direct, hk, tw, jp, kr, us, sg, eu, other]
+    card: { icon: { image: https://raw.githubusercontent.com/Orz-3/mini/master/Color/Paypal.png } }
+
+  spotify: select, hk, tw, jp, kr, us, sg, eu, other, name=Spotify, category=策略组, card-image=https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Spotify.png
+  tiktok: select, hk, tw, jp, kr, us, sg, eu, other, name=TikTok, category=策略组, card-image=https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/TikTok_1.png
+  youtube: select, hk, tw, jp, kr, us, sg, eu, other, name=YouTube, category=策略组, card-image=https://raw.githubusercontent.com/Orz-3/mini/master/Color/YouTube.png
+  globalmedia: select, hk, tw, jp, kr, us, sg, eu, other, name=GlobalMedia, category=策略组, card-image=https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Netflix.png
+  globalgame: select, direct, manual, name=GlobalGame, category=策略组, card-image=https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Game.png
+  asianmedia: select, direct, hk, tw, name=AsianMedia, category=策略组, card-image=https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/bilibili.png
+
+  final:
+    name: Final
+    type: select
+    category: 策略组
+    members: [direct, global, hk, tw, jp, kr, us, sg, eu, other]
+    card: { icon: { image: https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Final.png } }
+
+  manual:
+    name: 手动选择
+    type: select
+    category: 节点组
+    hidden: false
+    include-all: true
+    exclude-filter: (?i)(群|邀请|返利|循环|官网|客服|网站|网址|获取|订阅|流量|到期|机场|下次|版本|官址|发布|备用|过期|已用|联系|邮箱|工单|贩卖|通知|倒卖|防止|国内|地址|频道|无法|说明|使用|提示|特别|访问|支持|教程|关注|更新|作者|加入|超时|收藏|福利|邀请|好友|(\b(USE|USED|TOTAL|EXPIRE|EMAIL|Panel|Game|Channel|Author|Traffic)(\d+)?\b|(\d{4}-\d{2}-\d{2}|\dG)))
+    card: { icon: { image: https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Global.png } }
+
+  auto:
+    name: 自动选择
+    type: smart
+    category: 节点组
+    hidden: false
+    include-all: true
+    exclude-filter: (?i)(群|邀请|返利|循环|官网|客服|网站|网址|获取|订阅|流量|到期|机场|下次|版本|官址|发布|备用|过期|已用|联系|邮箱|工单|贩卖|通知|倒卖|防止|国内|地址|频道|无法|说明|使用|提示|特别|访问|支持|教程|关注|更新|作者|加入|超时|收藏|福利|邀请|好友|(\b(USE|USED|TOTAL|EXPIRE|EMAIL|Panel|Game|Channel|Author|Traffic)(\d+)?\b|(\d{4}-\d{2}-\d{2}|\dG)))
+    url: http://www.gstatic.com/generate_204
+    card: { icon: { image: https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/SSID_1.png } }
+
+  hk:
+    name: 香港节点
+    type: smart
+    category: 节点组
+    hidden: false
+    include-all: true
+    exclude-filter: (?i)(群|邀请|返利|循环|官网|客服|网站|网址|获取|订阅|流量|到期|机场|下次|版本|官址|发布|备用|过期|已用|联系|邮箱|工单|贩卖|通知|倒卖|防止|国内|地址|频道|无法|说明|使用|提示|特别|访问|支持|教程|关注|更新|作者|加入|超时|收藏|福利|邀请|好友|(\b(USE|USED|TOTAL|EXPIRE|EMAIL|Panel|Game|Channel|Author|Traffic)(\d+)?\b|(\d{4}-\d{2}-\d{2}|\dG)))
+    url: http://www.gstatic.com/generate_204
+    region: HK
+    card: { icon: { image: https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Hong_Kong.png } }
+
+  tw:
+    name: 台湾节点
+    type: smart
+    category: 节点组
+    hidden: false
+    include-all: true
+    exclude-filter: (?i)(群|邀请|返利|循环|官网|客服|网站|网址|获取|订阅|流量|到期|机场|下次|版本|官址|发布|备用|过期|已用|联系|邮箱|工单|贩卖|通知|倒卖|防止|国内|地址|频道|无法|说明|使用|提示|特别|访问|支持|教程|关注|更新|作者|加入|超时|收藏|福利|邀请|好友|(\b(USE|USED|TOTAL|EXPIRE|EMAIL|Panel|Game|Channel|Author|Traffic)(\d+)?\b|(\d{4}-\d{2}-\d{2}|\dG)))
+    url: http://www.gstatic.com/generate_204
+    region: TW
+    card: { icon: { image: https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Taiwan.png } }
+
+  us:
+    name: 美国节点
+    type: smart
+    category: 节点组
+    hidden: false
+    include-all: true
+    exclude-filter: (?i)(群|邀请|返利|循环|官网|客服|网站|网址|获取|订阅|流量|到期|机场|下次|版本|官址|发布|备用|过期|已用|联系|邮箱|工单|贩卖|通知|倒卖|防止|国内|地址|频道|无法|说明|使用|提示|特别|访问|支持|教程|关注|更新|作者|加入|超时|收藏|福利|邀请|好友|(\b(USE|USED|TOTAL|EXPIRE|EMAIL|Panel|Game|Channel|Author|Traffic)(\d+)?\b|(\d{4}-\d{2}-\d{2}|\dG)))
+    url: http://www.gstatic.com/generate_204
+    region: US
+    card: { icon: { image: https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/United_States.png } }
+
+  jp:
+    name: 日本节点
+    type: smart
+    category: 节点组
+    hidden: false
+    include-all: true
+    exclude-filter: (?i)(群|邀请|返利|循环|官网|客服|网站|网址|获取|订阅|流量|到期|机场|下次|版本|官址|发布|备用|过期|已用|联系|邮箱|工单|贩卖|通知|倒卖|防止|国内|地址|频道|无法|说明|使用|提示|特别|访问|支持|教程|关注|更新|作者|加入|超时|收藏|福利|邀请|好友|(\b(USE|USED|TOTAL|EXPIRE|EMAIL|Panel|Game|Channel|Author|Traffic)(\d+)?\b|(\d{4}-\d{2}-\d{2}|\dG)))
+    url: http://www.gstatic.com/generate_204
+    region: JP
+    card: { icon: { image: https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Japan.png } }
+
+  sg:
+    name: 新加坡节点
+    type: smart
+    category: 节点组
+    hidden: false
+    include-all: true
+    exclude-filter: (?i)(群|邀请|返利|循环|官网|客服|网站|网址|获取|订阅|流量|到期|机场|下次|版本|官址|发布|备用|过期|已用|联系|邮箱|工单|贩卖|通知|倒卖|防止|国内|地址|频道|无法|说明|使用|提示|特别|访问|支持|教程|关注|更新|作者|加入|超时|收藏|福利|邀请|好友|(\b(USE|USED|TOTAL|EXPIRE|EMAIL|Panel|Game|Channel|Author|Traffic)(\d+)?\b|(\d{4}-\d{2}-\d{2}|\dG)))
+    url: http://www.gstatic.com/generate_204
+    region: SG
+    card: { icon: { image: https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Singapore.png } }
+
+  kr:
+    name: 韩国节点
+    type: smart
+    category: 节点组
+    hidden: false
+    include-all: true
+    exclude-filter: (?i)(群|邀请|返利|循环|官网|客服|网站|网址|获取|订阅|流量|到期|机场|下次|版本|官址|发布|备用|过期|已用|联系|邮箱|工单|贩卖|通知|倒卖|防止|国内|地址|频道|无法|说明|使用|提示|特别|访问|支持|教程|关注|更新|作者|加入|超时|收藏|福利|邀请|好友|(\b(USE|USED|TOTAL|EXPIRE|EMAIL|Panel|Game|Channel|Author|Traffic)(\d+)?\b|(\d{4}-\d{2}-\d{2}|\dG)))
+    url: http://www.gstatic.com/generate_204
+    region: KR
+    card: { icon: { image: https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Korea.png } }
+
+  eu:
+    name: 欧洲节点
+    type: select
+    category: 节点组
+    hidden: false
+    include-all: true
+    filter: (?i)(🇬🇧|🇩🇪|🇫🇷|🇳🇱|🇨🇭|🇸🇪|🇳🇴|🇩🇰|🇫🇮|🇮🇹|🇪🇸|🇵🇹|🇵🇱|🇦🇹|🇧🇪|🇮🇪|🇨🇿|🇭🇺|🇬🇷|🇹🇷|🇷🇺|🇺🇦|\b(UK|GB|DE|FR|NL|CH|SE|NO|DK|FI|IT|ES|PT|PL|AT|BE|IE|CZ|HU|GR|TR|RU|UA|LON|FRA|AMS|PAR|ZRH|VIE|WAW|MAD|BCN|MXP|FCO|ARN|OSL|CPH|HEL|DUB|PRG|BUD|ATH|IST)\b|欧洲|欧盟|英国|伦敦|德国|法兰克福|法国|巴黎|荷兰|阿姆斯特丹|瑞士|苏黎世|瑞典|挪威|丹麦|芬兰|意大利|米兰|西班牙|葡萄牙|波兰|奥地利|维也纳|比利时|爱尔兰|捷克|匈牙利|希腊|土耳其|俄罗斯|乌克兰)
+    exclude-filter: (?i)(群|邀请|返利|循环|官网|客服|网站|网址|获取|订阅|流量|到期|机场|下次|版本|官址|发布|备用|过期|已用|联系|邮箱|工单|贩卖|通知|倒卖|防止|国内|地址|频道|无法|说明|使用|提示|特别|访问|支持|教程|关注|更新|作者|加入|超时|收藏|福利|邀请|好友|(\b(USE|USED|TOTAL|EXPIRE|EMAIL|Panel|Game|Channel|Author|Traffic)(\d+)?\b|(\d{4}-\d{2}-\d{2}|\dG)))
+    card: { icon: { image: https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/EU.png } }
+
+  other:
+    name: 其他节点
+    type: select
+    category: 节点组
+    hidden: false
+    include-all: true
+    exclude-filter: (?i)(🇭🇰|🇹🇼|🇯🇵|🇸🇬|🇺🇸|🇰🇷|🇬🇧|🇩🇪|🇫🇷|🇳🇱|🇨🇭|🇸🇪|🇳🇴|🇩🇰|🇫🇮|🇮🇹|🇪🇸|🇵🇹|🇵🇱|🇦🇹|🇧🇪|🇮🇪|🇨🇿|🇭🇺|🇬🇷|🇹🇷|🇷🇺|🇺🇦|\b(HK|HKG|TW|TPE|JP|TYO|OSA|NRT|HND|KIX|SG|SIN|US|USA|LAX|SJC|SEA|NYC|JFK|EWR|DAL|ORD|ATL|SFO|KR|ICN|SEL|UK|GB|DE|FR|NL|CH|SE|NO|DK|FI|IT|ES|PT|PL|AT|BE|IE|CZ|HU|GR|TR|RU|UA|LON|FRA|AMS|PAR|ZRH|VIE|WAW|MAD|BCN|MXP|FCO|ARN|OSL|CPH|HEL|DUB|PRG|BUD|ATH|IST)\b|Hong\s*Kong|Taiwan|Japan|Singapore|United States|Korea|Seoul|香港|台湾|台灣|日本|东京|大阪|新加坡|狮城|美国|美國|韩国|韓國|欧洲|欧盟|英国|伦敦|德国|法兰克福|法国|巴黎|荷兰|阿姆斯特丹|瑞士|苏黎世|瑞典|挪威|丹麦|芬兰|意大利|米兰|西班牙|葡萄牙|波兰|奥地利|维也纳|比利时|爱尔兰|捷克|匈牙利|希腊|土耳其|俄罗斯|乌克兰|官网|流量|到期|套餐|重置|导航|专用|Music|Game)
+    card: { icon: { image: https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/European_Union.png } }

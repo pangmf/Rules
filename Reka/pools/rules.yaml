@@ -1,5 +1,23 @@
 # pangmf Reka 远程规则池（rule-sets + rules）
 schema-version: 1
+# 占位组：仅为独立校验通过，导入后由策略池同名组覆盖
+groups:
+  ads: select, direct, name=ads
+  ai: select, direct, name=ai
+  apple: select, direct, name=apple
+  appleai: select, direct, name=appleai
+  asianmedia: select, direct, name=asianmedia
+  final: select, direct, name=final
+  global: select, direct, name=global
+  globalgame: select, direct, name=globalgame
+  globalmedia: select, direct, name=globalmedia
+  microsoft: select, direct, name=microsoft
+  paypal: select, direct, name=paypal
+  spotify: select, direct, name=spotify
+  tiktok: select, direct, name=tiktok
+  us: select, direct, name=us
+  youtube: select, direct, name=youtube
+
 rule-sets:
   advertisinglite:
     name: AdvertisingLite

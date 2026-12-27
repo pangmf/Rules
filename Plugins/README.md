@@ -12,11 +12,11 @@
 
 ## 总览
 
-注册表共 154 条。各端原生：Loon 96 / Quantumult X 89 / Egern 8 / Surge 33 / Scripting 3。
+注册表共 156 条。各端原生：Loon 96 / Quantumult X 89 / Egern 8 / Surge 33 / Scripting 3。
 
 ## Loon 原生（96）
 
-`Plugins/loon/` 共 98 个文件，另有 2 个转写版（拼多多打卡、蔚来）不在本节。
+`Plugins/loon/` 共 100 个文件，另有 4 个转写版（拼多多打卡、蔚来签到与惊喜商城、中国移动 · 净化与签到（Tag36）、中国联通 · 净化与签到（Tag36））不在本节。
 
 | 名称 | 用途简述 | 导入 | 源地址 |
 |---|---|---|---|

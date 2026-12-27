@@ -138,6 +138,8 @@ def main():
         "scripting": len([d for d in (ROOT / "Plugins/scripting").glob("*")
                           if d.is_dir()]) if (ROOT / "Plugins/scripting").exists() else 0,
     }
+    loon_converted = [it["name"] for it in items
+                      if (it.get("loon") or {}).get("kind") == "converted"]
     print("rows", counts, "files", file_counts)
 
     def table(rows):
@@ -163,7 +165,7 @@ def main():
 
 ## Loon 原生（{counts['loon']}）
 
-`Plugins/loon/` 共 {file_counts['loon']} 个文件，另有 2 个转写版（拼多多打卡、蔚来）不在本节。
+`Plugins/loon/` 共 {file_counts['loon']} 个文件，另有 {len(loon_converted)} 个转写版（{'、'.join(loon_converted)}）不在本节。
 
 {table(loon)}
 

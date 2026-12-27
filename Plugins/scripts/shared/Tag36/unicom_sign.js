@@ -56,7 +56,7 @@ function parseArgs(raw) {
 }
 
 function loadConfig() {
-  const cfg = parseArgs(typeof $argument === "string" ? $argument : "");
+  const cfg = parseArgs(typeof $argument === "string" ? $argument : ($argument && typeof $argument === "object" ? Object.keys($argument).map((k) => k + "=" + $argument[k]).join("&") : "")) /* 本地修正：兼容 Loon 对象参数，同步保留 */;
   try {
     const raw = $persistentStore.read(PURE_SETTINGS_KEY);
     if (raw) {

@@ -71,7 +71,8 @@ function parseArgs(raw) {
   return opts;
 }
 
-const RAW_ARG_STR = typeof $argument === "string" ? $argument : "";
+// 本地修正：Loon 插件 argument={...} 传对象，序列化成 k=v&...（同步上游时保留）
+const RAW_ARG_STR = typeof $argument === "string" ? $argument : ($argument && typeof $argument === "object" ? Object.keys($argument).map((k) => k + "=" + $argument[k]).join("&") : "");
 const WITH_SIGN = toBool(parseRawArgMap(RAW_ARG_STR).WithSign) === true;
 
 function readStoredSettings() {

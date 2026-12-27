@@ -3,28 +3,28 @@
  "generated_from": "master a986e0b",
  "note": "阶段1注册表：四端对照（Loon/Egern/QX/Surge），kind 判定见 README",
  "counts": {
-  "entries": 154,
+  "entries": 156,
   "loon": {
    "native": 96,
    "none": 56,
-   "converted": 2
+   "converted": 4
   },
   "qx": {
-   "none": 65,
+   "none": 67,
    "native": 89
   },
   "egern": {
-   "reference": 93,
+   "reference": 95,
    "native": 5,
    "none": 53,
    "exclusive": 3
   },
   "surge": {
-   "none": 122,
-   "native": 32
+   "none": 123,
+   "native": 33
   },
   "scripting": {
-   "none": 151,
+   "none": 153,
    "native": 3
   }
  },
@@ -4242,6 +4242,70 @@
     "path": "Plugins/scripting/loon-panel/",
     "source_url": "https://github.com/MaYIHEI/patch/tree/main/scripting/loon-panel",
     "note": "Scripting 组件 v1.0.9，remoteResource 改指本仓库 imarkr zip"
+   },
+   "exclusive": null
+  },
+  {
+   "id": "chinamobile-tag36",
+   "name": "中国移动 · 净化与签到（Tag36）",
+   "author": "Tag36[https://github.com/Tag36]",
+   "category": [
+    "去广告",
+    "签到"
+   ],
+   "loon": {
+    "kind": "converted",
+    "path": "Plugins/loon/ChinaMobile.Tag36.lpx",
+    "source_url": "https://raw.githubusercontent.com/Tag36/Surge/refs/heads/main/cmcc.sgmodule",
+    "upstream_sha256": "68da08f58c402360f30028a4861bcd7fa67eb22cb819cb7bed902de908277e44",
+    "note": "Tag36 Surge 版转换 Loon（Map Local 图标转 mock-response 脚本，Reka 兼容）；与中国移动净化/cmcc 签到二选一"
+   },
+   "egern": {
+    "kind": "reference",
+    "note": "引用 Loon .lpx"
+   },
+   "qx": {
+    "kind": "none",
+    "note": "上游无 QX 原版"
+   },
+   "surge": {
+    "kind": "none",
+    "note": "Surge 原版登记在 chinamobile 条目"
+   },
+   "scripting": {
+    "kind": "none"
+   },
+   "exclusive": null
+  },
+  {
+   "id": "unicom-tag36",
+   "name": "中国联通 · 净化与签到（Tag36）",
+   "author": "Tag36[https://github.com/Tag36]",
+   "category": [
+    "去广告",
+    "签到"
+   ],
+   "loon": {
+    "kind": "converted",
+    "path": "Plugins/loon/ChinaUnicom.Tag36.lpx",
+    "source_url": "https://raw.githubusercontent.com/Tag36/Surge/refs/heads/main/unicom.sgmodule",
+    "upstream_sha256": "8e2e00bd1822942b04e1e40a5781b99d5e0dc10e8e1076bee7563aca8bbfa3c1",
+    "note": "Tag36 Surge 版转换 Loon（Map Local 图标转 mock-response 脚本，Reka 兼容；unicom 脚本补 Loon 对象参数兼容）；与中国联通签到二选一"
+   },
+   "egern": {
+    "kind": "reference",
+    "note": "引用 Loon .lpx"
+   },
+   "qx": {
+    "kind": "none",
+    "note": "上游无 QX 原版"
+   },
+   "surge": {
+    "kind": "none",
+    "note": "Surge 原版登记在 unicom 条目"
+   },
+   "scripting": {
+    "kind": "none"
    },
    "exclusive": null
   }

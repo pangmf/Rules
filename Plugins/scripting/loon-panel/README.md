@@ -17,7 +17,7 @@
 iPhone 上点击下方链接，Scripting 会自动导入：
 
 ```
-https://www.scripting.fun/import_scripts/?urls=%5B%22https%3A%2F%2Fwww.imarkr.com%2Fapi%2Fgithub%2Fdownload%2Fpangmf%2FRules%2FPlugins%2Fscripting%2Floon-panel.zip%22%5D
+https://www.scripting.fun/import_scripts/?urls=%5B%22https%3A%2F%2Fwww.imarkr.com%2Fapi%2Fgithub%2Fdownload%2Fpangmf%2FRules%2FPlugins%2Fscripting%2Floon-panel.zip%3Fbranch%3Dmaster%22%5D
 ```
 
 Loon 插件（App 的引导里也有一键导入）：

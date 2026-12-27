@@ -7,7 +7,7 @@
 要先装 [Scripting](https://apps.apple.com/app/scripting/id6479691128)。在 iPhone 上点击下面的链接导入：
 
 ```
-scripting://import_scripts?urls=%5B%22https%3A%2F%2Fwww.imarkr.com%2Fapi%2Fgithub%2Fdownload%2Fpangmf%2FRules%2FPlugins%2Fscripting%2Fexpress.zip%22%5D
+scripting://import_scripts?urls=%5B%22https%3A%2F%2Fwww.imarkr.com%2Fapi%2Fgithub%2Fdownload%2Fpangmf%2FRules%2FPlugins%2Fscripting%2Fexpress.zip%3Fbranch%3Dmaster%22%5D
 ```
 
 更新在 Scripting 里更新这个脚本，不要重新导入，那样会多出一个没登录的。

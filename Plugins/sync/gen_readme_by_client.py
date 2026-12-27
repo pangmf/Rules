@@ -90,7 +90,7 @@ def import_link(client, name, path):
     if client == "scripting":
         pkg = path.rstrip("/").rsplit("/", 1)[-1]
         zip_url = ("https://www.imarkr.com/api/github/download/"
-                   f"pangmf/Rules/Plugins/scripting/{pkg}.zip")
+                   f"pangmf/Rules/Plugins/scripting/{pkg}.zip?branch=master")
         return (f"[导入](scripting://import_scripts"
                 f"?urls={quote(json.dumps([zip_url]), safe='')})")
     return f"[raw]({raw})"

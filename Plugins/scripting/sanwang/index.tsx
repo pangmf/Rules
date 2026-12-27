@@ -47,8 +47,8 @@ import { TelecomAuthPage } from './telecom_auth'
 
 declare const Safari: { openURL(url: string): Promise<boolean> }
 
-const BRANCH = 'main'
-const REMOTE_META = `https://raw.githubusercontent.com/MaYIHEI/patch/${BRANCH}/scripting/sanwang/script.json`
+const BRANCH = 'master'
+const REMOTE_META = `https://raw.githubusercontent.com/pangmf/Rules/${BRANCH}/Plugins/scripting/sanwang/script.json`
 const PACKAGE_URL = `https://www.imarkr.com/api/github/download/pangmf/Rules/Plugins/scripting/sanwang.zip?branch=${BRANCH}`
 const HOMEPAGE = 'https://github.com/MaYIHEI/patch/tree/main/scripting/sanwang'
 const BG_PATH = () => Path.join(FileManager.appGroupDocumentsDirectory, 'cmcc', 'background.jpg')

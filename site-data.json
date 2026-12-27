@@ -2718,7 +2718,7 @@
    "icon": "",
    "path": "Plugins/scripting/express/",
    "raw": "",
-   "import": "scripting://import_scripts?urls=%5B%22https%3A%2F%2Fwww.imarkr.com%2Fapi%2Fgithub%2Fdownload%2Fpangmf%2FRules%2FPlugins%2Fscripting%2Fexpress.zip%22%5D",
+   "import": "scripting://import_scripts?urls=%5B%22https%3A%2F%2Fwww.imarkr.com%2Fapi%2Fgithub%2Fdownload%2Fpangmf%2FRules%2FPlugins%2Fscripting%2Fexpress.zip%3Fbranch%3Dmaster%22%5D",
    "source": "https://github.com/MaYIHEI/patch/tree/main/scripting/express"
   },
   {
@@ -2730,7 +2730,7 @@
    "icon": "",
    "path": "Plugins/scripting/loon-panel/",
    "raw": "",
-   "import": "scripting://import_scripts?urls=%5B%22https%3A%2F%2Fwww.imarkr.com%2Fapi%2Fgithub%2Fdownload%2Fpangmf%2FRules%2FPlugins%2Fscripting%2Floon-panel.zip%22%5D",
+   "import": "scripting://import_scripts?urls=%5B%22https%3A%2F%2Fwww.imarkr.com%2Fapi%2Fgithub%2Fdownload%2Fpangmf%2FRules%2FPlugins%2Fscripting%2Floon-panel.zip%3Fbranch%3Dmaster%22%5D",
    "source": "https://github.com/MaYIHEI/patch/tree/main/scripting/loon-panel"
   },
   {
@@ -2742,7 +2742,7 @@
    "icon": "",
    "path": "Plugins/scripting/sanwang/",
    "raw": "",
-   "import": "scripting://import_scripts?urls=%5B%22https%3A%2F%2Fwww.imarkr.com%2Fapi%2Fgithub%2Fdownload%2Fpangmf%2FRules%2FPlugins%2Fscripting%2Fsanwang.zip%22%5D",
+   "import": "scripting://import_scripts?urls=%5B%22https%3A%2F%2Fwww.imarkr.com%2Fapi%2Fgithub%2Fdownload%2Fpangmf%2FRules%2FPlugins%2Fscripting%2Fsanwang.zip%3Fbranch%3Dmaster%22%5D",
    "source": "https://github.com/MaYIHEI/patch/tree/main/scripting/sanwang"
   }
  ]

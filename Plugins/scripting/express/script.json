@@ -24,7 +24,7 @@
     "email": "MaYIHEI@github.com",
     "homepage": "https://github.com/MaYIHEI"
   },
-  "remoteResource": "https://www.imarkr.com/api/github/download/pangmf/Rules/Plugins/scripting/express.zip",
+  "remoteResource": "https://www.imarkr.com/api/github/download/pangmf/Rules/Plugins/scripting/express.zip?branch=master",
   "iconImage": "",
   "name": "快递取件"
 }

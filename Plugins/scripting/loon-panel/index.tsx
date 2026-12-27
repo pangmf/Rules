@@ -60,9 +60,9 @@ import { TRAFFIC_STYLES, NEEDS_SUBS, stylesFor, styleById, paramOf, renderStyle,
 
 declare const Safari: { openURL(url: string): Promise<boolean> }
 
-const REMOTE_META = 'https://raw.githubusercontent.com/MaYIHEI/patch/main/scripting/loon-panel/script.json'
-const PACKAGE_URL = 'https://www.imarkr.com/api/github/download/pangmf/Rules/Plugins/scripting/loon-panel.zip?branch=main'
-const PLUGIN_URL = 'https://raw.githubusercontent.com/MaYIHEI/patch/refs/heads/main/scripting/loon-panel/loon/loon-panel.lpx'
+const REMOTE_META = 'https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/scripting/loon-panel/script.json'
+const PACKAGE_URL = 'https://www.imarkr.com/api/github/download/pangmf/Rules/Plugins/scripting/loon-panel.zip?branch=master'
+const PLUGIN_URL = 'https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/loon/LoonPanel.lpx'
 const LOON_IMPORT = `loon://import?plugin=${encodeURIComponent(PLUGIN_URL)}`
 const BG_PATH = () => Path.join(FileManager.appGroupDocumentsDirectory, 'loon-panel', 'background.jpg')
 

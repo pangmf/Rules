@@ -272,9 +272,9 @@ Scripting 组件包在 `Plugins/scripting/<组件>/`，导入链接经 imarkr �
 
 | 名称 | 用途简述 | 导入 | 源地址 |
 |---|---|---|---|
-| 快递取件 | 淘宝、京东、拼多多、抖音、顺丰、丰巢和小米、华为商城的包裹放在一起，有取件码、物流和桌面小组件。 | [导入](scripting://import_scripts?urls=%5B%22https%3A%2F%2Fwww.imarkr.com%2Fapi%2Fgithub%2Fdownload%2Fpangmf%2FRules%2FPlugins%2Fscripting%2Fexpress.zip%22%5D) | https://github.com/MaYIHEI/patch/tree/main/scripting/express |
-| Loon 面板 | 机场用量趋势和预测、节点延迟与出口体检、Loon 模式和节点切换。 | [导入](scripting://import_scripts?urls=%5B%22https%3A%2F%2Fwww.imarkr.com%2Fapi%2Fgithub%2Fdownload%2Fpangmf%2FRules%2FPlugins%2Fscripting%2Floon-panel.zip%22%5D) | https://github.com/MaYIHEI/patch/tree/main/scripting/loon-panel |
-| 三网组件 | 在桌面显示中国移动、联通、电信的话费余额和流量剩余。 | [导入](scripting://import_scripts?urls=%5B%22https%3A%2F%2Fwww.imarkr.com%2Fapi%2Fgithub%2Fdownload%2Fpangmf%2FRules%2FPlugins%2Fscripting%2Fsanwang.zip%22%5D) | https://github.com/MaYIHEI/patch/tree/main/scripting/sanwang |
+| 快递取件 | 淘宝、京东、拼多多、抖音、顺丰、丰巢和小米、华为商城的包裹放在一起，有取件码、物流和桌面小组件。 | [导入](scripting://import_scripts?urls=%5B%22https%3A%2F%2Fwww.imarkr.com%2Fapi%2Fgithub%2Fdownload%2Fpangmf%2FRules%2FPlugins%2Fscripting%2Fexpress.zip%3Fbranch%3Dmaster%22%5D) | https://github.com/MaYIHEI/patch/tree/main/scripting/express |
+| Loon 面板 | 给 Scripting「Loon 面板」小组件提供数据：定时体检节点（延迟、出口、解锁），网络切换后自动复测，节点挂了发通知或自动切换，锁定的策略组被还原时改回来；小组件可切换模式… | [导入](scripting://import_scripts?urls=%5B%22https%3A%2F%2Fwww.imarkr.com%2Fapi%2Fgithub%2Fdownload%2Fpangmf%2FRules%2FPlugins%2Fscripting%2Floon-panel.zip%3Fbranch%3Dmaster%22%5D) | https://github.com/MaYIHEI/patch/tree/main/scripting/loon-panel |
+| 三网组件 | 在桌面显示中国移动、联通、电信的话费余额和流量剩余。 | [导入](scripting://import_scripts?urls=%5B%22https%3A%2F%2Fwww.imarkr.com%2Fapi%2Fgithub%2Fdownload%2Fpangmf%2FRules%2FPlugins%2Fscripting%2Fsanwang.zip%3Fbranch%3Dmaster%22%5D) | https://github.com/MaYIHEI/patch/tree/main/scripting/sanwang |
 
 
 ## 维护说明

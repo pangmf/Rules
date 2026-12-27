@@ -12,7 +12,7 @@
   "color": "rgba(10, 132, 255, 1)",
   "runInApp": false,
   "contributors": [],
-  "remoteResource": "https://www.imarkr.com/api/github/download/pangmf/Rules/Plugins/scripting/loon-panel.zip",
+  "remoteResource": "https://www.imarkr.com/api/github/download/pangmf/Rules/Plugins/scripting/loon-panel.zip?branch=master",
   "iconImage": null,
   "intentInputTypes": [],
   "localizedNames": {

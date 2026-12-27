@@ -12,7 +12,7 @@
 
 ## 总览
 
-注册表共 154 条。各端原生：Loon 96 / Quantumult X 89 / Egern 8 / Surge 32 / Scripting 3。
+注册表共 154 条。各端原生：Loon 96 / Quantumult X 89 / Egern 8 / Surge 33 / Scripting 3。
 
 ## Loon 原生（96）
 
@@ -110,7 +110,7 @@
 | 优酷去广告 | 移除优酷全场景广告（开屏、前贴片、暂停、悬浮弹窗、搜索、我的页、播放页与讨论区），46项细分开关 | [导入](https://www.nsloon.com/openloon/import?plugin=https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/loon/Youku.lpx) | https://raw.githubusercontent.com/xingjiu29/Youku/refs/heads/main/Youku.plugin |
 | YouTube | 移除YouTube应用广告、启用后台播放，并翻译现有字幕轨道（目标语言为zh-CN或en-US；没有字幕的视频无法翻译）… | [导入](https://www.nsloon.com/openloon/import?plugin=https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/loon/YouTube_CN.lpx) | https://raw.githubusercontent.com/devchristian1337/loon-plugins/main/Plugins/YouTube.lpx |
 | 知乎去广告 | 移除开屏/首页Banner/信息流/搜索/回答等全场景广告，59项细分开关 | [导入](https://www.nsloon.com/openloon/import?plugin=https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/loon/Zhihu.lpx) | https://raw.githubusercontent.com/xingjiu29/Zhihu/refs/heads/main/Zhihu.plugin |
-| 中国联通签到 | 每天 9:30 签到领话费红包+浏览任务，支持多号码；已在用合集的不用再开 | [导入](https://www.nsloon.com/openloon/import?plugin=https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/loon/unicom.lpx) | https://raw.githubusercontent.com/MaYIHEI/paperclip/refs/heads/main/loon/unicom/unicom.lpx |
+| 中国联通 | 每天 9:30 签到领话费红包,顺带做浏览任务、领月签有礼。先划掉后台的中国联通 APP 再重新打开,收到「✅ 中国联通 Cookie 获取成功」即完成;多个号码用 APP 切换账… | [导入](https://www.nsloon.com/openloon/import?plugin=https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/loon/unicom.lpx) | https://raw.githubusercontent.com/MaYIHEI/paperclip/refs/heads/main/loon/unicom/unicom.lpx |
 | 中国移动 | 过滤中国移动广告，可自定义。 支持Scripting中国移动小组件（https://www.imarkr.com/api… | [导入](https://www.nsloon.com/openloon/import?plugin=https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/loon/ChinaMobile.lpx) | https://loon.103516.xyz/Plugin/ChinaMobile.lpx |
 | 中国移动签到 | 签到赢好礼每日签到，自动续登免短信，顺带查积分；已在用合集的不用再开 | [导入](https://www.nsloon.com/openloon/import?plugin=https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/loon/cmcc.lpx) | https://raw.githubusercontent.com/MaYIHEI/paperclip/refs/heads/main/loon/cmcc/cmcc.lpx |
 | 自用 · Cookie 获取合集 | 部分app签到脚本获取Cookie | [导入](https://www.nsloon.com/openloon/import?plugin=https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/loon/Cookie.lpx) | https://loon.103516.xyz/Plugin/Cookie.lpx |
@@ -228,7 +228,7 @@
 | 岁时黄历 | 尺寸支持：适配小号（农历信息全量）、中号（黄历基础布局）、大号（增加节气展示及换行处理）。 | [导入](https://egernapp.com/modules/new?name=Almanac.yaml&url=https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/egern/module/Almanac.yaml) | — |
 | 油价 | 92/95/98/柴油实时油价、调价倒计时进度条、加满一箱花费与本轮涨跌影响、临近调价预测（基于 jnlaoshu GasPrice 改版） | [导入](https://egernapp.com/modules/new?name=Oil_Widget.yaml&url=https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/egern/module/Oil_Widget.yaml) | — |
 
-## Surge 原生（32）
+## Surge 原生（33）
 
 | 名称 | 用途简述 | 导入 | 源地址 |
 |---|---|---|---|
@@ -262,6 +262,7 @@
 | 小红书 | 过滤小红书广告，去除水印 | [raw](https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/surge/Xiaohongshu.sgmodule) | — |
 | 优酷去广告 | 移除优酷全场景广告（开屏、前贴片、暂停、悬浮弹窗、搜索、我的页、播放页与讨论区），46项细分开关 | [raw](https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/surge/Youku.sgmodule) | https://raw.githubusercontent.com/xingjiu29/Youku/refs/heads/main/Youku.sgmodule |
 | 知乎去广告 | 移除开屏/首页Banner/信息流/搜索/回答等全场景广告，59项细分开关 | [raw](https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/surge/Zhihu.sgmodule) | https://raw.githubusercontent.com/xingjiu29/Zhihu/refs/heads/main/Zhihu.sgmodule |
+| 中国联通 | 每天 9:30 签到领话费红包,顺带做浏览任务、领月签有礼。先划掉后台的中国联通 APP 再重新打开,收到「✅ 中国联通 Cookie 获取成功」即完成;多个号码用 APP 切换账… | [raw](https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/surge/ChinaUnicom.sgmodule) | https://raw.githubusercontent.com/Tag36/Surge/refs/heads/main/unicom.sgmodule |
 | 中国移动 | 过滤中国移动广告，可自定义。 支持Scripting中国移动小组件（https://www.imarkr.com/api… | [raw](https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/surge/ChinaMobile.sgmodule) | https://raw.githubusercontent.com/Tag36/Surge/refs/heads/main/cmcc.sgmodule |
 | 首旅如家去广告 | 移除弹窗广告 移除如盒商城弹窗、首页顶部营销轮播、腰部跨界推广横幅、酒店列表榜单插卡、酒店详情周边软广/房型横幅、我的页生活卡广告与下拉二楼及第三方统计埋点 | [raw](https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/surge/BTGHomeinns.sgmodule) | https://raw.githubusercontent.com/xingjiu29/BTG-Homeinns/refs/heads/main/BTG-Homeinns.sgmodule |
 

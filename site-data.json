@@ -1,11 +1,11 @@
 {
- "total": 228,
+ "total": 229,
  "registry": 154,
  "counts": {
   "loon": 96,
   "qx": 89,
   "egern": 8,
-  "surge": 32,
+  "surge": 33,
   "scripting": 3
  },
  "modules": [
@@ -1091,9 +1091,9 @@
   },
   {
    "client": "loon",
-   "name": "中国联通签到",
-   "desc": "每天 9:30 签到领话费红包+浏览任务，支持多号码；已在用合集的不用再开",
-   "author": "MaYIHEI",
+   "name": "中国联通",
+   "desc": "每天 9:30 签到领话费红包,顺带做浏览任务、领月签有礼。先划掉后台的中国联通 APP 再重新打开,收到「✅ 中国联通 Cookie 获取成功」即完成;多个号码用 APP 切换账…",
+   "author": "MaYIHEI, Tag36",
    "category": "签到",
    "icon": "https://raw.githubusercontent.com/MaYIHEI/pin/refs/heads/main/app/unicom.png",
    "path": "Plugins/loon/unicom.lpx",
@@ -2684,6 +2684,18 @@
    "raw": "https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/surge/Zhihu.sgmodule",
    "import": "https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/surge/Zhihu.sgmodule",
    "source": "https://raw.githubusercontent.com/xingjiu29/Zhihu/refs/heads/main/Zhihu.sgmodule"
+  },
+  {
+   "client": "surge",
+   "name": "中国联通",
+   "desc": "每天 9:30 签到领话费红包,顺带做浏览任务、领月签有礼。先划掉后台的中国联通 APP 再重新打开,收到「✅ 中国联通 Cookie 获取成功」即完成;多个号码用 APP 切换账…",
+   "author": "MaYIHEI, Tag36",
+   "category": "签到",
+   "icon": "https://raw.githubusercontent.com/sooyaaabo/IconLibrary/main/App/ChinaUnicom.png",
+   "path": "Plugins/surge/ChinaUnicom.sgmodule",
+   "raw": "https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/surge/ChinaUnicom.sgmodule",
+   "import": "https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/surge/ChinaUnicom.sgmodule",
+   "source": "https://raw.githubusercontent.com/Tag36/Surge/refs/heads/main/unicom.sgmodule"
   },
   {
    "client": "surge",

@@ -2762,8 +2762,8 @@
   },
   {
    "id": "unicom",
-   "name": "中国联通签到",
-   "author": "MaYIHEI",
+   "name": "中国联通",
+   "author": "MaYIHEI[https://github.com/MaYIHEI], Tag36[https://github.com/Tag36]",
    "category": [
     "签到"
    ],
@@ -2782,8 +2782,11 @@
     "note": "Loon 独有机制（generic/Rewrite v2/插件参数），QX 无法转换"
    },
    "surge": {
-    "kind": "none",
-    "note": "上游无 Surge 原版"
+    "kind": "native",
+    "path": "Plugins/surge/ChinaUnicom.sgmodule",
+    "source_url": "https://raw.githubusercontent.com/Tag36/Surge/refs/heads/main/unicom.sgmodule",
+    "upstream_sha256": "8e2e00bd1822942b04e1e40a5781b99d5e0dc10e8e1076bee7563aca8bbfa3c1",
+    "note": "Tag36 净化+签到二合一（脚本 v1.3.2/v1.0.5），category 归一去广告"
    },
    "exclusive": null
   },

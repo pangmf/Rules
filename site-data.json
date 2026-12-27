@@ -1,11 +1,11 @@
 {
- "total": 223,
+ "total": 224,
  "registry": 151,
  "counts": {
   "loon": 95,
   "qx": 89,
   "egern": 8,
-  "surge": 31
+  "surge": 32
  },
  "modules": [
   {
@@ -1092,7 +1092,7 @@
    "client": "loon",
    "name": "中国移动",
    "desc": "过滤中国移动广告，可自定义。 支持Scripting中国移动小组件（https://www.imarkr.com/api…",
-   "author": "ccyykk666, sooyaaabo, MaYIHEI",
+   "author": "ccyykk666, sooyaaabo, MaYIHEI, Tag36",
    "category": "去广告",
    "icon": "https://raw.githubusercontent.com/sooyaaabo/IconLibrary/main/App/ChinaMobile.png",
    "path": "Plugins/loon/ChinaMobile.lpx",
@@ -1980,7 +1980,7 @@
    "client": "qx",
    "name": "中国移动",
    "desc": "过滤中国移动广告，可自定义。 支持Scripting中国移动小组件（https://www.imarkr.com/api…",
-   "author": "ccyykk666, sooyaaabo, MaYIHEI",
+   "author": "ccyykk666, sooyaaabo, MaYIHEI, Tag36",
    "category": "其他",
    "icon": "",
    "path": "Plugins/qx/cmcc-ad-clean.conf",
@@ -2671,6 +2671,18 @@
    "raw": "https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/surge/Zhihu.sgmodule",
    "import": "https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/surge/Zhihu.sgmodule",
    "source": "https://raw.githubusercontent.com/xingjiu29/Zhihu/refs/heads/main/Zhihu.sgmodule"
+  },
+  {
+   "client": "surge",
+   "name": "中国移动",
+   "desc": "过滤中国移动广告，可自定义。 支持Scripting中国移动小组件（https://www.imarkr.com/api…",
+   "author": "ccyykk666, sooyaaabo, MaYIHEI, Tag36",
+   "category": "去广告",
+   "icon": "https://raw.githubusercontent.com/sooyaaabo/IconLibrary/main/App/ChinaMobile.png",
+   "path": "Plugins/surge/ChinaMobile.sgmodule",
+   "raw": "https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/surge/ChinaMobile.sgmodule",
+   "import": "https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/surge/ChinaMobile.sgmodule",
+   "source": "https://raw.githubusercontent.com/Tag36/Surge/refs/heads/main/cmcc.sgmodule"
   },
   {
    "client": "surge",

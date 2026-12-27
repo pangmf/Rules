@@ -12,7 +12,7 @@
 
 ## 总览
 
-注册表共 151 条。各端原生：Loon 95 / Quantumult X 89 / Egern 8 / Surge 31。
+注册表共 151 条。各端原生：Loon 95 / Quantumult X 89 / Egern 8 / Surge 32。
 
 ## Loon 原生（95）
 
@@ -227,7 +227,7 @@
 | 岁时黄历 | 尺寸支持：适配小号（农历信息全量）、中号（黄历基础布局）、大号（增加节气展示及换行处理）。 | [导入](https://egernapp.com/modules/new?name=Almanac.yaml&url=https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/egern/module/Almanac.yaml) | — |
 | 油价 | 92/95/98/柴油实时油价、调价倒计时进度条、加满一箱花费与本轮涨跌影响、临近调价预测（基于 jnlaoshu GasPrice 改版） | [导入](https://egernapp.com/modules/new?name=Oil_Widget.yaml&url=https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/egern/module/Oil_Widget.yaml) | — |
 
-## Surge 原生（31）
+## Surge 原生（32）
 
 | 名称 | 用途简述 | 导入 | 源地址 |
 |---|---|---|---|
@@ -261,6 +261,7 @@
 | 小红书 | 过滤小红书广告，去除水印 | [raw](https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/surge/Xiaohongshu.sgmodule) | — |
 | 优酷去广告 | 移除优酷全场景广告（开屏、前贴片、暂停、悬浮弹窗、搜索、我的页、播放页与讨论区），46项细分开关 | [raw](https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/surge/Youku.sgmodule) | https://raw.githubusercontent.com/xingjiu29/Youku/refs/heads/main/Youku.sgmodule |
 | 知乎去广告 | 移除开屏/首页Banner/信息流/搜索/回答等全场景广告，59项细分开关 | [raw](https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/surge/Zhihu.sgmodule) | https://raw.githubusercontent.com/xingjiu29/Zhihu/refs/heads/main/Zhihu.sgmodule |
+| 中国移动 | 过滤中国移动广告，可自定义。 支持Scripting中国移动小组件（https://www.imarkr.com/api… | [raw](https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/surge/ChinaMobile.sgmodule) | https://raw.githubusercontent.com/Tag36/Surge/refs/heads/main/cmcc.sgmodule |
 | 首旅如家去广告 | 移除弹窗广告 移除如盒商城弹窗、首页顶部营销轮播、腰部跨界推广横幅、酒店列表榜单插卡、酒店详情周边软广/房型横幅、我的页生活卡广告与下拉二楼及第三方统计埋点 | [raw](https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/surge/BTGHomeinns.sgmodule) | https://raw.githubusercontent.com/xingjiu29/BTG-Homeinns/refs/heads/main/BTG-Homeinns.sgmodule |
 
 

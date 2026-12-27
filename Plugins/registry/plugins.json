@@ -20,8 +20,8 @@
    "exclusive": 3
   },
   "surge": {
-   "none": 120,
-   "native": 31
+   "none": 119,
+   "native": 32
   }
  },
  "plugins": [
@@ -372,7 +372,7 @@
   {
    "id": "chinamobile",
    "name": "中国移动",
-   "author": "ccyykk666[https://github.com/ccyykk666], sooyaaabo[https://github.com/sooyaaabo], MaYIHEI[https://github.com/MaYIHEI]",
+   "author": "ccyykk666[https://github.com/ccyykk666], sooyaaabo[https://github.com/sooyaaabo], MaYIHEI[https://github.com/MaYIHEI], Tag36[https://github.com/Tag36]",
    "category": [],
    "loon": {
     "kind": "native",
@@ -391,8 +391,11 @@
     "upstream_sha256": "fe8e0971a1f12fb9d60979e7293bebb750c81c7a78a87c5143018b31faadbd8b"
    },
    "surge": {
-    "kind": "none",
-    "note": "上游无 Surge 原版"
+    "kind": "native",
+    "path": "Plugins/surge/ChinaMobile.sgmodule",
+    "source_url": "https://raw.githubusercontent.com/Tag36/Surge/refs/heads/main/cmcc.sgmodule",
+    "upstream_sha256": "68da08f58c402360f30028a4861bcd7fa67eb22cb819cb7bed902de908277e44",
+    "note": "Tag36 净化+签到二合一（脚本 v1.3.1/v1.1.0），category 归一去广告"
    },
    "exclusive": null
   },

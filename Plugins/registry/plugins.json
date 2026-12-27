@@ -3,25 +3,29 @@
  "generated_from": "master a986e0b",
  "note": "阶段1注册表：四端对照（Loon/Egern/QX/Surge），kind 判定见 README",
  "counts": {
-  "entries": 151,
+  "entries": 154,
   "loon": {
-   "native": 95,
-   "none": 54,
+   "native": 96,
+   "none": 56,
    "converted": 2
   },
   "qx": {
-   "none": 62,
+   "none": 65,
    "native": 89
   },
   "egern": {
    "reference": 93,
    "native": 5,
-   "none": 50,
+   "none": 53,
    "exclusive": 3
   },
   "surge": {
-   "none": 119,
+   "none": 122,
    "native": 32
+  },
+  "scripting": {
+   "none": 151,
+   "native": 3
   }
  },
  "plugins": [
@@ -4140,6 +4144,101 @@
    "surge": {
     "kind": "none",
     "note": "上游无 Surge 原版"
+   },
+   "exclusive": null
+  },
+  {
+   "id": "express",
+   "name": "快递取件",
+   "author": "MaYIHEI[https://github.com/MaYIHEI/patch]",
+   "category": [
+    "工具"
+   ],
+   "loon": {
+    "kind": "none",
+    "note": "Scripting 组件，无 Loon 版"
+   },
+   "egern": {
+    "kind": "none",
+    "note": "Scripting 组件"
+   },
+   "qx": {
+    "kind": "none",
+    "note": "Scripting 组件"
+   },
+   "surge": {
+    "kind": "none",
+    "note": "Scripting 组件"
+   },
+   "scripting": {
+    "kind": "native",
+    "path": "Plugins/scripting/express/",
+    "source_url": "https://github.com/MaYIHEI/patch/tree/main/scripting/express",
+    "note": "Scripting 组件 v3.10.11，remoteResource 改指本仓库 imarkr zip"
+   },
+   "exclusive": null
+  },
+  {
+   "id": "sanwang",
+   "name": "三网组件",
+   "author": "MaYIHEI[https://github.com/MaYIHEI/patch]",
+   "category": [
+    "工具"
+   ],
+   "loon": {
+    "kind": "none",
+    "note": "Scripting 组件，无 Loon 版"
+   },
+   "egern": {
+    "kind": "none",
+    "note": "Scripting 组件"
+   },
+   "qx": {
+    "kind": "none",
+    "note": "Scripting 组件"
+   },
+   "surge": {
+    "kind": "none",
+    "note": "Scripting 组件"
+   },
+   "scripting": {
+    "kind": "native",
+    "path": "Plugins/scripting/sanwang/",
+    "source_url": "https://github.com/MaYIHEI/patch/tree/main/scripting/sanwang",
+    "note": "Scripting 组件 v3.1.1，remoteResource 改指本仓库 imarkr zip"
+   },
+   "exclusive": null
+  },
+  {
+   "id": "loon-panel",
+   "name": "Loon 面板",
+   "author": "MaYIHEI[https://github.com/MaYIHEI/patch]",
+   "category": [
+    "工具"
+   ],
+   "loon": {
+    "kind": "native",
+    "path": "Plugins/loon/LoonPanel.lpx",
+    "source_url": "https://raw.githubusercontent.com/MaYIHEI/patch/refs/heads/main/scripting/loon-panel/loon/loon-panel.lpx",
+    "note": "Scripting Loon 面板配套插件，脚本改指本仓库 Plugins/scripting/loon-panel/loon/loon-panel.js；需 Loon 3.5.1(983)+，Reka 未验证"
+   },
+   "egern": {
+    "kind": "none",
+    "note": "Scripting 组件"
+   },
+   "qx": {
+    "kind": "none",
+    "note": "Scripting 组件"
+   },
+   "surge": {
+    "kind": "none",
+    "note": "Scripting 组件"
+   },
+   "scripting": {
+    "kind": "native",
+    "path": "Plugins/scripting/loon-panel/",
+    "source_url": "https://github.com/MaYIHEI/patch/tree/main/scripting/loon-panel",
+    "note": "Scripting 组件 v1.0.9，remoteResource 改指本仓库 imarkr zip"
    },
    "exclusive": null
   }

@@ -1,0 +1,62 @@
+# pangmf Reka 薄主配置（三池骨架：策略组见 pools/policy.yaml，规则见 pools/rules.yaml）
+schema-version: 1
+
+routing:
+  block-quic: all
+  mode: rule
+
+sniff:
+  enabled: true
+  override-destination: true
+  protocols: [http, tls, quic]
+  skip-domains: [Mijia Cloud, +.apple.com, +.icloud.com]
+
+dns:
+  cache-size: 512
+  default-nameserver: [223.5.5.5, 119.29.29.29, 180.76.76.76, 2400:da00::6666]
+  direct-nameserver: [180.76.76.76, 2400:da00::6666, https://doh.pub/dns-query, https://dns.alidns.com/dns-query]
+  direct-nameserver-follow-policy: true
+  enhanced-mode: fake-ip
+  fake-ip-filter: [
+    +.lan, +.local, +.localdomain, +.home.arpa, +.msftconnecttest.com,
+    +.msftncsi.com, time.*.com, time.*.gov, time.*.apple.com, ntp.*.com,
+    +.pool.ntp.org, stun.*.*, stun.*.*.*, +.stun.*.*, +.stun.*.*.*,
+    +.stun.*.*.*.*, localhost.ptlogin2.qq.com, +.music.163.com, +.126.net,
+    +.srv.nintendo.net, +.stun.playstation.net, xbox.*.microsoft.com,
+    +.xboxlive.com]
+  fake-ip-range: 198.18.0.1/16
+  fallback: [system]
+  ipv6: false
+  max-concurrent-upstreams: 2
+  nameserver: [180.76.76.76, 2400:da00::6666, https://doh.pub/dns-query, https://dns.alidns.com/dns-query]
+  nameserver-policy:
+    rule-set:wechat: [180.76.76.76, 2400:da00::6666, https://doh.pub/dns-query, https://dns.alidns.com/dns-query]
+    rule-set:appledirect: [180.76.76.76, 2400:da00::6666, https://doh.pub/dns-query, https://dns.alidns.com/dns-query]
+    rule-set:china: [180.76.76.76, 2400:da00::6666, https://doh.pub/dns-query, https://dns.alidns.com/dns-query]
+    rule-set:chinamedia: [180.76.76.76, 2400:da00::6666, https://doh.pub/dns-query, https://dns.alidns.com/dns-query]
+    rule-set:apple: [180.76.76.76, 2400:da00::6666, https://doh.pub/dns-query, https://dns.alidns.com/dns-query]
+    rule-set:telegram: [https://1.1.1.1/dns-query#global, https://dns.google/dns-query#global, https://cloudflare-dns.com/dns-query#global]
+    rule-set:twitter: [https://1.1.1.1/dns-query#global, https://dns.google/dns-query#global, https://cloudflare-dns.com/dns-query#global]
+    rule-set:github: [https://1.1.1.1/dns-query#global, https://dns.google/dns-query#global, https://cloudflare-dns.com/dns-query#global]
+    rule-set:cloudflare: [https://1.1.1.1/dns-query#global, https://dns.google/dns-query#global, https://cloudflare-dns.com/dns-query#global]
+    rule-set:globalmedia: [https://1.1.1.1/dns-query#global, https://dns.google/dns-query#global, https://cloudflare-dns.com/dns-query#global]
+    rule-set:global: [https://1.1.1.1/dns-query#global, https://dns.google/dns-query#global, https://cloudflare-dns.com/dns-query#global]
+  proxy-server-nameserver: [https://doh.pub/dns-query, https://dns.alidns.com/dns-query, https://cloudflare-dns.com/dns-query]
+  respect-rules: true
+  use-system-hosts: true
+
+geodata: []
+
+mitm:
+  hostnames:
+    - "-consumer.fcbox.com"
+    - "-*huami.com"
+    - "-*amemv.com"
+    - "-*snssdk.com"
+    - "-www.google.com"
+  quic-block: true
+
+imports:
+  - { source: s-25b55c9f-1833-4cd9-8089-bb276c28ef22, outbounds: true }
+  - { source: s-91124a47-e529-4478-a8ff-645310e2e84c, outbounds: true }
+  - { source: s-293253b0-d6cd-4419-9520-725493fb0c65, outbounds: true }

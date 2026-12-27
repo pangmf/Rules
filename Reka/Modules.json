@@ -25,6 +25,12 @@
   },
   {
     "enabled": true,
+    "id": "ip-toolbox",
+    "name": "IP 检测工具箱（并发版）",
+    "url": "https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/loon/IPToolbox.lpx"
+  },
+  {
+    "enabled": true,
     "id": "google-redirect",
     "name": "Google区域搜索重定向",
     "url": "https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/loon/Google-Redirect.lpx"
@@ -112,6 +118,12 @@
     "id": "chinamobile",
     "name": "中国移动",
     "url": "https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/loon/ChinaMobile.lpx"
+  },
+  {
+    "enabled": true,
+    "id": "cmcc",
+    "name": "中国移动签到",
+    "url": "https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/loon/cmcc.lpx"
   },
   {
     "enabled": true,

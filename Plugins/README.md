@@ -16,7 +16,7 @@
 
 ## Loon 原生（95）
 
-`Plugins/loon/` 共 97 个文件，另有 2 个转写版（拼多多打卡、蔚来）不在本节。
+`Plugins/loon/` 共 98 个文件，另有 2 个转写版（拼多多打卡、蔚来）不在本节。
 
 | 名称 | 用途简述 | 导入 | 源地址 |
 |---|---|---|---|
@@ -58,7 +58,7 @@
 | Hey闲鱼！ | v10：支持闲鱼 7.29.60。新增：去掉消息页底部「你感兴趣」推荐玩家。自定义：我的 → 去广告设置。 | [导入](https://www.nsloon.com/openloon/import?plugin=https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/loon/XianyuPure.lpx) | https://raw.githubusercontent.com/Hey-sayiwanna/Surge-Modules/main/Xianyu/XianyuPure.plugin |
 | Hey小蚕霸王餐！ | v17：支持小蚕霸王餐 3.23.8。修复：收窄拦截范围，避免影响地铁乘车码等其他 App，补上 QuanX 漏拦的广告图。自定义：插件参数「去掉首页金刚区」「金刚区保留」。 | [导入](https://www.nsloon.com/openloon/import?plugin=https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/loon/XiaocanPure.lpx) | https://raw.githubusercontent.com/Hey-sayiwanna/Surge-Modules/main/Xiaocan/XiaocanPure.plugin |
 | 虎扑去广告 | 移除虎扑开屏/插屏/信息流广告、运营横幅、游戏推广、搜索榜单与首页推荐流AI工坊游戏帖 | [导入](https://www.nsloon.com/openloon/import?plugin=https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/loon/HUPU.lpx) | https://raw.githubusercontent.com/Masamisuki/Tool/refs/heads/main/Sgmodule/%E8%99%8E%E6%89%91%E5%8E%BB%E5%B9%BF%E5%91%8A.sgmodule |
-| IPPure | 通过IPPure接口检测IP质量。 | [导入](https://www.nsloon.com/openloon/import?plugin=https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/loon/IPPure.lpx) | https://loon.103516.xyz/Plugin/IPPure.lpx |
+| IP 检测工具箱（并发版） | 并行聚合 CleanIP、CheckMyIP、cdnping、IPPure、Net.Coffee、ping123、IPFinal 七站检测节点出口 IP 纯净度，另提供并行解锁检测… | [导入](https://www.nsloon.com/openloon/import?plugin=https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/loon/IPToolbox.lpx) | — |
 |  iRingo: 🌤 WeatherKit | iOS 18 & macOS 15 & watchOS 11 1.解锁全部天气功能 2.修改空气质量数据 3.修改下一小… | [导入](https://www.nsloon.com/openloon/import?plugin=https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/loon/iRingo.WeatherKit.lpx) | https://github.com/NSRingo/WeatherKit/releases/latest/download/iRingo.WeatherKit.lpx |
 | iTunes | 自动查询App内购产品，并解锁最高价套餐的订阅凭证；可在插件设置中关闭。 | [导入](https://www.nsloon.com/openloon/import?plugin=https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/loon/iTunes_baby.lpx) | https://loon.103516.xyz/Plugin/iTunes_baby.lpx |
 | IT之家 | 过滤IT之家广告，自定义移除置顶和轮播图，自定义移除项需在插件配置。 | [导入](https://www.nsloon.com/openloon/import?plugin=https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/loon/IThome.lpx) | https://loon.103516.xyz/Plugin/IThome.lpx |

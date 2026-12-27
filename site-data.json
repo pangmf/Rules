@@ -466,15 +466,15 @@
   },
   {
    "client": "loon",
-   "name": "IPPure",
-   "desc": "通过IPPure接口检测IP质量。",
-   "author": "sooyaaabo",
+   "name": "IP 检测工具箱（并发版）",
+   "desc": "并行聚合 CleanIP、CheckMyIP、cdnping、IPPure、Net.Coffee、ping123、IPFinal 七站检测节点出口 IP 纯净度，另提供并行解锁检测…",
+   "author": "pangmf",
    "category": "功能增强",
    "icon": "https://raw.githubusercontent.com/sooyaaabo/IconLibrary/main/App/IPPure.png",
-   "path": "Plugins/loon/IPPure.lpx",
-   "raw": "https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/loon/IPPure.lpx",
-   "import": "https://www.nsloon.com/openloon/import?plugin=https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/loon/IPPure.lpx",
-   "source": "https://loon.103516.xyz/Plugin/IPPure.lpx"
+   "path": "Plugins/loon/IPToolbox.lpx",
+   "raw": "https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/loon/IPToolbox.lpx",
+   "import": "https://www.nsloon.com/openloon/import?plugin=https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/loon/IPToolbox.lpx",
+   "source": ""
   },
   {
    "client": "loon",

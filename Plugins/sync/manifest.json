@@ -2,7 +2,7 @@
  "source": "https://loonlab.103516.xyz/Plugin/",
  "last_updated": "2026-12-02 21:07",
  "synced_at": "2026-12-02 15:52:49",
- "count": 48,
+ "count": 46,
  "plugins": [
   {
    "name": "123云盘",
@@ -475,27 +475,6 @@
    "local_path": "Plugins/loon/HUPU.lpx",
    "bytes": 3369,
    "sha256": "b7cfa975471fb02827965ceaa77158ce68179fb0936f7b33eff8323b01e28e6e"
-  },
-  {
-   "name": "IPPure",
-   "desc": "通过IPPure接口检测IP质量。",
-   "icon": "https://raw.githubusercontent.com/sooyaaabo/IconLibrary/main/App/IPPure.png",
-   "date": "2026-11-02 21:00",
-   "tags": [
-    "功能增强"
-   ],
-   "authors": [
-    {
-     "name": "sooyaaabo",
-     "url": "https://github.com/sooyaaabo",
-     "avatar": "https://github.com/sooyaaabo.png"
-    }
-   ],
-   "url": "https://loon.103516.xyz/Plugin/IPPure.lpx",
-   "filename": "IPPure.lpx",
-   "local_path": "Plugins/loon/IPPure.lpx",
-   "bytes": 580,
-   "sha256": "5d1e0a4c7a36bf4495dbebd698b900de205830dcc4f100e792561b770648d36f"
   },
   {
    "name": "爱奇艺",

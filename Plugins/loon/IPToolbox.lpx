@@ -1,0 +1,21 @@
+#!name = IP 检测工具箱（并发版）
+#!desc = 并行聚合 CleanIP、CheckMyIP、cdnping、IPPure、Net.Coffee、ping123、IPFinal 七站检测节点出口 IP 纯净度，另提供并行解锁检测、入口落地与分流检测。分流检测需 Reka 本地 MCP（127.0.0.1:9270）与 mcpToken 参数。
+#!author = pangmf
+#!tag = 功能增强
+#!loon_version = 3.5.1(983)
+#!homepage = https://github.com/pangmf/Rules
+#!icon = https://raw.githubusercontent.com/sooyaaabo/IconLibrary/main/App/IPPure.png
+#!date = 2026-12-27 15:32
+
+[Argument]
+targetIP = input,"",type=string,tag=指定 IP,desc=留空则自动检测当前出口 IP
+timeoutSec = input,"10",type=string,tag=单站超时（秒）,desc=2-30，默认 10
+maskIP = switch,false,tag=IP 遮掩,desc=开启后仅显示部分 IP，用于截图防泄露
+debugLog = switch,false,tag=调试日志
+mcpToken = input,"",type=string,tag=Reka MCP Token,desc=仅分流检测需要，填 Reka 本地 MCP 的 token；不填则用上次存下的
+
+[Script]
+generic then script("https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/scripts/shared/pangmf/ip-toolbox.js", {${targetIP}, ${timeoutSec}, ${maskIP}, ${debugLog}, ${mcpToken}}) with tag="纯净度检测（并发）", timeout=45
+generic then script("https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/scripts/shared/pangmf/ip-toolbox-unlock.js", {${targetIP}, ${timeoutSec}, ${maskIP}, ${debugLog}, ${mcpToken}}) with tag="解锁能力检测（并发）", timeout=45
+generic then script("https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/scripts/shared/pangmf/ip-toolbox-route.js", {${targetIP}, ${timeoutSec}, ${maskIP}, ${debugLog}, ${mcpToken}}) with tag="入口落地（并发）", timeout=30
+generic then script("https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/scripts/shared/pangmf/ip-toolbox-split.js", {${targetIP}, ${timeoutSec}, ${maskIP}, ${debugLog}, ${mcpToken}}) with tag="分流检测", timeout=30

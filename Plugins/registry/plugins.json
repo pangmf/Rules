@@ -772,15 +772,18 @@
    "exclusive": null
   },
   {
-   "id": "ippure",
-   "name": "IPPure",
-   "author": "sooyaaabo[https://github.com/sooyaaabo]",
-   "category": [],
+   "id": "ip-toolbox",
+   "name": "IP 检测工具箱（并发版）",
+   "author": "pangmf",
+   "category": [
+    "功能增强"
+   ],
    "loon": {
     "kind": "native",
-    "path": "Plugins/loon/IPPure.lpx",
-    "source_url": "https://loon.103516.xyz/Plugin/IPPure.lpx",
-    "upstream_sha256": null
+    "path": "Plugins/loon/IPToolbox.lpx",
+    "source_url": null,
+    "upstream_sha256": null,
+    "note": "自用，Reka 本地模块转 Loon 入仓（2026-12-27），无上游"
    },
    "egern": {
     "kind": "reference",
@@ -788,11 +791,11 @@
    },
    "qx": {
     "kind": "none",
-    "note": "转写版已删，只留原生 QX 插件"
+    "note": "无 QX 版"
    },
    "surge": {
     "kind": "none",
-    "note": "上游无 Surge 原版"
+    "note": "无 Surge 版"
    },
    "exclusive": null
   },

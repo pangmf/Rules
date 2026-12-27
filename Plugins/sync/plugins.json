@@ -780,24 +780,6 @@
    "filename": "IPAManager.lpx"
   },
   {
-   "name": "IPPure",
-   "desc": "通过IPPure接口检测IP质量。",
-   "icon": "https://raw.githubusercontent.com/sooyaaabo/IconLibrary/main/App/IPPure.png",
-   "date": "2026-11-02 21:00",
-   "tags": [
-    "功能增强"
-   ],
-   "authors": [
-    {
-     "name": "sooyaaabo",
-     "url": "https://github.com/sooyaaabo",
-     "avatar": "https://github.com/sooyaaabo.png"
-    }
-   ],
-   "url": "https://loon.103516.xyz/Plugin/IPPure.lpx",
-   "filename": "IPPure.lpx"
-  },
-  {
    "name": "爱奇艺",
    "desc": "悦享品质 [悦享广告]",
    "icon": "https://raw.githubusercontent.com/sooyaaabo/IconLibrary/main/App/IQIYI.png",

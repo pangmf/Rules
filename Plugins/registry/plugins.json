@@ -2467,7 +2467,7 @@
    "scripting": {
     "kind": "native",
     "path": "Plugins/scripting/oil-price/",
-    "note": "Scripting 组件 v1.0.7，本地由 Egern 今日油价小组件转换，系统液态玻璃；remoteResource 指本仓库 imarkr zip；本地修正同步保留：小号四卡降字号防超高、中号信息卡省2pt、锁屏长条 minScaleFactor 0.85、去掉全部背景层只挂根 widgetBackground 系统液态玻璃且根不 clipped 防内层灰框"
+    "note": "Scripting 组件 v1.0.8，本地由 Egern 今日油价小组件转换，系统液态玻璃；remoteResource 指本仓库 imarkr zip；本地修正同步保留：小号四卡降字号防超高、中号信息卡省2pt、锁屏长条 minScaleFactor 0.85、Root 与黄历逐字一致只挂根 widgetBackground 系统液态玻璃、刷新最长30分钟防旧时间线缓存灰框"
    }
   },
   {

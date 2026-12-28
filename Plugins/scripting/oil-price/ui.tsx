@@ -232,22 +232,17 @@ function Root(props: { inApp?: boolean; padding: number | { horizontal: number; 
       <ZStack
         frame={{ maxWidth: 'infinity', maxHeight: 'infinity' }}
         background={<RoundedRectangle cornerRadius={22} style="continuous" fill="regularMaterial" />}
-        clipShape={{ type: 'rect', cornerRadius: 22, style: 'continuous' }}
+        clipShape={{ type: 'rect', cornerRadius: 22 }}
         overlay={<RoundedRectangle cornerRadius={22} style="continuous" stroke={{ shapeStyle: 'separator', strokeStyle: { lineWidth: 0.5 } }} />}
       >
         {content}
       </ZStack>
     )
   }
-  // 本地修正，同步保留: 不垫任何背景层, 只挂根 widgetBackground 系统液态玻璃,
-  // 且根不加 clipped (同黄历写法): clipped 会把材质裁在系统内容边距内,
-  // 桌面上留一圈黑边 + 内层灰框 (Pan 2026-12-29 实测); 不裁系统才把材质
-  // 铺满整个小组件。Clear/Tinted/透明模式系统自动换玻璃。
-  return (
-    <ZStack frame={{ maxWidth: 'infinity', maxHeight: 'infinity' }} widgetBackground="regularMaterial">
-      {content}
-    </ZStack>
-  )
+  // 本地修正，同步保留: 与黄历 Root 逐字一致——widgetBackground 直接挂根 ZStack,
+  // 不垫背景层、不加 clipped/ignoresSafeArea, 系统把材质铺满整个小组件含内容边距;
+  // Clear/Tinted/透明模式系统自动换液态玻璃。
+  return <ZStack frame={{ maxWidth: 'infinity', maxHeight: 'infinity' }} widgetBackground="regularMaterial">{content}</ZStack>
 }
 
 function Small(props: { view: OilView; inApp?: boolean }) {

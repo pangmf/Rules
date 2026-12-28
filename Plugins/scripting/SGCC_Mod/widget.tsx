@@ -42,6 +42,7 @@ import {
   Spacer,
   Rectangle,
   UnevenRoundedRectangle,
+  RoundedRectangle,
   Circle,
   type DynamicShapeStyle,
   type ShapeStyle,
@@ -57,7 +58,7 @@ import {
 } from './lib/calc'
 import type { BillViewModel, SGCCSettings, MetricKey, RowDisplayMode } from './lib/types'
 
-const settings = loadSettings()
+let settings = loadSettings()
 
 /** 小组件尺寸: 大/中/小 + 锁屏, 按 Widget.family 分发布局 (本地修正, 同步保留) */
 type Family = 'systemSmall' | 'systemMedium' | 'systemLarge' | 'systemExtraLarge' | 'accessoryCircular' | 'accessoryRectangular' | 'accessoryInline'
@@ -78,8 +79,8 @@ const fallColor: ShapeStyle = '#34A853'
 // 弱化红色：用于超出百分比和度数数字，比 overdueColor 更柔和
 const exceedTextColor: ShapeStyle = '#C85650'
 
-const chartColor = settings.chartColor as ShapeStyle
-const accentColor = settings.accentColor as ShapeStyle
+let chartColor = settings.chartColor as ShapeStyle
+let accentColor = settings.accentColor as ShapeStyle
 
 /** 国网 logo 图源（参照原脚本 getLogo 默认图源） */
 const LOGO_URL = 'https://raw.githubusercontent.com/anker1209/icon/main/gjdw.png'
@@ -106,7 +107,7 @@ function lightenHex(hex: string, amount: number): string {
 
 // 阶梯条配色：三组颜色，对应三个区域
 // 区域1：0→step2（第一阶梯），区域2：step2→step3（第二阶梯），区域3：超出step3（第三阶梯+超出段）
-const chartHex = settings.chartColor
+let chartHex = settings.chartColor
 // 色调混合：将 hex 颜色向目标色混合指定比例
 function blendHex(hex: string, target: string, ratio: number): string {
   if (!/^#[0-9a-fA-F]{6}$/.test(hex) || !/^#[0-9a-fA-F]{6}$/.test(target)) return hex
@@ -116,11 +117,11 @@ function blendHex(hex: string, target: string, ratio: number): string {
   return `#${to2(mix(c(hex, 0), c(target, 0)))}${to2(mix(c(hex, 2), c(target, 2)))}${to2(mix(c(hex, 4), c(target, 4)))}`
 }
 // 三组颜色：绿→黄→橙，纯色不混合基色，颜色鲜明
-const zone1Color = '#34C759' as ShapeStyle  // 区域1（第一阶梯，绿色）
+let zone1Color = '#34C759' as ShapeStyle  // 区域1（第一阶梯，绿色）
 const zone2Color = '#D4A800' as ShapeStyle  // 区域2（第二阶梯，暗黄色）
 const zone3Color = '#CC6600' as ShapeStyle  // 区域3（第三阶梯+超出，暗橙色）
 // 各区域剩余段（浅色底槽）
-const zone1Remain = lightenHex(chartHex, 0.6) as ShapeStyle
+let zone1Remain = lightenHex(chartHex, 0.6) as ShapeStyle
 const zone2Remain = lightenHex(zone2Color as string, 0.6) as ShapeStyle
 const zone3Remain = lightenHex(zone3Color as string, 0.6) as ShapeStyle
 
@@ -1045,9 +1046,9 @@ function LargeView({ vm, logoImage }: { vm: BillViewModel; logoImage?: UIImage |
 }
 
 /** 锁屏: 只给主金额 + 本月/近日 (系统单色渲染) */
-function AccessoryView({ vm }: { vm: BillViewModel }) {
+function AccessoryView({ vm, family = FAMILY }: { vm: BillViewModel; family?: Family }) {
   const { label, amount } = balanceInfo(vm, settings)
-  if (FAMILY === 'accessoryCircular') {
+  if (family === 'accessoryCircular') {
     return (
       <VStack spacing={0} frame={{ maxWidth: 'infinity', maxHeight: 'infinity' }}>
         <Image systemName="bolt.fill" font={11} />
@@ -1058,7 +1059,7 @@ function AccessoryView({ vm }: { vm: BillViewModel }) {
       </VStack>
     )
   }
-  if (FAMILY === 'accessoryInline') {
+  if (family === 'accessoryInline') {
     return (
       <Text font={12} lineLimit={1}>
         {`${label} ${amount.toFixed(2)}元 · 本月 ${vm.currentMonthEle.toFixed(0)}度`}
@@ -1080,19 +1081,28 @@ function AccessoryView({ vm }: { vm: BillViewModel }) {
   )
 }
 
-function WidgetView({ vm, logoImage }: { vm: BillViewModel; logoImage?: UIImage | null }) {
-  if (FAMILY.startsWith('accessory')) return <AccessoryView vm={vm} />
-  return (
-    <Root>
-      {FAMILY === 'systemSmall' ? (
-        <SmallView vm={vm} />
-      ) : FAMILY === 'systemLarge' || FAMILY === 'systemExtraLarge' ? (
-        <LargeView vm={vm} logoImage={logoImage} />
-      ) : (
-        <MediumView vm={vm} logoImage={logoImage} />
-      )}
-    </Root>
+function WidgetView({ vm, logoImage, family = FAMILY, inApp }: { vm: BillViewModel; logoImage?: UIImage | null; family?: Family; inApp?: boolean }) {
+  if (family.startsWith('accessory')) return <AccessoryView vm={vm} family={family} />
+  const body = family === 'systemSmall' ? (
+    <SmallView vm={vm} />
+  ) : family === 'systemLarge' || family === 'systemExtraLarge' ? (
+    <LargeView vm={vm} logoImage={logoImage} />
+  ) : (
+    <MediumView vm={vm} logoImage={logoImage} />
   )
+  // App 内预览: widgetBackground 不生效, 垫 regularMaterial 圆角卡 (同黄历 inApp)
+  if (inApp) {
+    return (
+      <ZStack
+        frame={{ maxWidth: 'infinity', maxHeight: 'infinity' }}
+        background={<RoundedRectangle cornerRadius={22} style="continuous" fill="regularMaterial" />}
+        clipShape={{ type: 'rect', cornerRadius: 22 }}
+      >
+        {body}
+      </ZStack>
+    )
+  }
+  return <Root>{body}</Root>
 }
 
 function ErrorView({ message }: { message: string }) {
@@ -1237,4 +1247,18 @@ async function main() {
   }
 }
 
-main()
+/** App 内预览 (配置页小组件页用): 重新读设置后按指定尺寸渲染; 本地修正，同步保留 */
+export function refreshPreviewSettings() {
+  settings = loadSettings()
+  chartColor = settings.chartColor as ShapeStyle
+  accentColor = settings.accentColor as ShapeStyle
+  chartHex = settings.chartColor
+  zone1Color = '#34C759' as ShapeStyle
+  zone1Remain = lightenHex(chartHex, 0.6) as ShapeStyle
+}
+
+export { WidgetView as SGCCWidgetView, demoViewModel as sgccDemoViewModel }
+export type { Family as SGCCFamily }
+
+// 配置页 (index) import 本文件只为预览, 不能跑小组件 main
+if (Script.env !== 'index') main()

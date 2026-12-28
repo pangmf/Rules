@@ -67,17 +67,18 @@ const FAMILY = (Widget.family || 'systemMedium') as Family
 /** 深浅色自适应 */
 // 本地修正，同步保留: 系统液态玻璃, 根/左栏走 regularMaterial (Clear/Tinted 下系统换玻璃), 不再实色盖住
 const bg = 'regularMaterial' as const
-const labelColor: DynamicShapeStyle = { light: '#6E6E73', dark: '#98989F' }
+const labelColor: DynamicShapeStyle = { light: '#5F5F66', dark: '#A7A7AE' }
 const valueColor: DynamicShapeStyle = { light: '#1C1C1E', dark: '#F2F2F7' }
 const dividerColor: DynamicShapeStyle = { light: '#00000014', dark: '#FFFFFF14' }
 const sepGray: DynamicShapeStyle = { light: 'rgba(120,120,120,0.35)', dark: 'rgba(180,180,180,0.28)' }
-const overdueColor: ShapeStyle = '#DE2A18'
+// 本地修正，同步保留: 红绿小字按深浅色分开取色, 浅色压暗/深色提亮, 对比度均 >=4.5:1
+const overdueColor: DynamicShapeStyle = { light: '#B42318', dark: '#FF7A6B' }
 /** 同比上涨：红 */
-const riseColor: ShapeStyle = '#DE2A18'
+const riseColor: DynamicShapeStyle = { light: '#B42318', dark: '#FF7A6B' }
 /** 同比下降：绿 */
-const fallColor: ShapeStyle = '#34A853'
-// 弱化红色：用于超出百分比和度数数字，比 overdueColor 更柔和
-const exceedTextColor: ShapeStyle = '#C85650'
+const fallColor: DynamicShapeStyle = { light: '#137333', dark: '#5BD97A' }
+// 超出百分比和度数数字与上涨红同口径, 不再用弱化红 (对比不足)
+const exceedTextColor: DynamicShapeStyle = { light: '#B42318', dark: '#FF7A6B' }
 
 let chartColor = settings.chartColor as ShapeStyle
 let accentColor = settings.accentColor as ShapeStyle
@@ -89,8 +90,8 @@ const LOGO_URL = 'https://raw.githubusercontent.com/anker1209/icon/main/gjdw.png
 const WIDGET_WIDTH = Widget.displaySize?.width ?? 329
 /** 左侧面板宽度 */
 const PANEL_WIDTH = 124
-/** 右面板左右内边距合计 */
-const RIGHT_PADDING = 30
+/** 右面板左右内边距合计 (leading 14 + trailing 20; 此前写 30 使阶梯条恒超宽 4pt) */
+const RIGHT_PADDING = 34
 /** 右面板内可用宽度 */
 const RIGHT_INNER = WIDGET_WIDTH - PANEL_WIDTH - RIGHT_PADDING
 /** 阶梯条宽度 = 右面板内可用宽度 */
@@ -101,6 +102,15 @@ function lightenHex(hex: string, amount: number): string {
   if (!/^#[0-9a-fA-F]{6}$/.test(hex)) return hex
   const c = (i: number) => parseInt(hex.slice(i + 1, i + 3), 16)
   const mix = (v: number) => Math.round(v + (255 - v) * amount)
+  const to2 = (v: number) => v.toString(16).padStart(2, '0')
+  return `#${to2(mix(c(0)))}${to2(mix(c(2)))}${to2(mix(c(4)))}`
+}
+
+/** 把 #rrggbb 颜色向黑色混合 amount（0~1），返回更深的 6 位 hex */
+function darkenHex(hex: string, amount: number): string {
+  if (!/^#[0-9a-fA-F]{6}$/.test(hex)) return hex
+  const c = (i: number) => parseInt(hex.slice(i + 1, i + 3), 16)
+  const mix = (v: number) => Math.round(v * (1 - amount))
   const to2 = (v: number) => v.toString(16).padStart(2, '0')
   return `#${to2(mix(c(0)))}${to2(mix(c(2)))}${to2(mix(c(4)))}`
 }
@@ -117,13 +127,23 @@ function blendHex(hex: string, target: string, ratio: number): string {
   return `#${to2(mix(c(hex, 0), c(target, 0)))}${to2(mix(c(hex, 2), c(target, 2)))}${to2(mix(c(hex, 4), c(target, 4)))}`
 }
 // 三组颜色：绿→黄→橙，纯色不混合基色，颜色鲜明
-let zone1Color = '#34C759' as ShapeStyle  // 区域1（第一阶梯，绿色）
-const zone2Color = '#D4A800' as ShapeStyle  // 区域2（第二阶梯，暗黄色）
-const zone3Color = '#CC6600' as ShapeStyle  // 区域3（第三阶梯+超出，暗橙色）
-// 各区域剩余段（浅色底槽）
-let zone1Remain = lightenHex(chartHex, 0.6) as ShapeStyle
-const zone2Remain = lightenHex(zone2Color as string, 0.6) as ShapeStyle
-const zone3Remain = lightenHex(zone3Color as string, 0.6) as ShapeStyle
+let zone1Color = '#248A3D' as ShapeStyle  // 区域1（第一阶梯，绿色；压暗保浅色对比）
+const zone2Color = '#9A7600' as ShapeStyle  // 区域2（第二阶梯，暗黄色）
+const zone3Color = '#B35400' as ShapeStyle  // 区域3（第三阶梯+超出，暗橙色）
+// 各区域剩余段底槽: 浅色只提亮约一半、深色压暗, 保证底槽在两种背景上都看得见
+// (此前统一提亮 0.6, 浅色下与背景对比仅约 1.4:1, 近乎隐形)
+const trackOf = (hex: string): DynamicShapeStyle => ({
+  light: lightenHex(hex, 0.45),
+  dark: darkenHex(hex, 0.3),
+})
+let zone1Remain: DynamicShapeStyle = trackOf(zone1Color as string)
+const zone2Remain: DynamicShapeStyle = trackOf(zone2Color as string)
+const zone3Remain: DynamicShapeStyle = trackOf(zone3Color as string)
+// 图表色派生: 柱体/纯色阶梯浅色压暗保对比, 近日用电文字再压一档达 4.5:1
+let chartFillColor: DynamicShapeStyle = { light: darkenHex(chartHex, 0.22), dark: lightenHex(chartHex, 0.08) }
+let chartTextColor: DynamicShapeStyle = { light: darkenHex(chartHex, 0.38), dark: lightenHex(chartHex, 0.18) }
+let pureTrackColor: DynamicShapeStyle = { light: lightenHex(chartHex, 0.3), dark: darkenHex(chartHex, 0.32) }
+let chartTickColor: DynamicShapeStyle = { light: darkenHex(chartHex, 0.12), dark: lightenHex(chartHex, 0.28) }
 
 /** 数值 + 单位的一组展示 */
 function Metric({
@@ -187,32 +207,51 @@ const DateCellW = 30
 /** 日期行与柱底的间距 */
 const DATE_GAP = 2
 
-function DayChart({ data, days, chartH = CHART_H }: { data: BillViewModel['dayElePq']; days?: number; chartH?: number }) {
+function DayChart({ data, days, chartH = CHART_H, maxWidth, fillWidth = false }: { data: BillViewModel['dayElePq']; days?: number; chartH?: number; maxWidth?: number; fillWidth?: boolean }) {
   const bars = recentDays(data, days ?? settings.dayAmount)
   const n = bars.length
   // 是否在柱顶标注度数：需开启且天数 ≤ 7
   const showValues = settings.showChartValues && n <= 7
   // 是否在柱底显示日期区间
   const showRange = settings.showChartDateRange
-  // 间距：显示度数时柱子被 VStack 居中，实际视觉间距变大，适当减小
-  const gap = showValues ? 3 : BAR_GAP
-  // 显示度数时每项宽度需容纳两位数标签，否则会被截断
-  const VALUE_W = 16
-  const itemW = showValues ? Math.max(BAR_W, VALUE_W) : BAR_W
-  // 图表自然宽度 = n 项 + (n-1) 个间距
-  const chartWidth = n * itemW + (n - 1) * gap
+  const budget = Math.max(maxWidth ?? RIGHT_INNER, 40)
   if (n === 0) {
     return (
-      <Text font={11} fontWeight="semibold" foregroundStyle={labelColor} frame={{ width: chartWidth }}>
+      <Text font={11} fontWeight="semibold" foregroundStyle={labelColor} frame={{ width: budget }}>
         暂无用电数据
       </Text>
     )
   }
+  // 本地修正，同步保留: 图表按可用宽度自适应 —— 天数多 (12/14 天) 或显示度数时
+  // 先收间距、再收单项宽, 保证不挤爆对侧指标; 大号 fillWidth 时反向撑满可用宽。
+  let gap = showValues ? 3 : BAR_GAP
+  let itemW = showValues ? 16 : BAR_W
+  let barW = BAR_W
+  const naturalW = n * itemW + (n - 1) * gap
+  if (fillWidth && naturalW < budget && n > 1) {
+    barW = Math.min(9, Math.max(BAR_W, budget / (n * 1.7)))
+    itemW = Math.max(itemW, barW)
+    gap = Math.min(12, Math.max(gap, (budget - n * itemW) / (n - 1)))
+    if (n * itemW + (n - 1) * gap < budget) {
+      itemW = Math.min(12, (budget - (n - 1) * gap) / n)
+      barW = Math.min(9, itemW)
+    }
+  } else if (naturalW > budget && n > 1) {
+    gap = Math.max(2, Math.min(gap, (budget - n * itemW) / (n - 1)))
+    if (n * itemW + (n - 1) * gap > budget) {
+      itemW = (budget - (n - 1) * gap) / n
+      barW = Math.min(BAR_W, itemW)
+    }
+  }
+  // 日期区间两端标签各需约 28pt: 图表太窄时先把间距撑到能容纳两端标签
+  if (showRange && n > 1 && budget >= 60 && n * itemW + (n - 1) * gap < 60) {
+    gap = (60 - n * itemW) / (n - 1)
+  }
+  const chartWidth = n * itemW + (n - 1) * gap
+  const dateLabelW = Math.min(28, chartWidth / 2)
 
   const max = Math.max(...bars.map(b => b.elePq), 0.01)
-  // 柱高与盒高不再写死：柱区高度由最高柱决定，整高 = 柱区 + 日期行，内容自然撑开
   const barMaxH = chartH
-  // 首尾日期文案：分别显示在首尾柱子正下方（跨年时用完整日期）
   const first = bars[0].label
   const last = bars[n - 1].label
   const fmt = (l: string) =>
@@ -224,41 +263,41 @@ function DayChart({ data, days, chartH = CHART_H }: { data: BillViewModel['dayEl
     <ZStack alignment="bottomLeading" frame={{ width: chartWidth }}>
       <VStack alignment="leading" spacing={0}>
         <HStack alignment="bottom" spacing={gap}>
-          {bars.map((item, idx) => {
+          {bars.map((item) => {
             const ratio = item.elePq / max
-            // 最小高度 2pt，保证零值也可见
             const h = Math.max(ratio * barMaxH, 2)
             return (
               <VStack key={item.label} alignment="center" spacing={VALUE_GAP} frame={{ width: itemW }}>
                 {showValues ? (
-                  <Text font={showRange ? 9 : VALUE_FONT} fontWeight="semibold" foregroundStyle={labelColor} frame={{ width: VALUE_W }}>
+                  <Text font={showRange || itemW < 14 ? 9 : VALUE_FONT} fontWeight="semibold" foregroundStyle={labelColor} lineLimit={1} minScaleFactor={0.7} frame={{ width: itemW, alignment: 'center' }}>
                     {Math.round(item.elePq)}
                   </Text>
                 ) : null}
                 <Rectangle
-                  fill={chartColor}
-                  frame={{ width: BAR_W, height: h }}
-                  clipShape={{ type: 'rect', cornerRadius: CORNER_R }}
+                  fill={chartFillColor}
+                  frame={{ width: barW, height: h }}
+                  clipShape={{ type: 'rect', cornerRadius: Math.min(CORNER_R, barW / 2) }}
                 />
               </VStack>
             )
           })}
         </HStack>
-        {/* 柱底日期：与柱排完全相同的 itemW + gap 网格布局，保证与首/末柱对齐 */}
+        {/* 柱底日期: 首标签左对齐、末标签右对齐向内展开, 不再向图表外溢出 */}
         {showRange ? (
           <HStack spacing={gap} padding={{ top: DATE_GAP }}>
             {bars.map((item, idx) => {
               const isFirst = idx === 0
-              const isLast = idx === n - 1
+              const isLast = idx === n - 1 && n > 1
               return (
-                <VStack key={item.label} alignment="center" frame={{ width: itemW, height: DATE_FONT + 2 }}>
-                  {(isFirst || (isLast && n > 1)) && (
+                <VStack key={item.label} alignment={isLast ? 'trailing' : 'leading'} frame={{ width: itemW, height: DATE_FONT + 2 }}>
+                  {(isFirst || isLast) && (
                     <Text
                       font={DATE_FONT}
                       fontWeight="bold"
                       foregroundStyle={labelColor}
                       lineLimit={1}
-                      frame={{ width: DateCellW, alignment: 'center' }}
+                      minScaleFactor={0.8}
+                      frame={{ width: dateLabelW, alignment: isLast ? 'trailing' : 'leading' }}
                     >
                       {isFirst ? firstText : lastText}
                     </Text>
@@ -270,6 +309,68 @@ function DayChart({ data, days, chartH = CHART_H }: { data: BillViewModel['dayEl
         ) : null}
       </VStack>
     </ZStack>
+  )
+}
+
+/** 月度用电柱状图 (大号下半专用): 上半已含近日图表时改显近 12 月, 避免同图重复 */
+function MonthChart({ vm, chartH, maxWidth }: { vm: BillViewModel; chartH: number; maxWidth: number }) {
+  const bars = [...vm.monthElePq]
+    .sort((a, b) => (a.label < b.label ? -1 : a.label > b.label ? 1 : 0))
+    .slice(-12)
+  const n = bars.length
+  const avg = n > 0 ? bars.reduce((sum, b) => sum + b.elePq, 0) / n : 0
+  const max = Math.max(...bars.map(b => b.elePq), 0.01)
+  let barW = Math.min(10, Math.max(6, maxWidth / Math.max(n * 1.8, 1)))
+  let gap = n > 1 ? Math.min(12, Math.max(4, (maxWidth - n * barW) / (n - 1))) : 0
+  if (n > 1 && n * barW + (n - 1) * gap < maxWidth && gap >= 12) {
+    barW = Math.min(12, (maxWidth - (n - 1) * gap) / n)
+  }
+  const chartWidth = n > 0 ? n * barW + (n - 1) * gap : maxWidth
+  const fmtMonth = (l: string) => (l.length === 6 ? `${l.slice(2, 4)}.${l.slice(4, 6)}` : l)
+  return (
+    <HStack alignment="bottom" spacing={0} frame={{ maxWidth: 'infinity' }}>
+      <VStack alignment="leading" spacing={1}>
+        <Text font={11} fontWeight="semibold" foregroundStyle={labelColor} lineLimit={1}>
+          月度用电
+        </Text>
+        <HStack alignment="firstTextBaseline" spacing={1}>
+          <Text font={18} fontWeight="semibold" fontDesign="rounded" foregroundStyle={chartTextColor} lineLimit={1} minScaleFactor={0.75}>
+            {avg.toFixed(0)}
+          </Text>
+          <Text font={10} fontWeight="semibold" foregroundStyle={labelColor}>
+            度/月
+          </Text>
+        </HStack>
+      </VStack>
+      <Spacer minLength={8} />
+      <VStack alignment="leading" spacing={0} frame={{ width: chartWidth }}>
+        <HStack alignment="bottom" spacing={gap}>
+          {bars.map((item) => (
+            <Rectangle
+              key={item.label}
+              fill={chartFillColor}
+              frame={{ width: barW, height: Math.max((item.elePq / max) * chartH, 2) }}
+              clipShape={{ type: 'rect', cornerRadius: Math.min(3, barW / 2) }}
+            />
+          ))}
+        </HStack>
+        <HStack spacing={gap} padding={{ top: DATE_GAP }}>
+          {bars.map((item, idx) => {
+            const isFirst = idx === 0
+            const isLast = idx === n - 1 && n > 1
+            return (
+              <VStack key={item.label} alignment={isLast ? 'trailing' : 'leading'} frame={{ width: barW, height: DATE_FONT + 2 }}>
+                {(isFirst || isLast) && (
+                  <Text font={DATE_FONT} fontWeight="bold" foregroundStyle={labelColor} lineLimit={1} minScaleFactor={0.8} frame={{ width: Math.min(30, chartWidth / 2), alignment: isLast ? 'trailing' : 'leading' }}>
+                    {fmtMonth(item.label)}
+                  </Text>
+                )}
+              </VStack>
+            )
+          })}
+        </HStack>
+      </VStack>
+    </HStack>
   )
 }
 
@@ -312,7 +413,7 @@ function StepRow({ step, yearUsage, barStyle, barWidth = BAR_WIDTH }: { step: Bi
   )
 
   const tierText = ['一', '二', '三'][step.level - 1]
-  const overColor: ShapeStyle = exceedTextColor
+  const overColor: DynamicShapeStyle = exceedTextColor
 
   return (
     <VStack alignment="leading" spacing={2}>
@@ -332,7 +433,7 @@ function StepRow({ step, yearUsage, barStyle, barWidth = BAR_WIDTH }: { step: Bi
             {`第${tierText}阶梯·${step.percent.toFixed(2)}%`}
           </Text>
         )}
-        <Spacer />
+        <Spacer minLength={4} />
         {isOverLimit ? (
           <HStack alignment="firstTextBaseline" spacing={2}>
             <Text font={11} fontWeight="semibold" foregroundStyle={labelColor}>
@@ -357,19 +458,19 @@ function StepRow({ step, yearUsage, barStyle, barWidth = BAR_WIDTH }: { step: Bi
         // 纯色模式：原始单色进度条
         <ZStack alignment="leading">
           <Rectangle
-            fill={lightenHex(chartHex, 0.55) as ShapeStyle}
+            fill={pureTrackColor}
             frame={{ width: barWidth, height: BAR_HEIGHT }}
             clipShape={{ type: 'rect', cornerRadius: BAR_HEIGHT / 2 }}
             offset={{ x: 0, y: 0 }}
           />
           <Rectangle
-            fill={chartHex as ShapeStyle}
+            fill={chartFillColor}
             frame={{ width: usedWidth, height: BAR_HEIGHT }}
             clipShape={{ type: 'rect', cornerRadius: BAR_HEIGHT / 2 }}
             offset={{ x: 0, y: 0 }}
           />
           <Rectangle
-            fill={lightenHex(chartHex, 0.32) as ShapeStyle}
+            fill={chartTickColor}
             frame={{ width: TICK_WIDTH, height: TICK_HEIGHT }}
             clipShape={{ type: 'rect', cornerRadius: TICK_WIDTH / 2 }}
             offset={{ x: Math.max(0, tick2X - TICK_WIDTH / 2), y: (SLIDER_SIZE - TICK_HEIGHT) / 2 }}
@@ -377,14 +478,14 @@ function StepRow({ step, yearUsage, barStyle, barWidth = BAR_WIDTH }: { step: Bi
           {/* 纯色模式刻度 2：第三阶梯起点（已处于第三档时才显示） */}
           {(step.level >= 3 || isOverLimit) && (
             <Rectangle
-              fill={lightenHex(chartHex, 0.32) as ShapeStyle}
+              fill={chartTickColor}
               frame={{ width: TICK_WIDTH, height: TICK_HEIGHT }}
               clipShape={{ type: 'rect', cornerRadius: TICK_WIDTH / 2 }}
               offset={{ x: Math.max(0, tick3X - TICK_WIDTH), y: (SLIDER_SIZE - TICK_HEIGHT) / 2 }}
             />
           )}
           <Circle
-            fill={isOverLimit ? zone3Color : lightenHex(chartHex, 0.32) as ShapeStyle}
+            fill={isOverLimit ? zone3Color : chartTickColor}
             frame={{ width: SLIDER_SIZE, height: SLIDER_SIZE }}
             offset={{ x: sliderX, y: 0 }}
           />
@@ -563,7 +664,7 @@ function DayFeeMetric({ vm, settings, align = 'leading' }: { vm: BillViewModel; 
           font={18}
           fontWeight="semibold"
           fontDesign="rounded"
-          foregroundStyle={chartColor}
+          foregroundStyle={chartTextColor}
           lineLimit={1}
           minScaleFactor={0.75}
         >
@@ -582,7 +683,7 @@ function CurrentMonthMetric({ vm, align = 'leading' }: { vm: BillViewModel; alig
   const f = vm.forecast
   const diff = f.pqDiff
   const hasDiff = f.lastMonthSamePeriodPq > 0 && Math.abs(diff) >= 0.5
-  const diffColor: ShapeStyle = diff > 0 ? riseColor : fallColor
+  const diffColor: DynamicShapeStyle = diff > 0 ? riseColor : fallColor
 
   return (
     <VStack alignment={align} spacing={1}>
@@ -627,7 +728,7 @@ function MonthForecastMetric({ vm, align = 'leading' }: { vm: BillViewModel; ali
 
   const diff = f.feeDiff
   const hasDiff = f.lastMonthSamePeriodFee > 0 && Math.abs(diff) >= 0.5
-  const diffColor: ShapeStyle = diff > 0 ? riseColor : fallColor
+  const diffColor: DynamicShapeStyle = diff > 0 ? riseColor : fallColor
 
   return (
     <VStack alignment={align} spacing={1}>
@@ -660,11 +761,15 @@ function MetricItem({
   settings,
   metricKey,
   align = 'leading',
+  chartH,
+  chartMaxWidth,
 }: {
   vm: BillViewModel
   settings: SGCCSettings
   metricKey: MetricKey
   align?: 'leading' | 'trailing'
+  chartH?: number
+  chartMaxWidth?: number
 }) {
   switch (metricKey) {
     case 'monthFee':
@@ -690,7 +795,7 @@ function MetricItem({
         />
       )
     case 'dayChart':
-      return <DayChart data={vm.dayElePq} />
+      return <DayChart data={vm.dayElePq} chartH={chartH} maxWidth={chartMaxWidth} />
     case 'monthForecast':
       return <MonthForecastMetric vm={vm} align={align} />
     case 'none':
@@ -698,15 +803,17 @@ function MetricItem({
   }
 }
 
-/** 组合行：双 VStack 自然宽度 + Spacer 撑两端，柱状图靠柱子宽度自然撑开 */
+/** 组合行：双 VStack 自然宽度 + Spacer 撑两端；图表按对侧指标预留后自适应收窄 */
 function GroupRow({
   vm,
   settings,
   groupNum,
+  chartH,
 }: {
   vm: BillViewModel
   settings: SGCCSettings
   groupNum: 1 | 2 | 3
+  chartH?: number
 }) {
   const leftKey: MetricKey =
     groupNum === 1 ? settings.group1Left : groupNum === 2 ? settings.group2Left : settings.group3Left
@@ -714,21 +821,22 @@ function GroupRow({
     groupNum === 1 ? settings.group1Right : groupNum === 2 ? settings.group2Right : settings.group3Right
 
   const hasChart = leftKey === 'dayChart' || rightKey === 'dayChart'
+  // 图表可用宽 = 右栏内宽 - 对侧指标预留 (近日用电含 3 位整数约 76) - Spacer 最小 8
+  const otherKey = leftKey === 'dayChart' ? rightKey : leftKey
+  const chartMaxWidth = otherKey === 'none' ? RIGHT_INNER - 8 : RIGHT_INNER - 76 - 8
 
-  // 两侧都不显示时返回 Spacer 保持布局
   if (leftKey === 'none' && rightKey === 'none') {
-    return <Spacer />
+    return <Spacer minLength={0} />
   }
 
   return (
     <HStack alignment={hasChart ? 'bottom' : 'firstTextBaseline'} spacing={0} frame={{ maxWidth: 'infinity' }}>
       <VStack alignment="leading">
-        <MetricItem vm={vm} settings={settings} metricKey={leftKey} />
+        <MetricItem vm={vm} settings={settings} metricKey={leftKey} chartH={chartH} chartMaxWidth={chartMaxWidth} />
       </VStack>
-      <Spacer />
+      <Spacer minLength={8} />
       <VStack alignment="trailing">
-        <MetricItem vm={vm} settings={settings} metricKey={rightKey} align="trailing" />
-        {/* 显示日期区间时：无日期行的一侧底部保留 0pt 垫片占位（直接删除会使对侧与日期行底部对齐） */}
+        <MetricItem vm={vm} settings={settings} metricKey={rightKey} align="trailing" chartH={chartH} chartMaxWidth={chartMaxWidth} />
         {hasChart && settings.showChartDateRange && (
           <Rectangle fill="clear" frame={{ width: 1, height: 0 }} />
         )}
@@ -742,10 +850,12 @@ function RowRenderer({
   vm,
   settings,
   rowNum,
+  chartH,
 }: {
   vm: BillViewModel
   settings: SGCCSettings
   rowNum: 1 | 2 | 3
+  chartH?: number
 }) {
   const mode: RowDisplayMode =
     rowNum === 1 ? settings.row1Display : rowNum === 2 ? settings.row2Display : settings.row3Display
@@ -755,7 +865,7 @@ function RowRenderer({
   }
 
   const groupNum = mode === 'group1' ? 1 : mode === 'group2' ? 2 : 3
-  return <GroupRow vm={vm} settings={settings} groupNum={groupNum} />
+  return <GroupRow vm={vm} settings={settings} groupNum={groupNum} chartH={chartH} />
 }
 
 /** 主金额: 待缴优先 > 余额（开关开启时始终显示账户余额）> 上期电费, 各尺寸共用 */
@@ -776,29 +886,31 @@ function LeftPanel({ vm, settings, logoImage }: { vm: BillViewModel; settings: S
   // 不显示户名时，参照原脚本布局：顶部居中显示国网 logo 图标
   const showLogo = !settings.showConsName || !vm.consName
   const title = showLogo ? '' : vm.consName
+  // 本地修正，同步保留: Logo 模式封顶 48 并收上下边距, 否则 56 尺寸 + 金额 + 更新时间超中号高
+  const logoSize = Math.min(settings.logoSize, 48)
 
   return (
-    <VStack alignment="leading" spacing={0} padding={{ leading: 22, trailing: 12, vertical: 24 }}>
+    <VStack alignment="leading" spacing={0} padding={{ leading: 22, trailing: 12, vertical: showLogo ? 16 : 24 }}>
       {showLogo ? (
         <HStack padding={{ trailing: 10 }}>
-          <Spacer />
+          <Spacer minLength={0} />
           {logoImage ? (
             <Image
               image={logoImage}
               resizable
               scaleToFit
-              frame={{ width: settings.logoSize, height: settings.logoSize }}
+              frame={{ width: logoSize, height: logoSize }}
             />
           ) : (
             <Image
               systemName="bolt.circle.fill"
               resizable
               scaleToFit
-              frame={{ width: settings.logoSize, height: settings.logoSize }}
+              frame={{ width: logoSize, height: logoSize }}
               foregroundStyle={accentColor}
             />
           )}
-          <Spacer />
+          <Spacer minLength={0} />
         </HStack>
       ) : (
         <HStack spacing={4}>
@@ -815,7 +927,7 @@ function LeftPanel({ vm, settings, logoImage }: { vm: BillViewModel; settings: S
         </HStack>
       )}
 
-      <Spacer />
+      <Spacer minLength={2} />
 
       <Text font={10} fontWeight="semibold" foregroundStyle={labelColor}>
         {label}
@@ -848,7 +960,7 @@ function LeftPanel({ vm, settings, logoImage }: { vm: BillViewModel; settings: S
         </Text>
       ) : null}
 
-      <Spacer />
+      <Spacer minLength={2} />
 
       <HStack spacing={3}>
         <Image
@@ -871,42 +983,75 @@ function ThinLine({ color = sepGray, height = 0.5 }: { color?: ShapeStyle | Dyna
   return <Rectangle fill={color} frame={{ height }} />
 }
 
-/** 右侧：三栏自由定制（第一栏 + 第二栏 + 第三栏），由设置页配置 */
-/** 判断某栏是否含近日用电柱状图 */
-/** 判断某栏是否含近日用电柱状图 */
-function rowHasChart(settings: SGCCSettings, rowNum: 1 | 2 | 3): boolean {
+/** 右侧三栏 (预设样式库驱动) */
+function rowGroup(settings: SGCCSettings, rowNum: 1 | 2 | 3): 1 | 2 | 3 | null {
   const mode: RowDisplayMode =
     rowNum === 1 ? settings.row1Display : rowNum === 2 ? settings.row2Display : settings.row3Display
-  if (mode === 'step') return false
-  const g = mode === 'group1' ? 1 : mode === 'group2' ? 2 : 3
-  const left = g === 1 ? settings.group1Left : g === 2 ? settings.group2Left : settings.group3Left
-  const right = g === 1 ? settings.group1Right : g === 2 ? settings.group2Right : settings.group3Right
-  return left === 'dayChart' || right === 'dayChart'
+  return mode === 'step' ? null : mode === 'group1' ? 1 : mode === 'group2' ? 2 : 3
+}
+function rowKeys(settings: SGCCSettings, rowNum: 1 | 2 | 3): [MetricKey, MetricKey] | null {
+  const g = rowGroup(settings, rowNum)
+  if (g === null) return null
+  return g === 1
+    ? [settings.group1Left, settings.group1Right]
+    : g === 2
+      ? [settings.group2Left, settings.group2Right]
+      : [settings.group3Left, settings.group3Right]
+}
+/** 判断某栏是否含近日用电柱状图 */
+function rowHasChart(settings: SGCCSettings, rowNum: 1 | 2 | 3): boolean {
+  const keys = rowKeys(settings, rowNum)
+  return keys !== null && keys.includes('dayChart')
+}
+/** 空栏 (如简洁预设第三栏 none/none): 整栏跳过, 不留悬空分隔线 */
+function rowIsEmpty(settings: SGCCSettings, rowNum: 1 | 2 | 3): boolean {
+  const keys = rowKeys(settings, rowNum)
+  return keys !== null && keys[0] === 'none' && keys[1] === 'none'
 }
 
-function RightPanel({ vm, settings }: { vm: BillViewModel; settings: SGCCSettings }) {
-  // 顶/底边距（非弹性透明 Rectangle）
-  const edgeGap = <Rectangle fill="clear" frame={{ width: 1, height: 16 }} />
-  const edgeBottom = <Rectangle fill="clear" frame={{ width: 1, height: 13 }} />
-  // 仅当柱顶度数实际显示时（设置开启且实际柱数 ≤ 7）：图表栏改用 4pt 固定间距；
-  // 其余情况保持弹性 Spacer 平分。条件与 DayChart 内的 showValues 保持一致。
+function RightPanel({ vm, settings, height = 158 }: { vm: BillViewModel; settings: SGCCSettings; height?: number }) {
+  const visibleRows = ([1, 2, 3] as const).filter(r => !rowIsEmpty(settings, r))
+  const chartRow = visibleRows.find(r => rowHasChart(settings, r))
   const chartBarCount = recentDays(vm.dayElePq, settings.dayAmount).length
-  const chartCompact = settings.showChartValues && chartBarCount <= 7
+  const showValues = settings.showChartValues && chartBarCount <= 7
+  const showRange = settings.showChartDateRange
+  const chartCompact = showValues
   const chartPad = 4
-  // 栏与分隔线之间的间距：图表栏固定 6pt，其余保持弹性平分
-  const gapAbove = (rowNum: 1 | 2 | 3) =>
-    chartCompact && rowHasChart(settings, rowNum) ? (
-      <Rectangle fill="clear" frame={{ width: 1, height: chartPad }} />
+  // 显示度数/日期时图表行更高: 收顶底边距, 并按总高反算柱高, 中号不再纵向溢出
+  const edgeTopH = chartRow && (showValues || showRange) ? 10 : 16
+  const edgeBottomH = chartRow && (showValues || showRange) ? 8 : 13
+  let chartH = CHART_H
+  if (chartRow) {
+    const otherH = visibleRows
+      .filter(r => r !== chartRow)
+      .reduce((sum, r) => sum + (rowGroup(settings, r) === null ? 41 : 34), 0)
+    // 每道分隔线两侧各一个弹性间隔 (最小 2; 紧贴图表行且显示度数时固定 4)
+    let gapReserve = 0
+    for (let i = 0; i + 1 < visibleRows.length; i++) {
+      gapReserve += chartCompact && visibleRows[i] === chartRow ? chartPad : 2
+      gapReserve += chartCompact && visibleRows[i + 1] === chartRow ? chartPad : 2
+    }
+    const chartRowBudget = height - edgeTopH - edgeBottomH - Math.max(visibleRows.length - 1, 0) - otherH - gapReserve
+    chartH = Math.max(16, Math.min(CHART_H, chartRowBudget - 4 - (showValues ? 13 : 0) - (showRange ? 13 : 0)))
+  }
+  const gapEl = (rowNum: 1 | 2 | 3, key: string) =>
+    chartCompact && rowNum === chartRow ? (
+      <Rectangle key={key} fill="clear" frame={{ width: 1, height: chartPad }} />
     ) : (
-      <Spacer />
+      <Spacer key={key} minLength={2} />
     )
-  const gapBelow = (rowNum: 1 | 2 | 3) =>
-    chartCompact && rowHasChart(settings, rowNum) ? (
-      <Rectangle fill="clear" frame={{ width: 1, height: chartPad }} />
-    ) : (
-      <Spacer />
-    )
-
+  const elements: any[] = [
+    <Rectangle key="edge-top" fill="clear" frame={{ width: 1, height: edgeTopH }} />,
+  ]
+  visibleRows.forEach((rowNum, idx) => {
+    if (idx > 0) {
+      elements.push(gapEl(visibleRows[idx - 1], `gap-below-${visibleRows[idx - 1]}`))
+      elements.push(<ThinLine key={`line-${rowNum}`} />)
+      elements.push(gapEl(rowNum, `gap-above-${rowNum}`))
+    }
+    elements.push(<RowRenderer key={`row-${rowNum}`} vm={vm} settings={settings} rowNum={rowNum} chartH={chartH} />)
+  })
+  elements.push(<Rectangle key="edge-bottom" fill="clear" frame={{ width: 1, height: edgeBottomH }} />)
   return (
     <VStack
       alignment="leading"
@@ -914,24 +1059,7 @@ function RightPanel({ vm, settings }: { vm: BillViewModel; settings: SGCCSetting
       frame={{ maxHeight: 'infinity' }}
       padding={{ leading: 14, trailing: 20 }}
     >
-      {edgeGap}
-      {/* 第一栏 */}
-      <RowRenderer vm={vm} settings={settings} rowNum={1} />
-
-      {gapBelow(1)}
-      <ThinLine />
-      {gapAbove(2)}
-
-      {/* 第二栏 */}
-      <RowRenderer vm={vm} settings={settings} rowNum={2} />
-
-      {gapBelow(2)}
-      <ThinLine />
-      {gapAbove(3)}
-
-      {/* 第三栏 */}
-      <RowRenderer vm={vm} settings={settings} rowNum={3} />
-      {edgeBottom}
+      {elements}
     </VStack>
   )
 }
@@ -944,13 +1072,14 @@ function Root({ children }: { children?: any }) {
 }
 
 /** 中号: 原三栏布局不变 */
-function MediumView({ vm, logoImage }: { vm: BillViewModel; logoImage?: UIImage | null }) {
+function MediumView({ vm, logoImage, inApp }: { vm: BillViewModel; logoImage?: UIImage | null; inApp?: boolean }) {
+  const height = inApp ? 158 : Math.max(145, Math.min(170, Widget.displaySize?.height ?? 158))
   return (
     <HStack spacing={0}>
       <VStack spacing={0} frame={{ width: PANEL_WIDTH }}>
         <LeftPanel vm={vm} settings={settings} logoImage={logoImage} />
       </VStack>
-      <RightPanel vm={vm} settings={settings} />
+      <RightPanel vm={vm} settings={settings} height={height} />
     </HStack>
   )
 }
@@ -962,7 +1091,7 @@ function SmallView({ vm }: { vm: BillViewModel }) {
   return (
     <VStack
       alignment="leading"
-      spacing={5}
+      spacing={4}
       padding={14}
       frame={{ maxWidth: 'infinity', maxHeight: 'infinity', alignment: 'topLeading' }}
     >
@@ -1008,21 +1137,32 @@ function SmallView({ vm }: { vm: BillViewModel }) {
   )
 }
 
-/** 大号: 上半中号三栏 + 下半阶梯进度 (三栏已含阶梯时改年度/上期四指标) + 近日用电大柱图 */
-function LargeView({ vm, logoImage }: { vm: BillViewModel; logoImage?: UIImage | null }) {
+/** 大号: 上半中号三栏 + 下半阶梯/年度指标 + 大柱图 (上半已有近日图时改月度图, 不重复);
+ *  柱高按总高反算撑满下半, 不再留约 58pt 空白 */
+function LargeView({ vm, logoImage, inApp }: { vm: BillViewModel; logoImage?: UIImage | null; inApp?: boolean }) {
   const hasStepRow = [settings.row1Display, settings.row2Display, settings.row3Display].includes('step')
+  const hasChartRow = ([1, 2, 3] as const).some(r => rowHasChart(settings, r))
+  const useMonthChart = hasChartRow && vm.monthElePq.length > 1
+  const width = inApp ? 338 : WIDGET_WIDTH
+  const height = inApp ? 354 : Math.max(330, Math.min(390, Widget.displaySize?.height ?? 354))
+  const upperH = 172
+  const blockH = hasStepRow ? 34 : 41
+  // 下半: padding 14+16 + 两段 spacing 14 + block + 图表行 = height - 上半 - 分隔线
+  const chartRowH = Math.max(64, Math.min(104, height - upperH - 0.5 - 30 - 28 - blockH))
+  const innerW = Math.max(width - 40, 120)
+  const chartBudget = innerW - 76 - 8
   return (
     <VStack alignment="leading" spacing={0} frame={{ maxWidth: 'infinity', maxHeight: 'infinity' }}>
-      <HStack spacing={0} frame={{ maxWidth: 'infinity', height: 168 }}>
+      <HStack spacing={0} frame={{ maxWidth: 'infinity', height: upperH }}>
         <VStack spacing={0} frame={{ width: PANEL_WIDTH }}>
           <LeftPanel vm={vm} settings={settings} logoImage={logoImage} />
         </VStack>
-        <RightPanel vm={vm} settings={settings} />
+        <RightPanel vm={vm} settings={settings} height={upperH} />
       </HStack>
       <VStack padding={{ horizontal: 20 }} frame={{ maxWidth: 'infinity' }}>
         <ThinLine />
       </VStack>
-      <VStack alignment="leading" spacing={12} padding={{ horizontal: 20, top: 14, bottom: 16 }} frame={{ maxWidth: 'infinity' }}>
+      <VStack alignment="leading" spacing={14} padding={{ horizontal: 20, top: 14, bottom: 16 }} frame={{ maxWidth: 'infinity' }}>
         {hasStepRow ? (
           <HStack alignment="firstTextBaseline" spacing={0} frame={{ maxWidth: 'infinity' }}>
             <Metric label="年度电费" value={vm.yearFee.toFixed(2)} unit="元" />
@@ -1034,15 +1174,25 @@ function LargeView({ vm, logoImage }: { vm: BillViewModel; logoImage?: UIImage |
             <Metric label="上月电量" value={vm.monthUsage.toFixed(0)} unit="度" align="trailing" />
           </HStack>
         ) : (
-          <StepRow step={vm.step} yearUsage={vm.yearUsage} barStyle={settings.stepBarStyle} barWidth={Math.max(WIDGET_WIDTH - 40, 120)} />
+          <StepRow step={vm.step} yearUsage={vm.yearUsage} barStyle={settings.stepBarStyle} barWidth={innerW} />
         )}
-        <HStack alignment="bottom" spacing={0} frame={{ maxWidth: 'infinity' }}>
-          <DayFeeMetric vm={vm} settings={settings} />
-          <Spacer minLength={8} />
-          <DayChart data={vm.dayElePq} days={Math.max(settings.dayAmount, 14)} chartH={44} />
-        </HStack>
+        <Spacer minLength={0} />
+        {useMonthChart ? (
+          <MonthChart vm={vm} chartH={chartRowH - 13} maxWidth={chartBudget} />
+        ) : (
+          <HStack alignment="bottom" spacing={0} frame={{ maxWidth: 'infinity' }}>
+            <DayFeeMetric vm={vm} settings={settings} />
+            <Spacer minLength={8} />
+            <DayChart
+              data={vm.dayElePq}
+              days={Math.max(settings.dayAmount, 14)}
+              chartH={chartRowH - (settings.showChartDateRange ? 13 : 0)}
+              maxWidth={chartBudget}
+              fillWidth
+            />
+          </HStack>
+        )}
       </VStack>
-      <Spacer minLength={0} />
     </VStack>
   )
 }
@@ -1088,9 +1238,9 @@ function WidgetView({ vm, logoImage, family = FAMILY, inApp }: { vm: BillViewMod
   const body = family === 'systemSmall' ? (
     <SmallView vm={vm} />
   ) : family === 'systemLarge' || family === 'systemExtraLarge' ? (
-    <LargeView vm={vm} logoImage={logoImage} />
+    <LargeView vm={vm} logoImage={logoImage} inApp={inApp} />
   ) : (
-    <MediumView vm={vm} logoImage={logoImage} />
+    <MediumView vm={vm} logoImage={logoImage} inApp={inApp} />
   )
   // App 内预览: widgetBackground 不生效, 垫 regularMaterial 圆角卡 (同黄历 inApp)
   if (inApp) {
@@ -1152,10 +1302,14 @@ function demoViewModel(): BillViewModel {
     currentMonthEle: 37.5,
     dayFee: days[days.length - 1].elePq,
     dayElePq: days,
-    monthElePq: [
-      { label: `${y}06`, elePq: 210, cost: 126.5 },
-      { label: `${y}07`, elePq: 305, cost: 198.25 },
-    ],
+    monthElePq: Array.from({ length: 12 }, (_, i) => {
+      const d = new Date(now.getFullYear(), now.getMonth() - 11 + i, 1)
+      return {
+        label: `${d.getFullYear()}${String(d.getMonth() + 1).padStart(2, '0')}`,
+        elePq: Math.round(220 + Math.sin(i * 0.9) * 90 + i * 6),
+        cost: 0,
+      }
+    }),
     update: '演示数据',
     fromCache: false,
     cacheAgeMinutes: 0,
@@ -1255,8 +1409,12 @@ export function refreshPreviewSettings() {
   chartColor = settings.chartColor as ShapeStyle
   accentColor = settings.accentColor as ShapeStyle
   chartHex = settings.chartColor
-  zone1Color = '#34C759' as ShapeStyle
-  zone1Remain = lightenHex(chartHex, 0.6) as ShapeStyle
+  zone1Color = '#248A3D' as ShapeStyle
+  zone1Remain = trackOf(zone1Color as string)
+  chartFillColor = { light: darkenHex(chartHex, 0.22), dark: lightenHex(chartHex, 0.08) }
+  chartTextColor = { light: darkenHex(chartHex, 0.38), dark: lightenHex(chartHex, 0.18) }
+  pureTrackColor = { light: lightenHex(chartHex, 0.3), dark: darkenHex(chartHex, 0.32) }
+  chartTickColor = { light: darkenHex(chartHex, 0.12), dark: lightenHex(chartHex, 0.28) }
 }
 
 export { WidgetView as SGCCWidgetView, demoViewModel as sgccDemoViewModel }

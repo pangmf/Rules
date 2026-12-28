@@ -7,12 +7,16 @@
 
 [Rewrite]
 
+# 本地修正，同步保留：根路径走 /ncr 种防地区跳转 cookie；带路径的加 gws_rd=cr，
+# 否则 Google 按出口地区把 google.com 跳回 google.com.hk/.cn，与本插件互相 302 循环（太多重定向）
 ^https?://(?:www\.)?google\.cn/?$ https://www.google.com/ncr 302
-^https?://(?:www\.)?google\.cn/(.*)$ https://www.google.com/$1 302
+^https?://(?:www\.)?google\.cn/([^?]+)\?(.*)$ https://www.google.com/$1?$2&gws_rd=cr 302
+^https?://(?:www\.)?google\.cn/(.*)$ https://www.google.com/$1?gws_rd=cr 302
 
 #Google.com.hk
-^https?://(?:www.)?google.com.hk/(.*)$ https://www.google.com/$1 302
-
+^https?://(?:www\.)?google\.com\.hk/?$ https://www.google.com/ncr 302
+^https?://(?:www\.)?google\.com\.hk/([^?]+)\?(.*)$ https://www.google.com/$1?$2&gws_rd=cr 302
+^https?://(?:www\.)?google\.com\.hk/(.*)$ https://www.google.com/$1?gws_rd=cr 302
 
 [MITM]
 

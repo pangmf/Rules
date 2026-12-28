@@ -3,7 +3,7 @@
 // 系统液态玻璃: 根走 widgetBackground regularMaterial, Clear/Tinted 下系统自动换玻璃;
 // 内嵌卡片只用半透明语义色填充, 不用实色底盖住玻璃
 
-import { VStack, HStack, ZStack, Text, Image, Spacer, Capsule, RoundedRectangle } from 'scripting'
+import { VStack, HStack, ZStack, Text, Image, Spacer, Capsule, Rectangle, RoundedRectangle } from 'scripting'
 import type { DynamicShapeStyle } from 'scripting'
 
 import { splitTextToLines, type AlmanacData } from './core'
@@ -51,7 +51,15 @@ function Root(props: { inApp?: boolean; padding: number; spacing: number; childr
       </ZStack>
     )
   }
-  return <ZStack frame={{ maxWidth: 'infinity', maxHeight: 'infinity' }} widgetBackground="regularMaterial">{content}</ZStack>
+  // 背景层单独铺满: widgetBackground 只画在根视图 bounds 内, 系统内容边距会留一圈黑边;
+  // Rectangle + ignoresSafeArea 把材质扩到小组件边缘, 内容位置不变。材质与 SGCC/三网等
+  // 其他脚本统一 regularMaterial; widgetBackground 在 Clear/Tinted/透明模式自动跳过。
+  return (
+    <ZStack frame={{ maxWidth: 'infinity', maxHeight: 'infinity' }}>
+      <Rectangle fill="clear" widgetBackground="regularMaterial" ignoresSafeArea />
+      {content}
+    </ZStack>
+  )
 }
 
 /** 金色玻璃胶囊角标 (星座 / 周次 / 教学周) */

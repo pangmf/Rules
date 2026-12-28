@@ -239,8 +239,12 @@ function Root(props: { inApp?: boolean; padding: number | { horizontal: number; 
       </ZStack>
     )
   }
+  // 背景层单独铺满: widgetBackground 只画在根视图 bounds 内, 系统内容边距会留一圈黑边;
+  // Rectangle + ignoresSafeArea 把材质扩到小组件边缘, 内容位置不变。材质与 SGCC/三网等
+  // 其他脚本统一 regularMaterial; widgetBackground 在 Clear/Tinted/透明模式自动跳过。
   return (
-    <ZStack frame={{ maxWidth: 'infinity', maxHeight: 'infinity' }} widgetBackground="regularMaterial">
+    <ZStack frame={{ maxWidth: 'infinity', maxHeight: 'infinity' }}>
+      <Rectangle fill="clear" widgetBackground="regularMaterial" ignoresSafeArea />
       {content}
     </ZStack>
   )

@@ -967,11 +967,43 @@ function SettingsView() {
           <GCard>
             <VStack alignment="leading" spacing={0} frame={{ maxWidth: 'infinity' }}>
               <GFillButton
+                title="预览小号小组件"
+                icon="eye"
+                action={async () => {
+                  await Widget.preview<'真实数据' | '演示数据'>({
+                    family: 'systemSmall',
+                    parameters: {
+                      options: {
+                        '真实数据': '',
+                        '演示数据': 'demo',
+                      },
+                      default: '真实数据',
+                    },
+                  })
+                }}
+              />
+              <GFillButton
                 title="预览中号小组件"
                 icon="eye"
                 action={async () => {
                   await Widget.preview<'真实数据' | '演示数据'>({
                     family: 'systemMedium',
+                    parameters: {
+                      options: {
+                        '真实数据': '',
+                        '演示数据': 'demo',
+                      },
+                      default: '真实数据',
+                    },
+                  })
+                }}
+              />
+              <GFillButton
+                title="预览大号小组件"
+                icon="eye"
+                action={async () => {
+                  await Widget.preview<'真实数据' | '演示数据'>({
+                    family: 'systemLarge',
                     parameters: {
                       options: {
                         '真实数据': '',

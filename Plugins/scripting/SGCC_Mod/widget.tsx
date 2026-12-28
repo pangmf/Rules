@@ -59,10 +59,13 @@ import type { BillViewModel, SGCCSettings, MetricKey, RowDisplayMode } from './l
 
 const settings = loadSettings()
 
+/** 小组件尺寸: 大/中/小 + 锁屏, 按 Widget.family 分发布局 (本地修正, 同步保留) */
+type Family = 'systemSmall' | 'systemMedium' | 'systemLarge' | 'systemExtraLarge' | 'accessoryCircular' | 'accessoryRectangular' | 'accessoryInline'
+const FAMILY = (Widget.family || 'systemMedium') as Family
+
 /** 深浅色自适应 */
 // 本地修正，同步保留: 系统液态玻璃, 根/左栏走 regularMaterial (Clear/Tinted 下系统换玻璃), 不再实色盖住
 const bg = 'regularMaterial' as const
-const panelBg = 'regularMaterial' as const
 const labelColor: DynamicShapeStyle = { light: '#6E6E73', dark: '#98989F' }
 const valueColor: DynamicShapeStyle = { light: '#1C1C1E', dark: '#F2F2F7' }
 const dividerColor: DynamicShapeStyle = { light: '#00000014', dark: '#FFFFFF14' }
@@ -180,8 +183,8 @@ const DateCellW = 30
 /** 日期行与柱底的间距 */
 const DATE_GAP = 2
 
-function DayChart({ data }: { data: BillViewModel['dayElePq'] }) {
-  const bars = recentDays(data, settings.dayAmount)
+function DayChart({ data, days, chartH = CHART_H }: { data: BillViewModel['dayElePq']; days?: number; chartH?: number }) {
+  const bars = recentDays(data, days ?? settings.dayAmount)
   const n = bars.length
   // 是否在柱顶标注度数：需开启且天数 ≤ 7
   const showValues = settings.showChartValues && n <= 7
@@ -204,7 +207,7 @@ function DayChart({ data }: { data: BillViewModel['dayElePq'] }) {
 
   const max = Math.max(...bars.map(b => b.elePq), 0.01)
   // 柱高与盒高不再写死：柱区高度由最高柱决定，整高 = 柱区 + 日期行，内容自然撑开
-  const barMaxH = CHART_H
+  const barMaxH = chartH
   // 首尾日期文案：分别显示在首尾柱子正下方（跨年时用完整日期）
   const first = bars[0].label
   const last = bars[n - 1].label
@@ -273,7 +276,7 @@ function DayChart({ data }: { data: BillViewModel['dayElePq'] }) {
  * - 圆形滑块定位当前用电位置
  * - 上方文字标注 "阶梯电量" + "第N阶梯·xx%"
  */
-function StepRow({ step, yearUsage, barStyle }: { step: BillViewModel['step']; yearUsage: number; barStyle: '三色' | '纯色' }) {
+function StepRow({ step, yearUsage, barStyle, barWidth = BAR_WIDTH }: { step: BillViewModel['step']; yearUsage: number; barStyle: '三色' | '纯色'; barWidth?: number }) {
   const { step2, step3, isOverLimit, maxScale } = step
 
   const BAR_HEIGHT = 8
@@ -285,23 +288,23 @@ function StepRow({ step, yearUsage, barStyle }: { step: BillViewModel['step']; y
   const scale = maxScale
 
   // 各段宽度
-  const seg1W = (step2 / scale) * BAR_WIDTH   // 第一档段宽
-  const seg2W = ((step3 - step2) / scale) * BAR_WIDTH  // 第二档段宽
-  const seg3W = ((step3 - 0) / scale) * BAR_WIDTH - seg1W - seg2W // 第三档段宽（不超出时到 BAR_WIDTH）
-  const exceedW = isOverLimit ? ((step.usage - step3) / scale) * BAR_WIDTH : 0 // 超出段宽
+  const seg1W = (step2 / scale) * barWidth   // 第一档段宽
+  const seg2W = ((step3 - step2) / scale) * barWidth  // 第二档段宽
+  const seg3W = ((step3 - 0) / scale) * barWidth - seg1W - seg2W // 第三档段宽（不超出时到 barWidth）
+  const exceedW = isOverLimit ? ((step.usage - step3) / scale) * barWidth : 0 // 超出段宽
 
   // 已用比例
   const usageRatio = Math.max(0, Math.min(step.usage / scale, 1))
-  const usedWidth = Math.max(usageRatio * BAR_WIDTH, 2)
+  const usedWidth = Math.max(usageRatio * barWidth, 2)
 
   // 刻度竖线 X 位置
-  const tick2X = (step2 / scale) * BAR_WIDTH
-  const tick3X = (step3 / scale) * BAR_WIDTH
+  const tick2X = (step2 / scale) * barWidth
+  const tick3X = (step3 / scale) * barWidth
 
   // 滑块 X
   const sliderX = Math.max(
     0,
-    Math.min(BAR_WIDTH - SLIDER_SIZE, usedWidth - SLIDER_SIZE / 2),
+    Math.min(barWidth - SLIDER_SIZE, usedWidth - SLIDER_SIZE / 2),
   )
 
   const tierText = ['一', '二', '三'][step.level - 1]
@@ -351,7 +354,7 @@ function StepRow({ step, yearUsage, barStyle }: { step: BillViewModel['step']; y
         <ZStack alignment="leading">
           <Rectangle
             fill={lightenHex(chartHex, 0.55) as ShapeStyle}
-            frame={{ width: BAR_WIDTH, height: BAR_HEIGHT }}
+            frame={{ width: barWidth, height: BAR_HEIGHT }}
             clipShape={{ type: 'rect', cornerRadius: BAR_HEIGHT / 2 }}
             offset={{ x: 0, y: 0 }}
           />
@@ -523,7 +526,7 @@ function StepRow({ step, yearUsage, barStyle }: { step: BillViewModel['step']; y
         const LABEL_W = 45
         const sliderCenter = sliderX + SLIDER_SIZE / 2
         let labelX = sliderCenter - LABEL_W / 2
-        labelX = Math.max(0, Math.min(labelX, BAR_WIDTH - LABEL_W))
+        labelX = Math.max(0, Math.min(labelX, barWidth - LABEL_W))
         return (
           <HStack
             spacing={1}
@@ -750,14 +753,20 @@ function RowRenderer({
   return <GroupRow vm={vm} settings={settings} groupNum={groupNum} />
 }
 
+/** 主金额: 待缴优先 > 余额（开关开启时始终显示账户余额）> 上期电费, 各尺寸共用 */
+function balanceInfo(vm: BillViewModel, settings: SGCCSettings) {
+  const wantBalance = settings.showBalanceForPostPaid && !vm.isOverdue
+  return {
+    wantBalance,
+    label: vm.isOverdue ? '待缴电费' : wantBalance ? '账户余额' : '上期电费',
+    amount: vm.isOverdue || wantBalance ? Math.abs(vm.remainFee) : vm.monthFee,
+    amountColor: vm.isOverdue ? overdueColor : valueColor,
+  }
+}
+
 /** 左侧：户名 + 上期电费/账户余额（待缴时优先显示待缴电费） */
 function LeftPanel({ vm, settings, logoImage }: { vm: BillViewModel; settings: SGCCSettings; logoImage?: UIImage | null }) {
-  // 左栏金额显示逻辑：待缴优先 > 余额（开关开启时始终显示账户余额）> 上期电费
-  // 开关开启后，无论接口返回的余额数据是否有效，一律显示「账户余额」+ 金额，不再回退到上期电费
-  const wantBalance = settings.showBalanceForPostPaid && !vm.isOverdue
-  const label = vm.isOverdue ? '待缴电费' : wantBalance ? '账户余额' : '上期电费'
-  const amount = vm.isOverdue || wantBalance ? Math.abs(vm.remainFee) : vm.monthFee
-  const amountColor = vm.isOverdue ? overdueColor : valueColor
+  const { wantBalance, label, amount, amountColor } = balanceInfo(vm, settings)
 
   // 不显示户名时，参照原脚本布局：顶部居中显示国网 logo 图标
   const showLogo = !settings.showConsName || !vm.consName
@@ -920,10 +929,22 @@ function RightPanel({ vm, settings }: { vm: BillViewModel; settings: SGCCSetting
   )
 }
 
-function WidgetView({ vm, logoImage }: { vm: BillViewModel; logoImage?: UIImage | null }) {
+/** 背景层单独铺满: widgetBackground 只画在根视图 bounds 内, 系统内容边距会留黑边;
+ *  Rectangle + ignoresSafeArea 把 regularMaterial 扩到边缘 (同黄历/油价), Clear/Tinted 下系统换玻璃 */
+function Root({ children }: { children?: any }) {
   return (
-    <HStack spacing={0} widgetBackground={panelBg}>
-      <VStack spacing={0} frame={{ width: PANEL_WIDTH }} widgetBackground={bg}>
+    <ZStack frame={{ maxWidth: 'infinity', maxHeight: 'infinity' }}>
+      <Rectangle fill="clear" widgetBackground={bg} ignoresSafeArea />
+      {children}
+    </ZStack>
+  )
+}
+
+/** 中号: 原三栏布局不变 */
+function MediumView({ vm, logoImage }: { vm: BillViewModel; logoImage?: UIImage | null }) {
+  return (
+    <HStack spacing={0}>
+      <VStack spacing={0} frame={{ width: PANEL_WIDTH }}>
         <LeftPanel vm={vm} settings={settings} logoImage={logoImage} />
       </VStack>
       <RightPanel vm={vm} settings={settings} />
@@ -931,9 +952,152 @@ function WidgetView({ vm, logoImage }: { vm: BillViewModel; logoImage?: UIImage 
   )
 }
 
+/** 小号: 户名 + 主金额 + 本月电量/近日用电 + 更新时间 */
+function SmallView({ vm }: { vm: BillViewModel }) {
+  const { label, amount, amountColor } = balanceInfo(vm, settings)
+  const title = settings.showConsName && vm.consName ? vm.consName : '网上国网'
+  return (
+    <VStack
+      alignment="leading"
+      spacing={5}
+      padding={14}
+      frame={{ maxWidth: 'infinity', maxHeight: 'infinity', alignment: 'topLeading' }}
+    >
+      <HStack spacing={4}>
+        <Image systemName="bolt.circle.fill" resizable scaleToFit frame={{ width: 15, height: 15 }} foregroundStyle={accentColor} />
+        <Text font={12} fontWeight="semibold" foregroundStyle={valueColor} lineLimit={1} minScaleFactor={0.75}>
+          {title}
+        </Text>
+        <Spacer minLength={0} />
+      </HStack>
+      <VStack alignment="leading" spacing={1}>
+        <Text font={10} fontWeight="semibold" foregroundStyle={labelColor}>
+          {label}
+        </Text>
+        <HStack alignment="firstTextBaseline" spacing={2}>
+          <Text font={26} fontWeight="semibold" fontDesign="rounded" foregroundStyle={amountColor} lineLimit={1} minScaleFactor={0.7}>
+            {amount.toFixed(2)}
+          </Text>
+          <Text font={11} fontWeight="semibold" foregroundStyle={vm.isOverdue ? overdueColor : labelColor}>
+            元
+          </Text>
+        </HStack>
+      </VStack>
+      <Spacer minLength={2} />
+      <HStack alignment="firstTextBaseline" spacing={0} frame={{ maxWidth: 'infinity' }}>
+        <Metric label="本月电量" value={vm.currentMonthEle.toFixed(0)} unit="度" />
+        <Spacer minLength={4} />
+        <DayFeeMetric vm={vm} settings={settings} align="trailing" />
+      </HStack>
+      <HStack spacing={3}>
+        <Image
+          systemName={vm.fromCache ? 'clock.arrow.circlepath' : 'checkmark.circle'}
+          resizable
+          scaleToFit
+          frame={{ width: 10, height: 10 }}
+          foregroundStyle={labelColor}
+        />
+        <Text font={10} fontWeight="semibold" foregroundStyle={labelColor} lineLimit={1}>
+          {shortTime(vm.update)}
+        </Text>
+      </HStack>
+    </VStack>
+  )
+}
+
+/** 大号: 上半中号三栏 + 下半阶梯进度 (三栏已含阶梯时改年度/上期四指标) + 近日用电大柱图 */
+function LargeView({ vm, logoImage }: { vm: BillViewModel; logoImage?: UIImage | null }) {
+  const hasStepRow = [settings.row1Display, settings.row2Display, settings.row3Display].includes('step')
+  return (
+    <VStack alignment="leading" spacing={0} frame={{ maxWidth: 'infinity', maxHeight: 'infinity' }}>
+      <HStack spacing={0} frame={{ maxWidth: 'infinity', height: 168 }}>
+        <VStack spacing={0} frame={{ width: PANEL_WIDTH }}>
+          <LeftPanel vm={vm} settings={settings} logoImage={logoImage} />
+        </VStack>
+        <RightPanel vm={vm} settings={settings} />
+      </HStack>
+      <VStack padding={{ horizontal: 20 }} frame={{ maxWidth: 'infinity' }}>
+        <ThinLine />
+      </VStack>
+      <VStack alignment="leading" spacing={12} padding={{ horizontal: 20, top: 14, bottom: 16 }} frame={{ maxWidth: 'infinity' }}>
+        {hasStepRow ? (
+          <HStack alignment="firstTextBaseline" spacing={0} frame={{ maxWidth: 'infinity' }}>
+            <Metric label="年度电费" value={vm.yearFee.toFixed(2)} unit="元" />
+            <Spacer minLength={4} />
+            <Metric label="年度电量" value={vm.yearUsage.toFixed(0)} unit="度" align="trailing" />
+            <Spacer minLength={4} />
+            <Metric label="上期电费" value={vm.monthFee.toFixed(2)} unit="元" align="trailing" />
+            <Spacer minLength={4} />
+            <Metric label="上月电量" value={vm.monthUsage.toFixed(0)} unit="度" align="trailing" />
+          </HStack>
+        ) : (
+          <StepRow step={vm.step} yearUsage={vm.yearUsage} barStyle={settings.stepBarStyle} barWidth={Math.max(WIDGET_WIDTH - 40, 120)} />
+        )}
+        <HStack alignment="bottom" spacing={0} frame={{ maxWidth: 'infinity' }}>
+          <DayFeeMetric vm={vm} settings={settings} />
+          <Spacer minLength={8} />
+          <DayChart data={vm.dayElePq} days={Math.max(settings.dayAmount, 14)} chartH={44} />
+        </HStack>
+      </VStack>
+      <Spacer minLength={0} />
+    </VStack>
+  )
+}
+
+/** 锁屏: 只给主金额 + 本月/近日 (系统单色渲染) */
+function AccessoryView({ vm }: { vm: BillViewModel }) {
+  const { label, amount } = balanceInfo(vm, settings)
+  if (FAMILY === 'accessoryCircular') {
+    return (
+      <VStack spacing={0} frame={{ maxWidth: 'infinity', maxHeight: 'infinity' }}>
+        <Image systemName="bolt.fill" font={11} />
+        <Text font={16} fontWeight="bold" fontDesign="rounded" lineLimit={1} minScaleFactor={0.7}>
+          {amount.toFixed(0)}
+        </Text>
+        <Text font={9} lineLimit={1}>{`${label}·元`}</Text>
+      </VStack>
+    )
+  }
+  if (FAMILY === 'accessoryInline') {
+    return (
+      <Text font={12} lineLimit={1}>
+        {`${label} ${amount.toFixed(2)}元 · 本月 ${vm.currentMonthEle.toFixed(0)}度`}
+      </Text>
+    )
+  }
+  return (
+    <HStack spacing={6} frame={{ maxWidth: 'infinity', maxHeight: 'infinity', alignment: 'leading' }}>
+      <Image systemName="bolt.circle.fill" font={20} />
+      <VStack alignment="leading" spacing={1}>
+        <Text font={13} fontWeight="bold" lineLimit={1} minScaleFactor={0.8}>
+          {`${label} ${amount.toFixed(2)}元`}
+        </Text>
+        <Text font={11} lineLimit={1} minScaleFactor={0.8}>
+          {`本月 ${vm.currentMonthEle.toFixed(0)}度 · 近日 ${vm.dayFee.toFixed(settings.dayFeeDecimals)}度`}
+        </Text>
+      </VStack>
+    </HStack>
+  )
+}
+
+function WidgetView({ vm, logoImage }: { vm: BillViewModel; logoImage?: UIImage | null }) {
+  if (FAMILY.startsWith('accessory')) return <AccessoryView vm={vm} />
+  return (
+    <Root>
+      {FAMILY === 'systemSmall' ? (
+        <SmallView vm={vm} />
+      ) : FAMILY === 'systemLarge' || FAMILY === 'systemExtraLarge' ? (
+        <LargeView vm={vm} logoImage={logoImage} />
+      ) : (
+        <MediumView vm={vm} logoImage={logoImage} />
+      )}
+    </Root>
+  )
+}
+
 function ErrorView({ message }: { message: string }) {
   return (
-    <VStack spacing={6} padding={{ horizontal: 20, vertical: 16 }} widgetBackground={bg}>
+    <Root><VStack spacing={6} padding={{ horizontal: 20, vertical: 16 }} frame={{ maxWidth: 'infinity', maxHeight: 'infinity' }}>
       <Image
         systemName="exclamationmark.triangle.fill"
         resizable
@@ -950,7 +1114,7 @@ function ErrorView({ message }: { message: string }) {
       <Text font={9} foregroundStyle={labelColor}>
         请检查 wsgw 重写与网络
       </Text>
-    </VStack>
+    </VStack></Root>
   )
 }
 

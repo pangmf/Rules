@@ -1,12 +1,13 @@
 {
- "total": 231,
+ "total": 233,
  "registry": 158,
  "counts": {
   "loon": 97,
   "qx": 89,
   "egern": 8,
   "surge": 33,
-  "scripting": 4
+  "scripting": 4,
+  "reka": 2
  },
  "modules": [
   {
@@ -2780,6 +2781,30 @@
    "raw": "",
    "import": "scripting://import_scripts?urls=%5B%22https%3A%2F%2Fwww.imarkr.com%2Fapi%2Fgithub%2Fdownload%2Fpangmf%2FRules%2FPlugins%2Fscripting%2Fsanwang.zip%3Fbranch%3Dmaster%22%5D",
    "source": "https://github.com/MaYIHEI/patch/tree/main/scripting/sanwang"
+  },
+  {
+   "client": "reka",
+   "name": "今日油价",
+   "desc": "92/95/98/柴油实时油价、调价倒计时与预测、加满一箱花费，Home 面板液态玻璃（系统 frost/well 材质）。由 Egern 小组件转换。",
+   "author": "pangmf",
+   "category": "功能增强",
+   "icon": "",
+   "path": "Plugins/reka/Oil_Widget.rkmod",
+   "raw": "https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/reka/Oil_Widget.rkmod",
+   "import": "https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/reka/Oil_Widget.rkmod",
+   "source": ""
+  },
+  {
+   "client": "reka",
+   "name": "岁时黄历",
+   "desc": "农历干支生肖、宜忌冲煞运势、二十四节气，Home 面板液态玻璃（系统 frost/well 材质）。由 Egern 小组件转换。",
+   "author": "pangmf",
+   "category": "功能增强",
+   "icon": "",
+   "path": "Plugins/reka/Almanac.rkmod",
+   "raw": "https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/reka/Almanac.rkmod",
+   "import": "https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/reka/Almanac.rkmod",
+   "source": ""
   }
  ]
 }

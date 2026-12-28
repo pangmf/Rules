@@ -19,7 +19,7 @@ RAW = "https://raw.githubusercontent.com/pangmf/Rules/master/"
 sys.path.insert(0, str(Path(__file__).parent))
 from gen_readme_by_client import clean, header_desc, old_descriptions, sort_key  # noqa: E402
 
-CLIENTS = ["loon", "qx", "egern", "surge", "scripting"]
+CLIENTS = ["loon", "qx", "egern", "surge", "scripting", "reka"]
 CATEGORY_MAP = {
     "去广告": "去广告", "签到": "签到", "Cookie": "签到",
     "解锁会员": "解锁会员", "功能增强": "功能增强", "工具": "工具",
@@ -117,6 +117,9 @@ def main():
                     name = {"Almanac.yaml": "岁时黄历",
                             "ChinaMobile.yaml": "中国移动",
                             "Oil_Widget.yaml": "油价"}.get(name, name)
+                if client == "reka":
+                    name = {"Almanac.yaml": "岁时黄历",
+                            "Oil_Widget.yaml": "今日油价"}.get(name, name)
                 desc = desc_old.get(it["name"]) or header_desc(entry["path"])
                 if client == "scripting" and not desc:
                     sj = ROOT / entry["path"] / "script.json"

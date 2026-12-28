@@ -28,12 +28,12 @@
 | Shadowrocket | 手动导入 raw 地址 | https://raw.githubusercontent.com/pangmf/Rules/master/Shadowrocket/Shadowrocket.conf |
 | Reka | 手动导入 raw 地址 | https://raw.githubusercontent.com/pangmf/Rules/master/Reka/Reka.yaml |
 
-单个插件按各端原生模块分组（Loon / Quantumult X / Egern / Surge 逐条导入链接）见 [插件列表](Plugins/README.md)，或打开模块站 https://pangmf.github.io/Rules/ 搜索一键导入（数据 `site-data.json` 由 `python3 Plugins/sync/gen_site.py` 生成，增删插件后重跑）。
+单个插件按各端原生模块分组（Loon / Quantumult X / Egern / Surge / Scripting / Reka 逐条导入链接）见 [插件列表](Plugins/README.md)，或打开模块站 https://pangmf.github.io/Rules/ 搜索一键导入（数据 `site-data.json` 由 `python3 Plugins/sync/gen_site.py` 生成，增删插件后重跑）。
 
 
 ## 仓库现状
 
-- **插件镜像**：`Plugins/loon/` 101 个 Loon 插件、`Plugins/qx/` 89 个 QX 文件、`Plugins/surge/` 33 个 Surge 模块，引用脚本 418 个（shared 324 + Loon 专属 39 + QX 专属 51 + Egern 专属 4）已镜像到 `Plugins/scripts/` 并改指本仓库，上游删库不影响运行；计数总览与源地址见 [插件列表](Plugins/README.md)。
+- **插件镜像**：`Plugins/loon/` 101 个 Loon 插件、`Plugins/qx/` 89 个 QX 文件、`Plugins/surge/` 33 个 Surge 模块、`Plugins/reka/` 2 个 Reka 原生模块（岁时黄历/今日油价 Home 面板），引用脚本 420 个（shared 326 + Loon 专属 39 + QX 专属 51 + Egern 专属 4）已镜像到 `Plugins/scripts/` 并改指本仓库，上游删库不影响运行；计数总览与源地址见 [插件列表](Plugins/README.md)。
 - **QX 主配置引用**：`QuantumultX.conf` 的 `[rewrite_remote]` 23 条（外部源地址 0 + 本仓库镜像 23）；`[task_local]` 只保留流媒体解锁查询 1 条，转写版 QX 插件已删、只留原生。分流规则仍引用外部规则集，见 QX 手册「引用说明」。
 - **loonlab 源站无法访问（历史记录，2026-12-11 核查）**：loon.103516.xyz / loonlab.103516.xyz 普通请求与 Loon 客户端 UA 均为空响应，无法区分删库与源站故障；本仓库镜像不受影响。
 - **同步纯手动**：工具、命令与维护流程见 [Plugins/sync/README.md](Plugins/sync/README.md)，未启用自动同步 workflow。

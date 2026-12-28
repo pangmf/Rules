@@ -63,7 +63,7 @@ footer a{color:var(--accent);text-decoration:none}
 </footer>
 <div class="toast" id="toast">已复制链接</div>
 <script>
-const CLIENTS=[["all","全部"],["loon","Loon"],["qx","Quantumult X"],["egern","Egern"],["surge","Surge"],["scripting","Scripting"]];
+const CLIENTS=[["all","全部"],["loon","Loon"],["qx","Quantumult X"],["egern","Egern"],["surge","Surge"],["scripting","Scripting"],["reka","Reka"]];
 const CATS=["全部","去广告","签到","解锁会员","功能增强","工具","其他"];
 let data=null,client="all",cat="全部",query="";
 const $=id=>document.getElementById(id);
@@ -108,7 +108,7 @@ function render(){
 $("q").addEventListener("input",e=>{query=e.target.value;render()});
 fetch("site-data.json").then(r=>r.json()).then(d=>{
   data=d;
-  $("subtitle").textContent=`各端原生模块共 ${d.total} 条（注册表 ${d.registry} 条）· Loon ${d.counts.loon} / QX ${d.counts.qx} / Egern ${d.counts.egern} / Surge ${d.counts.surge} / Scripting ${d.counts.scripting||0}`;
+  $("subtitle").textContent=`各端原生模块共 ${d.total} 条（注册表 ${d.registry} 条）· Loon ${d.counts.loon} / QX ${d.counts.qx} / Egern ${d.counts.egern} / Surge ${d.counts.surge} / Scripting ${d.counts.scripting||0} / Reka ${d.counts.reka||0}`;
   render();
 }).catch(()=>{$("subtitle").textContent="数据加载失败，请刷新重试"});
 </script>

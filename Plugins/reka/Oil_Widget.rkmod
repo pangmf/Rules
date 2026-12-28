@@ -1,0 +1,74 @@
+schema-version: 1
+kind: module
+meta:
+  id: pangmf.oil-widget
+  name:
+    zh-Hans: 今日油价
+    en: Oil Price
+  description: 92/95/98/柴油实时油价、调价倒计时与预测、加满一箱花费，Home 面板液态玻璃（系统 frost/well 材质）。由 Egern 小组件转换。
+  version: 1.0.0
+  author: pangmf
+  homepage: https://github.com/pangmf/Rules
+  icon: fuelpump.fill
+  category: 功能增强
+  tags: [油价, 面板]
+  platforms: [ios, macos]
+permissions:
+  fetch:
+    - cx.sinopecsales.com
+    - m.qiyoujiage.com
+  notify: false
+arguments:
+  province:
+    type: string
+    default: "33"
+    label: 省份
+    description: 省份编码或名称，如 33 或 浙江
+  city:
+    type: string
+    default: 杭州
+    label: 城市
+    description: 显示用城市名，多区域省份也用来匹配地区
+  my-fuel:
+    type: select
+    default: "92"
+    label: 常加油号
+    options:
+      - value: "92"
+        label: 92#
+      - value: "95"
+        label: 95#
+      - value: "98"
+        label: 98#
+      - value: 柴油
+        label: 柴油
+  tank-l:
+    type: number
+    default: 50
+    label: 油箱容量（升）
+    min: 10
+    max: 200
+    step: 1
+  title:
+    type: string
+    label: 标题
+    description: 留空显示「城市+油价」
+script-sources:
+  oil:
+    url: https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/scripts/shared/pangmf/oil-panel.js
+    interval: 86400
+scripts:
+  - id: oil-panel
+    name: 今日油价
+    on: panel
+    api: reka/1
+    source: oil
+    timeout: 30
+panels:
+  - id: oil-price
+    title: 今日油价
+    content: 点按刷新油价
+    icon: fuelpump.fill
+    tone: accent
+    script: oil-panel
+    interval: 10800

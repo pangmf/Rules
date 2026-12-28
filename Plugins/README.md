@@ -12,7 +12,7 @@
 
 ## 总览
 
-注册表共 158 条。各端原生：Loon 97 / Quantumult X 89 / Egern 8 / Surge 33 / Scripting 4。
+注册表共 158 条。各端原生：Loon 97 / Quantumult X 89 / Egern 8 / Surge 33 / Scripting 4 / Reka 2。
 
 ## Loon 原生（97）
 
@@ -278,6 +278,15 @@ Scripting 组件包在 `Plugins/scripting/<组件>/`，导入链接经 imarkr �
 | Loon 面板 | 给 Scripting「Loon 面板」小组件提供数据：定时体检节点（延迟、出口、解锁），网络切换后自动复测，节点挂了发通知或自动切换，锁定的策略组被还原时改回来；小组件可切换模式… | [导入](scripting://import_scripts?urls=%5B%22https%3A%2F%2Fwww.imarkr.com%2Fapi%2Fgithub%2Fdownload%2Fpangmf%2FRules%2FPlugins%2Fscripting%2Floon-panel.zip%3Fbranch%3Dmaster%22%5D) | https://github.com/MaYIHEI/patch/tree/main/scripting/loon-panel |
 | 网上国网 |  | [导入](scripting://import_scripts?urls=%5B%22https%3A%2F%2Fwww.imarkr.com%2Fapi%2Fgithub%2Fdownload%2Fpangmf%2FRules%2FPlugins%2Fscripting%2FSGCC_Mod.zip%3Fbranch%3Dmaster%22%5D) | https://github.com/jpcnmm2/Scripting/tree/master/SGCC_Mod |
 | 三网组件 | 在桌面显示中国移动、联通、电信的话费余额和流量剩余。 | [导入](scripting://import_scripts?urls=%5B%22https%3A%2F%2Fwww.imarkr.com%2Fapi%2Fgithub%2Fdownload%2Fpangmf%2FRules%2FPlugins%2Fscripting%2Fsanwang.zip%3Fbranch%3Dmaster%22%5D) | https://github.com/MaYIHEI/patch/tree/main/scripting/sanwang |
+
+## Reka 原生（2）
+
+Reka 原生模块（.rkmod）在 `Plugins/reka/`，Home 面板液态玻璃（系统 frost/well 材质）；导入为 raw 地址，复制到 Reka 添加模块。`Plugins/reka/` 共 2 个文件。
+
+| 名称 | 用途简述 | 导入 | 源地址 |
+|---|---|---|---|
+| 今日油价 | 92/95/98/柴油实时油价、调价倒计时与预测、加满一箱花费，Home 面板液态玻璃（系统 frost/well 材质）。由 Egern 小组件转换。 | [raw](https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/reka/Oil_Widget.rkmod) | — |
+| 岁时黄历 | 农历干支生肖、宜忌冲煞运势、二十四节气，Home 面板液态玻璃（系统 frost/well 材质）。由 Egern 小组件转换。 | [raw](https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/reka/Almanac.rkmod) | — |
 
 
 ## 维护说明

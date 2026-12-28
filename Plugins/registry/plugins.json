@@ -26,6 +26,10 @@
   "scripting": {
    "none": 154,
    "native": 4
+  },
+  "reka": {
+   "none": 156,
+   "native": 2
   }
  },
  "plugins": [
@@ -2398,7 +2402,12 @@
     "kind": "none",
     "note": "上游无 Surge 原版"
    },
-   "exclusive": "egern"
+   "exclusive": "egern",
+   "reka": {
+    "kind": "native",
+    "path": "Plugins/reka/Almanac.rkmod",
+    "note": "本地由 Egern 小组件转换，Home 面板液态玻璃"
+   }
   },
   {
    "id": "chinamobile-egern-widget",
@@ -2444,7 +2453,12 @@
     "kind": "none",
     "note": "上游无 Surge 原版"
    },
-   "exclusive": "egern"
+   "exclusive": "egern",
+   "reka": {
+    "kind": "native",
+    "path": "Plugins/reka/Oil_Widget.rkmod",
+    "note": "本地由 Egern 小组件转换，Home 面板液态玻璃"
+   }
   },
   {
    "id": "dianping",

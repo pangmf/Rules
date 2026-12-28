@@ -126,9 +126,12 @@ def main():
     egern = sorted(egern, key=sort_key)
     surge = rows_for("surge")
     scripting = rows_for("scripting")
+    reka = rows_for("reka")
+    reka = [({"Almanac.yaml": "岁时黄历", "Oil_Widget.yaml": "今日油价"}.get(n, n), d, i, s) for n, d, i, s in reka]
+    reka = sorted(reka, key=sort_key)
 
     counts = {"loon": len(loon), "qx": len(qx), "egern": len(egern),
-              "surge": len(surge), "scripting": len(scripting)}
+              "surge": len(surge), "scripting": len(scripting), "reka": len(reka)}
     # 与实际文件数对齐核对
     file_counts = {
         "loon": len(list((ROOT / "Plugins/loon").glob("*"))),
@@ -137,6 +140,7 @@ def main():
         "surge": len(list((ROOT / "Plugins/surge").glob("*"))),
         "scripting": len([d for d in (ROOT / "Plugins/scripting").glob("*")
                           if d.is_dir()]) if (ROOT / "Plugins/scripting").exists() else 0,
+        "reka": len(list((ROOT / "Plugins/reka").glob("*.rkmod"))) if (ROOT / "Plugins/reka").exists() else 0,
     }
     loon_converted = [it["name"] for it in items
                       if (it.get("loon") or {}).get("kind") == "converted"]
@@ -161,7 +165,7 @@ def main():
 
 ## 总览
 
-注册表共 {len(items)} 条。各端原生：Loon {counts['loon']} / Quantumult X {counts['qx']} / Egern {counts['egern']} / Surge {counts['surge']} / Scripting {counts['scripting']}。
+注册表共 {len(items)} 条。各端原生：Loon {counts['loon']} / Quantumult X {counts['qx']} / Egern {counts['egern']} / Surge {counts['surge']} / Scripting {counts['scripting']} / Reka {counts['reka']}。
 
 ## Loon 原生（{counts['loon']}）
 
@@ -191,6 +195,12 @@ Scripting 组件包在 `Plugins/scripting/<组件>/`，导入链接经 imarkr �
 `Plugins/scripting/` 共 {file_counts['scripting']} 个组件。
 
 {table(scripting)}
+
+## Reka 原生（{counts['reka']}）
+
+Reka 原生模块（.rkmod）在 `Plugins/reka/`，Home 面板液态玻璃（系统 frost/well 材质）；导入为 raw 地址，复制到 Reka 添加模块。`Plugins/reka/` 共 {file_counts['reka']} 个文件。
+
+{table(reka)}
 
 
 ## 维护说明

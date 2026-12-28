@@ -1,0 +1,58 @@
+schema-version: 1
+kind: module
+meta:
+  id: pangmf.almanac
+  name:
+    zh-Hans: 岁时黄历
+    en: Almanac
+  description: 农历干支生肖、宜忌冲煞运势、二十四节气，Home 面板液态玻璃（系统 frost/well 材质）。由 Egern 小组件转换。
+  version: 1.0.0
+  author: pangmf
+  homepage: https://github.com/pangmf/Rules
+  icon: calendar
+  category: 功能增强
+  tags: [黄历, 农历, 面板]
+  platforms: [ios, macos]
+permissions:
+  fetch:
+    - raw.githubusercontent.com
+  notify: false
+arguments:
+  astro-or-week:
+    type: select
+    default: astro
+    label: 星座与周次
+    description: 角标显示星座或本年第几周
+    options:
+      - value: astro
+        label: 星座
+      - value: week
+        label: 周次
+  show-teaching-week:
+    type: bool
+    default: false
+    label: 显示教学周
+  teaching-week-start:
+    type: string
+    default: "2026-09-01"
+    label: 教学周开始时间
+    placeholder: "2026-09-01"
+script-sources:
+  almanac:
+    url: https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/scripts/shared/pangmf/almanac-panel.js
+    interval: 86400
+scripts:
+  - id: almanac-panel
+    name: 岁时黄历
+    on: panel
+    api: reka/1
+    source: almanac
+    timeout: 30
+panels:
+  - id: almanac
+    title: 岁时黄历
+    content: 点按刷新黄历
+    icon: calendar
+    tone: accent
+    script: almanac-panel
+    interval: 3600

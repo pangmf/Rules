@@ -87,7 +87,7 @@ function Sparkline(props: { series: number[]; color: string; width: number; heig
   )
 }
 
-type CardOpts = { label: number; price: number; delta: number; padV: number; padH: number; gap: number; radius: number; height?: number; spark?: boolean }
+type CardOpts = { label: number; price: number; delta: number; padV: number; padH: number; gap: number; radius: number; height?: number; width?: number; spark?: boolean }
 
 function PriceCard(props: { view: OilView; fuel: Fuel; opts: CardOpts }) {
   const { view, fuel, opts: o } = props
@@ -99,7 +99,7 @@ function PriceCard(props: { view: OilView; fuel: Fuel; opts: CardOpts }) {
       alignment="center"
       spacing={o.gap}
       padding={{ vertical: o.padV, horizontal: o.padH }}
-      frame={o.height ? { maxWidth: 'infinity', height: o.height } : { maxWidth: 'infinity', maxHeight: 'infinity' }}
+      frame={o.width ? { width: o.width, height: o.height } : o.height ? { maxWidth: 'infinity', height: o.height } : { maxWidth: 'infinity', maxHeight: 'infinity' }}
       background={<RoundedRectangle cornerRadius={o.radius} style="continuous" fill={tint(fuel.hex, 0.13)} />}
       overlay={
         <RoundedRectangle
@@ -239,15 +239,10 @@ function Root(props: { inApp?: boolean; padding: number | { horizontal: number; 
       </ZStack>
     )
   }
-  // 背景层单独铺满: widgetBackground 只画在根视图 bounds 内, 系统内容边距会留一圈黑边;
-  // Rectangle + ignoresSafeArea 把材质扩到小组件边缘, 内容位置不变。材质与 SGCC/三网等
-  // 其他脚本统一 regularMaterial; widgetBackground 在 Clear/Tinted/透明模式自动跳过。
-  return (
-    <ZStack frame={{ maxWidth: 'infinity', maxHeight: 'infinity' }}>
-      <Rectangle fill="clear" widgetBackground="regularMaterial" ignoresSafeArea />
-      {content}
-    </ZStack>
-  )
+  // widgetBackground 直接挂根 ZStack (同三网 sanwang 已验证写法): 系统把材质铺满整个
+  // 小组件含内容边距; 之前挂子 Rectangle + ignoresSafeArea 在小组件环境不扩边, 留黑边。
+  // Clear/Tinted/透明模式系统自动换液态玻璃。
+  return <ZStack frame={{ maxWidth: 'infinity', maxHeight: 'infinity' }} widgetBackground="regularMaterial">{content}</ZStack>
 }
 
 function Small(props: { view: OilView; inApp?: boolean }) {
@@ -283,9 +278,11 @@ function Small(props: { view: OilView; inApp?: boolean }) {
 
 function Medium(props: { view: OilView; inApp?: boolean }) {
   const { view } = props
-  const o: CardOpts = { label: 10, price: 19, delta: 10, padV: 7, padH: 4, gap: 2, radius: 12, height: 66 }
+  // 四框固定等宽: maxWidth infinity 会按内容理想宽分配 (92常用/98五位价更宽), 故写死
+  // 338 - 左右 padding 24 - 间距 18 = 296, 每框 74
+  const o: CardOpts = { label: 10, price: 19, delta: 10, padV: 7, padH: 4, gap: 2, radius: 12, height: 66, width: 74 }
   return (
-    <Root inApp={props.inApp} padding={{ horizontal: 11, vertical: 10 }} spacing={6}>
+    <Root inApp={props.inApp} padding={{ horizontal: 12, vertical: 10 }} spacing={6}>
       <Header view={view} />
       <HStack spacing={6} frame={{ maxWidth: 'infinity' }}>
         {FUELS.map(f => <PriceCard key={f.id} view={view} fuel={f} opts={o} />)}

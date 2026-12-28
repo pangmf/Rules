@@ -7,7 +7,7 @@
 
 import {
   AccessoryWidgetBackground, Button, Canvas, Capsule, Circle, HStack, Image, Rectangle,
-  RoundedRectangle, ScrollView, Spacer, Text, VStack, Widget, ZStack,
+  RoundedRectangle, ScrollView, Spacer, Text, VStack, ZStack,
 } from 'scripting'
 import type { Color } from 'scripting'
 
@@ -239,14 +239,10 @@ function Root(props: { inApp?: boolean; padding: number | { horizontal: number; 
       </ZStack>
     )
   }
-  // 本地修正，同步保留: widgetBackground 只画在系统内容边距内, 单挂根 ZStack 仍留黑边
-  // (Pan 真机 2026-12-28); 再垫一层 ignoresSafeArea 的 regularMaterial 扩到小组件边缘,
-  // 与三网/SGCC 同一系统材质、同一颜色。透明/模糊/图片模拟透明模式下系统已画底衬,
-  // 跳过垫层只留 widgetBackground (系统自动跳过), 不盖液态玻璃。
-  const sysBg = Widget.isTransparentMode || Widget.isBlurMode || Widget.isTransparentBackground
+  // 本地修正，同步保留: 不垫最底层背景填充, 只挂根 widgetBackground 系统液态玻璃
+  // (Pan 2026-12-29; 同黄历/三网/SGCC 写法), Clear/Tinted/透明模式系统自动换玻璃。
   return (
     <ZStack frame={{ maxWidth: 'infinity', maxHeight: 'infinity' }} widgetBackground="regularMaterial" clipped>
-      {sysBg ? null : <Rectangle fill="regularMaterial" ignoresSafeArea frame={{ maxWidth: 'infinity', maxHeight: 'infinity' }} />}
       {content}
     </ZStack>
   )

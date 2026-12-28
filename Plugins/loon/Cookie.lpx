@@ -12,6 +12,7 @@ wetalk = switch,true,tag=WeTalk,desc=WeTalk App 停留1秒后自动抓包账号�
 pingme = switch,true,tag=PingMe,desc=PingMe App 停留1秒后自动抓包账号，收到通知即成功。
 pdddk = switch,true,tag=拼多多打卡,desc=拼多多 App 任意页面自动触发抓 CK，收到通知即成功。
 alittle = switch,true,tag=一点点,desc=打开「1点点 alittleTea+」小程序我的/签到页自动捕获，收到通知即成功。
+taobao = switch,true,tag=淘宝淘金币,desc=淘宝 App 手动签一次淘金币存请求，收到通知即成功。
 
 [Script]
 response if ${url} ~= /^https:\/\/api-gw-toc\.zeekrlife\.com\/zeekrlife-app-user\/v\d\/user\/info\/query$/i then script("https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/scripts/shared/m20104600/zeekr.shared.js") with tag="极氪获取Token", timeout=60, requires_body=true, enable=${zeekr}
@@ -26,5 +27,7 @@ request if ${url} ~= /^https:\/\/mobile\.yangkeduo\.com\//i then script("https:/
 
 request if ${url} ~= /^https:\/\/crmapi\.alittle-group\.cn\//i then script("https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/scripts/shared/ZenmoFeiShi/alittle_sign.shared.js") with tag="一点点 CK", timeout=60, enable=${alittle}
 
+request if ${url} ~= /^https:\/\/guide-acs\.m\.taobao\.com\/gw\/mtop\.coingame\.collect\.reward/i then script("https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/scripts/shared/Xiang-0925/taobao-coin-sign.js") with tag="淘宝淘金币存请求", timeout=10, enable=${taobao}
+
 [MITM]
-hostname = api-gw-toc.zeekrlife.com, api.wetalkapp.com, api.pingmeapp.net, m.pinduoduo.net, api.pinduoduo.com, mobile.yangkeduo.com, crmapi.alittle-group.cn
+hostname = api-gw-toc.zeekrlife.com, api.wetalkapp.com, api.pingmeapp.net, m.pinduoduo.net, api.pinduoduo.com, mobile.yangkeduo.com, crmapi.alittle-group.cn, guide-acs.m.taobao.com

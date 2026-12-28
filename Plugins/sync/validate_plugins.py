@@ -138,6 +138,8 @@ def check_localization(root: Path, out: list) -> None:
         ("Plugins/scripts/shared/ZenmoFeiShi/alittle_sign.shared.js", "alittle_status"),
         ("Plugins/scripts/shared/ZenmoFeiShi/alittle_sign.shared.js", "accept-encoding"),
         ("Plugins/scripts/shared/pangmf/mysummary.js", "my_checkin_summary"),
+        ("Plugins/scripts/shared/Xiang-0925/taobao-coin-sign.js", "taobao_status"),
+        ("Plugins/scripts/shared/Xiang-0925/taobao-coin-sign.js", "accept-encoding"),
         ("Plugins/loon/paperclip-checkin.lpx", "agentrouter_username"),
         ("Plugins/loon/paperclip-checkin.lpx", "sgcc_phone"),
         ("Plugins/scripts/shared/MaYIHEI/agentrouter.2.js", "PLUGIN.agentrouter_username"),

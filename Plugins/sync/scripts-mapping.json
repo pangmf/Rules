@@ -455,5 +455,10 @@
   "path": "Plugins/scripts/shared/MaYIHEI/pinduoduo.2.js",
   "bytes": 16429,
   "sha256": "31140036d18a92af3025c0e07817442f1294689bf50f9dd3dd3a9a79f7223e3c"
+ },
+ "https://xiang-0925.github.io/Loon-Plugins/taobao-coin-sign.js": {
+  "path": "Plugins/scripts/shared/Xiang-0925/taobao-coin-sign.js",
+  "bytes": 894,
+  "sha256": "b457159481c1a983da25ee49f85ab733616f856475f1578bd02e57d771d579ac"
  }
 }

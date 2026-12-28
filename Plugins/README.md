@@ -12,11 +12,11 @@
 
 ## 总览
 
-注册表共 156 条。各端原生：Loon 96 / Quantumult X 89 / Egern 8 / Surge 33 / Scripting 3。
+注册表共 157 条。各端原生：Loon 97 / Quantumult X 89 / Egern 8 / Surge 33 / Scripting 3。
 
-## Loon 原生（96）
+## Loon 原生（97）
 
-`Plugins/loon/` 共 100 个文件，另有 4 个转写版（拼多多打卡、蔚来签到与惊喜商城、中国移动 · 净化与签到（Tag36）、中国联通 · 净化与签到（Tag36））不在本节。
+`Plugins/loon/` 共 101 个文件，另有 4 个转写版（拼多多打卡、蔚来签到与惊喜商城、中国移动 · 净化与签到（Tag36）、中国联通 · 净化与签到（Tag36））不在本节。
 
 | 名称 | 用途简述 | 导入 | 源地址 |
 |---|---|---|---|
@@ -92,6 +92,7 @@
 | 顺丰速运 | 过滤顺丰速运广告 | [导入](https://www.nsloon.com/openloon/import?plugin=https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/loon/SF-Express.lpx) | https://loon.103516.xyz/Plugin/SF-Express.lpx |
 | Spotify | 移除Spotify广告并解锁部分高级功能。音质无法设置为“极高（Very High）”。设置中Protobuf脚本只能启用其中一个，不能同时启用。启用插件后，请重新登录以应用完整配… | [导入](https://www.nsloon.com/openloon/import?plugin=https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/loon/Spotify_CN.lpx) | https://raw.githubusercontent.com/devchristian1337/loon-plugins/main/Plugins/Spotify.lpx |
 | 淘宝去广告 | 移除开屏广告与弹窗广告 移除「首页」金刚区图标栏、信息流广告与营销卡片、支持自定义顶栏频道 移除底栏视频角标 移除「消息… | [导入](https://www.nsloon.com/openloon/import?plugin=https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/loon/Taobao.lpx) | https://raw.githubusercontent.com/xingjiu29/Taobao/refs/heads/main/Taobao.plugin |
+| 淘宝淘金币签到 | 每天 8:40 自动签到，首次手动签一次存请求 | [导入](https://www.nsloon.com/openloon/import?plugin=https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/loon/TaobaoCoinSign.lpx) | https://xiang-0925.github.io/Loon-Plugins/taobao-coin-sign.plugin |
 | Telegram | Telegram外部链接跳转，可选目标客户端为Telegram、Swiftgram、Nagram、Turrit、iMe、… | [导入](https://www.nsloon.com/openloon/import?plugin=https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/loon/Telegram.lpx) | https://loon.103516.xyz/Plugin/Telegram.lpx |
 | 腾讯文档 | 过滤腾讯文档广告 | [导入](https://www.nsloon.com/openloon/import?plugin=https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/loon/TencentDocs.lpx) | https://loon.103516.xyz/Plugin/TencentDocs.lpx |
 | 天猫去广告 | 移除开屏广告与弹窗广告 移除浮标 精简首页 移除信息流广告 移除底部浮条 支持自定义首页 移除我的页与首页下拉二楼 移除搜索框填充词 精简搜索页 精简消息页 精简我的页 精简购物车… | [导入](https://www.nsloon.com/openloon/import?plugin=https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/loon/Tmall.lpx) | https://raw.githubusercontent.com/xingjiu29/Tmall/refs/heads/main/Tmall.plugin |

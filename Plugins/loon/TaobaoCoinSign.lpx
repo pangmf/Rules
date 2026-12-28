@@ -1,0 +1,14 @@
+#!name = 淘宝淘金币签到
+#!desc = 每天 8:40 自动签到，首次手动签一次存请求
+#!author = Nono
+#!homepage = https://xiang-0925.github.io/Loon-Plugins/
+#!icon = https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/c3/c7/3a/c3c73a01-14c9-650a-1a47-98baecef9801/AppIcon-0-0-1x_U007emarketing-0-10-0-85-220.png/256x256bb.jpg
+#!date = 2026-12-26
+#!tag = 签到
+
+[Script]
+request if ${url} ~= /^https:\/\/guide-acs\.m\.taobao\.com\/gw\/mtop\.coingame\.collect\.reward/i then script("https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/scripts/shared/Xiang-0925/taobao-coin-sign.js") with tag="TaobaoCoinSign-save", timeout=10
+cron "40 8 * * *" then script("https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/scripts/shared/Xiang-0925/taobao-coin-sign.js") with tag="TaobaoCoinSign", timeout=30
+
+[Mitm]
+hostname = guide-acs.m.taobao.com

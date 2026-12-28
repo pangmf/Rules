@@ -3,28 +3,28 @@
  "generated_from": "master a986e0b",
  "note": "阶段1注册表：四端对照（Loon/Egern/QX/Surge），kind 判定见 README",
  "counts": {
-  "entries": 156,
+  "entries": 157,
   "loon": {
-   "native": 96,
+   "native": 97,
    "none": 56,
    "converted": 4
   },
   "qx": {
-   "none": 67,
+   "none": 68,
    "native": 89
   },
   "egern": {
-   "reference": 95,
+   "reference": 96,
    "native": 5,
    "none": 53,
    "exclusive": 3
   },
   "surge": {
-   "none": 123,
+   "none": 124,
    "native": 33
   },
   "scripting": {
-   "none": 153,
+   "none": 154,
    "native": 3
   }
  },
@@ -4303,6 +4303,38 @@
    "surge": {
     "kind": "none",
     "note": "Surge 原版登记在 unicom 条目"
+   },
+   "scripting": {
+    "kind": "none"
+   },
+   "exclusive": null
+  },
+  {
+   "id": "taobao-coin-sign",
+   "name": "淘宝淘金币签到",
+   "author": "Nono",
+   "category": [
+    "签到"
+   ],
+   "loon": {
+    "kind": "native",
+    "path": "Plugins/loon/TaobaoCoinSign.lpx",
+    "source_url": "https://xiang-0925.github.io/Loon-Plugins/taobao-coin-sign.plugin",
+    "upstream_sha256": "725b0494aeb2756a0cb7e67f8f01cd58ea8c94323d43b2088de0b80d546ff6b0",
+    "note": "每天 8:40 自动签到，首次手动签一次存请求；脚本本地化并剥离 accept-encoding 重放"
+   },
+   "egern": {
+    "kind": "reference",
+    "ref": "loon",
+    "note": "引用 Loon .lpx"
+   },
+   "qx": {
+    "kind": "none",
+    "note": "上游无 QX 原版"
+   },
+   "surge": {
+    "kind": "none",
+    "note": "上游无 Surge 原版"
    },
    "scripting": {
     "kind": "none"

@@ -1,8 +1,8 @@
 {
- "total": 229,
- "registry": 156,
+ "total": 230,
+ "registry": 157,
  "counts": {
-  "loon": 96,
+  "loon": 97,
   "qx": 89,
   "egern": 8,
   "surge": 33,
@@ -872,6 +872,18 @@
    "raw": "https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/loon/Taobao.lpx",
    "import": "https://www.nsloon.com/openloon/import?plugin=https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/loon/Taobao.lpx",
    "source": "https://raw.githubusercontent.com/xingjiu29/Taobao/refs/heads/main/Taobao.plugin"
+  },
+  {
+   "client": "loon",
+   "name": "淘宝淘金币签到",
+   "desc": "每天 8:40 自动签到，首次手动签一次存请求",
+   "author": "Nono",
+   "category": "签到",
+   "icon": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/c3/c7/3a/c3c73a01-14c9-650a-1a47-98baecef9801/AppIcon-0-0-1x_U007emarketing-0-10-0-85-220.png/256x256bb.jpg",
+   "path": "Plugins/loon/TaobaoCoinSign.lpx",
+   "raw": "https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/loon/TaobaoCoinSign.lpx",
+   "import": "https://www.nsloon.com/openloon/import?plugin=https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/loon/TaobaoCoinSign.lpx",
+   "source": "https://xiang-0925.github.io/Loon-Plugins/taobao-coin-sign.plugin"
   },
   {
    "client": "loon",

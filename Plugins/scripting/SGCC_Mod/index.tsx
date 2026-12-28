@@ -67,7 +67,7 @@ const G = {
 type Account = { index: number; consNo: string; consName: string }
 
 /** 脚本版本号（与 script.json 保持一致） */
-const SCRIPT_VERSION = '1.3.12'
+const SCRIPT_VERSION = '1.3.13'
 const HAS_GLASS = Number((Device.systemVersion || '0').split('.')[0]) >= 26
 
 type PatchFn = <K extends keyof SGCCSettings>(key: K, value: SGCCSettings[K]) => void
@@ -943,6 +943,20 @@ function StyleLibrary(props: { shared: Shared }) {
         </Stage>
         <Toggle title="示例预览" value={sample} onChanged={setSample} />
         <VStack alignment="leading" spacing={12}>
+          <Button action={chooseCustom} buttonStyle="plain">
+            <HStack spacing={14} padding={{ horizontal: 14, vertical: 12 }} frame={{ maxWidth: 'infinity' }}>
+              <Chip icon="slider.horizontal.3" />
+              <VStack alignment="leading" spacing={2}>
+                <HStack spacing={6}>
+                  <Text font={15} fontWeight="medium" foregroundStyle="label">自定义组合</Text>
+                  {curId === 'custom' ? <Text font={11} foregroundStyle="secondaryLabel">当前</Text> : null}
+                </HStack>
+                <Text font={12} foregroundStyle="secondaryLabel" lineLimit={2}>全部指标自由组合，改一项舞台实时预览</Text>
+              </VStack>
+              <Spacer />
+              {curId === 'custom' ? <Image systemName="checkmark.circle.fill" foregroundStyle="systemBlue" /> : null}
+            </HStack>
+          </Button>
           {size === 'systemLarge' ? (
             <Button action={() => choose('follow')} buttonStyle="plain">
               <VStack alignment="leading" spacing={10} padding={{ horizontal: 14, vertical: 12 }} frame={{ maxWidth: 'infinity' }}>
@@ -989,20 +1003,6 @@ function StyleLibrary(props: { shared: Shared }) {
               </VStack>
             </Button>
           ))}
-          <Button action={chooseCustom} buttonStyle="plain">
-            <HStack spacing={14} padding={{ horizontal: 14, vertical: 12 }} frame={{ maxWidth: 'infinity' }}>
-              <Chip icon="slider.horizontal.3" />
-              <VStack alignment="leading" spacing={2}>
-                <HStack spacing={6}>
-                  <Text font={15} fontWeight="medium" foregroundStyle="label">自定义组合</Text>
-                  {curId === 'custom' ? <Text font={11} foregroundStyle="secondaryLabel">当前</Text> : null}
-                </HStack>
-                <Text font={12} foregroundStyle="secondaryLabel" lineLimit={2}>全部指标自由组合，改一项舞台实时预览</Text>
-              </VStack>
-              <Spacer />
-              {curId === 'custom' ? <Image systemName="checkmark.circle.fill" foregroundStyle="systemBlue" /> : null}
-            </HStack>
-          </Button>
         </VStack>
         {curId === 'custom' ? (
           size === 'systemSmall' ? (

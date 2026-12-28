@@ -7,7 +7,7 @@
 
 import {
   AccessoryWidgetBackground, Button, Canvas, Capsule, Circle, HStack, Image, Rectangle,
-  RoundedRectangle, ScrollView, Spacer, Text, VStack, ZStack,
+  RoundedRectangle, ScrollView, Spacer, Text, VStack, Widget, ZStack,
 } from 'scripting'
 import type { Color } from 'scripting'
 
@@ -239,12 +239,17 @@ function Root(props: { inApp?: boolean; padding: number | { horizontal: number; 
       </ZStack>
     )
   }
-  // 本地修正，同步保留: 背景填充参照三网 sanwang Root 重构——桌面根 ZStack
-  // widgetBackground="regularMaterial" + clipped, 内容 VStack clipped, 不垫背景层;
-  // App 预览 RoundedRectangle(22) regularMaterial + clipShape + 描边 overlay。
-  // Clear/Tinted/透明模式系统自动换液态玻璃。
+  // 本地修正，同步保留: widgetBackground 只画在系统内容边距内, 小/中/大号
+  // 四周留黑边 (真机实测). 背景层 Rectangle regularMaterial 负 padding -24
+  // 扩过内容边距 + ignoresSafeArea 铺满整个小组件, 根不 clipped (clipped
+  // 会把扩边层裁回边距内); 系统容器圆角负责裁边. 透明/模糊/模拟透明
+  // 模式系统已画底衬, 跳过背景层不盖液态玻璃。
+  const sysBackdrop = Widget.isTransparentMode || Widget.isBlurMode || Widget.isTransparentBackground
   return (
-    <ZStack frame={{ maxWidth: 'infinity', maxHeight: 'infinity' }} widgetBackground="regularMaterial" clipped>
+    <ZStack frame={{ maxWidth: 'infinity', maxHeight: 'infinity' }} widgetBackground="regularMaterial">
+      {sysBackdrop ? null : (
+        <Rectangle fill="regularMaterial" frame={{ maxWidth: 'infinity', maxHeight: 'infinity' }} padding={-24} ignoresSafeArea allowsHitTesting={false} />
+      )}
       {content}
     </ZStack>
   )

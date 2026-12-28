@@ -1149,7 +1149,10 @@ function SmallView({ vm, settings: st }: { vm: BillViewModel; settings: SGCCSett
  *  柱高按总高反算撑满下半, 不再留约 58pt 空白 */
 function LargeView({ vm, logoImage, inApp, settings: st }: { vm: BillViewModel; logoImage?: UIImage | null; inApp?: boolean; settings: SGCCSettings }) {
   const hasStepRow = [st.row1Display, st.row2Display, st.row3Display].includes('step')
-  const hasChartRow = ([1, 2, 3] as const).some(r => rowHasChart(settings, r))
+  const hasChartRow = ([1, 2, 3] as const).some(r => rowHasChart(st, r))
+  // 本地修正，同步保留: lowerMetrics 此前未定义, 大号渲染抛 ReferenceError 整块不显示;
+  // 上半已有阶梯行时下半改四指标, 否则下半阶梯条 (同原设计)
+  const lowerMetrics = hasStepRow
   const useMonthChart = hasChartRow && vm.monthElePq.length > 1
   const width = inApp ? 338 : WIDGET_WIDTH
   const height = inApp ? 354 : Math.max(330, Math.min(390, Widget.displaySize?.height ?? 354))
@@ -1189,7 +1192,7 @@ function LargeView({ vm, logoImage, inApp, settings: st }: { vm: BillViewModel; 
           <MonthChart vm={vm} chartH={chartRowH - 13} maxWidth={chartBudget} />
         ) : (
           <HStack alignment="bottom" spacing={0} frame={{ maxWidth: 'infinity' }}>
-            <DayFeeMetric vm={vm} settings={settings} />
+            <DayFeeMetric vm={vm} settings={st} />
             <Spacer minLength={8} />
             <DayChart
               data={vm.dayElePq}

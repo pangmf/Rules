@@ -2411,7 +2411,7 @@
    "scripting": {
     "kind": "native",
     "path": "Plugins/scripting/almanac/",
-    "note": "Scripting 组件 v1.0.10，本地由 Egern 岁时黄历小组件转换，系统液态玻璃；remoteResource 指本仓库 imarkr zip；本地修正同步保留：背景填充参照三网 sanwang Root 重构（桌面根 widgetBackground regularMaterial+clipped、内容 VStack clipped、预览圆角卡+描边）、中号宜忌限1行/大号限3行截断省略、折行按词条切不拆节气名、小号角标8pt可收缩/农历11pt/底部行限宽防溢出、大号角标11pt+本年短文案+星星钳制0-5、教学周仅周次模式显示星座模式不显示、中大号周次+教学周长角标时日期角标降一档防日期截断、大号留白三 Spacer 均分防底栏留空"
+    "note": "Scripting 组件 v1.0.11，本地由 Egern 岁时黄历小组件转换，系统液态玻璃；remoteResource 指本仓库 imarkr zip；本地修正同步保留：背景层 Rectangle regularMaterial 负 padding -24 扩过系统内容边距+ignoresSafeArea 铺满小/中/大号（widgetBackground 只画边距内留黑边、根不 clipped 防裁回，透明/模糊模式跳过）、中号宜忌限1行/大号限3行截断省略、折行按词条切不拆节气名、小号角标8pt可收缩/农历11pt/底部行限宽防溢出、大号角标11pt+本年短文案+星星钳制0-5、教学周仅周次模式显示星座模式不显示、中大号周次+教学周长角标时日期角标降一档防日期截断、大号留白三 Spacer 均分防底栏留空"
    }
   },
   {
@@ -2467,7 +2467,7 @@
    "scripting": {
     "kind": "native",
     "path": "Plugins/scripting/oil-price/",
-    "note": "Scripting 组件 v1.0.9，本地由 Egern 今日油价小组件转换，系统液态玻璃；remoteResource 指本仓库 imarkr zip；本地修正同步保留：小号四卡降字号防超高、中号信息卡省2pt、锁屏长条 minScaleFactor 0.85、背景填充参照三网 sanwang Root 重构（桌面根 widgetBackground regularMaterial+clipped、内容 VStack clipped、预览圆角卡+描边）、刷新最长30分钟防旧时间线缓存灰框"
+    "note": "Scripting 组件 v1.0.10，本地由 Egern 今日油价小组件转换，系统液态玻璃；remoteResource 指本仓库 imarkr zip；本地修正同步保留：小号四卡降字号防超高、中号信息卡省2pt、锁屏长条 minScaleFactor 0.85、背景层 Rectangle regularMaterial 负 padding -24 扩过系统内容边距+ignoresSafeArea 铺满小/中/大号（widgetBackground 只画边距内留黑边、根不 clipped 防裁回，透明/模糊模式跳过）、刷新最长30分钟防旧时间线缓存灰框"
    }
   },
   {
@@ -4346,7 +4346,7 @@
     "kind": "native",
     "path": "Plugins/scripting/SGCC_Mod/",
     "source_url": "https://github.com/jpcnmm2/Scripting/tree/master/SGCC_Mod",
-    "note": "Scripting 组件 v1.3.12，国网 App 官方直连免代理重写；remoteResource 改指本仓库 imarkr zip；本地修正系统液态玻璃 (regularMaterial+glassEffect) + 大/中/小号及锁屏尺寸适配 + BoxJS 导入签到合集账号 + 小/中/大三尺寸预设样式库卡片内直接预览+自定义组合实时预览 + 账户长 ID 显示修复，同步保留；背景挂根 widgetBackground 消黑边 + 大数值单行缩放，同步保留；阶梯条超宽/图表溢出/Logo 超高/简洁悬空分隔线/大号空白与图表重复/红绿字与底槽对比修复，同步保留"
+    "note": "Scripting 组件 v1.3.13，国网 App 官方直连免代理重写；remoteResource 改指本仓库 imarkr zip；本地修正系统液态玻璃 (regularMaterial+glassEffect) + 大/中/小号及锁屏尺寸适配 + BoxJS 导入签到合集账号 + 小/中/大三尺寸预设样式库卡片内直接预览+自定义组合实时预览（自定义组合置顶）+大号 lowerMetrics 未定义致整块不显示修复 + 账户长 ID 显示修复，同步保留；背景挂根 widgetBackground 消黑边 + 大数值单行缩放，同步保留；阶梯条超宽/图表溢出/Logo 超高/简洁悬空分隔线/大号空白与图表重复/红绿字与底槽对比修复，同步保留"
    },
    "exclusive": null,
    "reka": {

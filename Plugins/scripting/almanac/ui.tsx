@@ -16,7 +16,7 @@ const dyn = (p: Pair) => p as DynamicShapeStyle
 const GOLD: Pair = { light: '#9A6B12', dark: '#E3B557' }
 const YI: Pair = { light: '#2E8045', dark: '#32D74B' }
 const JI: Pair = { light: '#CA3B32', dark: '#FF453A' }
-const TERM: Pair = { light: '#628C7B', dark: '#73A491' }
+const TERM: Pair = { light: '#2F6B57', dark: '#7FC8A9' }
 // 内嵌玻璃卡填充: 语义色 alpha 0.12
 const TINT = {
   yi: { light: 'rgba(46,128,69,0.12)', dark: 'rgba(50,215,75,0.12)' },
@@ -71,11 +71,11 @@ function Badge(props: { data: AlmanacData; size: number }) {
       padding={{ horizontal: 8, vertical: 3 }}
       background={<Capsule fill={dyn(TINT.gold)} />}
     >
-      {d.teachingWeek ? <Image systemName="book.closed" font={props.size} foregroundStyle="secondaryLabel" /> : null}
-      {d.teachingWeek ? <Text font={props.size} fontWeight="bold" foregroundStyle="secondaryLabel" lineLimit={1}>{d.teachingWeek}</Text> : null}
+      {d.teachingWeek ? <Image systemName="book.closed" font={props.size} foregroundStyle="label" /> : null}
+      {d.teachingWeek ? <Text font={props.size} fontWeight="bold" foregroundStyle="label" lineLimit={1}>{d.teachingWeek}</Text> : null}
       {d.teachingWeek ? <Text font={props.size} fontWeight="bold" foregroundStyle="tertiaryLabel">·</Text> : null}
       <Image systemName={d.topIcon} font={props.size + 1} foregroundStyle={dyn(GOLD)} />
-      <Text font={props.size} fontWeight="bold" foregroundStyle="secondaryLabel" lineLimit={1} minScaleFactor={0.8}>{d.topText}</Text>
+      <Text font={props.size} fontWeight="bold" foregroundStyle="label" lineLimit={1} minScaleFactor={0.8}>{d.topText}</Text>
     </HStack>
   )
 }
@@ -98,7 +98,7 @@ function InfoRow(props: {
       </HStack>
       <VStack alignment="leading" spacing={2} frame={{ maxWidth: 'infinity', alignment: 'leading' }}>
         {lines.map(l => (
-          <Text font={config.fz} fontWeight="medium" foregroundStyle={props.contentColor ? dyn(props.contentColor) : 'secondaryLabel'} lineLimit={1} minScaleFactor={0.85}>{l}</Text>
+          <Text font={config.fz} fontWeight="semibold" foregroundStyle={props.contentColor ? dyn(props.contentColor) : 'label'} lineLimit={1} minScaleFactor={0.85}>{l}</Text>
         ))}
       </VStack>
     </HStack>
@@ -129,10 +129,10 @@ function rows(d: AlmanacData, config: RowConfig, card: boolean) {
 /** 小号: 大日期 + 农历行 + 宜忌单行 + 冲煞 + 下一节气 */
 function SmallView(props: { data: AlmanacData; inApp?: boolean }) {
   const d = props.data
-  const oneLine = (icon: string, color: Pair, text: string, size: number, fg: Pair | 'secondaryLabel') => text ? (
+  const oneLine = (icon: string, color: Pair, text: string, size: number, fg: Pair | 'label') => text ? (
     <HStack spacing={5}>
       <Image systemName={icon} font={10} foregroundStyle={dyn(color)} />
-      <Text font={size} fontWeight="medium" foregroundStyle={fg === 'secondaryLabel' ? 'secondaryLabel' : dyn(fg)} lineLimit={1} minScaleFactor={0.75}>{text.replace(/\s+/g, ' ')}</Text>
+      <Text font={size} fontWeight="semibold" foregroundStyle={fg === 'label' ? 'label' : dyn(fg)} lineLimit={1} minScaleFactor={0.75}>{text.replace(/\s+/g, ' ')}</Text>
     </HStack>
   ) : null
   return (
@@ -148,16 +148,16 @@ function SmallView(props: { data: AlmanacData; inApp?: boolean }) {
         {d.mode === 'week' ? (
           <HStack spacing={3}>
             <Image systemName={d.topIcon} font={10} foregroundStyle={dyn(GOLD)} />
-            <Text font={9} fontWeight="bold" foregroundStyle="secondaryLabel" lineLimit={1} minScaleFactor={0.8}>{d.topText}</Text>
+            <Text font={10} fontWeight="bold" foregroundStyle="label" lineLimit={1} minScaleFactor={0.8}>{d.topText}</Text>
           </HStack>
         ) : <Badge data={d} size={9} />}
       </HStack>
-      <Text font={10} fontWeight="bold" foregroundStyle={dyn(GOLD)} lineLimit={1} minScaleFactor={0.75}>{d.lunarLine}</Text>
-      {oneLine('checkmark.circle.fill', YI, d.yi, 10, 'secondaryLabel')}
-      {oneLine('xmark.circle.fill', JI, d.ji, 10, 'secondaryLabel')}
+      <Text font={11} fontWeight="bold" foregroundStyle={dyn(GOLD)} lineLimit={1} minScaleFactor={0.75}>{d.lunarLine}</Text>
+      {oneLine('checkmark.circle.fill', YI, d.yi, 11, 'label')}
+      {oneLine('xmark.circle.fill', JI, d.ji, 11, 'label')}
       <Spacer minLength={2} />
-      {oneLine('shield.lefthalf.filled', GOLD, d.chongsha, 9, 'secondaryLabel')}
-      {oneLine('leaf.arrow.circlepath', TERM, d.upcomingTerms[0] || '', 9, TERM)}
+      {oneLine('shield.lefthalf.filled', GOLD, d.chongsha, 10, 'label')}
+      {oneLine('leaf.arrow.circlepath', TERM, d.upcomingTerms[0] || '', 10, TERM)}
     </Root>
   )
 }
@@ -168,13 +168,13 @@ function MediumView(props: { data: AlmanacData; inApp?: boolean }) {
   return (
     <Root inApp={props.inApp} padding={12} spacing={5}>
       <HStack spacing={5}>
-        <Image systemName="calendar" font={15} foregroundStyle="label" />
-        <Text font={14} fontWeight="bold" foregroundStyle="label" lineLimit={1} minScaleFactor={0.65}>{d.dateLine}</Text>
+        <Image systemName="calendar" font={17} foregroundStyle="label" />
+        <Text font={16} fontWeight="bold" foregroundStyle="label" lineLimit={1} minScaleFactor={0.65}>{d.dateLine}</Text>
         <Spacer minLength={4} />
-        <Badge data={d} size={10} />
+        <Badge data={d} size={11} />
       </HStack>
-      <Text font={12} fontWeight="bold" foregroundStyle={dyn(GOLD)} lineLimit={1} minScaleFactor={0.8}>{d.lunarLine}</Text>
-      {rows(d, { fz: 11, icz: 12, lw: 49, maxW: 50 }, false)}
+      <Text font={14} fontWeight="bold" foregroundStyle={dyn(GOLD)} lineLimit={1} minScaleFactor={0.8}>{d.lunarLine}</Text>
+      {rows(d, { fz: 13, icz: 14, lw: 56, maxW: 44 }, false)}
       <Spacer minLength={0} />
     </Root>
   )
@@ -186,19 +186,19 @@ function LargeView(props: { data: AlmanacData; inApp?: boolean }) {
   return (
     <Root inApp={props.inApp} padding={14} spacing={8}>
       <HStack spacing={5}>
-        <Image systemName="calendar" font={17} foregroundStyle="label" />
-        <Text font={16} fontWeight="bold" foregroundStyle="label" lineLimit={1} minScaleFactor={0.65}>{d.dateLine}</Text>
+        <Image systemName="calendar" font={19} foregroundStyle="label" />
+        <Text font={18} fontWeight="bold" foregroundStyle="label" lineLimit={1} minScaleFactor={0.65}>{d.dateLine}</Text>
         <Spacer minLength={4} />
-        <Badge data={d} size={11} />
+        <Badge data={d} size={12} />
       </HStack>
       <VStack
         padding={{ horizontal: 9, vertical: 5 }}
         frame={{ maxWidth: 'infinity', alignment: 'leading' }}
         background={<RoundedRectangle cornerRadius={15} style="continuous" fill={dyn(TINT.gold)} />}
       >
-        <Text font={13} fontWeight="bold" foregroundStyle={dyn(GOLD)} lineLimit={1} minScaleFactor={0.85}>{d.lunarLine}</Text>
+        <Text font={15} fontWeight="bold" foregroundStyle={dyn(GOLD)} lineLimit={1} minScaleFactor={0.85}>{d.lunarLine}</Text>
       </VStack>
-      {rows(d, { fz: 13, icz: 14, lw: 57, maxW: 39 }, true)}
+      {rows(d, { fz: 14, icz: 15, lw: 60, maxW: 37 }, true)}
       <Spacer minLength={0} />
     </Root>
   )

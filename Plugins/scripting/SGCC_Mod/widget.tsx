@@ -60,8 +60,9 @@ import type { BillViewModel, SGCCSettings, MetricKey, RowDisplayMode } from './l
 const settings = loadSettings()
 
 /** 深浅色自适应 */
-const bg: DynamicShapeStyle = { light: '#F2F2F7', dark: '#1C1C1E' }
-const panelBg: DynamicShapeStyle = { light: '#E2E2E7', dark: '#2C2C2F' }
+// 本地修正，同步保留: 系统液态玻璃, 根/左栏走 regularMaterial (Clear/Tinted 下系统换玻璃), 不再实色盖住
+const bg = 'regularMaterial' as const
+const panelBg = 'regularMaterial' as const
 const labelColor: DynamicShapeStyle = { light: '#6E6E73', dark: '#98989F' }
 const valueColor: DynamicShapeStyle = { light: '#1C1C1E', dark: '#F2F2F7' }
 const dividerColor: DynamicShapeStyle = { light: '#00000014', dark: '#FFFFFF14' }

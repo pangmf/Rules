@@ -35,6 +35,8 @@ import {
   useState,
   useObservable,
   NavigationDestination,
+  Device,
+  RoundedRectangle,
   type Color,
 } from 'scripting'
 import { loadSettings, saveSettings, resetSettings } from './lib/store'
@@ -47,7 +49,7 @@ import { DEFAULT_SETTINGS, type SGCCSettings, type MetricKey, type RowDisplayMod
 /* ------------------------------------------------------------------ */
 const G = {
   bg: 'systemGroupedBackground',
-  card: 'secondarySystemGroupedBackground',
+  card: 'regularMaterial',
   text: 'label',
   sub: 'secondaryLabel',
   hairline: 'separator',
@@ -59,7 +61,8 @@ const G = {
 type Account = { index: number; consNo: string; consName: string }
 
 /** 脚本版本号（与 script.json 保持一致） */
-const SCRIPT_VERSION = '1.3.4'
+const SCRIPT_VERSION = '1.3.5'
+const HAS_GLASS = Number((Device.systemVersion || '0').split('.')[0]) >= 26
 
 type PatchFn = <K extends keyof SGCCSettings>(key: K, value: SGCCSettings[K]) => void
 
@@ -85,14 +88,14 @@ function GPage({ children, nav, navigationDestination }: { children: any; nav?: 
   )
 }
 
-/** 卡片：白底 + 12 圆角（Genesis 大卡片档位） */
+/** 卡片：系统液态玻璃 (iOS 26+ glassEffect), 低版本 regularMaterial; 本地修正，同步保留 */
 function GCard({ children, padding = 16 }: { children: any; padding?: number }) {
   return (
     <VStack
       alignment="leading"
       spacing={0}
       padding={padding}
-      background={{ style: G.card, shape: { type: 'rect', cornerRadius: 12 } } as any}
+      {...(HAS_GLASS ? { glassEffect: { type: 'rect', cornerRadius: 12 } } : { background: <RoundedRectangle cornerRadius={12} style="continuous" fill="regularMaterial" /> })}
       frame={{ maxWidth: 'infinity' }}
     >
       {children}

@@ -400,8 +400,8 @@
     "kind": "native",
     "path": "Plugins/surge/ChinaMobile.sgmodule",
     "source_url": "https://raw.githubusercontent.com/Tag36/Surge/refs/heads/main/cmcc.sgmodule",
-    "upstream_sha256": "68da08f58c402360f30028a4861bcd7fa67eb22cb819cb7bed902de908277e44",
-    "note": "Tag36 净化+签到二合一（脚本 v1.3.1/v1.1.0），category 归一去广告"
+    "upstream_sha256": "a137e3a1b5b99dffb335121c637f4058b98614d64cd6a3db719bf72835ff1c7f",
+    "note": "Tag36 净化+签到二合一（脚本 v1.3.4/v1.1.0），category 归一去广告"
    },
    "exclusive": null
   },
@@ -2066,7 +2066,7 @@
     "kind": "native",
     "path": "Plugins/loon/Zhihu.lpx",
     "source_url": "https://raw.githubusercontent.com/xingjiu29/Zhihu/refs/heads/main/Zhihu.plugin",
-    "upstream_sha256": "a90bb1803689d83ddcecffe05641f7ffff7e7a57f997cb19c0f532c376def814"
+    "upstream_sha256": "428d830567e0490bd15b36e43c384dc17f7f7fe5cdc28ae8a36409cd50633fd9"
    },
    "egern": {
     "kind": "reference",
@@ -2077,14 +2077,14 @@
     "kind": "native",
     "path": "Plugins/qx/Zhihu.conf",
     "source_url": "https://raw.githubusercontent.com/xingjiu29/Zhihu/refs/heads/main/Zhihu.snippet",
-    "upstream_sha256": "5b57289529595706041b11f64c06f1fda44dd68a3b275f96e2e0ea25b68fdb35",
+    "upstream_sha256": "101568988187dc61fe2dfaa1532217dc3660912e88af339de3d9a7047305e320",
     "manifest_type": "native"
    },
    "surge": {
     "kind": "native",
     "path": "Plugins/surge/Zhihu.sgmodule",
     "source_url": "https://raw.githubusercontent.com/xingjiu29/Zhihu/refs/heads/main/Zhihu.sgmodule",
-    "upstream_sha256": "7982d60cc6c191316671ba16860dc3d2537574766246eed9d313e59030213870"
+    "upstream_sha256": "ae7845b0ba35f603acbe11665f23ff9b0a7fb6dcda765afaf68341cba4aa1ab0"
    },
    "exclusive": null
   },
@@ -2515,7 +2515,7 @@
     "kind": "native",
     "path": "Plugins/loon/Taobao.lpx",
     "source_url": "https://raw.githubusercontent.com/xingjiu29/Taobao/refs/heads/main/Taobao.plugin",
-    "upstream_sha256": "7bfeb1f90e00f6b05e2bc4b9c88897821c794f4a2b7df975eabcaf292003f3be"
+    "upstream_sha256": "658afbccc96356e2545e55128b65a42576ec8e752ae9d653b689897c197612dd"
    },
    "egern": {
     "kind": "reference",
@@ -2530,7 +2530,7 @@
     "kind": "native",
     "path": "Plugins/surge/Taobao.sgmodule",
     "source_url": "https://raw.githubusercontent.com/xingjiu29/Taobao/refs/heads/main/Taobao.sgmodule",
-    "upstream_sha256": "a944825266aea8bf60e36dcb121d8d5f62442401ee0a65b896d354129b195f24"
+    "upstream_sha256": "3923e20eecf4cea0ad44cfa030de3482dca8ff65205b70bba2d500ae1d3f519a"
    },
    "exclusive": null
   },
@@ -2598,14 +2598,14 @@
     "kind": "native",
     "path": "Plugins/loon/Tieba.Lite.lpx",
     "source_url": "https://raw.githubusercontent.com/nekosayax/TiebaLite/main/Tieba.Lite.lpx",
-    "upstream_sha256": "9dd47aaace9b95f64897a60e4313d614466af28602251e2a7fc9e93953f6bf98",
+    "upstream_sha256": "42df0f625904eb8d77965068121349d540ea59dc25038ea6a2e2f204e1542434",
     "note": "上游原生 Loon 版（贴吧 Lite），脚本镜像至 Plugins/scripts/loon/nekosayax/；默认不进主配置，与 BaiduTieba 两版并存二选一"
    },
    "egern": {
     "kind": "native",
     "path": "Plugins/egern/module/Tieba.Lite.yaml",
     "source_url": "https://raw.githubusercontent.com/nekosayax/TiebaLite/main/Tieba.Lite.yaml",
-    "upstream_sha256": "c67dc27fcd4593e1957431151de777d06eab3afb867e7a996c7bfc658fabcccb",
+    "upstream_sha256": "4394e6a34a603577a6e6aee668cc54e0cc15222c050b60c942da4c1e207852ce",
     "note": "上游原生 Egern module（贴吧 Lite），脚本镜像至 Plugins/scripts/egern/nekosayax/"
    },
    "qx": {
@@ -2786,8 +2786,8 @@
     "kind": "native",
     "path": "Plugins/surge/ChinaUnicom.sgmodule",
     "source_url": "https://raw.githubusercontent.com/Tag36/Surge/refs/heads/main/unicom.sgmodule",
-    "upstream_sha256": "8e2e00bd1822942b04e1e40a5781b99d5e0dc10e8e1076bee7563aca8bbfa3c1",
-    "note": "Tag36 净化+签到二合一（脚本 v1.3.2/v1.0.5），category 归一去广告"
+    "upstream_sha256": "7550c1f2e7ff7f48a215c25217ba06015188d69465b5de24098d62346ea110d2",
+    "note": "Tag36 净化+签到二合一（脚本 v1.3.2/v1.0.6），category 归一去广告"
    },
    "exclusive": null
   },
@@ -3922,7 +3922,7 @@
     "kind": "native",
     "path": "Plugins/loon/1688.lpx",
     "source_url": "https://raw.githubusercontent.com/xingjiu29/1688/refs/heads/main/1688.plugin",
-    "upstream_sha256": "6f1c0edc39db2fd1f0c02ff3c79551e234f67feae3b6d024e91fe6a7445b9ce7"
+    "upstream_sha256": "e07047dcdbb8b5f0a9e4dccffc01214232556f904c5c3dd51dead788f50aae89"
    },
    "egern": {
     "kind": "reference",
@@ -3937,7 +3937,7 @@
     "kind": "native",
     "path": "Plugins/surge/1688.sgmodule",
     "source_url": "https://raw.githubusercontent.com/xingjiu29/1688/refs/heads/main/1688.sgmodule",
-    "upstream_sha256": "f69a79579a5e6699621e46cd366a3e7771b7b9423ecf70d4113eb9d3342bc392"
+    "upstream_sha256": "2ee59cfd5610a65998fcdd4fe9bd1d0f27db250f26871e079a16c9acc33914d3"
    },
    "exclusive": null
   },
@@ -4258,7 +4258,7 @@
     "kind": "converted",
     "path": "Plugins/loon/ChinaMobile.Tag36.lpx",
     "source_url": "https://raw.githubusercontent.com/Tag36/Surge/refs/heads/main/cmcc.sgmodule",
-    "upstream_sha256": "68da08f58c402360f30028a4861bcd7fa67eb22cb819cb7bed902de908277e44",
+    "upstream_sha256": "a137e3a1b5b99dffb335121c637f4058b98614d64cd6a3db719bf72835ff1c7f",
     "note": "Tag36 Surge 版转换 Loon（Map Local 图标转 mock-response 脚本，Reka 兼容）；与中国移动净化/cmcc 签到二选一"
    },
    "egern": {
@@ -4290,7 +4290,7 @@
     "kind": "converted",
     "path": "Plugins/loon/ChinaUnicom.Tag36.lpx",
     "source_url": "https://raw.githubusercontent.com/Tag36/Surge/refs/heads/main/unicom.sgmodule",
-    "upstream_sha256": "8e2e00bd1822942b04e1e40a5781b99d5e0dc10e8e1076bee7563aca8bbfa3c1",
+    "upstream_sha256": "7550c1f2e7ff7f48a215c25217ba06015188d69465b5de24098d62346ea110d2",
     "note": "Tag36 Surge 版转换 Loon（Map Local 图标转 mock-response 脚本，Reka 兼容；unicom 脚本补 Loon 对象参数兼容）；与中国联通签到二选一"
    },
    "egern": {

@@ -1,6 +1,8 @@
 const ITEMS = [
+  { k: "captureSign", n: "抓取签到参数" },
   { k: "signAll", n: "每日自动签到" },
-  { k: "hideVideoPost", n: "屏蔽推荐页视频帖" },
+  { k: "hideVideoPost", n: "隐藏推荐页视频帖" },
+  { k: "hideLotteryPost", n: "隐藏推荐页抽奖帖" },
   { k: "hideTopMaterial", n: "隐藏首页顶栏有料" },
   { k: "hideTopLive", n: "隐藏首页顶栏直播" },
   { k: "hideSearchWord", n: "隐藏搜索框热词" },
@@ -12,10 +14,13 @@ const ITEMS = [
   { k: "hideSearchMiniApp", n: "隐藏搜索结果页小应用" },
   { k: "hideBang", n: "隐藏进吧页吧单来袭" },
   { k: "hideForumHead", n: "隐藏吧主页聊天频道与标签" },
+  { k: "hideForumActivity", n: "隐藏吧主页活动卡" },
+  { k: "hideFriendForum", n: "隐藏吧主页友情吧" },
   { k: "hideRecForum", n: "隐藏吧内热门吧推荐" },
   { k: "hideHotTopic", n: "隐藏吧内热点" },
   { k: "hideHotDiscuss", n: "隐藏吧内吧友热议" },
   { k: "hideDailyTopic", n: "隐藏吧内每日话题" },
+  { k: "hideFrsLotteryPost", n: "隐藏吧内抽奖帖" },
   { k: "hideAux", n: "隐藏我的页辅助功能" },
   { k: "hideProfilePromo", n: "隐藏我的页推广入口" },
   { k: "hideCommonFunc", n: "隐藏我的页常用功能" },
@@ -38,10 +43,12 @@ export default async function (ctx) {
   let saved = {};
   try { const raw = ctx.storage.get("TiebaConfig"); if (raw) saved = JSON.parse(raw); } catch (e) {}
   const cur = {};
-  for (const it of ITEMS) cur[it.k] = (it.k in saved ? saved[it.k] : (ctx.env[it.k] === undefined ? 1 : ctx.env[it.k] === "true")) ? 1 : 0;
+  for (const it of ITEMS) cur[it.k] = (it.k in saved ? saved[it.k] === 1 : ctx.env[it.k] === "true") ? 1 : 0;
   let obj = null;
   try { obj = JSON.parse(await ctx.response.text()); } catch (e) {}
   if (!obj) return;
+  const baseline = JSON.stringify(obj);
+  const doneBody = () => { const out = JSON.stringify(obj); return out === baseline ? undefined : { body: out }; };
   if (url.includes("/c/s/sync")) {
     if (obj.floating_icon) obj.floating_icon = null;
     if (obj.advertisement_config && obj.advertisement_config.advertisement_str) obj.advertisement_config = null;
@@ -57,10 +64,10 @@ export default async function (ctx) {
     if (Array.isArray(obj.index_tab_info)) obj.index_tab_info = obj.index_tab_info.filter(t => t.show_type !== "1" && t.activity_scene_id == null);
     if (Array.isArray(obj.new_index_tab_info)) obj.new_index_tab_info = obj.new_index_tab_info.filter(t => t.show_type !== "1");
     for (const key of ["index_tab_info", "new_index_tab_info"]) if (Array.isArray(obj[key])) for (const t of obj[key]) {
-    if (cur.hideTopMaterial && t.tab_code === "material") t.tab_name = " ";
-    if (cur.hideTopLive && t.tab_code === "live") t.tab_name = " ";
+      if (cur.hideTopMaterial && t.tab_code === "material") t.tab_name = " ";
+      if (cur.hideTopLive && t.tab_code === "live") t.tab_name = " ";
     }
-    return { body: JSON.stringify(obj) };
+    return doneBody();
   }
   if (url.includes("/c/u/user/profile")) {
     if (obj.vip_banner && typeof obj.vip_banner === "object") {
@@ -73,7 +80,7 @@ export default async function (ctx) {
       obj.vip_banner.button_url = entry;
     }
     if (cur.hideProfilePromo) {
-      delete obj.duxiaoman_entry; delete obj.duxiaoman; delete obj.finance_tab; delete obj.namoaixud_entry; delete obj.recom_naws_list;
+      if (obj.duxiaoman_entry) obj.duxiaoman_entry = null; if (obj.duxiaoman) obj.duxiaoman = null; if (obj.finance_tab) obj.finance_tab = null; if (obj.namoaixud_entry) obj.namoaixud_entry = null; if (Array.isArray(obj.recom_naws_list) && obj.recom_naws_list.length) obj.recom_naws_list = [];
       if (Array.isArray(obj.custom_grid)) obj.custom_grid = obj.custom_grid.filter(g => g.type !== 58);
     }
     if (Array.isArray(obj.zone_info)) {
@@ -86,33 +93,11 @@ export default async function (ctx) {
         }
       }
     }
-    return { body: JSON.stringify(obj) };
-  }
-  if (url.includes("/c/f/forum/forumGuide")) {
-    if (cur.hideBang) obj.hot_search = [];
-    return { body: JSON.stringify(obj) };
-  }
-  if (url.includes("/c/f/forum/getForumAlbum")) {
-    if (cur.hideBang) obj.forum_album = [];
-    return { body: JSON.stringify(obj) };
-  }
-  if (url.includes("/c/f/forum/gethistoryforum")) {
-    let reqText = "";
-    try { reqText = await ctx.request.text(); } catch (e) {}
-    if (cur.hideQuickAccess && (ctx.request.headers.get("X-TiebaLite-Quick") === "1" || /(?:^|&)subapp_type=tieba(?:&|$)/.test(reqText))) obj.history_forum = [];
-    return { body: JSON.stringify(obj) };
-  }
-  if (url.includes("/mo/q/search/multsearch")) {
-    if ((cur.hideSearchHot || cur.hideGuessLike || cur.hideRelatedUser || cur.hideSearchMiniApp) && obj.data && Array.isArray(obj.data.card_list)) obj.data.card_list = obj.data.card_list.filter(c => !(cur.hideSearchHot && c.cardInfo === "hot_topic") && !(cur.hideGuessLike && c.cardInfo === "guesslikecard") && !(cur.hideRelatedUser && c.cardInfo === "related_user") && !(cur.hideSearchMiniApp && c.cardInfo === "aiapps"));
-    if (cur.hideSearchMiniApp && obj.data && Array.isArray(obj.data.card_list)) for (const c of obj.data.card_list) { const em = c.data && c.data.exactMatch; if (em) { delete em.aiapps_list; delete em.shop_info; } }
-    return { body: JSON.stringify(obj) };
-  }
-  if (url.includes("/mo/q/search/startPage")) {
-    if (cur.hideRank && obj.data) { obj.data.rank_tab_conf = []; obj.data.list = []; }
-    return { body: JSON.stringify(obj) };
+    return doneBody();
   }
   if (url.includes("/c/f/sidebar/home")) {
-    if (cur.hideSidebarPromo) { delete obj.game_center; delete obj.task_list; delete obj.vip_banner; delete obj.aiapps; }
+    if (cur.hideSidebarPromo) { if (obj.game_center) obj.game_center = null; if (Array.isArray(obj.task_list) && obj.task_list.length) obj.task_list = []; if (obj.aiapps) obj.aiapps = null; }
+    if (obj.vip_banner && cur.hideSidebarPromo) obj.vip_banner = null;
     if (obj.tools && typeof obj.tools === "object") {
       const promoTitles = ["小卖部步行街", "度小满钱包", "语音频道", "装扮中心"];
       const hiddenClasses = [];
@@ -127,23 +112,46 @@ export default async function (ctx) {
         obj.tools.show_tools_list = obj.tools.show_tools_list.filter(g => !Array.isArray(g.tools_list) || g.tools_list.length);
       }
     }
-    return { body: JSON.stringify(obj) };
+    return doneBody();
   }
   if (url.includes("/c/f/frs/frsBottom")) {
-    delete obj.card_activity;
-    delete obj.friend_forum;
-    if (obj.business_promot?.is_ad) delete obj.business_promot;
-    if (obj.activityhead?.is_ad) delete obj.activityhead;
-    if (Array.isArray(obj.area_data)) obj.area_data = obj.area_data.filter(a => a.area_type !== "activity-card" && a.area_type !== "core-card" && !(cur.hideForumHead && (a.area_type === "chat-channel-card" || a.area_type === "forum-bang-card")));
-    if (cur.hideForumHead && obj.frs_bottom) delete obj.frs_bottom.frs_chatroom;
-    return { body: JSON.stringify(obj) };
+    if (cur.hideForumActivity) if (obj.card_activity) obj.card_activity = null;
+    if (cur.hideFriendForum) if (obj.friend_forum) obj.friend_forum = null;
+    if (obj.business_promot?.is_ad) obj.business_promot = null;
+    if (obj.activityhead?.is_ad) obj.activityhead = null;
+    if (Array.isArray(obj.area_data)) obj.area_data = obj.area_data.filter(a => !(cur.hideForumActivity && (a.area_type === "activity-card" || a.area_type === "core-card")) && !(cur.hideForumHead && (a.area_type === "chat-channel-card" || a.area_type === "forum-bang-card")));
+    if (cur.hideForumHead && obj.frs_bottom?.frs_chatroom) obj.frs_bottom.frs_chatroom = null;
+    return doneBody();
+  }
+  if (url.includes("/c/f/forum/forumGuide")) {
+    if (cur.hideBang) if (Array.isArray(obj.hot_search) && obj.hot_search.length) obj.hot_search = [];
+    return doneBody();
+  }
+  if (url.includes("/c/f/forum/getForumAlbum")) {
+    if (cur.hideBang) if (Array.isArray(obj.forum_album) && obj.forum_album.length) obj.forum_album = [];
+    return doneBody();
+  }
+  if (url.includes("/c/f/forum/gethistoryforum")) {
+    let reqText = "";
+    try { reqText = await ctx.request.text(); } catch (e) {}
+    if (cur.hideQuickAccess && (ctx.request.headers.get("X-TiebaLite-Quick") === "1" || /(?:^|&)subapp_type=tieba(?:&|$)/.test(reqText))) if (Array.isArray(obj.history_forum) && obj.history_forum.length) obj.history_forum = [];
+    return doneBody();
+  }
+  if (url.includes("/mo/q/search/multsearch")) {
+    if ((cur.hideSearchHot || cur.hideGuessLike || cur.hideRelatedUser || cur.hideSearchMiniApp) && obj.data && Array.isArray(obj.data.card_list)) obj.data.card_list = obj.data.card_list.filter(c => !(cur.hideSearchHot && c.cardInfo === "hot_topic") && !(cur.hideGuessLike && c.cardInfo === "guesslikecard") && !(cur.hideRelatedUser && c.cardInfo === "related_user") && !(cur.hideSearchMiniApp && c.cardInfo === "aiapps"));
+    if (cur.hideSearchMiniApp && obj.data && Array.isArray(obj.data.card_list)) for (const c of obj.data.card_list) { const em = c.data && c.data.exactMatch; if (em) { if (Array.isArray(em.aiapps_list) && em.aiapps_list.length) em.aiapps_list = []; if (em.shop_info) em.shop_info = null; } }
+    return doneBody();
+  }
+  if (url.includes("/mo/q/search/startPage")) {
+    if (cur.hideRank && obj.data) { if (Array.isArray(obj.data.rank_tab_conf) && obj.data.rank_tab_conf.length) obj.data.rank_tab_conf = []; if (Array.isArray(obj.data.list) && obj.data.list.length) obj.data.list = []; }
+    return doneBody();
   }
   if (url.includes("/c/f/search/discover")) {
-    if (cur.hideSearchWord && obj.data) obj.data.discover_list = [];
-    return { body: JSON.stringify(obj) };
+    if (cur.hideSearchWord && obj.data) if (Array.isArray(obj.data.discover_list) && obj.data.discover_list.length) obj.data.discover_list = [];
+    return doneBody();
   }
   if (url.includes("/mo/q/search/getRankList")) {
-    if (cur.hideRank && obj.data) obj.data.list = [];
-    return { body: JSON.stringify(obj) };
+    if (cur.hideRank && obj.data) if (Array.isArray(obj.data.list) && obj.data.list.length) obj.data.list = [];
+    return doneBody();
   }
 }

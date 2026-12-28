@@ -47,6 +47,26 @@ function signParams(o) {
   const raw = Object.keys(o).sort().map(k => k + "=" + o[k]).join("");
   return md5hex(raw + "tiebaclient!!!").toUpperCase();
 }
+function loadSignData(ctx) {
+  let data = null;
+  try { data = JSON.parse(ctx.storage.get(SIGN_KEY) || "null"); } catch (e) {}
+  if (!data) data = {};
+  if (!data.accounts) data.accounts = {};
+  return data;
+}
+function saveSignData(ctx, data) {
+  ctx.storage.set(SIGN_KEY, JSON.stringify(data));
+}
+function captureAccount(ctx, uid, pick) {
+  const data = loadSignData(ctx);
+  let acct = data.accounts[uid];
+  if (!acct) { acct = { id: uid, name: "", params: {}, lastResult: null }; data.accounts[uid] = acct; }
+  const merged = Object.assign({}, acct.params, pick, { user_id: uid });
+  if (acct.params.BDUSS && acct.params.BDUSS !== pick.BDUSS && !pick.stoken) delete merged.stoken;
+  acct.params = merged;
+  data.currentId = uid;
+  saveSignData(ctx, data);
+}
 function cookieOf(params) {
   return "BDUSS=" + (params.BDUSS || "") + "; STOKEN=" + (params.stoken || "");
 }
@@ -62,15 +82,14 @@ async function fetchTbs(ctx, params) {
   const body = await postText(ctx, "https://tiebac.baidu.com/c/s/login",
     { "Content-Type": "application/x-www-form-urlencoded", "User-Agent": "bdtb for Android 22.6.5.1" },
     encodeForm(fields), 10000);
-  let tbs = null, uid = null;
+  let tbs = null, uid = null, name = null;
   try {
     const j = JSON.parse(body);
-    const anti = j.anti || (j.data && j.data.anti) || {};
-    tbs = anti.tbs || (j.data && j.data.tbs) || null;
-    const user = j.user || (j.data && j.data.user) || {};
-    uid = user.id || user.uid || user.user_id || null;
+    tbs = j.anti && j.anti.tbs || null;
+    uid = j.user && j.user.id || null;
+    name = j.user && j.user.name || null;
   } catch (e) {}
-  if (tbs) return { tbs, uid: uid ? String(uid) : null };
+  if (tbs) return { tbs, uid: uid ? String(uid) : null, name: name ? String(name) : null };
   let tbs2 = null;
   try {
     const resp = await ctx.http.get("https://tieba.baidu.com/dc/common/tbs", {
@@ -79,7 +98,7 @@ async function fetchTbs(ctx, params) {
     const j2 = JSON.parse(await resp.text());
     if (String(j2.is_login) === "1" && j2.tbs) tbs2 = j2.tbs;
   } catch (e) {}
-  return { tbs: tbs2, uid: null };
+  return { tbs: tbs2, uid: null, name: null };
 }
 async function fetchUnsigned(ctx, params) {
   const fields = Object.assign({}, params);
@@ -92,9 +111,12 @@ async function fetchUnsigned(ctx, params) {
     encodeForm(fields), 15000);
   try {
     const j = JSON.parse(body);
-    if (Array.isArray(j.forum_info)) return j.forum_info.filter(f => String(f.is_sign_in) !== "1").map(f => ({ id: String(f.forum_id), name: f.forum_name }));
+    if (Array.isArray(j.forum_info) && (j.error_code === undefined || Number(j.error_code) === 0)) {
+      const unsigned = j.forum_info.filter(f => String(f.is_sign_in) !== "1").map(f => ({ id: String(f.forum_id), name: f.forum_name }));
+      return { unsigned, signedCount: j.forum_info.length - unsigned.length };
+    }
   } catch (e) {}
-  return null;
+  return { unsigned: null, signedCount: 0 };
 }
 async function signWave(ctx, params, chunk) {
   const results = await Promise.all(chunk.map(async t => {
@@ -108,99 +130,123 @@ async function signWave(ctx, params, chunk) {
       encodeForm(fields), 15000);
     try {
       const j = JSON.parse(body);
-      if (j.user_info && String(j.user_info.is_sign_in) === "1") return { ok: 1, exp: Number(j.user_info.sign_bonus_point) || 0 };
-      if (Number(j.error_code) === 1101) return { ok: 1, exp: 0 };
+      if (j.user_info && String(j.user_info.is_sign_in) === "1") return { ok: 1, exp: Number(j.user_info.sign_bonus_point) || 0, t: null };
+      if (Number(j.error_code) === 1101) return { ok: 1, exp: 0, t: null };
     } catch (e) {}
-    return { ok: 0, exp: 0 };
+    return { ok: 0, exp: 0, t };
   }));
   let ok = 0, exp = 0;
-  for (const r of results) { ok += r.ok; exp += r.exp; }
-  return { ok, fail: chunk.length - ok, exp };
+  const failed = [];
+  for (const r of results) { ok += r.ok; exp += r.exp; if (r.t) failed.push(r.t); }
+  return { ok, exp, failed };
 }
 function todayStr() {
   const d = new Date();
   return d.getFullYear() + "-" + (d.getMonth() + 1) + "-" + d.getDate();
 }
+function sleep(ms) {
+  return new Promise(resolve => setTimeout(resolve, ms));
+}
+async function signAccount(ctx, acct) {
+  let label = acct.name || "";
+  const baseParams = acct.params || {};
+  if (!baseParams.BDUSS) return label + "：未获取到签到参数";
+  const fresh = await fetchTbs(ctx, baseParams);
+  if (fresh.uid) baseParams.user_id = fresh.uid;
+  if (fresh.name) { acct.name = fresh.name; label = fresh.name; }
+  const tryList = async (params, fallback) => {
+    const { unsigned, signedCount } = await fetchUnsigned(ctx, params);
+    if (unsigned === null && fallback) return tryList(fallback, null);
+    if (unsigned === null) return label + "：获取关注列表失败，签到参数可能已过期";
+    let ok = 0, exp = 0, retried = false;
+    let queue = unsigned, failedList = [];
+    while (true) {
+      for (let idx = 0; idx < queue.length; idx += 5) {
+        const r = await signWave(ctx, params, queue.slice(idx, idx + 5));
+        ok += r.ok; exp += r.exp; failedList = failedList.concat(r.failed);
+        if (idx + 5 < queue.length) await sleep(1000);
+      }
+      if (failedList.length && !retried) {
+        retried = true;
+        queue = failedList;
+        failedList = [];
+        await sleep(2000);
+        continue;
+      }
+      break;
+    }
+    const fail = failedList.length;
+    acct.params = params;
+    acct.lastResult = { date: todayStr(), signed: signedCount + ok };
+    const data = loadSignData(ctx);
+    data.accounts[acct.id] = acct;
+    saveSignData(ctx, data);
+    if (!signedCount && !unsigned.length) return label + "：未关注任何吧";
+    if (!unsigned.length) return label + "：关注的吧今日均已签到";
+    return label + "：成功 " + ok + " 个吧" + (fail ? "，失败 " + fail + " 个" : "") + (exp ? "，获得 " + exp + " 点经验" : "");
+  };
+  if (fresh.tbs && fresh.tbs !== baseParams.tbs) return tryList(Object.assign({}, baseParams, { tbs: fresh.tbs }), baseParams);
+  return tryList(baseParams, null);
+}
 export default async function (ctx) {
   let saved = {};
   try { const raw = ctx.storage.get("TiebaConfig"); if (raw) saved = JSON.parse(raw); } catch (e) {}
-  const signAll = ("signAll" in saved ? saved.signAll : (ctx.env.signAll === undefined ? 1 : ctx.env.signAll === "true")) ? 1 : 0;
-  const loadSignData = () => {
-    try { return JSON.parse(ctx.storage.get(SIGN_KEY) || "null"); } catch (e) { return null; }
-  };
+  const signAll = ("signAll" in saved ? saved.signAll === 1 : ctx.env.signAll === "true") ? 1 : 0;
+  const captureSign = ("captureSign" in saved ? saved.captureSign === 1 : ctx.env.captureSign === "true") ? 1 : 0;
   if (!ctx.request) {
     if (!signAll) return;
     const notify = body => { try { ctx.notify({ title: "贴吧 Lite", subtitle: "每日自动签到", body }); } catch (e) {} };
-    const data = loadSignData() || {};
-    if (!data.params || !data.params.BDUSS) {
+    const data = loadSignData(ctx);
+    const accounts = Object.keys(data.accounts).map(id => data.accounts[id]).filter(a => a && a.params && a.params.BDUSS);
+    if (!accounts.length) {
       notify("未获取到签到参数，请打开贴吧刷新后重试");
       return;
     }
-    const baseParams = data.params;
-    const fresh = await fetchTbs(ctx, baseParams);
-    if (fresh.uid) baseParams.user_id = fresh.uid;
-    const tryList = async (params, fallback) => {
-      const unsigned = await fetchUnsigned(ctx, params);
-      if (unsigned === null && fallback) return tryList(fallback, null);
-      if (unsigned === null) {
-        notify("获取关注列表失败，签到参数可能已过期，请打开贴吧刷新");
-        return;
-      }
-      let ok = 0, fail = 0, exp = 0;
-      for (let idx = 0; idx < unsigned.length; idx += 5) {
-        const r = await signWave(ctx, params, unsigned.slice(idx, idx + 5));
-        ok += r.ok; fail += r.fail; exp += r.exp;
-        if (idx + 5 < unsigned.length && typeof setTimeout === "function") {
-          await new Promise(resolve => setTimeout(resolve, 1000));
-        }
-      }
-      const d2 = loadSignData() || {};
-      d2.params = params;
-      d2.ts = Date.now();
-      if (!fail) d2.lastSignDate = todayStr();
-      ctx.storage.set(SIGN_KEY, JSON.stringify(d2));
-      if (!unsigned.length) notify("关注的吧今日均已签到");
-      else notify("签到完成：成功 " + ok + " 个吧" + (fail ? "，失败 " + fail + " 个" : "") + (exp ? "，获得 " + exp + " 点经验" : ""));
-    };
-    if (fresh.tbs && fresh.tbs !== baseParams.tbs) {
-      await tryList(Object.assign({}, baseParams, { tbs: fresh.tbs }), baseParams);
-    } else {
-      await tryList(baseParams, null);
-    }
+    const lines = await Promise.all(accounts.map(acct => signAccount(ctx, acct)));
+    notify(lines.join("\n"));
     return;
   }
   const url = ctx.request.url;
+  if (url.includes("/tbpure/sign-status")) {
+    const data = loadSignData(ctx);
+    const accounts = Object.keys(data.accounts).map(id => data.accounts[id]).filter(a => a && a.params && a.params.BDUSS);
+    const results = [];
+    await Promise.all(accounts.map(async acct => {
+      const baseParams = acct.params || {};
+      const fresh = await fetchTbs(ctx, baseParams);
+      if (fresh.uid) baseParams.user_id = fresh.uid;
+      if (fresh.name) acct.name = fresh.name;
+      const tryList = async (params, fallback) => {
+        const { unsigned, signedCount } = await fetchUnsigned(ctx, params);
+        if (unsigned === null && fallback) return tryList(fallback, null);
+        if (unsigned !== null) {
+          acct.params = params;
+          acct.lastResult = { date: todayStr(), signed: signedCount };
+          results.push({ id: acct.id, username: acct.name || "", signedForums: signedCount });
+        }
+      };
+      if (fresh.tbs && fresh.tbs !== baseParams.tbs) await tryList(Object.assign({}, baseParams, { tbs: fresh.tbs }), baseParams);
+      else await tryList(baseParams, null);
+    }));
+    const freshData = loadSignData(ctx);
+    for (const acct of accounts) if (freshData.accounts[acct.id]) freshData.accounts[acct.id] = acct;
+    saveSignData(ctx, freshData);
+    return ctx.respond({ status: 200, headers: { "Content-Type": "application/json" }, body: JSON.stringify({ ok: true, accounts: results }) });
+  }
   let reqText = "";
   try { reqText = await ctx.request.text(); } catch (e) {}
-  if (signAll && url.includes("/c/f/forum/getforumlist")) {
-    const data = loadSignData() || {};
-    data.ts = Date.now();
-    data.params = parseForm(reqText);
-    ctx.storage.set(SIGN_KEY, JSON.stringify(data));
-  } else if (signAll && (url.includes("/c/s/sync") || url.includes("/c/u/user/profile") || url.includes("/c/f/sidebar/home"))) {
+  if (captureSign && url.includes("/c/u/user/profile")) {
     const body = parseForm(reqText);
-    let cookie = "";
-    try { cookie = ctx.request.headers.get("cookie") || ctx.request.headers.get("Cookie") || ""; } catch (e) {}
-    const fromCookie = {};
-    for (const pair of cookie.split(";")) {
-      const eq = pair.indexOf("=");
-      if (eq > 0) fromCookie[pair.slice(0, eq).trim()] = pair.slice(eq + 1).trim();
-    }
     const pick = {};
-    const bduss = body.BDUSS || fromCookie.BDUSS;
-    const stoken = body.stoken || fromCookie.STOKEN;
-    if (bduss && /^[A-Za-z0-9\-_~]{20,}$/.test(bduss)) pick.BDUSS = bduss;
-    if (stoken && /^[A-Za-z0-9\-_~]{10,}$/.test(stoken)) pick.stoken = stoken;
-    if (body.tbs && /^[0-9a-f]{16,}$/i.test(body.tbs)) pick.tbs = body.tbs;
+    const bduss = body.BDUSS;
+    const stoken = body.stoken;
+    if (bduss) pick.BDUSS = bduss;
+    if (stoken) pick.stoken = stoken;
+    if (body.tbs) pick.tbs = body.tbs;
     for (const k of ["_client_type", "_client_version", "_phone_imei", "_os_version", "cuid", "from"]) {
       if (body[k]) pick[k] = body[k];
     }
-    if (Object.keys(pick).length) {
-      const data = loadSignData() || {};
-      data.params = Object.assign({}, data.params, pick);
-      data.ts = Date.now();
-      ctx.storage.set(SIGN_KEY, JSON.stringify(data));
-    }
+    if (pick.BDUSS && body.uid) captureAccount(ctx, String(body.uid), pick);
   }
   return { body: reqText };
 }

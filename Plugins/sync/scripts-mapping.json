@@ -373,28 +373,28 @@
  },
  "https://raw.githubusercontent.com/nekosayax/TiebaLite/main/scripts/loon/proto.js": {
   "path": "Plugins/scripts/loon/nekosayax/tieba-lite-proto.js",
-  "bytes": 81140,
-  "sha256": "3e8b44802cc4bcb7c021d3648ce0bf8b394bc6edd7fd4def91f6afa3791c0e14"
+  "bytes": 85747,
+  "sha256": "99653eac8816e84dff9f2e0a7c07a3346f2202aa1b22275e29943f1349e86aa1"
  },
  "https://raw.githubusercontent.com/nekosayax/TiebaLite/main/scripts/loon/settings.js": {
   "path": "Plugins/scripts/loon/nekosayax/tieba-lite-settings.js",
-  "bytes": 7969,
-  "sha256": "9861458cb795d4b3dda60a435cf4c3b7bf71562b6278c9da19f38a37dc3c9ced"
+  "bytes": 18732,
+  "sha256": "0eefe5632b8dfadbe38608c0c1c95d56a1282e0c9319d5d7cb6ea55005b08629"
  },
  "https://raw.githubusercontent.com/nekosayax/TiebaLite/main/scripts/egern/proto.js": {
   "path": "Plugins/scripts/egern/nekosayax/tieba-lite-proto.js",
-  "bytes": 80881,
-  "sha256": "e1d054540cd28b4a7fc5366edf00fc1e3c36199ba19e8657d1e22c5b5cb1d62a"
+  "bytes": 85464,
+  "sha256": "f968345a2adaf87ab3b59236fc51de3894aca52dbf4b586191727a9ee5098654"
  },
  "https://raw.githubusercontent.com/nekosayax/TiebaLite/main/scripts/egern/settings.js": {
   "path": "Plugins/scripts/egern/nekosayax/tieba-lite-settings.js",
-  "bytes": 6833,
-  "sha256": "1517576bbc4d28695ed3ef17882fe6f5db1ec99b937b61f93a36605feadc2bfa"
+  "bytes": 17349,
+  "sha256": "ec58d928e63f15d410c87fa1ec6b3d4127ec93d06289ff10da2e88efc3a012d5"
  },
  "https://raw.githubusercontent.com/xingjiu29/Zhihu/refs/heads/main/Zhihu.js": {
   "path": "Plugins/scripts/shared/xingjiu29/Zhihu.js",
-  "bytes": 59285,
-  "sha256": "fc243685de44930dd28671d411514b21ae8c99773a21e4a2be75f3722b2a4522"
+  "bytes": 60263,
+  "sha256": "42395cf2bb872904e00277f4c94a45d6c57537390c01f0b2a90e6cdeab36e6ec"
  },
  "https://raw.githubusercontent.com/xingjiu29/Youku/refs/heads/main/Youku.js": {
   "path": "Plugins/scripts/shared/xingjiu29/Youku.js",

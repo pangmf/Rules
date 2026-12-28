@@ -4,58 +4,60 @@ class FrsPageResIdl$Type extends MessageType{constructor(){super("FrsPageResIdl"
 export default async (ctx) => {
     if (ctx.response.status !== 200) return;
     const url = ctx.request.url;
-    const utf8Decoder = new TextDecoder();
     let savedCfg = {}; try { savedCfg = JSON.parse(ctx.storage.get("TiebaConfig") || "{}"); } catch (e) {}
-    const hideRecForum = ("hideRecForum" in savedCfg ? savedCfg.hideRecForum : (ctx.env.hideRecForum === undefined || ctx.env.hideRecForum === "true")) ? true : false;
-    const hideHotTopic = ("hideHotTopic" in savedCfg ? savedCfg.hideHotTopic : (ctx.env.hideHotTopic === undefined || ctx.env.hideHotTopic === "true")) ? true : false;
-    const hideHotDiscuss = ("hideHotDiscuss" in savedCfg ? savedCfg.hideHotDiscuss : (ctx.env.hideHotDiscuss === undefined || ctx.env.hideHotDiscuss === "true")) ? true : false;
-    const hideVideoPost = ("hideVideoPost" in savedCfg ? savedCfg.hideVideoPost : (ctx.env.hideVideoPost === undefined || ctx.env.hideVideoPost === "true")) ? true : false;
-    const hideDailyTopic = ("hideDailyTopic" in savedCfg ? savedCfg.hideDailyTopic : (ctx.env.hideDailyTopic === undefined || ctx.env.hideDailyTopic === "true")) ? true : false;
+    let tiebaArgs = {};
+    for (const k of ["hideRecForum","hideHotTopic","hideHotDiscuss","hideVideoPost","hideLotteryPost","hideDailyTopic","hideFrsLotteryPost"]) tiebaArgs[k] = (k in savedCfg ? savedCfg[k] === 1 : ctx.env[k] === "true") ? 1 : 0;
     const binaryBody = new Uint8Array(await ctx.response.arrayBuffer());
     let body = binaryBody;
 
     if (url.includes("frs/page")) {
         const frsPageResIdlObj = FrsPageResIdl.fromBinary(binaryBody,{readUnknownField: true});
 
-        removeGoodsInfo(frsPageResIdlObj.data.forum?.bannerList?.app);
-        frsPageResIdlObj.data.threadList = removeThread(frsPageResIdlObj.data.threadList, false);
+        let changed = removeGoodsInfo(frsPageResIdlObj.data.forum?.bannerList?.app);
+        const threadCount = frsPageResIdlObj.data.threadList?.length || 0;
+        frsPageResIdlObj.data.threadList = removeThread(frsPageResIdlObj.data.threadList, false, tiebaArgs.hideFrsLotteryPost === 1);
+        if ((frsPageResIdlObj.data.threadList?.length || 0) !== threadCount) changed = true;
 
         if (frsPageResIdlObj.data.liveFuseForum?.length) {
             frsPageResIdlObj.data.liveFuseForum = [];
+            changed = true;
         }
 
         if(frsPageResIdlObj.data.activityhead?.isAd){
             frsPageResIdlObj.data.activityhead = null;
+            changed = true;
         }
 
         const unknownFields = Symbol.for('protobuf-ts/unknown');
-        if (frsPageResIdlObj.data[unknownFields]) frsPageResIdlObj.data[unknownFields] = frsPageResIdlObj.data[unknownFields].filter(f => f.no !== 99 && f.no !== 100);
-        if (frsPageResIdlObj.data.forum?.[unknownFields]) frsPageResIdlObj.data.forum[unknownFields] = frsPageResIdlObj.data.forum[unknownFields].filter(f => f.no !== 32);
+        if (frsPageResIdlObj.data[unknownFields]?.some(f => f.no === 99 || f.no === 100)) { frsPageResIdlObj.data[unknownFields] = frsPageResIdlObj.data[unknownFields].filter(f => f.no !== 99 && f.no !== 100); changed = true; }
+        if (frsPageResIdlObj.data.forum?.[unknownFields]?.some(f => f.no === 32)) { frsPageResIdlObj.data.forum[unknownFields] = frsPageResIdlObj.data.forum[unknownFields].filter(f => f.no !== 32); changed = true; }
 
         if(frsPageResIdlObj.data.pageData?.feedList?.length){
+            const feedCount = frsPageResIdlObj.data.pageData.feedList.length;
             frsPageResIdlObj.data.pageData.feedList = frsPageResIdlObj.data.pageData.feedList.filter(item => {
-                const unknownText = (hideRecForum || hideHotTopic || hideDailyTopic) ? (item[Symbol.for('protobuf-ts/unknown')] || []).map(f => { try { return utf8Decoder.decode(f.data); } catch (e) { return ''; } }).join('') : '';
-                if (hideRecForum && unknownText.includes('recommend_forum')) return false;
-                if (hideHotTopic && unknownText.includes('hot_topic_card')) return false;
-                if (hideDailyTopic && unknownText.includes('daily_topic_card')) return false;
+                if (tiebaArgs.hideRecForum === 1 && hasCardId(item, 'recommend_forum')) return false;
+                if (tiebaArgs.hideHotTopic === 1 && hasCardId(item, 'hot_topic_card')) return false;
+                if (tiebaArgs.hideDailyTopic === 1 && hasCardId(item, 'daily_topic_card')) return false;
                 if(item.feed == null || item.feed.businessInfo == null){
                     return true;
                 }
                 const isLive = item.feed.businessInfo.some(el => el.key === 'is_live_card' && el.value === '1');
                 if (isLive) return false;
-                if (hideRecForum && item.feed.businessInfo.some(el => el.key === 'recommend_forum' || el.key === 'rec_forum_card_scene')) return false;
-                if (hideHotTopic && item.feed.businessInfo.some(el => el.key === 'hot_topic_card' || el.key === 'feed_hot_topic')) return false;
-                if (hideDailyTopic && item.feed.businessInfo.some(el => el.key === 'card_type' && el.value === 'daily_topic_card')) return false;
-                if (hideHotDiscuss && item.feed.businessInfo.some(el => el.key === 'card_type' && el.value === 'comment_live_card')) return false;
+                if (tiebaArgs.hideRecForum === 1 && item.feed.businessInfo.some(el => el.key === 'recommend_forum' || el.key === 'rec_forum_card_scene')) return false;
+                if (tiebaArgs.hideHotTopic === 1 && item.feed.businessInfo.some(el => el.key === 'hot_topic_card' || el.key === 'feed_hot_topic')) return false;
+                if (tiebaArgs.hideDailyTopic === 1 && item.feed.businessInfo.some(el => el.key === 'card_type' && el.value === 'daily_topic_card')) return false;
+                if (tiebaArgs.hideHotDiscuss === 1 && item.feed.businessInfo.some(el => el.key === 'card_type' && el.value === 'comment_live_card')) return false;
+                if (tiebaArgs.hideFrsLotteryPost === 1 && item.feed.businessInfo.some(el => el.key === 'thread_type' && el.value === '76')) return false;
                 return true;
             });
+            if (frsPageResIdlObj.data.pageData.feedList.length !== feedCount) changed = true;
         }
 
-        body = FrsPageResIdl.toBinary(frsPageResIdlObj);
+        body = changed ? FrsPageResIdl.toBinary(frsPageResIdlObj) : binaryBody;
     } else if (url.includes("ad/getFeedAd")) {
         const getFeedAdResIdlObj = GetFeedAdResIdl.fromBinary(binaryBody,{readUnknownField: true});
 
-        if(getFeedAdResIdlObj.data){
+        if(getFeedAdResIdlObj.data && (getFeedAdResIdlObj.data.recom?.length || getFeedAdResIdlObj.data.frs?.length || getFeedAdResIdlObj.data.pbBanner?.length || getFeedAdResIdlObj.data.pbComment?.length)){
             getFeedAdResIdlObj.data.recom = [];
             getFeedAdResIdlObj.data.frs = [];
             getFeedAdResIdlObj.data.pbBanner = [];
@@ -66,11 +68,12 @@ export default async (ctx) => {
         }
     } else if (url.includes("b/ad/adBid")) {
         const adBidResIdlObj = AdBidResIdl.fromBinary(binaryBody,{readUnknownField: true});
-        removeGoodsInfo(adBidResIdlObj.data?.bannerList?.app);
+        let changed = removeGoodsInfo(adBidResIdlObj.data?.bannerList?.app);
         if(adBidResIdlObj.data?.bannerList?.pbBannerAd) {
             adBidResIdlObj.data.bannerList.pbBannerAd = null;
+            changed = true;
         }
-        body = AdBidResIdl.toBinary(adBidResIdlObj);
+        body = changed ? AdBidResIdl.toBinary(adBidResIdlObj) : binaryBody;
     } else if (url.includes("pb/page")) {
         const isOldPbPage = url.includes("302001");
         if(!isOldPbPage){
@@ -94,11 +97,16 @@ export default async (ctx) => {
                 const dataUnknown = pbListResIdlObj.data?.[Symbol.for('protobuf-ts/unknown')];
                 if(dataUnknown?.length){
                     for(const field of dataUnknown){
-                        if(field.no === 7){
-                            let offset = 0;
-                            while(field.data[offset] & 0x80) offset++;
-                            offset++;
-                            const post = Post.fromBinary(field.data.subarray(offset),{readUnknownField: true});
+                        if(field.no === 7 && field.wireType === 2){
+                            let offset = 0, declared = 0, shift = 0, terminated = false;
+                            while(offset < field.data.length && shift < 35){
+                                const byte = field.data[offset++];
+                                declared += (byte & 0x7f) * Math.pow(2, shift);
+                                shift += 7;
+                                if(!(byte & 0x80)){ terminated = true; break; }
+                            }
+                            if(terminated && offset + declared <= field.data.length){
+                            const post = Post.fromBinary(field.data.subarray(offset, offset + declared),{readUnknownField: true});
                             if(stripPostAd(post)){
                                 const postBinary = Post.toBinary(post);
                                 const prefix = [];
@@ -110,6 +118,7 @@ export default async (ctx) => {
                                 merged.set(postBinary, prefix.length);
                                 field.data = merged;
                                 isModify = true;
+                            }
                             }
                         }
                     }
@@ -124,78 +133,108 @@ export default async (ctx) => {
             }
         } else {
             const pbPageResIdlObj = PbPageResIdl.fromBinary(binaryBody,{readUnknownField: true});
-            removeGoodsInfo(pbPageResIdlObj.data.bannerList?.app);
+            let changed = removeGoodsInfo(pbPageResIdlObj.data.bannerList?.app);
 
             const bannerGoodsInfoLength = pbPageResIdlObj.data.bannerList?.pbBannerAd?.goodsInfo?.length;
             if (bannerGoodsInfoLength) {
                 pbPageResIdlObj.data.bannerList.pbBannerAd.goodsInfo = [];
+                changed = true;
             }
             if(pbPageResIdlObj.data.bannerList?.pbBannerAd?.liveAd){
                 pbPageResIdlObj.data.bannerList.pbBannerAd.liveAd = null;
+                changed = true;
             }
 
             if(pbPageResIdlObj.data.recomAlaInfo?.liveId){
                 pbPageResIdlObj.data.recomAlaInfo = null;
+                changed = true;
             }
 
             if(pbPageResIdlObj.data.postList?.length){
                 for (const post of pbPageResIdlObj.data.postList) {
                     if(post.outerItem){
                         post.outerItem = null;
+                        changed = true;
                     }
                     if(post.novelRecomCard){
                         post.novelRecomCard = null;
+                        changed = true;
                     }
                     const unknownFields = post[Symbol.for('protobuf-ts/unknown')];
-                    if(unknownFields?.length){
+                    if(unknownFields?.some(f => f.no === 55)){
                         post[Symbol.for('protobuf-ts/unknown')] = unknownFields.filter(f => f.no !== 55);
+                        changed = true;
                     }
                 }
             }
-            body = PbPageResIdl.toBinary(pbPageResIdlObj);
+            body = changed ? PbPageResIdl.toBinary(pbPageResIdlObj) : binaryBody;
         }
     } else if (url.includes("excellent/personalized")) {
+
         const personalizedResIdlObj = PersonalizedResIdl.fromBinary(binaryBody,{readUnknownField: true});
-        removeGoodsInfo(personalizedResIdlObj.data.bannerList?.app);
+        let changed = removeGoodsInfo(personalizedResIdlObj.data.bannerList?.app);
+        const threadCount = personalizedResIdlObj.data.threadList?.length || 0;
         personalizedResIdlObj.data.threadList = removeThread(personalizedResIdlObj.data.threadList,
-            hideVideoPost);
+            tiebaArgs.hideVideoPost === 1, tiebaArgs.hideLotteryPost === 1);
+        if ((personalizedResIdlObj.data.threadList?.length || 0) !== threadCount) changed = true;
         if(personalizedResIdlObj.data.liveAnswer){
             personalizedResIdlObj.data.liveAnswer = null;
+            changed = true;
         }
-        body = PersonalizedResIdl.toBinary(personalizedResIdlObj);
+        if (tiebaArgs.hideLotteryPost === 1 && removeBrandLottery(personalizedResIdlObj.data)) changed = true;
+        body = changed ? PersonalizedResIdl.toBinary(personalizedResIdlObj) : binaryBody;
     } else if (url.includes("frs/threadlist")) {
         const threadListResIdlObj = ThreadListResIdl.fromBinary(binaryBody,{readUnknownField: true});
 
-        removeGoodsInfo(threadListResIdlObj.data.bannerList?.app);
+        const changed = removeGoodsInfo(threadListResIdlObj.data.bannerList?.app);
 
-        body = ThreadListResIdl.toBinary(threadListResIdlObj);
+        body = changed ? ThreadListResIdl.toBinary(threadListResIdlObj) : binaryBody;
     } else if (url.includes("frs/generalTabList")) {
         const generalTabListResIdlObj = GeneralTabListResIdl.fromBinary(binaryBody,{readUnknownField: true});
 
-        removeGoodsInfo(generalTabListResIdlObj.data.appList);
+        const changed = removeGoodsInfo(generalTabListResIdlObj.data.appList);
 
-        body = GeneralTabListResIdl.toBinary(generalTabListResIdlObj);
+        body = changed ? GeneralTabListResIdl.toBinary(generalTabListResIdlObj) : binaryBody;
     }
 
     return { body };
 }
 
+function hasCardId(item, word) {
+    const fields = item[Symbol.for('protobuf-ts/unknown')] || [];
+    for (const f of fields) {
+        const data = f.data;
+        for (let i = 0; i + word.length < data.length; i++) {
+            if (data[i] !== word.length) continue;
+            let match = true;
+            for (let j = 0; j < word.length; j++) {
+                if (data[i + 1 + j] !== word.charCodeAt(j)) { match = false; break; }
+            }
+            if (match) return true;
+        }
+    }
+    return false;
+}
+
 function removeGoodsInfo(app) {
+    let changed = false;
     if (app?.length) {
         app.forEach(item => {
             if (item.goodsInfo?.length) {
                 item.goodsInfo = [];
+                changed = true;
             }
         })
 
     }
+    return changed;
 }
 
-function removeThread(threadList, filterVideo) {
+function removeThread(threadList, filterVideo, filterLottery) {
     let newThreadList = threadList;
     if(threadList?.length){
         newThreadList = threadList.filter(item => {
-            if(item.alaInfo){
+            if(item.alaInfo || (filterLottery && item[Symbol.for('protobuf-ts/unknown')]?.some(f => f.no === 249 || (f.no === 26 && f.data[0] === 76)))){
                 return false;
             } else if(filterVideo && item.videoInfo){
                 return false;
@@ -204,4 +243,60 @@ function removeThread(threadList, filterVideo) {
         });
     }
     return newThreadList;
+}
+
+function containsBytes(data, word) {
+    for (let i = 0; i + word.length <= data.length; i++) {
+        let match = true;
+        for (let j = 0; j < word.length; j++) {
+            if (data[i + j] !== word.charCodeAt(j)) { match = false; break; }
+        }
+        if (match) return true;
+    }
+    return false;
+}
+
+function removeBrandLottery(data) {
+    const unknownFields = Symbol.for('protobuf-ts/unknown');
+    const fields = data?.[unknownFields];
+    if (!fields?.length) return false;
+    let changed = false;
+    const kept = [];
+    for (const f of fields) {
+        if (f.no !== 27 || !containsBytes(f.data, 'brandLotteryAd')) { kept.push(f); continue; }
+        let pos = 0, len = 0, shift = 0;
+        while (pos < f.data.length) { const b = f.data[pos++]; len |= (b & 127) << shift; if (b < 128) break; shift += 7; }
+        if (pos + len !== f.data.length) { kept.push(f); continue; }
+        const entries = [];
+        let ok = true;
+        while (pos < f.data.length) {
+            const start = pos;
+            let tag = 0; shift = 0;
+            while (pos < f.data.length) { const b = f.data[pos++]; tag |= (b & 127) << shift; if (b < 128) break; shift += 7; }
+            if ((tag >> 3) !== 1 || (tag & 7) !== 2) { ok = false; break; }
+            let entryLen = 0; shift = 0;
+            while (pos < f.data.length) { const b = f.data[pos++]; entryLen |= (b & 127) << shift; if (b < 128) break; shift += 7; }
+            pos += entryLen;
+            if (pos > f.data.length) { ok = false; break; }
+            entries.push(f.data.subarray(start, pos));
+        }
+        if (!ok) { kept.push(f); continue; }
+        const rest = entries.filter(e => !containsBytes(e, 'brandLotteryAd'));
+        if (rest.length === entries.length) { kept.push(f); continue; }
+        changed = true;
+        if (rest.length) {
+            const total = rest.reduce((sum, e) => sum + e.length, 0);
+            const prefix = [];
+            let n = total;
+            while (n > 127) { prefix.push((n & 127) | 128); n >>= 7; }
+            prefix.push(n);
+            const rebuilt = new Uint8Array(prefix.length + total);
+            rebuilt.set(prefix, 0);
+            let offset = prefix.length;
+            for (const e of rest) { rebuilt.set(e, offset); offset += e.length; }
+            kept.push({ no: f.no, wireType: f.wireType, data: rebuilt });
+        }
+    }
+    if (changed) data[unknownFields] = kept;
+    return changed;
 }

@@ -1,8 +1,8 @@
-let args = {};
-try { args = JSON.parse($argument); } catch (e) {}
+const args = JSON.parse($argument);
 let saved = {};
 try { const raw = $persistentStore.read("TiebaConfig"); if (raw) saved = JSON.parse(raw); } catch (e) {}
-const signAll = ("signAll" in saved ? saved.signAll : (args.signAll === undefined ? 1 : args.signAll)) ? 1 : 0;
+const signAll = ("signAll" in saved ? saved.signAll : args.signAll) === 1 ? 1 : 0;
+const captureSign = ("captureSign" in saved ? saved.captureSign : args.captureSign) === 1 ? 1 : 0;
 const url = typeof $request !== "undefined" && $request ? $request.url : "";
 
 const SIGN_KEY = "TiebaSignData";
@@ -55,7 +55,24 @@ function signParams(o) {
   return md5hex(raw + "tiebaclient!!!").toUpperCase();
 }
 function loadSignData() {
-  try { return JSON.parse($persistentStore.read(SIGN_KEY) || "null"); } catch (e) { return null; }
+  let data = null;
+  try { data = JSON.parse($persistentStore.read(SIGN_KEY) || "null"); } catch (e) {}
+  if (!data) data = {};
+  if (!data.accounts) data.accounts = {};
+  return data;
+}
+function saveSignData(data) {
+  $persistentStore.write(JSON.stringify(data), SIGN_KEY);
+}
+function captureAccount(uid, pick) {
+  const data = loadSignData();
+  let acct = data.accounts[uid];
+  if (!acct) { acct = { id: uid, name: "", params: {}, lastResult: null }; data.accounts[uid] = acct; }
+  const merged = Object.assign({}, acct.params, pick, { user_id: uid });
+  if (acct.params.BDUSS && acct.params.BDUSS !== pick.BDUSS && !pick.stoken) delete merged.stoken;
+  acct.params = merged;
+  data.currentId = uid;
+  saveSignData(data);
 }
 function cookieOf(params) {
   return "BDUSS=" + (params.BDUSS || "") + "; STOKEN=" + (params.stoken || "");
@@ -69,15 +86,14 @@ function fetchTbs(params, cb) {
     body: encodeForm(fields),
     timeout: 10
   }, (err, resp, body) => {
-    let tbs = null, uid = null;
+    let tbs = null, uid = null, name = null;
     try {
       const j = JSON.parse(body);
-      const anti = j.anti || (j.data && j.data.anti) || {};
-      tbs = anti.tbs || (j.data && j.data.tbs) || null;
-      const user = j.user || (j.data && j.data.user) || {};
-      uid = user.id || user.uid || user.user_id || null;
+      tbs = j.anti && j.anti.tbs || null;
+      uid = j.user && j.user.id || null;
+      name = j.user && j.user.name || null;
     } catch (e) {}
-    if (tbs) { cb(tbs, uid ? String(uid) : null); return; }
+    if (tbs) { cb(tbs, uid ? String(uid) : null, name ? String(name) : null); return; }
     $httpClient.get({
       url: "https://tieba.baidu.com/dc/common/tbs",
       headers: { "User-Agent": UA, "Cookie": cookieOf(params) },
@@ -104,17 +120,21 @@ function fetchUnsigned(params, cb) {
     body: encodeForm(fields),
     timeout: 15
   }, (err, resp, body) => {
-    let unsigned = null;
+    let unsigned = null, signedCount = 0;
     try {
       const j = JSON.parse(body);
-      if (Array.isArray(j.forum_info)) unsigned = j.forum_info.filter(f => String(f.is_sign_in) !== "1").map(f => ({ id: String(f.forum_id), name: f.forum_name }));
+      if (Array.isArray(j.forum_info) && (j.error_code === undefined || Number(j.error_code) === 0)) {
+        unsigned = j.forum_info.filter(f => String(f.is_sign_in) !== "1").map(f => ({ id: String(f.forum_id), name: f.forum_name }));
+        signedCount = j.forum_info.length - unsigned.length;
+      }
     } catch (e) {}
-    cb(unsigned);
+    cb(unsigned, signedCount);
   });
 }
 function signWave(params, chunk, cb) {
-  let finished = 0, ok = 0, fail = 0, exp = 0;
-  if (!chunk.length) { cb(0, 0, 0); return; }
+  let finished = 0, ok = 0, exp = 0;
+  const failed = [];
+  if (!chunk.length) { cb(0, 0, failed); return; }
   for (const t of chunk) {
     const fields = Object.assign({}, params, { kw: t.name, fid: t.id, tbs: params.tbs });
     delete fields.sign;
@@ -133,8 +153,8 @@ function signWave(params, chunk, cb) {
         if (j.user_info && String(j.user_info.is_sign_in) === "1") { signed = true; gain = Number(j.user_info.sign_bonus_point) || 0; }
         else if (Number(j.error_code) === 1101) signed = true;
       } catch (e) {}
-      if (signed) { ok++; exp += gain; } else fail++;
-      if (++finished === chunk.length) cb(ok, fail, exp);
+      if (signed) { ok++; exp += gain; } else failed.push(t);
+      if (++finished === chunk.length) cb(ok, exp, failed);
     });
   }
 }
@@ -146,85 +166,121 @@ function todayStr() {
 function notify(body) {
   try { $notification.post("贴吧 Lite", "每日自动签到", body); } catch (e) {}
 }
-function runAutoSign() {
-  if (!signAll) { $done({}); return; }
-  const data = loadSignData() || {};
-  if (!data.params || !data.params.BDUSS) {
-    notify("未获取到签到参数，请打开贴吧刷新后重试");
-    $done({});
-    return;
-  }
-  const baseParams = data.params;
-  fetchTbs(baseParams, (freshTbs, uid) => {
-    if (uid) baseParams.user_id = uid;
+function signAccount(acct, cb) {
+  let label = acct.name || "";
+  const baseParams = acct.params || {};
+  if (!baseParams.BDUSS) { cb(label + "：未获取到签到参数"); return; }
+  fetchTbs(baseParams, (freshTbs, uid, name) => {
+    if (uid) { baseParams.user_id = uid; }
+    if (name) { acct.name = name; label = name; }
     const tryList = (params, fallback) => {
-      fetchUnsigned(params, unsigned => {
+      fetchUnsigned(params, (unsigned, signedCount) => {
         if (unsigned === null && fallback) { tryList(fallback, null); return; }
-        if (unsigned === null) {
-          notify("获取关注列表失败，签到参数可能已过期，请打开贴吧刷新");
-          $done({});
-          return;
-        }
-        let idx = 0, ok = 0, fail = 0, exp = 0;
+        if (unsigned === null) { cb(label + "：获取关注列表失败，签到参数可能已过期"); return; }
+        let idx = 0, ok = 0, exp = 0, retried = false;
+        let queue = unsigned, failedList = [];
         const finish = () => {
-          const d2 = loadSignData() || {};
-          d2.params = params;
-          d2.ts = Date.now();
-          if (!fail) d2.lastSignDate = todayStr();
-          $persistentStore.write(JSON.stringify(d2), SIGN_KEY);
-          if (!unsigned.length) notify("关注的吧今日均已签到");
-          else notify("签到完成：成功 " + ok + " 个吧" + (fail ? "，失败 " + fail + " 个" : "") + (exp ? "，获得 " + exp + " 点经验" : ""));
-          $done({});
+          const fail = failedList.length;
+          acct.params = params;
+          acct.lastResult = { date: todayStr(), signed: signedCount + ok };
+          const data = loadSignData();
+          data.accounts[acct.id] = acct;
+          saveSignData(data);
+          if (!signedCount && !unsigned.length) cb(label + "：未关注任何吧");
+          else if (!unsigned.length) cb(label + "：关注的吧今日均已签到");
+          else cb(label + "：成功 " + ok + " 个吧" + (fail ? "，失败 " + fail + " 个" : "") + (exp ? "，获得 " + exp + " 点经验" : ""));
         };
         const wave = () => {
-          if (idx >= unsigned.length) { finish(); return; }
-          const chunk = unsigned.slice(idx, idx + 5);
+          if (idx >= queue.length) {
+            if (failedList.length && !retried) {
+              retried = true;
+              queue = failedList;
+              failedList = [];
+              idx = 0;
+              setTimeout(wave, 2000);
+            } else finish();
+            return;
+          }
+          const chunk = queue.slice(idx, idx + 5);
           idx += chunk.length;
-          signWave(params, chunk, (wOk, wFail, wExp) => { ok += wOk; fail += wFail; exp += wExp; if (idx < unsigned.length) setTimeout(wave, 1000); else wave(); });
+          signWave(params, chunk, (wOk, wExp, wFailed) => { ok += wOk; exp += wExp; failedList = failedList.concat(wFailed); if (idx < queue.length) setTimeout(wave, 1000); else wave(); });
         };
         wave();
       });
     };
-    if (freshTbs && freshTbs !== baseParams.tbs) {
-      tryList(Object.assign({}, baseParams, { tbs: freshTbs }), baseParams);
-    } else {
-      tryList(baseParams, null);
-    }
+    if (freshTbs && freshTbs !== baseParams.tbs) tryList(Object.assign({}, baseParams, { tbs: freshTbs }), baseParams);
+    else tryList(baseParams, null);
   });
+}
+function runAutoSign() {
+  if (!signAll) { $done({}); return; }
+  const data = loadSignData();
+  const accounts = Object.keys(data.accounts).map(id => data.accounts[id]).filter(a => a && a.params && a.params.BDUSS);
+  if (!accounts.length) {
+    notify("未获取到签到参数，请打开贴吧刷新后重试");
+    $done({});
+    return;
+  }
+  const lines = new Array(accounts.length);
+  let finished = 0;
+  accounts.forEach((acct, i) => {
+    signAccount(acct, line => {
+      lines[i] = line;
+      if (++finished === accounts.length) { notify(lines.join("\n")); $done({}); }
+    });
+  });
+}
+
+function refreshSignStatus() {
+  const data = loadSignData();
+  const accounts = Object.keys(data.accounts).map(id => data.accounts[id]).filter(a => a && a.params && a.params.BDUSS);
+  const results = [];
+  let finished = 0;
+  const finishAll = () => {
+    const fresh = loadSignData();
+    for (const acct of accounts) if (fresh.accounts[acct.id]) fresh.accounts[acct.id] = acct;
+    saveSignData(fresh);
+    $done({ response: { status: 200, headers: { "Content-Type": "application/json" }, body: JSON.stringify({ ok: true, accounts: results }) } });
+  };
+  if (!accounts.length) { finishAll(); return; }
+  for (const acct of accounts) {
+    const baseParams = acct.params || {};
+    fetchTbs(baseParams, (freshTbs, uid, name) => {
+      if (uid) baseParams.user_id = uid;
+      if (name) acct.name = name;
+      const tryList = (params, fallback) => {
+        fetchUnsigned(params, (unsigned, signedCount) => {
+          if (unsigned === null && fallback) { tryList(fallback, null); return; }
+          if (unsigned !== null) {
+            acct.params = params;
+            acct.lastResult = { date: todayStr(), signed: signedCount };
+            results.push({ id: acct.id, username: acct.name || "", signedForums: signedCount });
+          }
+          if (++finished === accounts.length) finishAll();
+        });
+      };
+      if (freshTbs && freshTbs !== baseParams.tbs) tryList(Object.assign({}, baseParams, { tbs: freshTbs }), baseParams);
+      else tryList(baseParams, null);
+    });
+  }
 }
 
 if (!url) {
   runAutoSign();
-} else if (signAll && url.includes("/c/f/forum/getforumlist")) {
-  const data = loadSignData() || {};
-  data.ts = Date.now();
-  data.params = parseForm($request.body || "");
-  $persistentStore.write(JSON.stringify(data), SIGN_KEY);
-  $done({});
-} else if (signAll && (url.includes("/c/s/sync") || url.includes("/c/u/user/profile") || url.includes("/c/f/sidebar/home"))) {
+} else if (url.includes("/tbpure/sign-status")) {
+  refreshSignStatus();
+} else if (captureSign && url.includes("/c/u/user/profile")) {
   const body = parseForm($request.body || "");
-  const headers = $request.headers || {};
-  const cookie = headers.Cookie || headers.cookie || "";
-  const fromCookie = {};
-  for (const pair of cookie.split(";")) {
-    const eq = pair.indexOf("=");
-    if (eq > 0) fromCookie[pair.slice(0, eq).trim()] = pair.slice(eq + 1).trim();
-  }
   const pick = {};
-  const bduss = body.BDUSS || fromCookie.BDUSS;
-  const stoken = body.stoken || fromCookie.STOKEN;
-  if (bduss && /^[A-Za-z0-9\-_~]{20,}$/.test(bduss)) pick.BDUSS = bduss;
-  if (stoken && /^[A-Za-z0-9\-_~]{10,}$/.test(stoken)) pick.stoken = stoken;
-  if (body.tbs && /^[0-9a-f]{16,}$/i.test(body.tbs)) pick.tbs = body.tbs;
+  const bduss = body.BDUSS;
+  const stoken = body.stoken;
+  if (bduss) pick.BDUSS = bduss;
+  if (stoken) pick.stoken = stoken;
+  if (body.tbs) pick.tbs = body.tbs;
   for (const k of ["_client_type", "_client_version", "_phone_imei", "_os_version", "cuid", "from"]) {
     if (body[k]) pick[k] = body[k];
   }
-  if (Object.keys(pick).length) {
-    const data = loadSignData() || {};
-    data.params = Object.assign({}, data.params, pick);
-    data.ts = Date.now();
-    $persistentStore.write(JSON.stringify(data), SIGN_KEY);
-  }
+  if (pick.BDUSS && body.uid) captureAccount(String(body.uid), pick);
   $done({});
 } else {
   $done({});

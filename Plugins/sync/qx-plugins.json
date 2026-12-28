@@ -450,9 +450,9 @@
    "update_interval": 2592000,
    "fetch_ua": null,
    "script_subdir": null,
-   "upstream_sha256": "5b57289529595706041b11f64c06f1fda44dd68a3b275f96e2e0ea25b68fdb35",
-   "local_sha256": "a2593884bf40f8faa4ca5e01a05860419040ff7047510db1ad474c2430f5c12a",
-   "bytes": 3283,
+   "upstream_sha256": "101568988187dc61fe2dfaa1532217dc3660912e88af339de3d9a7047305e320",
+   "local_sha256": "f288d4c3debcca7e2c977f6be45b3b7bbc4ba82783b21e84ed81bf090741cf3a",
+   "bytes": 3341,
    "fetched_at": "2026-12-20T01:37:54.580256+00:00",
    "scripts": [
     "https://raw.githubusercontent.com/xingjiu29/Zhihu/refs/heads/main/Zhihu.js"
@@ -463,8 +463,8 @@
      "source_url": "https://raw.githubusercontent.com/xingjiu29/Zhihu/refs/heads/main/Zhihu.js",
      "local_path": "Plugins/scripts/shared/xingjiu29/Zhihu.js",
      "author": "xingjiu29",
-     "sha256": "0cf5db09e43e932a33618f7e6e7a6d1d8208f8a9a5850b740c61036bb5ae2af4",
-     "bytes": 58396
+     "sha256": "42395cf2bb872904e00277f4c94a45d6c57537390c01f0b2a90e6cdeab36e6ec",
+     "bytes": 60263
     }
    ]
   },

@@ -1,0 +1,85 @@
+schema-version: 1
+kind: module
+meta:
+  id: pangmf.sgcc-mod
+  name:
+    zh-Hans: 网上国网电费
+    en: SGCC_Mod
+  description: 网上国网账户余额、本月/上月/年度电费电量、近日用电、阶梯档位与本月电费估算（浙江峰谷价），Home 面板液态玻璃（系统 well 材质）。官方直连协议（SM2/SM3/SM4 + Turing 设备令牌），凭证填在模块参数里。由 Scripting SGCC_Mod 转换。
+  version: 1.0.0
+  author: pangmf
+  homepage: https://github.com/pangmf/Rules
+  icon: bolt.fill
+  category: 功能增强
+  tags: [国网, 电费, 电量, 面板]
+  platforms: [ios, macos]
+permissions:
+  fetch:
+    - csc-service.sgcc.com.cn
+  notify: false
+arguments:
+  phone:
+    type: string
+    label: 手机号
+    description: 网上国网 App 登录手机号。凭证只存本机参数，不要截图外发
+    placeholder: "13800000000"
+  password:
+    type: string
+    label: 登录密码
+    description: 网上国网 App 登录密码，只发往国网登录接口（MD5 后经 SM4/SM2 加密）。凭证只存本机参数，不要截图外发
+  sms-code:
+    type: string
+    label: 短信验证码（首次新设备）
+    description: 首次新设备登录时，先刷新一次面板触发短信下发，再把收到的 6 位验证码填到这里并刷新（15 分钟内有效）；验证通过后可清空
+    placeholder: "123456"
+  account-index:
+    type: number
+    default: 0
+    label: 户号下标
+    description: 一个账号绑多户时选第几户，0 起；超出户数时显示最后一户，面板标注第几户
+    min: 0
+    max: 20
+    step: 1
+  step-mode:
+    type: select
+    default: year
+    label: 阶梯口径
+    description: 年口径阈值优先用接口返回的档位上限，月/双月用浙江默认（230/400、460/800 度）
+    options:
+      - value: year
+        label: 按年累计
+      - value: month
+        label: 按月
+      - value: bimonth
+        label: 按双月
+  cache-minutes:
+    type: number
+    default: 60
+    label: 缓存分钟
+    description: 此时间内打开面板复用上次结果；填 0 每次实时查询。刷新失败时 24 小时内旧缓存顶上并标注
+    min: 0
+    max: 1440
+    step: 1
+  title:
+    type: string
+    label: 标题
+    description: 留空显示「网上国网电费」
+script-sources:
+  sgcc:
+    url: https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/scripts/shared/pangmf/sgcc-panel.js
+    interval: 86400
+scripts:
+  - id: sgcc-panel
+    name: 网上国网电费
+    on: panel
+    api: reka/1
+    source: sgcc
+    timeout: 60
+panels:
+  - id: sgcc
+    title: 网上国网电费
+    content: 点按刷新电费电量
+    icon: bolt.fill
+    tone: accent
+    script: sgcc-panel
+    interval: 14400

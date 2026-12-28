@@ -28,8 +28,8 @@
    "native": 6
   },
   "reka": {
-   "none": 153,
-   "native": 5
+   "none": 152,
+   "native": 6
   }
  },
  "plugins": [
@@ -4314,7 +4314,12 @@
     "source_url": "https://github.com/jpcnmm2/Scripting/tree/master/SGCC_Mod",
     "note": "Scripting 组件 v1.3.4，国网 App 官方直连免代理重写；remoteResource 改指本仓库 imarkr zip"
    },
-   "exclusive": null
+   "exclusive": null,
+   "reka": {
+    "kind": "native",
+    "path": "Plugins/reka/SGCC_Mod.rkmod",
+    "note": "本地由 Scripting SGCC_Mod 转换，Home 面板液态玻璃，国网 App 官方直连；凭证填模块参数"
+   }
   },
   {
    "id": "chinamobile-tag36",

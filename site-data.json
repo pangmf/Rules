@@ -1,5 +1,5 @@
 {
- "total": 238,
+ "total": 239,
  "registry": 158,
  "counts": {
   "loon": 97,
@@ -7,7 +7,7 @@
   "egern": 8,
   "surge": 33,
   "scripting": 6,
-  "reka": 5
+  "reka": 6
  },
  "modules": [
   {
@@ -2840,6 +2840,18 @@
    "path": "Plugins/reka/RekaPanel.rkmod",
    "raw": "https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/reka/RekaPanel.rkmod",
    "import": "https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/reka/RekaPanel.rkmod",
+   "source": ""
+  },
+  {
+   "client": "reka",
+   "name": "网上国网",
+   "desc": "网上国网账户余额、本月/上月/年度电费电量、近日用电、阶梯档位与本月电费估算（浙江峰谷价），Home 面板液态玻璃（系统 well 材质）。官方直连协议（SM2/SM3/SM4 + Turing 设备令牌），凭证填在模块参数里。由 Scripting SGCC_Mod 转换。",
+   "author": "jpcnmm",
+   "category": "工具",
+   "icon": "",
+   "path": "Plugins/reka/SGCC_Mod.rkmod",
+   "raw": "https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/reka/SGCC_Mod.rkmod",
+   "import": "https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/reka/SGCC_Mod.rkmod",
    "source": ""
   },
   {

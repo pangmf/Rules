@@ -2411,7 +2411,7 @@
    "scripting": {
     "kind": "native",
     "path": "Plugins/scripting/almanac/",
-    "note": "Scripting 组件 v1.0.3，本地由 Egern 岁时黄历小组件转换，系统液态玻璃；remoteResource 指本仓库 imarkr zip"
+    "note": "Scripting 组件 v1.0.5，本地由 Egern 岁时黄历小组件转换，系统液态玻璃；remoteResource 指本仓库 imarkr zip"
    }
   },
   {

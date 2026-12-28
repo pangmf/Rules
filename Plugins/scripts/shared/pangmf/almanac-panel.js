@@ -108,8 +108,7 @@ export default async function (ctx) {
   }
   const badge = [teaching, mode === 'week' ? weekInfo(now) : obj.astro].filter(Boolean).join(' · ');
   const row = (icon, label, text, tone) => ({
-    type: 'hstack', spacing: 8, align: 'top', padding: { h: 10, v: 7 },
-    background: 'frost', cornerRadius: 14, border: true,
+    type: 'hstack', spacing: 8, align: 'top', padding: { h: 2, v: 3 },
     children: [
       { type: 'icon', symbol: icon, size: 13, color: tone },
       { type: 'text', style: 'caption', weight: 'bold', color: tone, text: label },

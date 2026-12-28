@@ -250,14 +250,13 @@ export default async function (ctx) {
   const cards = FUELS.filter(f => state.fuels[f.key]).map(f => {
     const v = state.fuels[f.key];
     const mine = f.id === myFuel;
-    return { type: 'vstack', spacing: 3, padding: { h: 10, v: 8 }, background: 'frost', cornerRadius: 14,
-      border: mine ? { color: f.tone, width: 1.5 } : true,
+    return { type: 'vstack', spacing: 3, padding: { h: 2, v: 4 },
       children: [
         { type: 'hstack', spacing: 4, children: [
           { type: 'text', style: 'caption', weight: 'bold', color: f.tone, text: f.label },
           ...(mine ? [{ type: 'badge', text: '常用', tone: 'warn' }] : [])
         ]},
-        { type: 'text', style: 'hero', weight: 'bold', monospacedDigits: true, text: v.price.toFixed(2) },
+        { type: 'text', style: 'headline', weight: 'bold', monospacedDigits: true, text: v.price.toFixed(2) },
         { type: 'text', style: 'caption', color: v.offset > 0 ? 'bad' : v.offset < 0 ? 'good' : 'secondary',
           text: v.offset ? `${v.offset > 0 ? '▲' : '▼'}${Math.abs(v.offset).toFixed(2)}` : '持平' }
       ]};
@@ -277,7 +276,7 @@ export default async function (ctx) {
         { type: 'spacer' },
         ...(trend ? [{ type: 'badge', text: `${trend.label} ${trend.text}`, tone: trend.tone === 'bad' ? 'error' : trend.tone === 'good' ? 'good' : 'neutral' }] : [])
       ]},
-      { type: 'grid', columns: 2, spacing: 8, children: cards },
+      { type: 'grid', columns: 4, spacing: 8, children: cards },
       ...(series.length >= 2 ? [{ type: 'bars', values: series, height: 36, color: mineFuel.tone }] : []),
       ...(win ? [
         { type: 'hstack', spacing: 6, children: [

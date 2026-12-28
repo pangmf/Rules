@@ -73,6 +73,12 @@
   },
   {
     "enabled": true,
+    "id": "jdpure",
+    "name": "Hey京东！",
+    "url": "https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/loon/JDPure.lpx"
+  },
+  {
+    "enabled": true,
     "id": "weibopure",
     "name": "Hey微博！",
     "url": "https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/loon/WeiboPure.lpx"
@@ -232,11 +238,5 @@
     "id": "startupads",
     "name": "墨鱼去开屏2.0",
     "url": "https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/loon/StartUpAds.lpx"
-  },
-  {
-    "enabled": true,
-    "id": "jdpure",
-    "name": "Hey京东！",
-    "url": "https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/loon/JDPure.lpx"
   }
 ]

@@ -3,28 +3,28 @@
  "generated_from": "master a986e0b",
  "note": "阶段1注册表：四端对照（Loon/Egern/QX/Surge），kind 判定见 README",
  "counts": {
-  "entries": 157,
+  "entries": 156,
   "loon": {
-   "native": 97,
+   "native": 96,
    "none": 56,
    "converted": 4
   },
   "qx": {
-   "none": 68,
+   "none": 67,
    "native": 89
   },
   "egern": {
-   "reference": 96,
+   "reference": 95,
    "native": 5,
    "none": 53,
    "exclusive": 3
   },
   "surge": {
-   "none": 124,
+   "none": 123,
    "native": 33
   },
   "scripting": {
-   "none": 154,
+   "none": 153,
    "native": 3
   }
  },
@@ -987,13 +987,14 @@
   {
    "id": "mt",
    "name": "美团去广告",
-   "author": "ZenmoFeiShi, nono, aoomee",
+   "author": "nono, ZenmoFeiShi",
    "category": [],
    "loon": {
     "kind": "native",
     "path": "Plugins/loon/Meituan.lpx",
-    "source_url": "https://raw.githubusercontent.com/aoomee/Loon-Adblock/main/plugins/Meituan.lpx",
-    "upstream_sha256": "9217983c61d70caeed14b876e1d289d2ff2c1a3be1824e42bc121205527458cb"
+    "source_url": "https://raw.githubusercontent.com/Xiang-0925/Loon-Plugins/main/meituan.plugin",
+    "upstream_sha256": "3673684b8fc7783398086571a8b319e11a2ec8909efd23f3fc39fd3c7aeba0b2",
+    "note": "Xiang-0925 上游完全同步（2026-12-28），jq 反引号转引号、reject body 转 mock 脚本、旅行脚本本地化"
    },
    "egern": {
     "kind": "reference",
@@ -4303,38 +4304,6 @@
    "surge": {
     "kind": "none",
     "note": "Surge 原版登记在 unicom 条目"
-   },
-   "scripting": {
-    "kind": "none"
-   },
-   "exclusive": null
-  },
-  {
-   "id": "taobao-coin-sign",
-   "name": "淘宝淘金币签到",
-   "author": "Nono",
-   "category": [
-    "签到"
-   ],
-   "loon": {
-    "kind": "native",
-    "path": "Plugins/loon/TaobaoCoinSign.lpx",
-    "source_url": "https://xiang-0925.github.io/Loon-Plugins/taobao-coin-sign.plugin",
-    "upstream_sha256": "725b0494aeb2756a0cb7e67f8f01cd58ea8c94323d43b2088de0b80d546ff6b0",
-    "note": "每天 8:40 自动签到，首次手动签一次存请求；脚本本地化并剥离 accept-encoding 重放"
-   },
-   "egern": {
-    "kind": "reference",
-    "ref": "loon",
-    "note": "引用 Loon .lpx"
-   },
-   "qx": {
-    "kind": "none",
-    "note": "上游无 QX 原版"
-   },
-   "surge": {
-    "kind": "none",
-    "note": "上游无 Surge 原版"
    },
    "scripting": {
     "kind": "none"

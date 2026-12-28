@@ -1,8 +1,8 @@
 {
- "total": 230,
- "registry": 157,
+ "total": 229,
+ "registry": 156,
  "counts": {
-  "loon": 97,
+  "loon": 96,
   "qx": 89,
   "egern": 8,
   "surge": 33,
@@ -696,14 +696,14 @@
   {
    "client": "loon",
    "name": "美团去广告",
-   "desc": "jq 净化 + 缓存头剥离脚本：清理开屏、搜索热词、购物车横幅/推荐流，开关隐藏底栏视频/小团 AI/我的页钱包工具栏",
-   "author": "ZenmoFeiShi, nono, aoomee",
+   "desc": "jq 精简：清理开屏、底栏视频/小团、搜索热词、购物车推荐流，隐藏我的页钱包与工具栏，首页推广/皮肤与旅行页精简",
+   "author": "nono, ZenmoFeiShi",
    "category": "去广告",
-   "icon": "https://raw.githubusercontent.com/fmz200/wool_scripts/main/icons/apps/meituan.png",
+   "icon": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/62/80/20/62802016-bc1a-c053-2032-b16805d631d6/AppIcon-0-0-1x_U007emarketing-0-0-0-7-0-0-sRGB-85-220.png/256x256bb.jpg",
    "path": "Plugins/loon/Meituan.lpx",
    "raw": "https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/loon/Meituan.lpx",
    "import": "https://www.nsloon.com/openloon/import?plugin=https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/loon/Meituan.lpx",
-   "source": "https://raw.githubusercontent.com/aoomee/Loon-Adblock/main/plugins/Meituan.lpx"
+   "source": "https://raw.githubusercontent.com/Xiang-0925/Loon-Plugins/main/meituan.plugin"
   },
   {
    "client": "loon",
@@ -872,18 +872,6 @@
    "raw": "https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/loon/Taobao.lpx",
    "import": "https://www.nsloon.com/openloon/import?plugin=https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/loon/Taobao.lpx",
    "source": "https://raw.githubusercontent.com/xingjiu29/Taobao/refs/heads/main/Taobao.plugin"
-  },
-  {
-   "client": "loon",
-   "name": "淘宝淘金币签到",
-   "desc": "每天 8:40 自动签到，首次手动签一次存请求",
-   "author": "Nono",
-   "category": "签到",
-   "icon": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/c3/c7/3a/c3c73a01-14c9-650a-1a47-98baecef9801/AppIcon-0-0-1x_U007emarketing-0-10-0-85-220.png/256x256bb.jpg",
-   "path": "Plugins/loon/TaobaoCoinSign.lpx",
-   "raw": "https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/loon/TaobaoCoinSign.lpx",
-   "import": "https://www.nsloon.com/openloon/import?plugin=https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/loon/TaobaoCoinSign.lpx",
-   "source": "https://xiang-0925.github.io/Loon-Plugins/taobao-coin-sign.plugin"
   },
   {
    "client": "loon",
@@ -1548,8 +1536,8 @@
   {
    "client": "qx",
    "name": "美团去广告",
-   "desc": "jq 净化 + 缓存头剥离脚本：清理开屏、搜索热词、购物车横幅/推荐流，开关隐藏底栏视频/小团 AI/我的页钱包工具栏",
-   "author": "ZenmoFeiShi, nono, aoomee",
+   "desc": "jq 精简：清理开屏、底栏视频/小团、搜索热词、购物车推荐流，隐藏我的页钱包与工具栏，首页推广/皮肤与旅行页精简",
+   "author": "nono, ZenmoFeiShi",
    "category": "去广告",
    "icon": "",
    "path": "Plugins/qx/MT.conf",

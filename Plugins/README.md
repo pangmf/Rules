@@ -12,11 +12,11 @@
 
 ## 总览
 
-注册表共 157 条。各端原生：Loon 97 / Quantumult X 89 / Egern 8 / Surge 33 / Scripting 3。
+注册表共 156 条。各端原生：Loon 96 / Quantumult X 89 / Egern 8 / Surge 33 / Scripting 3。
 
-## Loon 原生（97）
+## Loon 原生（96）
 
-`Plugins/loon/` 共 101 个文件，另有 4 个转写版（拼多多打卡、蔚来签到与惊喜商城、中国移动 · 净化与签到（Tag36）、中国联通 · 净化与签到（Tag36））不在本节。
+`Plugins/loon/` 共 100 个文件，另有 4 个转写版（拼多多打卡、蔚来签到与惊喜商城、中国移动 · 净化与签到（Tag36）、中国联通 · 净化与签到（Tag36））不在本节。
 
 | 名称 | 用途简述 | 导入 | 源地址 |
 |---|---|---|---|
@@ -77,7 +77,7 @@
 | Loon 面板 | 给 Scripting「Loon 面板」小组件提供数据：定时体检节点（延迟、出口、解锁），网络切换后自动复测，节点挂了发通知或自动切换，锁定的策略组被还原时改回来；小组件可切换模式… | [导入](https://www.nsloon.com/openloon/import?plugin=https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/loon/LoonPanel.lpx) | https://raw.githubusercontent.com/MaYIHEI/patch/refs/heads/main/scripting/loon-panel/loon/loon-panel.lpx |
 | 芒果TV去广告 | 详情看芒果TV「我的」页面最下面「去广告设置」 | [导入](https://www.nsloon.com/openloon/import?plugin=https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/loon/MgtvAd.lpx) | https://raw.githubusercontent.com/Yu9191/MgtvAd/main/mgtv.lpx |
 | 猫眼去广告 | 精简首页及各分页/演出页及各分页/搜索页/我的页 支持自定义首页/搜索页/演出页/我的页 | [导入](https://www.nsloon.com/openloon/import?plugin=https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/loon/Maoyan.lpx) | https://raw.githubusercontent.com/xingjiu29/Maoyan/refs/heads/main/Maoyan.plugin |
-| 美团去广告 | jq 净化 + 缓存头剥离脚本：清理开屏、搜索热词、购物车横幅/推荐流，开关隐藏底栏视频/小团 AI/我的页钱包工具栏 | [导入](https://www.nsloon.com/openloon/import?plugin=https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/loon/Meituan.lpx) | https://raw.githubusercontent.com/aoomee/Loon-Adblock/main/plugins/Meituan.lpx |
+| 美团去广告 | jq 精简：清理开屏、底栏视频/小团、搜索热词、购物车推荐流，隐藏我的页钱包与工具栏，首页推广/皮肤与旅行页精简 | [导入](https://www.nsloon.com/openloon/import?plugin=https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/loon/Meituan.lpx) | https://raw.githubusercontent.com/Xiang-0925/Loon-Plugins/main/meituan.plugin |
 | 美柚 | 过滤美柚广告 | [导入](https://www.nsloon.com/openloon/import?plugin=https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/loon/MeetYou.lpx) | https://loon.103516.xyz/Plugin/MeetYou.lpx |
 | 墨鱼去开屏2.0 | 去除开屏广告，部分APP要清除缓存或者重新安装拦截广告才会生效! | [导入](https://www.nsloon.com/openloon/import?plugin=https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/loon/StartUpAds.lpx) | https://loon.103516.xyz/Plugin/StartUpAds.lpx |
 | NodeSeek & DeepFlood | NodeSeek、DeepFlood每日签到。 登录账号进入个人页面以获取Cookie，成功后关闭Cookie脚本。 支… | [导入](https://www.nsloon.com/openloon/import?plugin=https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/loon/NodeSeek.lpx) | https://loon.103516.xyz/Plugin/NodeSeek.lpx |
@@ -92,7 +92,6 @@
 | 顺丰速运 | 过滤顺丰速运广告 | [导入](https://www.nsloon.com/openloon/import?plugin=https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/loon/SF-Express.lpx) | https://loon.103516.xyz/Plugin/SF-Express.lpx |
 | Spotify | 移除Spotify广告并解锁部分高级功能。音质无法设置为“极高（Very High）”。设置中Protobuf脚本只能启用其中一个，不能同时启用。启用插件后，请重新登录以应用完整配… | [导入](https://www.nsloon.com/openloon/import?plugin=https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/loon/Spotify_CN.lpx) | https://raw.githubusercontent.com/devchristian1337/loon-plugins/main/Plugins/Spotify.lpx |
 | 淘宝去广告 | 移除开屏广告与弹窗广告 移除「首页」金刚区图标栏、信息流广告与营销卡片、支持自定义顶栏频道 移除底栏视频角标 移除「消息… | [导入](https://www.nsloon.com/openloon/import?plugin=https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/loon/Taobao.lpx) | https://raw.githubusercontent.com/xingjiu29/Taobao/refs/heads/main/Taobao.plugin |
-| 淘宝淘金币签到 | 每天 8:40 自动签到，首次手动签一次存请求 | [导入](https://www.nsloon.com/openloon/import?plugin=https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/loon/TaobaoCoinSign.lpx) | https://xiang-0925.github.io/Loon-Plugins/taobao-coin-sign.plugin |
 | Telegram | Telegram外部链接跳转，可选目标客户端为Telegram、Swiftgram、Nagram、Turrit、iMe、… | [导入](https://www.nsloon.com/openloon/import?plugin=https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/loon/Telegram.lpx) | https://loon.103516.xyz/Plugin/Telegram.lpx |
 | 腾讯文档 | 过滤腾讯文档广告 | [导入](https://www.nsloon.com/openloon/import?plugin=https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/loon/TencentDocs.lpx) | https://loon.103516.xyz/Plugin/TencentDocs.lpx |
 | 天猫去广告 | 移除开屏广告与弹窗广告 移除浮标 精简首页 移除信息流广告 移除底部浮条 支持自定义首页 移除我的页与首页下拉二楼 移除搜索框填充词 精简搜索页 精简消息页 精简我的页 精简购物车… | [导入](https://www.nsloon.com/openloon/import?plugin=https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/loon/Tmall.lpx) | https://raw.githubusercontent.com/xingjiu29/Tmall/refs/heads/main/Tmall.plugin |
@@ -155,7 +154,7 @@
 | 芒果TV会员 | 解锁芒果TV会员 | [导入](https://quantumult.app/x/open-app/add-resource?remote-resource=%7B%22rewrite_remote%22%3A%20%5B%22https%3A%2F%2Fraw.githubusercontent.com%2Fpangmf%2FRules%2Fmaster%2FPlugins%2Fqx%2Fmgtv_vip.conf%2C%20tag%3D%E8%8A%92%E6%9E%9CTV%E4%BC%9A%E5%91%98%2C%20enabled%3Dfalse%22%5D%7D) | https://raw.githubusercontent.com/ZenmoFeiShi/Qx/main/mgtv_vip.snippet |
 | 芒果TV去广告 | 详情看芒果TV「我的」页面最下面「去广告设置」 | [导入](https://quantumult.app/x/open-app/add-resource?remote-resource=%7B%22rewrite_remote%22%3A%20%5B%22https%3A%2F%2Fraw.githubusercontent.com%2Fpangmf%2FRules%2Fmaster%2FPlugins%2Fqx%2Fmgtv.quanx.conf%2C%20tag%3D%E8%8A%92%E6%9E%9CTV%E5%8E%BB%E5%B9%BF%E5%91%8A%2C%20enabled%3Dfalse%22%5D%7D) | https://raw.githubusercontent.com/Yu9191/MgtvAd/main/mgtv.quanx.conf |
 | 猫眼去广告 | 精简首页及各分页/演出页及各分页/搜索页/我的页 支持自定义首页/搜索页/演出页/我的页 | [导入](https://quantumult.app/x/open-app/add-resource?remote-resource=%7B%22rewrite_remote%22%3A%20%5B%22https%3A%2F%2Fraw.githubusercontent.com%2Fpangmf%2FRules%2Fmaster%2FPlugins%2Fqx%2FMaoyan.conf%2C%20tag%3D%E7%8C%AB%E7%9C%BC%E5%8E%BB%E5%B9%BF%E5%91%8A%2C%20enabled%3Dfalse%22%5D%7D) | https://raw.githubusercontent.com/xingjiu29/Maoyan/refs/heads/main/Maoyan.snippet |
-| 美团去广告 | jq 净化 + 缓存头剥离脚本：清理开屏、搜索热词、购物车横幅/推荐流，开关隐藏底栏视频/小团 AI/我的页钱包工具栏 | [导入](https://quantumult.app/x/open-app/add-resource?remote-resource=%7B%22rewrite_remote%22%3A%20%5B%22https%3A%2F%2Fraw.githubusercontent.com%2Fpangmf%2FRules%2Fmaster%2FPlugins%2Fqx%2FMT.conf%2C%20tag%3D%E7%BE%8E%E5%9B%A2%E5%8E%BB%E5%B9%BF%E5%91%8A%2C%20enabled%3Dfalse%22%5D%7D) | https://raw.githubusercontent.com/ZenmoFeiShi/Qx/main/MT.snippet |
+| 美团去广告 | jq 精简：清理开屏、底栏视频/小团、搜索热词、购物车推荐流，隐藏我的页钱包与工具栏，首页推广/皮肤与旅行页精简 | [导入](https://quantumult.app/x/open-app/add-resource?remote-resource=%7B%22rewrite_remote%22%3A%20%5B%22https%3A%2F%2Fraw.githubusercontent.com%2Fpangmf%2FRules%2Fmaster%2FPlugins%2Fqx%2FMT.conf%2C%20tag%3D%E7%BE%8E%E5%9B%A2%E5%8E%BB%E5%B9%BF%E5%91%8A%2C%20enabled%3Dfalse%22%5D%7D) | https://raw.githubusercontent.com/ZenmoFeiShi/Qx/main/MT.snippet |
 | 美柚 | 过滤美柚广告 | [导入](https://quantumult.app/x/open-app/add-resource?remote-resource=%7B%22rewrite_remote%22%3A%20%5B%22https%3A%2F%2Fraw.githubusercontent.com%2Fpangmf%2FRules%2Fmaster%2FPlugins%2Fqx%2FMeiYouAds.conf%2C%20tag%3D%E7%BE%8E%E6%9F%9A%2C%20enabled%3Dfalse%22%5D%7D) | — |
 | 美的服务签到 | 美的服务小程序每日自动签到，自动获取与刷新 CK（进入会员中心一次） | [导入](https://quantumult.app/x/open-app/add-resource?remote-resource=%7B%22rewrite_remote%22%3A%20%5B%22https%3A%2F%2Fraw.githubusercontent.com%2Fpangmf%2FRules%2Fmaster%2FPlugins%2Fqx%2Fmidea.conf%2C%20tag%3D%E7%BE%8E%E7%9A%84%E6%9C%8D%E5%8A%A1%E7%AD%BE%E5%88%B0%2C%20enabled%3Dfalse%22%5D%7D) | https://raw.githubusercontent.com/ZenmoFeiShi/Qx/main/docs/qx/midea.snippet |
 | 咪咕视频 | 过滤咪咕视频广告 | [导入](https://quantumult.app/x/open-app/add-resource?remote-resource=%7B%22rewrite_remote%22%3A%20%5B%22https%3A%2F%2Fraw.githubusercontent.com%2Fpangmf%2FRules%2Fmaster%2FPlugins%2Fqx%2Fmigu_vip_share.conf%2C%20tag%3D%E5%92%AA%E5%92%95%E8%A7%86%E9%A2%91%2C%20enabled%3Dfalse%22%5D%7D) | https://raw.githubusercontent.com/ZenmoFeiShi/Qx/main/migu_vip_share.snippet |

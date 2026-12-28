@@ -175,15 +175,18 @@
   },
   {
    "name": "美团去广告",
-   "source_url": "https://raw.githubusercontent.com/aoomee/Loon-Adblock/main/plugins/Meituan.lpx",
-   "resolved_url": "https://raw.githubusercontent.com/aoomee/Loon-Adblock/main/plugins/Meituan.lpx",
+   "source_url": "https://raw.githubusercontent.com/Xiang-0925/Loon-Plugins/main/meituan.plugin",
+   "resolved_url": "https://raw.githubusercontent.com/Xiang-0925/Loon-Plugins/main/meituan.plugin",
    "version": null,
    "local_path": "Plugins/loon/Meituan.lpx",
-   "upstream_sha256": "9217983c61d70caeed14b876e1d289d2ff2c1a3be1824e42bc121205527458cb",
-   "bytes": 12854,
-   "fetched_at": "2026-12-11T03:05:29+00:00",
+   "upstream_sha256": "3673684b8fc7783398086571a8b319e11a2ec8909efd23f3fc39fd3c7aeba0b2",
+   "bytes": 8174,
+   "fetched_at": "2026-12-28T05:29:24+00:00",
    "enabled_in_conf": true,
-   "refs": []
+   "refs": [
+    "https://raw.githubusercontent.com/Xiang-0925/Loon-Plugins/main/meituan-travel-req.js",
+    "https://raw.githubusercontent.com/Xiang-0925/Loon-Plugins/main/meituan-travel-trim.js"
+   ]
   },
   {
    "name": "网易云音乐去广告",

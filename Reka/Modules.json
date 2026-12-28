@@ -85,9 +85,9 @@
   },
   {
     "enabled": true,
-    "id": "pddpure",
+    "id": "pddpure-surge",
     "name": "Hey拼多多！",
-    "url": "https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/loon/PDDPure.lpx"
+    "url": "https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/surge/PDDPure.sgmodule"
   },
   {
     "enabled": true,

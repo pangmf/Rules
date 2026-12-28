@@ -56,9 +56,9 @@ import {
   resolveAccountIndex,
   formatDayLabel,
 } from './lib/calc'
-import type { BillViewModel, SGCCSettings, MetricKey, RowDisplayMode } from './lib/types'
+import { applyStylePreset, type BillViewModel, type SGCCSettings, type MetricKey, type RowDisplayMode } from './lib/types'
 
-let settings = loadSettings()
+let settings = applyStylePreset(loadSettings())
 
 /** 小组件尺寸: 大/中/小 + 锁屏, 按 Widget.family 分发布局 (本地修正, 同步保留) */
 type Family = 'systemSmall' | 'systemMedium' | 'systemLarge' | 'systemExtraLarge' | 'accessoryCircular' | 'accessoryRectangular' | 'accessoryInline'
@@ -1249,7 +1249,7 @@ async function main() {
 
 /** App 内预览 (配置页小组件页用): 重新读设置后按指定尺寸渲染; 本地修正，同步保留 */
 export function refreshPreviewSettings() {
-  settings = loadSettings()
+  settings = applyStylePreset(loadSettings())
   chartColor = settings.chartColor as ShapeStyle
   accentColor = settings.accentColor as ShapeStyle
   chartHex = settings.chartColor

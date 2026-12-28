@@ -4346,7 +4346,7 @@
     "kind": "native",
     "path": "Plugins/scripting/SGCC_Mod/",
     "source_url": "https://github.com/jpcnmm2/Scripting/tree/master/SGCC_Mod",
-    "note": "Scripting 组件 v1.3.8，国网 App 官方直连免代理重写；remoteResource 改指本仓库 imarkr zip；本地修正系统液态玻璃 (regularMaterial+glassEffect) + 大/中/小号及锁屏尺寸适配 + BoxJS 导入签到合集账号，同步保留"
+    "note": "Scripting 组件 v1.3.9，国网 App 官方直连免代理重写；remoteResource 改指本仓库 imarkr zip；本地修正系统液态玻璃 (regularMaterial+glassEffect) + 大/中/小号及锁屏尺寸适配 + BoxJS 导入签到合集账号 + 预设样式库取代三栏组合定制 + 账户长 ID 显示修复，同步保留"
    },
    "exclusive": null,
    "reka": {

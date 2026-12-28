@@ -249,7 +249,7 @@ export function PickerRow<T extends string | number>(props: Label & { value: T; 
   return (
     <Line {...props}>
       <Picker title={props.title} labelsHidden pickerStyle="menu" value={props.value} disabled={props.disabled} onChanged={(v: any) => props.onChanged(v as T)}>
-        {props.options.map(([v, text]) => <Text tag={v}>{text}</Text>)}
+        {props.options.map(([v, text]) => <Text key={String(v)} tag={v} lineLimit={1}>{text}</Text>)}
       </Picker>
     </Line>
   )

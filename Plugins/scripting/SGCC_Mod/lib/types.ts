@@ -312,6 +312,8 @@ export interface SGCCSettings {
   step3: number
   /** 自定义户名，按账户下标存放（index -> 户名）。桌面小组件参数可复用它们区分多户 */
   accNames: string[]
+  /** 预设样式 id（样式库选择，取代三栏/组合自由定制；本地修正，同步保留） */
+  stylePreset: string
 }
 
 export const DEFAULT_SETTINGS: SGCCSettings = {
@@ -354,4 +356,41 @@ export const DEFAULT_SETTINGS: SGCCSettings = {
   step2: 0,
   step3: 0,
   accNames: [],
+  stylePreset: 'classic',
+}
+
+/* ── 预设样式库（本地修正，同步保留）：组合做成预设示例，取消三栏/组合自由定制 ── */
+export interface StylePreset {
+  id: string; name: string; desc: string; icon: string
+  rows: [RowDisplayMode, RowDisplayMode, RowDisplayMode]
+  groups: [[MetricKey, MetricKey], [MetricKey, MetricKey], [MetricKey, MetricKey]]
+}
+export const STYLE_PRESETS: StylePreset[] = [
+  { id: 'classic', name: '经典', icon: 'rectangle.3.group.fill', desc: '年度电费/上月电量、阶梯电量、近日用电图表',
+    rows: ['group1', 'step', 'group3'],
+    groups: [['yearFee', 'monthUsage'], ['yearUsage', 'currentMonthEle'], ['dayChart', 'dayFee']] },
+  { id: 'fee', name: '电费优先', icon: 'yensign.circle.fill', desc: '本月电费/余额、上期/年度电费、阶梯电量',
+    rows: ['group1', 'group2', 'step'],
+    groups: [['monthForecast', 'remainFee'], ['monthFee', 'yearFee'], ['dayChart', 'dayFee']] },
+  { id: 'usage', name: '电量优先', icon: 'bolt.fill', desc: '本月/上月电量、年度电量/近日用电、图表',
+    rows: ['group1', 'group2', 'group3'],
+    groups: [['currentMonthEle', 'monthUsage'], ['yearUsage', 'dayFee'], ['dayChart', 'none']] },
+  { id: 'chart', name: '图表', icon: 'chart.bar.fill', desc: '近日用电图表打头，本月与年度随后',
+    rows: ['group3', 'group1', 'group2'],
+    groups: [['monthForecast', 'currentMonthEle'], ['yearFee', 'yearUsage'], ['dayChart', 'dayFee']] },
+  { id: 'step', name: '阶梯', icon: 'stairs', desc: '阶梯电量打头，本月电费电量与图表随后',
+    rows: ['step', 'group1', 'group3'],
+    groups: [['monthForecast', 'currentMonthEle'], ['yearFee', 'yearUsage'], ['dayChart', 'dayFee']] },
+  { id: 'minimal', name: '简洁', icon: 'rectangle.compress.vertical', desc: '只看本月电费电量与余额/近日用电',
+    rows: ['group1', 'group2', 'group3'],
+    groups: [['monthForecast', 'currentMonthEle'], ['remainFee', 'dayFee'], ['none', 'none']] },
+]
+export const presetById = (id: string) => STYLE_PRESETS.find(p => p.id === id) ?? STYLE_PRESETS[0]
+/** 把预设套到设置上（覆盖旧三栏/组合字段，旧存档自动迁移到所选预设） */
+export function applyStylePreset(s: SGCCSettings): SGCCSettings {
+  const p = presetById(s.stylePreset)
+  return { ...s, row1Display: p.rows[0], row2Display: p.rows[1], row3Display: p.rows[2],
+    group1Left: p.groups[0][0], group1Right: p.groups[0][1],
+    group2Left: p.groups[1][0], group2Right: p.groups[1][1],
+    group3Left: p.groups[2][0], group3Right: p.groups[2][1] }
 }

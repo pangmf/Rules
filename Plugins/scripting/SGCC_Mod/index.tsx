@@ -46,7 +46,7 @@ import { loadSettings, saveSettings, resetSettings } from './lib/store'
 import { getBillData, listAccounts, sendSmsCode } from './lib/api'
 import { importFromBoxJS } from './lib/boxjs'
 import { clearCache, writeCache, CACHE_DIR } from './lib/cache'
-import { DEFAULT_SETTINGS, type BillViewModel, type SGCCSettings, type MetricKey, type RowDisplayMode } from './lib/types'
+import { DEFAULT_SETTINGS, STYLE_PRESETS, presetById, type BillViewModel, type SGCCSettings } from './lib/types'
 import { SGCCWidgetView, sgccDemoViewModel, refreshPreviewSettings, type SGCCFamily } from './widget'
 import { Block, Chip, Grid, Group, InfoRow, NavTile, Page, PickerRow, SmallButton, Stage, ActionRow, NavRow } from './kit'
 
@@ -67,7 +67,7 @@ const G = {
 type Account = { index: number; consNo: string; consName: string }
 
 /** 脚本版本号（与 script.json 保持一致） */
-const SCRIPT_VERSION = '1.3.8'
+const SCRIPT_VERSION = '1.3.9'
 const HAS_GLASS = Number((Device.systemVersion || '0').split('.')[0]) >= 26
 
 type PatchFn = <K extends keyof SGCCSettings>(key: K, value: SGCCSettings[K]) => void
@@ -251,112 +251,6 @@ function GNavRow({ icon, title, onPress }: { icon: string; title: string; onPres
 }
 
 /* ------------------------------------------------------------------ */
-/* 指标选项与行模式（原逻辑保留）                                    */
-/* ------------------------------------------------------------------ */
-
-const ROW_MODES = [
-  { tag: 0, value: 'group1' as const, label: '组合一' },
-  { tag: 1, value: 'group2' as const, label: '组合二' },
-  { tag: 2, value: 'group3' as const, label: '组合三' },
-  { tag: 3, value: 'step' as const, label: '阶梯电量' },
-]
-
-const METRIC_OPTIONS = [
-  // 费用类：账单金额相关（常用在前）
-  { tag: 9, value: 'monthForecast' as const, label: '本月电费' },
-  { tag: 0, value: 'monthFee' as const, label: '上期电费' },
-  { tag: 2, value: 'yearFee' as const, label: '年度电费' },
-  { tag: 6, value: 'remainFee' as const, label: '电费余额' },
-  // 电量类：用电度数相关
-  { tag: 4, value: 'currentMonthEle' as const, label: '本月电量' },
-  { tag: 1, value: 'monthUsage' as const, label: '上月电量' },
-  { tag: 3, value: 'yearUsage' as const, label: '年度电量' },
-  // 图表类：可视化数据
-  { tag: 7, value: 'dayChart' as const, label: '日用电图表' },
-  { tag: 5, value: 'dayFee' as const, label: '近日用电' },
-  // 其他
-  { tag: 8, value: 'none' as const, label: '不显示' },
-]
-
-const rowModeTag = (mode: RowDisplayMode) => ROW_MODES.find(r => r.value === mode)?.tag ?? 0
-const metricKeyTag = (key: MetricKey) => METRIC_OPTIONS.find(m => m.value === key)?.tag ?? 0
-
-function rowModePickers(settings: SGCCSettings, patch: PatchFn): JSX.Element[] {
-  const rows: Array<{ rowNum: 1 | 2 | 3; label: string }> = [
-    { rowNum: 1, label: '第一栏' },
-    { rowNum: 2, label: '第二栏' },
-    { rowNum: 3, label: '第三栏' },
-  ]
-  return rows.map(({ rowNum, label }) => {
-    const displayKey = rowNum === 1 ? 'row1Display' : rowNum === 2 ? 'row2Display' : 'row3Display'
-    const mode = settings[displayKey]
-    return (
-      <GRow key={`row${rowNum}-mode`} label={label}>
-        <Picker
-          title=""
-          value={rowModeTag(mode)}
-          onChanged={(v: number) => {
-            const m = ROW_MODES.find(r => r.tag === v)
-            if (m) patch(displayKey, m.value)
-          }}
-          pickerStyle="menu"
-        >
-          {ROW_MODES.map(r => (
-            <Text key={r.tag} tag={r.tag}>{r.label}</Text>
-          ))}
-        </Picker>
-      </GRow>
-    )
-  })
-}
-
-function groupContentPickers(settings: SGCCSettings, patch: PatchFn): JSX.Element[] {
-  const groups: Array<{ gn: 1 | 2 | 3; label: string }> = [
-    { gn: 1, label: '组合一' },
-    { gn: 2, label: '组合二' },
-    { gn: 3, label: '组合三' },
-  ]
-  const items: JSX.Element[] = []
-  for (const { gn, label } of groups) {
-    const leftKey = `group${gn}Left` as 'group1Left' | 'group2Left' | 'group3Left'
-    const rightKey = `group${gn}Right` as 'group1Right' | 'group2Right' | 'group3Right'
-    items.push(
-      <GRow key={`group${gn}-left`} label={`${label} · 左栏`}>
-        <Picker
-          title=""
-          value={metricKeyTag(settings[leftKey])}
-          onChanged={(v: number) => {
-            const m = METRIC_OPTIONS.find(o => o.tag === v)
-            if (m) patch(leftKey, m.value)
-          }}
-          pickerStyle="menu"
-        >
-          {METRIC_OPTIONS.map(o => (
-            <Text key={o.tag} tag={o.tag}>{o.label}</Text>
-          ))}
-        </Picker>
-      </GRow>,
-      <GRow key={`group${gn}-right`} label={`${label} · 右栏`}>
-        <Picker
-          title=""
-          value={metricKeyTag(settings[rightKey])}
-          onChanged={(v: number) => {
-            const m = METRIC_OPTIONS.find(o => o.tag === v)
-            if (m) patch(rightKey, m.value)
-          }}
-          pickerStyle="menu"
-        >
-          {METRIC_OPTIONS.map(o => (
-            <Text key={o.tag} tag={o.tag}>{o.label}</Text>
-          ))}
-        </Picker>
-      </GRow>,
-    )
-  }
-  return items
-}
-
-/* ------------------------------------------------------------------ */
 /* 电价行（原逻辑保留）                                              */
 /* ------------------------------------------------------------------ */
 
@@ -473,26 +367,6 @@ function DisplaySettingsView({ settings, patch }: DisplaySettingsProps) {
           </GRow>
         </VStack>
       </GCard>
-
-      {/* 三栏模式 */}
-      <VStack alignment="leading" spacing={0} padding={{ top: 20 }} frame={{ maxWidth: 'infinity' }}>
-        <GSectionHeader title="三栏模式" />
-        <GCard>
-          <VStack alignment="leading" spacing={0} frame={{ maxWidth: 'infinity' }}>
-            {rowModePickers(settings, patch)}
-          </VStack>
-        </GCard>
-      </VStack>
-
-      {/* 组合内容 */}
-      <VStack alignment="leading" spacing={0} padding={{ top: 20 }} frame={{ maxWidth: 'infinity' }}>
-        <GSectionHeader title="组合内容" />
-        <GCard>
-          <VStack alignment="leading" spacing={0} frame={{ maxWidth: 'infinity' }}>
-            {groupContentPickers(settings, patch)}
-          </VStack>
-        </GCard>
-      </VStack>
 
       {/* 柱状图 */}
       <VStack alignment="leading" spacing={0} padding={{ top: 20 }} frame={{ maxWidth: 'infinity' }}>
@@ -976,6 +850,55 @@ function Home() {
   )
 }
 
+
+/** 账户显示名: 国网返回的 consName 有时是长 ID 串, 直接进 Picker 会溢出整行; 异常名回退「账户 N」+ 户号尾号 */
+function accountLabel(a: Account): string {
+  const name = (a.consName || '').trim()
+  const tail = /^\d{4,}$/.test(a.consNo || '') ? ` ·${a.consNo.slice(-4)}` : ''
+  if (!name || name.length > 12 || /[:：]/.test(name) || /^[0-9a-f-]{12,}$/i.test(name)) return `账户 ${a.index + 1}${tail}`
+  return name
+}
+
+/** 样式库 (参照三网): 预设示例卡片 + 舞台预览, 示例/真实数据可切换, 点选即设为当前样式 */
+function StyleLibrary(props: { shared: Shared }) {
+  const { shared } = props
+  const [sample, setSample] = useState(!shared.vmReal)
+  const cur = presetById(shared.settings.stylePreset)
+  const vm = sample ? sgccDemoViewModel() : shared.vm
+  return (
+    <Page title="样式库">
+      <VStack alignment="leading" spacing={18}>
+        <Stage>
+          <Preview family="systemMedium" vm={vm} />
+          <Text font={12} foregroundStyle="secondaryLabel">{`${cur.name} · 中号${sample ? ' · 示例数据' : ''}`}</Text>
+        </Stage>
+        <Toggle title="示例预览" value={sample} onChanged={setSample} />
+        <VStack alignment="leading" spacing={12}>
+          {STYLE_PRESETS.map(p => (
+            <Button key={p.id} action={() => shared.patch('stylePreset', p.id)} buttonStyle="plain">
+              <HStack spacing={14} padding={{ horizontal: 14, vertical: 12 }} frame={{ maxWidth: 'infinity' }}>
+                <Chip icon={p.icon} />
+                <VStack alignment="leading" spacing={2}>
+                  <HStack spacing={6}>
+                    <Text font={15} fontWeight="medium" foregroundStyle="label">{p.name}</Text>
+                    {cur.id === p.id ? <Text font={11} foregroundStyle="secondaryLabel">当前</Text> : null}
+                  </HStack>
+                  <Text font={12} foregroundStyle="secondaryLabel" lineLimit={2}>{p.desc}</Text>
+                </VStack>
+                <Spacer />
+                {cur.id === p.id ? <Image systemName="checkmark.circle.fill" foregroundStyle="systemBlue" /> : null}
+              </HStack>
+            </Button>
+          ))}
+        </VStack>
+        <Text font={12} foregroundStyle="secondaryLabel" padding={{ horizontal: 4 }}>
+          预设决定中/大号右侧三行内容; 小号与锁屏不受影响。点选立即生效并刷新桌面小组件。
+        </Text>
+      </VStack>
+    </Page>
+  )
+}
+
 // ─────────────────────────────────────────────────────────────
 // 小组件页: 尺寸切换 + 舞台预览 + 立即刷新 + 其他尺寸 + 样式/外观
 // ─────────────────────────────────────────────────────────────
@@ -1039,7 +962,7 @@ function WidgetTab(props: { shared: Shared; close: any; toAccounts: () => void }
       </Block>
       <VStack alignment="leading" spacing={8}>
         <Grid>
-          <NavTile icon="square.grid.2x2" title="换个样式" value="三栏组合" destination={<DisplaySettingsView settings={shared.settings} patch={shared.patch} />} />
+          <NavTile icon="square.grid.2x2" title="换个样式" value={`共 ${STYLE_PRESETS.length} 种`} destination={<StyleLibrary shared={shared} />} />
           <NavTile icon="paintpalette" title="外观" value="素净" destination={<AppearancePage shared={shared} />} />
         </Grid>
         <Text font={12} foregroundStyle="secondaryLabel" padding={{ horizontal: 20 }}>
@@ -1115,7 +1038,7 @@ function AccountsTab(props: { shared: Shared; close: any }) {
             icon="person"
             title="当前账户"
             value={settings.accountIndex}
-            options={shared.accounts.map(a => [a.index, a.consName || `账户 ${a.index + 1}`] as [number, string])}
+            options={shared.accounts.map(a => [a.index, accountLabel(a)] as [number, string])}
             onChanged={v => { patch('accountIndex', v); shared.refreshPreview() }}
           />
         ) : (

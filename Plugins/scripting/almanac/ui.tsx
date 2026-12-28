@@ -193,13 +193,16 @@ function SmallView(props: { data: AlmanacData; inApp?: boolean }) {
 /** 中号: 日期头 + 角标 + 农历行 + 四行 (内容直接置于玻璃面板, 行不叠卡防撑高) */
 function MediumView(props: { data: AlmanacData; inApp?: boolean }) {
   const d = props.data
+  // 本地修正，同步保留: 周次+教学周长角标 (教学17周 · 第53周) 与日期抢宽,
+  // 日期被截成「2026年12月28日 星…」; 长角标时日期/角标同步降一档, 星座模式不变
+  const longBadge = !!d.teachingWeekShort
   return (
     <Root inApp={props.inApp} padding={12} spacing={5}>
       <HStack spacing={5}>
-        <Image systemName="calendar" font={17} foregroundStyle="label" />
-        <Text font={16} fontWeight="bold" foregroundStyle="label" lineLimit={1} minScaleFactor={0.65}>{d.dateLine}</Text>
+        <Image systemName="calendar" font={longBadge ? 15 : 17} foregroundStyle="label" />
+        <Text font={longBadge ? 14 : 16} fontWeight="bold" foregroundStyle="label" lineLimit={1} minScaleFactor={0.65}>{d.dateLine}</Text>
         <Spacer minLength={4} />
-        <Badge data={d} size={11} compact />
+        <Badge data={d} size={longBadge ? 10 : 11} compact padH={longBadge ? 6 : 8} />
       </HStack>
       <Text font={14} fontWeight="bold" foregroundStyle={dyn(GOLD)} lineLimit={1} minScaleFactor={0.8}>{d.lunarLine}</Text>
       {/* 本地修正，同步保留: 中号宜/忌各限 1 行截断省略, 任一 >10 项折 2 行总高 164-178>158 */}
@@ -224,14 +227,19 @@ function LargeView(props: { data: AlmanacData; inApp?: boolean }) {
       <Text font={valueSize} fontWeight="bold" foregroundStyle="label" lineLimit={1} minScaleFactor={0.75}>{value}</Text>
     </VStack>
   )
+  // 本地修正，同步保留: 同中号, 周次+教学周长角标时日期/角标降一档防截断
+  const longBadge = !!d.teachingWeekShort
   return (
     <Root inApp={props.inApp} padding={14} spacing={6}>
       <HStack spacing={5}>
-        <Image systemName="calendar" font={19} foregroundStyle="label" />
-        <Text font={18} fontWeight="bold" foregroundStyle="label" lineLimit={1} minScaleFactor={0.65}>{d.dateLine}</Text>
+        <Image systemName="calendar" font={longBadge ? 16 : 19} foregroundStyle="label" />
+        <Text font={longBadge ? 15 : 18} fontWeight="bold" foregroundStyle="label" lineLimit={1} minScaleFactor={0.65}>{d.dateLine}</Text>
         <Spacer minLength={4} />
-        <Badge data={d} size={11} compact />
+        <Badge data={d} size={longBadge ? 10 : 11} compact padH={longBadge ? 6 : 8} />
       </HStack>
+      {/* 本地修正，同步保留: 留白拆到各区块间均分 (3 个 Spacer), 之前单个 Spacer
+          全堆在节气卡与底栏之间, 底行与上一行留空太多; 内容撑满时自动收缩 */}
+      <Spacer minLength={0} />
       <VStack
         padding={{ horizontal: 10, vertical: 5 }}
         frame={{ maxWidth: 'infinity', alignment: 'leading' }}
@@ -239,6 +247,7 @@ function LargeView(props: { data: AlmanacData; inApp?: boolean }) {
       >
         <Text font={16} fontWeight="bold" foregroundStyle={dyn(GOLD)} lineLimit={1} minScaleFactor={0.85}>{d.lunarLine}</Text>
       </VStack>
+      <Spacer minLength={0} />
       {/* 本地修正，同步保留: 大号 maxW 36→40 + 宜/忌限 3 行, 原总高超 354 约 30pt */}
       {rows(d, { fz: 14, cfz: 12, icz: 15, lw: 60, maxW: 40 }, true, 3)}
       <Spacer minLength={0} />

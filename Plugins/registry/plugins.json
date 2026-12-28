@@ -24,8 +24,8 @@
    "native": 33
   },
   "scripting": {
-   "none": 154,
-   "native": 4
+   "none": 152,
+   "native": 6
   },
   "reka": {
    "none": 156,
@@ -2402,11 +2402,16 @@
     "kind": "none",
     "note": "上游无 Surge 原版"
    },
-   "exclusive": "egern",
+   "exclusive": null,
    "reka": {
     "kind": "native",
     "path": "Plugins/reka/Almanac.rkmod",
     "note": "本地由 Egern 小组件转换，Home 面板液态玻璃"
+   },
+   "scripting": {
+    "kind": "native",
+    "path": "Plugins/scripting/almanac/",
+    "note": "Scripting 组件 v1.0.0，本地由 Egern 岁时黄历小组件转换，系统液态玻璃；remoteResource 指本仓库 imarkr zip"
    }
   },
   {
@@ -2453,11 +2458,16 @@
     "kind": "none",
     "note": "上游无 Surge 原版"
    },
-   "exclusive": "egern",
+   "exclusive": null,
    "reka": {
     "kind": "native",
     "path": "Plugins/reka/Oil_Widget.rkmod",
     "note": "本地由 Egern 小组件转换，Home 面板液态玻璃"
+   },
+   "scripting": {
+    "kind": "native",
+    "path": "Plugins/scripting/oil-price/",
+    "note": "Scripting 组件 v1.0.0，本地由 Egern 今日油价小组件转换，系统液态玻璃；remoteResource 指本仓库 imarkr zip"
    }
   },
   {

@@ -117,7 +117,7 @@ def main():
                     name = {"Almanac.yaml": "岁时黄历",
                             "ChinaMobile.yaml": "中国移动",
                             "Oil_Widget.yaml": "油价"}.get(name, name)
-                if client == "reka":
+                if client in ("reka", "scripting"):
                     name = {"Almanac.yaml": "岁时黄历",
                             "Oil_Widget.yaml": "今日油价"}.get(name, name)
                 desc = desc_old.get(it["name"]) or header_desc(entry["path"])

@@ -1,0 +1,24 @@
+{
+  "name": "今日油价",
+  "version": "1.0.0",
+  "description": "中石化油价小组件：92/95/98/柴油价格、调价倒计时与下轮预测、加满花费，系统液态玻璃风格",
+  "author": {
+    "name": "pangmf"
+  },
+  "entry": "index.tsx",
+  "icon": "fuelpump.fill",
+  "color": "rgba(255, 179, 64, 1)",
+  "runInApp": false,
+  "contributors": [],
+  "remoteResource": "https://www.imarkr.com/api/github/download/pangmf/Rules/Plugins/scripting/oil-price.zip?branch=master",
+  "iconImage": null,
+  "intentInputTypes": [],
+  "localizedNames": {
+    "en": "Oil Price",
+    "zh": "今日油价"
+  },
+  "localizedDescriptions": {
+    "en": "Sinopec fuel prices (92/95/98/diesel) with price-adjustment countdown, next-round forecast and full-tank cost, in system liquid glass.",
+    "zh": "桌面显示 92/95/98/柴油价格、调价倒计时与下轮预测、加满一箱的花费，系统液态玻璃风格。"
+  }
+}

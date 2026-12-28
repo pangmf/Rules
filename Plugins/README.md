@@ -12,7 +12,7 @@
 
 ## 总览
 
-注册表共 158 条。各端原生：Loon 97 / Quantumult X 89 / Egern 8 / Surge 33 / Scripting 4 / Reka 2。
+注册表共 158 条。各端原生：Loon 97 / Quantumult X 89 / Egern 8 / Surge 33 / Scripting 6 / Reka 2。
 
 ## Loon 原生（97）
 
@@ -226,8 +226,8 @@
 |  iRingo: 🌤 WeatherKit | iOS 18 & macOS 15 & watchOS 11 1.解锁全部天气功能 2.修改空气质量数据 3.修改下一小… | [导入](https://egernapp.com/modules/new?name=%EF%A3%BF%20iRingo%3A%20%F0%9F%8C%A4%20%EF%A3%BFWeatherKit&url=https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/egern/module/iRingo.WeatherKit.Rewrite.yaml) | — |
 | Script Hub | 重写 & 规则集转换，使用前请在本插件的详情页面为[PROXY]项分配代理策略。 | [导入](https://egernapp.com/modules/new?name=Script%20Hub&url=https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/egern/module/script-hub.egern.yaml) | — |
 | 中国移动 | "桌面/锁屏小组件：剩余话费 + 流量/其他流量/语音半圆仪表 + 近 7 天流量柱状图、今日已用、日均可用、用完预测。先在「中国移动」App 用短信验证码登录一次自动捕获参数" | [导入](https://egernapp.com/modules/new?name=ChinaMobile.yaml&url=https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/egern/module/ChinaMobile.yaml) | — |
-| 岁时黄历 | 尺寸支持：适配小号（农历信息全量）、中号（黄历基础布局）、大号（增加节气展示及换行处理）。 | [导入](https://egernapp.com/modules/new?name=Almanac.yaml&url=https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/egern/module/Almanac.yaml) | — |
-| 油价 | 92/95/98/柴油实时油价、调价倒计时进度条、加满一箱花费与本轮涨跌影响、临近调价预测（基于 jnlaoshu GasPrice 改版） | [导入](https://egernapp.com/modules/new?name=Oil_Widget.yaml&url=https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/egern/module/Oil_Widget.yaml) | — |
+| 岁时黄历 | 农历黄历小组件: 干支生肖、农历日期、二十四节气倒数、宜忌冲煞与运势, 顶部角标支持星座/周次与教学周, 小/中/大号及锁屏, 系统液态玻璃风格。 | [导入](https://egernapp.com/modules/new?name=Almanac.yaml&url=https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/egern/module/Almanac.yaml) | — |
+| 油价 | 桌面显示 92/95/98/柴油价格、调价倒计时与下轮预测、加满一箱的花费，系统液态玻璃风格。 | [导入](https://egernapp.com/modules/new?name=Oil_Widget.yaml&url=https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/egern/module/Oil_Widget.yaml) | — |
 
 ## Surge 原生（33）
 
@@ -267,17 +267,19 @@
 | 中国移动 | 过滤中国移动广告，可自定义。 支持Scripting中国移动小组件（https://www.imarkr.com/api… | [raw](https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/surge/ChinaMobile.sgmodule) | https://raw.githubusercontent.com/Tag36/Surge/refs/heads/main/cmcc.sgmodule |
 | 首旅如家去广告 | 移除弹窗广告 移除如盒商城弹窗、首页顶部营销轮播、腰部跨界推广横幅、酒店列表榜单插卡、酒店详情周边软广/房型横幅、我的页生活卡广告与下拉二楼及第三方统计埋点 | [raw](https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/surge/BTGHomeinns.sgmodule) | https://raw.githubusercontent.com/xingjiu29/BTG-Homeinns/refs/heads/main/BTG-Homeinns.sgmodule |
 
-## Scripting 原生（4）
+## Scripting 原生（6）
 
 Scripting 组件包在 `Plugins/scripting/<组件>/`，导入链接经 imarkr 把本仓库子目录打包成 zip；更新在 Scripting 里重新加载，不要重新导入。
-`Plugins/scripting/` 共 4 个组件。
+`Plugins/scripting/` 共 6 个组件。
 
 | 名称 | 用途简述 | 导入 | 源地址 |
 |---|---|---|---|
+| 今日油价 | 桌面显示 92/95/98/柴油价格、调价倒计时与下轮预测、加满一箱的花费，系统液态玻璃风格。 | [导入](scripting://import_scripts?urls=%5B%22https%3A%2F%2Fwww.imarkr.com%2Fapi%2Fgithub%2Fdownload%2Fpangmf%2FRules%2FPlugins%2Fscripting%2Foil-price.zip%3Fbranch%3Dmaster%22%5D) | — |
 | 快递取件 | 淘宝、京东、拼多多、抖音、顺丰、丰巢和小米、华为商城的包裹放在一起，有取件码、物流和桌面小组件。 | [导入](scripting://import_scripts?urls=%5B%22https%3A%2F%2Fwww.imarkr.com%2Fapi%2Fgithub%2Fdownload%2Fpangmf%2FRules%2FPlugins%2Fscripting%2Fexpress.zip%3Fbranch%3Dmaster%22%5D) | https://github.com/MaYIHEI/patch/tree/main/scripting/express |
 | Loon 面板 | 给 Scripting「Loon 面板」小组件提供数据：定时体检节点（延迟、出口、解锁），网络切换后自动复测，节点挂了发通知或自动切换，锁定的策略组被还原时改回来；小组件可切换模式… | [导入](scripting://import_scripts?urls=%5B%22https%3A%2F%2Fwww.imarkr.com%2Fapi%2Fgithub%2Fdownload%2Fpangmf%2FRules%2FPlugins%2Fscripting%2Floon-panel.zip%3Fbranch%3Dmaster%22%5D) | https://github.com/MaYIHEI/patch/tree/main/scripting/loon-panel |
 | 网上国网 |  | [导入](scripting://import_scripts?urls=%5B%22https%3A%2F%2Fwww.imarkr.com%2Fapi%2Fgithub%2Fdownload%2Fpangmf%2FRules%2FPlugins%2Fscripting%2FSGCC_Mod.zip%3Fbranch%3Dmaster%22%5D) | https://github.com/jpcnmm2/Scripting/tree/master/SGCC_Mod |
 | 三网组件 | 在桌面显示中国移动、联通、电信的话费余额和流量剩余。 | [导入](scripting://import_scripts?urls=%5B%22https%3A%2F%2Fwww.imarkr.com%2Fapi%2Fgithub%2Fdownload%2Fpangmf%2FRules%2FPlugins%2Fscripting%2Fsanwang.zip%3Fbranch%3Dmaster%22%5D) | https://github.com/MaYIHEI/patch/tree/main/scripting/sanwang |
+| 岁时黄历 | 农历黄历小组件: 干支生肖、农历日期、二十四节气倒数、宜忌冲煞与运势, 顶部角标支持星座/周次与教学周, 小/中/大号及锁屏, 系统液态玻璃风格。 | [导入](scripting://import_scripts?urls=%5B%22https%3A%2F%2Fwww.imarkr.com%2Fapi%2Fgithub%2Fdownload%2Fpangmf%2FRules%2FPlugins%2Fscripting%2Falmanac.zip%3Fbranch%3Dmaster%22%5D) | — |
 
 ## Reka 原生（2）
 
@@ -285,8 +287,8 @@ Reka 原生模块（.rkmod）在 `Plugins/reka/`，Home 面板液态玻璃（系
 
 | 名称 | 用途简述 | 导入 | 源地址 |
 |---|---|---|---|
-| 今日油价 | 92/95/98/柴油实时油价、调价倒计时与预测、加满一箱花费，Home 面板液态玻璃（系统 frost/well 材质）。由 Egern 小组件转换。 | [raw](https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/reka/Oil_Widget.rkmod) | — |
-| 岁时黄历 | 农历干支生肖、宜忌冲煞运势、二十四节气，Home 面板液态玻璃（系统 frost/well 材质）。由 Egern 小组件转换。 | [raw](https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/reka/Almanac.rkmod) | — |
+| 今日油价 | 桌面显示 92/95/98/柴油价格、调价倒计时与下轮预测、加满一箱的花费，系统液态玻璃风格。 | [raw](https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/reka/Oil_Widget.rkmod) | — |
+| 岁时黄历 | 农历黄历小组件: 干支生肖、农历日期、二十四节气倒数、宜忌冲煞与运势, 顶部角标支持星座/周次与教学周, 小/中/大号及锁屏, 系统液态玻璃风格。 | [raw](https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/reka/Almanac.rkmod) | — |
 
 
 ## 维护说明

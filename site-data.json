@@ -1,12 +1,12 @@
 {
- "total": 233,
+ "total": 235,
  "registry": 158,
  "counts": {
   "loon": 97,
   "qx": 89,
   "egern": 8,
   "surge": 33,
-  "scripting": 4,
+  "scripting": 6,
   "reka": 2
  },
  "modules": [
@@ -2736,6 +2736,18 @@
   },
   {
    "client": "scripting",
+   "name": "今日油价",
+   "desc": "桌面显示 92/95/98/柴油价格、调价倒计时与下轮预测、加满一箱的花费，系统液态玻璃风格。",
+   "author": "",
+   "category": "功能增强",
+   "icon": "",
+   "path": "Plugins/scripting/oil-price/",
+   "raw": "",
+   "import": "scripting://import_scripts?urls=%5B%22https%3A%2F%2Fwww.imarkr.com%2Fapi%2Fgithub%2Fdownload%2Fpangmf%2FRules%2FPlugins%2Fscripting%2Foil-price.zip%3Fbranch%3Dmaster%22%5D",
+   "source": ""
+  },
+  {
+   "client": "scripting",
    "name": "快递取件",
    "desc": "淘宝、京东、拼多多、抖音、顺丰、丰巢和小米、华为商城的包裹放在一起，有取件码、物流和桌面小组件。",
    "author": "MaYIHEI",
@@ -2781,6 +2793,18 @@
    "raw": "",
    "import": "scripting://import_scripts?urls=%5B%22https%3A%2F%2Fwww.imarkr.com%2Fapi%2Fgithub%2Fdownload%2Fpangmf%2FRules%2FPlugins%2Fscripting%2Fsanwang.zip%3Fbranch%3Dmaster%22%5D",
    "source": "https://github.com/MaYIHEI/patch/tree/main/scripting/sanwang"
+  },
+  {
+   "client": "scripting",
+   "name": "岁时黄历",
+   "desc": "农历黄历小组件: 干支生肖、农历日期、二十四节气倒数、宜忌冲煞与运势, 顶部角标支持星座/周次与教学周, 小/中/大号及锁屏, 系统液态玻璃风格。",
+   "author": "",
+   "category": "功能增强",
+   "icon": "",
+   "path": "Plugins/scripting/almanac/",
+   "raw": "",
+   "import": "scripting://import_scripts?urls=%5B%22https%3A%2F%2Fwww.imarkr.com%2Fapi%2Fgithub%2Fdownload%2Fpangmf%2FRules%2FPlugins%2Fscripting%2Falmanac.zip%3Fbranch%3Dmaster%22%5D",
+   "source": ""
   },
   {
    "client": "reka",

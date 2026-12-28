@@ -126,6 +126,8 @@ def main():
     egern = sorted(egern, key=sort_key)
     surge = rows_for("surge")
     scripting = rows_for("scripting")
+    scripting = [({"Almanac.yaml": "岁时黄历", "Oil_Widget.yaml": "今日油价"}.get(n, n), d, i, s) for n, d, i, s in scripting]
+    scripting = sorted(scripting, key=sort_key)
     reka = rows_for("reka")
     reka = [({"Almanac.yaml": "岁时黄历", "Oil_Widget.yaml": "今日油价"}.get(n, n), d, i, s) for n, d, i, s in reka]
     reka = sorted(reka, key=sort_key)

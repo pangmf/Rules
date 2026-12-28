@@ -1,0 +1,26 @@
+{
+    "author": {
+        "email": null,
+        "homepage": "https://github.com/pangmf",
+        "name": "pangmf"
+    },
+    "color": "rgba(169, 120, 22, 1)",
+    "contributors": [],
+    "description": "\u519c\u5386\u9ec4\u5386\u5c0f\u7ec4\u4ef6: \u5e72\u652f\u751f\u8096\u3001\u519c\u5386\u65e5\u671f\u3001\u4e8c\u5341\u56db\u8282\u6c14\u5012\u6570\u3001\u5b9c\u5fcc\u51b2\u715e\u4e0e\u8fd0\u52bf, \u9876\u90e8\u89d2\u6807\u652f\u6301\u661f\u5ea7/\u5468\u6b21\u4e0e\u6559\u5b66\u5468, \u5c0f/\u4e2d/\u5927\u53f7\u53ca\u9501\u5c4f, \u7cfb\u7edf\u6db2\u6001\u73bb\u7483\u98ce\u683c\u3002",
+    "entry": "index.tsx",
+    "icon": "calendar",
+    "iconImage": null,
+    "intentInputTypes": [],
+    "localizedDescriptions": {
+        "en": "Chinese lunar almanac widget: sexagenary cycle, zodiac, lunar date, solar-term countdown, yi/ji, chongsha and fortune, with zodiac-sign/week badge and teaching week. Small, medium, large and lock-screen sizes in system liquid glass style.",
+        "zh": "\u519c\u5386\u9ec4\u5386\u5c0f\u7ec4\u4ef6: \u5e72\u652f\u751f\u8096\u3001\u519c\u5386\u65e5\u671f\u3001\u4e8c\u5341\u56db\u8282\u6c14\u5012\u6570\u3001\u5b9c\u5fcc\u51b2\u715e\u4e0e\u8fd0\u52bf, \u9876\u90e8\u89d2\u6807\u652f\u6301\u661f\u5ea7/\u5468\u6b21\u4e0e\u6559\u5b66\u5468, \u5c0f/\u4e2d/\u5927\u53f7\u53ca\u9501\u5c4f, \u7cfb\u7edf\u6db2\u6001\u73bb\u7483\u98ce\u683c\u3002"
+    },
+    "localizedNames": {
+        "en": "Almanac",
+        "zh": "\u5c81\u65f6\u9ec4\u5386"
+    },
+    "name": "\u5c81\u65f6\u9ec4\u5386",
+    "remoteResource": "https://www.imarkr.com/api/github/download/pangmf/Rules/Plugins/scripting/almanac.zip?branch=master",
+    "runInApp": false,
+    "version": "1.0.0"
+}

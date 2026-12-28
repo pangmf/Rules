@@ -2411,7 +2411,7 @@
    "scripting": {
     "kind": "native",
     "path": "Plugins/scripting/almanac/",
-    "note": "Scripting 组件 v1.0.7，本地由 Egern 岁时黄历小组件转换，系统液态玻璃；remoteResource 指本仓库 imarkr zip；本地修正同步保留：背景挂根 widgetBackground 消黑边、中号宜忌限1行/大号限3行截断省略、折行按词条切不拆节气名、小号角标8pt/农历11pt、大号角标11pt+本年短文案+星星钳制0-5"
+    "note": "Scripting 组件 v1.0.8，本地由 Egern 岁时黄历小组件转换，系统液态玻璃；remoteResource 指本仓库 imarkr zip；本地修正同步保留：背景挂根 widgetBackground 消黑边、中号宜忌限1行/大号限3行截断省略、折行按词条切不拆节气名、小号角标8pt可收缩/农历11pt/底部行限宽防溢出、大号角标11pt+本年短文案+星星钳制0-5、教学周仅周次模式显示星座模式不显示"
    }
   },
   {

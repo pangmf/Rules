@@ -63,11 +63,26 @@ function Root(props: { inApp?: boolean; padding: number; spacing: number; childr
  * compact (小/中号): 教学3周·摩羯座 / 第52周 短文案; 大号用全文案。
  * 之前教学周+星座、周次长文案与日期行抢宽, 右上角被挤压截断:
  * 改短文案 + 单个 Text + fixedSize, 胶囊按内容定宽, 日期行先缩小。 */
-function Badge(props: { data: AlmanacData; size: number; compact?: boolean; padH?: number }) {
+function Badge(props: { data: AlmanacData; size: number; compact?: boolean; padH?: number; shrink?: boolean }) {
   const d = props.data
   const teach = props.compact ? d.teachingWeekShort : d.teachingWeek
   const top = props.compact ? d.topTextShort : d.topText
   const label = teach ? `${teach} · ${top}` : top
+  // 本地修正，同步保留: 小号角标限宽 92 + 文字可收缩, 周次+教学周 fixedSize
+  // 总宽超小号内容宽 (136-日期-间距), 之前文字溢出边界
+  if (props.shrink) {
+    return (
+      <HStack
+        spacing={3}
+        padding={{ horizontal: props.padH ?? 8, vertical: 3 }}
+        background={<Capsule fill={dyn(TINT.gold)} />}
+        frame={{ maxWidth: 92 }}
+      >
+        <Image systemName={teach ? 'book.closed' : d.topIcon} font={props.size} foregroundStyle={dyn(GOLD)} />
+        <Text font={props.size} fontWeight="bold" foregroundStyle="label" lineLimit={1} minScaleFactor={0.6}>{label}</Text>
+      </HStack>
+    )
+  }
   return (
     <HStack
       spacing={3}
@@ -142,32 +157,34 @@ function SmallView(props: { data: AlmanacData; inApp?: boolean }) {
         <Image systemName={icon} font={11} foregroundStyle={dyn(color)} />
         <Text font={11} fontWeight="bold" foregroundStyle={dyn(color)} lineLimit={1}>{label}</Text>
       </HStack>
-      <Text font={11} fontWeight="regular" foregroundStyle={dyn(BODY)} lineLimit={lines} minScaleFactor={0.75} fixedSize={{ horizontal: false, vertical: true }}>{text.replace(/\s+/g, ' ')}</Text>
+      {/* 本地修正，同步保留: 去 fixedSize 纵向理想高 + 限宽, 防长宜忌溢出小号边界 */}
+      <Text font={11} fontWeight="regular" foregroundStyle={dyn(BODY)} lineLimit={lines} minScaleFactor={0.75} frame={{ maxWidth: 'infinity', alignment: 'leading' }}>{text.replace(/\s+/g, ' ')}</Text>
     </HStack>
   ) : null
   return (
     <Root inApp={props.inApp} padding={11} spacing={4}>
-      <HStack spacing={5} alignment="center">
+      <HStack spacing={5} alignment="center" frame={{ maxWidth: 'infinity' }}>
         <Text font={32} fontWeight="bold" foregroundStyle="label" lineLimit={1} fixedSize>{String(d.day)}</Text>
         <Spacer minLength={2} />
         {/* 角标与月/周上下叠放右对齐: 教学周+星座横排会挤出小号宽度 */}
         <VStack alignment="trailing" spacing={3}>
           {/* 本地修正，同步保留: 小号角标 8pt + 横 padding 6, 教学周+星座总宽 144.8>136 挤边缘 */}
-          <Badge data={d} size={8} compact padH={6} />
+          <Badge data={d} size={8} compact padH={6} shrink />
           <Text font={11} fontWeight="bold" foregroundStyle="secondaryLabel" lineLimit={1} fixedSize>{`${d.month}月 · 周${d.weekday}`}</Text>
         </VStack>
       </HStack>
       {/* 本地修正，同步保留: 节气日农历行变长, 11pt + minScaleFactor 0.7 防截断 */}
-      <Text font={11} fontWeight="bold" foregroundStyle={dyn(GOLD)} lineLimit={1} minScaleFactor={0.7}>{d.lunarLine}</Text>
+      <Text font={11} fontWeight="bold" foregroundStyle={dyn(GOLD)} lineLimit={1} minScaleFactor={0.7} frame={{ maxWidth: 'infinity', alignment: 'leading' }}>{d.lunarLine}</Text>
       {labeled('checkmark.circle.fill', YI, '宜', d.yi, 1)}
       {labeled('xmark.circle.fill', JI, '忌', d.ji, 2)}
       <Spacer minLength={0} />
-      <HStack spacing={4} alignment="firstTextBaseline">
+      {/* 本地修正，同步保留: 底部行限宽 + 两侧可收缩去 fixedSize, 冲煞+节气总宽超 136 溢出边界 */}
+      <HStack spacing={4} alignment="firstTextBaseline" frame={{ maxWidth: 'infinity' }}>
         <Image systemName="shield.lefthalf.filled" font={10} foregroundStyle={dyn(GOLD)} />
-        <Text font={10} fontWeight="regular" foregroundStyle={dyn(BODY)} lineLimit={1} minScaleFactor={0.8}>{d.chongsha}</Text>
+        <Text font={10} fontWeight="regular" foregroundStyle={dyn(BODY)} lineLimit={1} minScaleFactor={0.65}>{d.chongsha}</Text>
         <Spacer minLength={2} />
         <Image systemName="leaf.arrow.circlepath" font={10} foregroundStyle={dyn(TERM)} />
-        <Text font={10} fontWeight="regular" foregroundStyle={dyn(BODY)} lineLimit={1} fixedSize>{d.upcomingTerms[0] || ''}</Text>
+        <Text font={10} fontWeight="regular" foregroundStyle={dyn(BODY)} lineLimit={1} minScaleFactor={0.7}>{d.upcomingTerms[0] || ''}</Text>
       </HStack>
     </Root>
   )

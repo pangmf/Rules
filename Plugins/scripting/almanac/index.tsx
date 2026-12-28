@@ -177,7 +177,7 @@ function StylePage(props: { shared: Shared }) {
         <Text tag="systemMedium">中</Text>
         <Text tag="systemLarge">大</Text>
       </Picker>
-      <Group title="顶部角标" note="星座模式显示当日星座; 周次模式显示本年第几周与第几天, 并同样显示教学周。单个小组件也可在参数里填 astro / week 覆盖这里的设置。">
+      <Group title="顶部角标" note="星座模式只显示当日星座, 不显示教学周; 周次模式显示本年第几周与第几天, 并显示教学周。单个小组件也可在参数里填 astro / week 覆盖这里的设置。">
         <PickerRow
           icon="sparkles"
           title="角标模式"
@@ -186,7 +186,7 @@ function StylePage(props: { shared: Shared }) {
           onChanged={v => shared.update({ mode: v })}
         />
       </Group>
-      <Group title="教学周" note="星座与周次模式下均显示在角标里。开学日期填该学期第一周的起始日, 如 2026-09-01; 未到开学显示「未开学」, 留空不显示。">
+      <Group title="教学周" note="仅周次模式显示在角标里, 星座模式不显示。开学日期填该学期第一周的起始日, 如 2026-09-01; 未到开学显示「未开学」, 留空不显示。">
         <ToggleRow
           icon="book.closed"
           title="显示教学周"

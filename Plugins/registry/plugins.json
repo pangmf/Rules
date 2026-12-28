@@ -28,8 +28,8 @@
    "native": 6
   },
   "reka": {
-   "none": 156,
-   "native": 2
+   "none": 153,
+   "native": 5
   }
  },
  "plugins": [
@@ -4204,7 +4204,12 @@
     "source_url": "https://github.com/MaYIHEI/patch/tree/main/scripting/express",
     "note": "Scripting 组件 v3.10.12（本地液态玻璃修正，同步保留），remoteResource 改指本仓库 imarkr zip"
    },
-   "exclusive": null
+   "exclusive": null,
+   "reka": {
+    "kind": "native",
+    "path": "Plugins/reka/Express.rkmod",
+    "note": "本地由 Scripting 快递取件转换，菜鸟 Cookie 查包裹 Home 面板液态玻璃"
+   }
   },
   {
    "id": "sanwang",
@@ -4235,7 +4240,12 @@
     "source_url": "https://github.com/MaYIHEI/patch/tree/main/scripting/sanwang",
     "note": "Scripting 组件 v3.1.2（本地液态玻璃修正，同步保留），remoteResource 改指本仓库 imarkr zip"
    },
-   "exclusive": null
+   "exclusive": null,
+   "reka": {
+    "kind": "native",
+    "path": "Plugins/reka/Sanwang.rkmod",
+    "note": "本地由 Scripting 三网组件转换，三网余额流量 Home 面板液态玻璃，凭证填模块参数"
+   }
   },
   {
    "id": "loon-panel",
@@ -4268,7 +4278,12 @@
     "source_url": "https://github.com/MaYIHEI/patch/tree/main/scripting/loon-panel",
     "note": "Scripting 组件 v1.0.10（本地液态玻璃修正，同步保留），remoteResource 改指本仓库 imarkr zip"
    },
-   "exclusive": null
+   "exclusive": null,
+   "reka": {
+    "kind": "native",
+    "path": "Plugins/reka/RekaPanel.rkmod",
+    "note": "本地由 Scripting Loon 面板转换，Reka 策略组/节点+机场用量 Home 面板液态玻璃"
+   }
   },
   {
    "id": "sgcc-mod",

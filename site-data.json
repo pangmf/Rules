@@ -1,5 +1,5 @@
 {
- "total": 235,
+ "total": 238,
  "registry": 158,
  "counts": {
   "loon": 97,
@@ -7,7 +7,7 @@
   "egern": 8,
   "surge": 33,
   "scripting": 6,
-  "reka": 2
+  "reka": 5
  },
  "modules": [
   {
@@ -2816,6 +2816,42 @@
    "path": "Plugins/reka/Oil_Widget.rkmod",
    "raw": "https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/reka/Oil_Widget.rkmod",
    "import": "https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/reka/Oil_Widget.rkmod",
+   "source": ""
+  },
+  {
+   "client": "reka",
+   "name": "快递取件",
+   "desc": "淘宝、京东、拼多多、抖音、顺丰、丰巢和小米、华为商城的包裹放在一起，有取件码、物流和桌面小组件。",
+   "author": "MaYIHEI",
+   "category": "工具",
+   "icon": "",
+   "path": "Plugins/reka/Express.rkmod",
+   "raw": "https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/reka/Express.rkmod",
+   "import": "https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/reka/Express.rkmod",
+   "source": ""
+  },
+  {
+   "client": "reka",
+   "name": "Loon 面板",
+   "desc": "给 Scripting「Loon 面板」小组件提供数据：定时体检节点（延迟、出口、解锁），网络切换后自动复测，节点挂了发通知或自动切换，锁定的策略组被还原时改回来；小组件可切换模式…",
+   "author": "MaYIHEI",
+   "category": "工具",
+   "icon": "",
+   "path": "Plugins/reka/RekaPanel.rkmod",
+   "raw": "https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/reka/RekaPanel.rkmod",
+   "import": "https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/reka/RekaPanel.rkmod",
+   "source": ""
+  },
+  {
+   "client": "reka",
+   "name": "三网组件",
+   "desc": "在桌面显示中国移动、联通、电信的话费余额和流量剩余。",
+   "author": "MaYIHEI",
+   "category": "工具",
+   "icon": "",
+   "path": "Plugins/reka/Sanwang.rkmod",
+   "raw": "https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/reka/Sanwang.rkmod",
+   "import": "https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/reka/Sanwang.rkmod",
    "source": ""
   },
   {

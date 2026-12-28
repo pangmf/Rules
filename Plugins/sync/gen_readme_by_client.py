@@ -108,7 +108,10 @@ def main():
             entry = it.get(client) or {}
             if entry.get("kind") in kinds and entry.get("path"):
                 name = it["name"]
-                desc = desc_old.get(name) or header_desc(entry["path"])
+                display = {"Almanac.yaml": "岁时黄历", "Oil_Widget.yaml": "今日油价",
+                           "ChinaMobile.yaml": "中国移动"}.get(name, name)
+                desc = (header_desc(entry["path"]) if name == "ChinaMobile.yaml"
+                        else desc_old.get(display) or header_desc(entry["path"]))
                 source = entry.get("source_url") or "—"
                 rows.append((name, clean(desc),
                              import_link(client, name, entry["path"]),

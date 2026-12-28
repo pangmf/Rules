@@ -5,8 +5,8 @@ meta:
   name:
     zh-Hans: 岁时黄历
     en: Almanac
-  description: 农历干支生肖、宜忌冲煞运势、二十四节气，Home 面板液态玻璃（系统 frost/well 材质）。由 Egern 小组件转换。
-  version: 1.1.0
+  description: 农历干支生肖、宜忌冲煞运势、二十四节气，Home 面板液态玻璃（系统 frost 液态玻璃材质）。由 Egern 小组件转换。
+  version: 1.1.1
   author: pangmf
   homepage: https://github.com/pangmf/Rules
   icon: calendar

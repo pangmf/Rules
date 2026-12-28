@@ -1,6 +1,6 @@
 // 今日油价 · Reka 原生面板（reka/1）
 // 由 Egern 小组件 Oil_Widget.js 转换：中石化接口/调价日历/预测逻辑不变，
-// 界面按 Egern 中号小组件样式重构：四张彩色油号卡 + 底部调价信息条（Reka view 节点，well 材质）。
+// 界面按 Egern 中号小组件样式重构：四张彩色油号卡 + 底部调价信息条（Reka view 节点，frost 系统液态玻璃材质）。
 const BASE = 'https://cx.sinopecsales.com/yjkqiantai';
 const QYJ_BASE = 'http://m.qiyoujiage.com';
 const PROVINCES = {
@@ -222,7 +222,7 @@ export default async function (ctx) {
   }
   if (!state) return { title, icon: 'fuelpump.fill', tone: 'error', chrome: 'minimal',
     content: `油价获取失败：${error || '未知错误'}`,
-    view: { type: 'vstack', spacing: 6, padding: 12, background: 'well', cornerRadius: 20, border: true, children: [
+    view: { type: 'vstack', spacing: 6, padding: 12, background: 'frost', cornerRadius: 20, border: true, children: [
       { type: 'text', style: 'headline', weight: 'bold', text: title },
       { type: 'text', style: 'body', color: 'bad', text: `获取失败：${error || '未知错误'}，点按重试` }
     ]}};
@@ -250,7 +250,7 @@ export default async function (ctx) {
   const cards = FUELS.filter(f => state.fuels[f.key]).map(f => {
     const v = state.fuels[f.key];
     const mine = f.id === myFuel;
-    return { type: 'vstack', spacing: 4, padding: { h: 6, v: 10 }, background: 'well', cornerRadius: 14, border: true,
+    return { type: 'vstack', spacing: 4, padding: { h: 6, v: 10 }, background: 'frost', cornerRadius: 14, border: true,
       children: [
         { type: 'hstack', spacing: 4, align: 'center', children: [
           { type: 'text', style: 'caption', weight: 'bold', color: f.tone, text: `● ${f.label}` },
@@ -279,7 +279,7 @@ export default async function (ctx) {
   return {
     title, icon: 'fuelpump.fill', tone: 'accent', chrome: 'minimal',
     content: `${contentLines}${win ? `\n🕐下轮 ${win.shortDate} · ${win.countdown}后` : ''}${trend ? ` 下轮预测 ${trend.text}` : ''}\n💧${fillText}${fillDelta ? ` · ${fillDelta.text}` : ''}${error ? '\n（缓存数据）' : ''}`,
-    view: { type: 'vstack', spacing: 10, padding: 14, background: 'well', cornerRadius: 20, border: true, children: [
+    view: { type: 'vstack', spacing: 10, padding: 14, background: 'frost', cornerRadius: 20, border: true, children: [
       { type: 'hstack', spacing: 8, align: 'center', children: [
         { type: 'icon', symbol: 'fuelpump.fill', size: 16, color: 'warn' },
         { type: 'text', style: 'headline', weight: 'bold', text: title },
@@ -287,7 +287,7 @@ export default async function (ctx) {
         { type: 'text', style: 'caption', color: 'secondary', text: updText + (error ? '（缓存）' : '') }
       ]},
       { type: 'grid', columns: 4, spacing: 8, children: cards },
-      { type: 'vstack', spacing: 6, padding: { h: 10, v: 8 }, background: 'well', cornerRadius: 14, border: true, children: [
+      { type: 'vstack', spacing: 6, padding: { h: 10, v: 8 }, background: 'frost', cornerRadius: 14, border: true, children: [
         ...(win ? [
           { type: 'hstack', spacing: 6, align: 'center', children: [
             { type: 'icon', symbol: 'clock.fill', size: 12, color: 'bad' },

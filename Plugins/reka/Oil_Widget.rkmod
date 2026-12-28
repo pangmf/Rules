@@ -5,8 +5,8 @@ meta:
   name:
     zh-Hans: 今日油价
     en: Oil Price
-  description: 92/95/98/柴油实时油价、调价倒计时与预测、加满一箱花费，Home 面板液态玻璃（系统 frost/well 材质）。由 Egern 小组件转换。
-  version: 1.1.0
+  description: 92/95/98/柴油实时油价、调价倒计时与预测、加满一箱花费，Home 面板液态玻璃（系统 frost 液态玻璃材质）。由 Egern 小组件转换。
+  version: 1.1.1
   author: pangmf
   homepage: https://github.com/pangmf/Rules
   icon: fuelpump.fill

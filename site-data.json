@@ -1,12 +1,12 @@
 {
- "total": 230,
- "registry": 157,
+ "total": 231,
+ "registry": 158,
  "counts": {
   "loon": 97,
   "qx": 89,
   "egern": 8,
   "surge": 33,
-  "scripting": 3
+  "scripting": 4
  },
  "modules": [
   {
@@ -699,7 +699,7 @@
    "desc": "jq 精简：清理开屏、底栏视频/小团、搜索热词、购物车推荐流，隐藏我的页钱包与工具栏，首页推广/皮肤与旅行页精简",
    "author": "nono, ZenmoFeiShi",
    "category": "去广告",
-   "icon": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/62/80/20/62802016-bc1a-c053-2032-b16805d631d6/AppIcon-0-0-1x_U007emarketing-0-0-0-7-0-0-sRGB-85-220.png/256x256bb.jpg",
+   "icon": "https://raw.githubusercontent.com/sooyaaabo/IconLibrary/main/App/MeiTuan.png",
    "path": "Plugins/loon/Meituan.lpx",
    "raw": "https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/loon/Meituan.lpx",
    "import": "https://www.nsloon.com/openloon/import?plugin=https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/loon/Meituan.lpx",
@@ -2756,6 +2756,18 @@
    "raw": "",
    "import": "scripting://import_scripts?urls=%5B%22https%3A%2F%2Fwww.imarkr.com%2Fapi%2Fgithub%2Fdownload%2Fpangmf%2FRules%2FPlugins%2Fscripting%2Floon-panel.zip%3Fbranch%3Dmaster%22%5D",
    "source": "https://github.com/MaYIHEI/patch/tree/main/scripting/loon-panel"
+  },
+  {
+   "client": "scripting",
+   "name": "网上国网",
+   "desc": "",
+   "author": "jpcnmm",
+   "category": "工具",
+   "icon": "",
+   "path": "Plugins/scripting/SGCC_Mod/",
+   "raw": "",
+   "import": "scripting://import_scripts?urls=%5B%22https%3A%2F%2Fwww.imarkr.com%2Fapi%2Fgithub%2Fdownload%2Fpangmf%2FRules%2FPlugins%2Fscripting%2FSGCC_Mod.zip%3Fbranch%3Dmaster%22%5D",
+   "source": "https://github.com/jpcnmm2/Scripting/tree/master/SGCC_Mod"
   },
   {
    "client": "scripting",

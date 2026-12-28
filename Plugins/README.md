@@ -12,7 +12,7 @@
 
 ## 总览
 
-注册表共 157 条。各端原生：Loon 97 / Quantumult X 89 / Egern 8 / Surge 33 / Scripting 3。
+注册表共 158 条。各端原生：Loon 97 / Quantumult X 89 / Egern 8 / Surge 33 / Scripting 4。
 
 ## Loon 原生（97）
 
@@ -267,15 +267,16 @@
 | 中国移动 | 过滤中国移动广告，可自定义。 支持Scripting中国移动小组件（https://www.imarkr.com/api… | [raw](https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/surge/ChinaMobile.sgmodule) | https://raw.githubusercontent.com/Tag36/Surge/refs/heads/main/cmcc.sgmodule |
 | 首旅如家去广告 | 移除弹窗广告 移除如盒商城弹窗、首页顶部营销轮播、腰部跨界推广横幅、酒店列表榜单插卡、酒店详情周边软广/房型横幅、我的页生活卡广告与下拉二楼及第三方统计埋点 | [raw](https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/surge/BTGHomeinns.sgmodule) | https://raw.githubusercontent.com/xingjiu29/BTG-Homeinns/refs/heads/main/BTG-Homeinns.sgmodule |
 
-## Scripting 原生（3）
+## Scripting 原生（4）
 
 Scripting 组件包在 `Plugins/scripting/<组件>/`，导入链接经 imarkr 把本仓库子目录打包成 zip；更新在 Scripting 里重新加载，不要重新导入。
-`Plugins/scripting/` 共 3 个组件。
+`Plugins/scripting/` 共 4 个组件。
 
 | 名称 | 用途简述 | 导入 | 源地址 |
 |---|---|---|---|
 | 快递取件 | 淘宝、京东、拼多多、抖音、顺丰、丰巢和小米、华为商城的包裹放在一起，有取件码、物流和桌面小组件。 | [导入](scripting://import_scripts?urls=%5B%22https%3A%2F%2Fwww.imarkr.com%2Fapi%2Fgithub%2Fdownload%2Fpangmf%2FRules%2FPlugins%2Fscripting%2Fexpress.zip%3Fbranch%3Dmaster%22%5D) | https://github.com/MaYIHEI/patch/tree/main/scripting/express |
 | Loon 面板 | 给 Scripting「Loon 面板」小组件提供数据：定时体检节点（延迟、出口、解锁），网络切换后自动复测，节点挂了发通知或自动切换，锁定的策略组被还原时改回来；小组件可切换模式… | [导入](scripting://import_scripts?urls=%5B%22https%3A%2F%2Fwww.imarkr.com%2Fapi%2Fgithub%2Fdownload%2Fpangmf%2FRules%2FPlugins%2Fscripting%2Floon-panel.zip%3Fbranch%3Dmaster%22%5D) | https://github.com/MaYIHEI/patch/tree/main/scripting/loon-panel |
+| 网上国网 |  | [导入](scripting://import_scripts?urls=%5B%22https%3A%2F%2Fwww.imarkr.com%2Fapi%2Fgithub%2Fdownload%2Fpangmf%2FRules%2FPlugins%2Fscripting%2FSGCC_Mod.zip%3Fbranch%3Dmaster%22%5D) | https://github.com/jpcnmm2/Scripting/tree/master/SGCC_Mod |
 | 三网组件 | 在桌面显示中国移动、联通、电信的话费余额和流量剩余。 | [导入](scripting://import_scripts?urls=%5B%22https%3A%2F%2Fwww.imarkr.com%2Fapi%2Fgithub%2Fdownload%2Fpangmf%2FRules%2FPlugins%2Fscripting%2Fsanwang.zip%3Fbranch%3Dmaster%22%5D) | https://github.com/MaYIHEI/patch/tree/main/scripting/sanwang |
 
 

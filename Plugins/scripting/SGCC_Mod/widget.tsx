@@ -145,11 +145,14 @@ function Metric({
         {label}
       </Text>
       <HStack alignment="firstTextBaseline" spacing={1.5}>
+        {/* 本地修正，同步保留: 大数值 (如年度电费 12345.67) 无缩放会挤爆右栏双指标, 限 1 行可缩 */}
         <Text
           font={17}
           fontWeight="medium"
           fontDesign="rounded"
           foregroundStyle={highlight ? overdueColor : valueColor}
+          lineLimit={1}
+          minScaleFactor={0.75}
         >
           {value}
         </Text>
@@ -562,6 +565,7 @@ function DayFeeMetric({ vm, settings, align = 'leading' }: { vm: BillViewModel; 
           fontDesign="rounded"
           foregroundStyle={chartColor}
           lineLimit={1}
+          minScaleFactor={0.75}
         >
           {vm.dayFee.toFixed(settings.dayFeeDecimals)}
         </Text>
@@ -593,7 +597,7 @@ function CurrentMonthMetric({ vm, align = 'leading' }: { vm: BillViewModel; alig
           </Text>
         ) : null}
         <HStack alignment="firstTextBaseline" spacing={1}>
-          <Text font={17} fontWeight="medium" fontDesign="rounded" foregroundStyle={valueColor} lineLimit={1}>
+          <Text font={17} fontWeight="medium" fontDesign="rounded" foregroundStyle={valueColor} lineLimit={1} minScaleFactor={0.75}>
             {vm.currentMonthEle.toFixed(0)}
           </Text>
           <Text font={9} fontWeight="semibold" foregroundStyle={labelColor}>
@@ -638,7 +642,7 @@ function MonthForecastMetric({ vm, align = 'leading' }: { vm: BillViewModel; ali
           </Text>
         ) : null}
         <HStack alignment="firstTextBaseline" spacing={1}>
-          <Text font={17} fontWeight="medium" fontDesign="rounded" foregroundStyle={valueColor} lineLimit={1}>
+          <Text font={17} fontWeight="medium" fontDesign="rounded" foregroundStyle={valueColor} lineLimit={1} minScaleFactor={0.75}>
             {f.forecastFee.toFixed(0)}
           </Text>
           <Text font={9} fontWeight="semibold" foregroundStyle={labelColor}>
@@ -805,7 +809,7 @@ function LeftPanel({ vm, settings, logoImage }: { vm: BillViewModel; settings: S
             frame={{ width: 16, height: 16 }}
             foregroundStyle={accentColor}
           />
-          <Text font={12} fontWeight="semibold" foregroundStyle={valueColor} lineLimit={1}>
+          <Text font={12} fontWeight="semibold" foregroundStyle={valueColor} lineLimit={1} minScaleFactor={0.75}>
             {title}
           </Text>
         </HStack>
@@ -828,6 +832,8 @@ function LeftPanel({ vm, settings, logoImage }: { vm: BillViewModel; settings: S
           fontWeight="semibold"
           fontDesign="rounded"
           foregroundStyle={amountColor}
+          lineLimit={1}
+          minScaleFactor={0.7}
         >
           {amount.toFixed(2)}
         </Text>
@@ -930,15 +936,11 @@ function RightPanel({ vm, settings }: { vm: BillViewModel; settings: SGCCSetting
   )
 }
 
-/** 背景层单独铺满: widgetBackground 只画在根视图 bounds 内, 系统内容边距会留黑边;
- *  Rectangle + ignoresSafeArea 把 regularMaterial 扩到边缘 (同黄历/油价), Clear/Tinted 下系统换玻璃 */
+/** 本地修正，同步保留: widgetBackground 直接挂根 ZStack (同油价/三网已验证写法),
+ *  系统把材质铺满整个小组件含内容边距; 之前挂子 Rectangle + ignoresSafeArea
+ *  在小组件环境不扩边, 四周留黑边。Clear/Tinted 下系统自动换液态玻璃。 */
 function Root({ children }: { children?: any }) {
-  return (
-    <ZStack frame={{ maxWidth: 'infinity', maxHeight: 'infinity' }}>
-      <Rectangle fill="clear" widgetBackground={bg} ignoresSafeArea />
-      {children}
-    </ZStack>
-  )
+  return <ZStack frame={{ maxWidth: 'infinity', maxHeight: 'infinity' }} widgetBackground={bg}>{children}</ZStack>
 }
 
 /** 中号: 原三栏布局不变 */
@@ -1061,7 +1063,7 @@ function AccessoryView({ vm, family = FAMILY }: { vm: BillViewModel; family?: Fa
   }
   if (family === 'accessoryInline') {
     return (
-      <Text font={12} lineLimit={1}>
+      <Text font={12} lineLimit={1} minScaleFactor={0.85}>
         {`${label} ${amount.toFixed(2)}元 · 本月 ${vm.currentMonthEle.toFixed(0)}度`}
       </Text>
     )

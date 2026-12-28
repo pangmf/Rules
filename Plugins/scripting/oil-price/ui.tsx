@@ -248,7 +248,8 @@ function Root(props: { inApp?: boolean; padding: number | { horizontal: number; 
 function Small(props: { view: OilView; inApp?: boolean }) {
   const { view } = props
   // 小号卡窄, 「常用」二字挤截油号, 隐藏文字只留描边标识
-  const o: CardOpts = { label: 10, price: 15, delta: 9, padV: 5, padH: 3, gap: 1, radius: 10, hideMine: true }
+  // 本地修正，同步保留: 小号四卡内容高 54.5>分配 46.4, 降 label9/price13/delta8/padV3 → 约 44
+  const o: CardOpts = { label: 9, price: 13, delta: 8, padV: 3, padH: 3, gap: 1, radius: 10, hideMine: true }
   return (
     <Root inApp={props.inApp} padding={11} spacing={6}>
       <HStack spacing={4} frame={{ maxWidth: 'infinity' }}>
@@ -288,7 +289,8 @@ function Medium(props: { view: OilView; inApp?: boolean }) {
       <HStack spacing={6} frame={{ maxWidth: 'infinity' }}>
         {FUELS.map(f => <PriceCard key={f.id} view={view} fuel={f} opts={o} />)}
       </HStack>
-      <InfoCard radius={12} padV={6} padH={9} spacing={4}>
+      {/* 本地修正，同步保留: 中号余量仅 2.7pt, 信息卡 padV 6→5 省 2pt */}
+      <InfoCard radius={12} padV={5} padH={9} spacing={4}>
         <HStack spacing={4} frame={{ maxWidth: 'infinity' }}>
           <CountdownRow view={view} barWidth={40} short />
           <Spacer minLength={4} />
@@ -453,8 +455,8 @@ function LockRectangular(props: { view: OilView; inApp?: boolean }) {
         <Image systemName="fuelpump.fill" font={11} foregroundStyle={fg} />
         <Text font={11} fontWeight="semibold" lineLimit={1} foregroundStyle={fg}>{view.title}</Text>
       </HStack>
-      <Text font={11} fontWeight="medium" monospacedDigit lineLimit={1} foregroundStyle={fg}>{prices}</Text>
-      <Text font={10} fontWeight="medium" lineLimit={1} foregroundStyle={dim}>
+      <Text font={11} fontWeight="medium" monospacedDigit lineLimit={1} minScaleFactor={0.85} foregroundStyle={fg}>{prices}</Text>
+      <Text font={10} fontWeight="medium" lineLimit={1} minScaleFactor={0.85} foregroundStyle={dim}>
         {view.win ? `${view.win.dateStr} 调价 · ${view.win.countdown}后` : '下轮调价 待公布'}
       </Text>
     </VStack>

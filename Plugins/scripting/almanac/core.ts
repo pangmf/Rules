@@ -101,7 +101,7 @@ export type AlmanacData = {
   topIcon: string       // sparkles / list.number
   topText: string       // 摩羯座 / 本年第52周 · 第362天
   topTextShort: string  // 摩羯座 / 第52周 (小/中号角标, 防右上角挤压截断)
-  teachingWeek: string  // 教学第3周 / 未开学 / '' (星座/周次模式均显示)
+  teachingWeek: string  // 教学第3周 / 未开学 / '' (仅星座模式)
   teachingWeekShort: string // 教学3周 / 未开学 / ''
   weekNo: number        // 本年第几周 (大号底栏)
   dayOfYear: number     // 本年第几天
@@ -123,7 +123,7 @@ function beijingNow(): Date {
 }
 
 function teachingWeekText(s: Settings, y: number, m: number, d: number): string {
-  if (!s.showTeachingWeek || !s.teachingWeekStart.trim()) return ''
+  if (s.mode !== 'astro' || !s.showTeachingWeek || !s.teachingWeekStart.trim()) return ''
   const tStart = new Date(s.teachingWeekStart.trim().replace(/-/g, '/'))
   if (isNaN(tStart.getTime())) return ''
   const diffDays = Math.floor(
@@ -244,25 +244,49 @@ export async function loadAlmanac(s: Settings): Promise<AlmanacData> {
     yi: getVal('yi', 'Yi', 'suit', 'appropriate').replace(/[.。]/g, ' ').trim(),
     ji: getVal('ji', 'Ji', 'avoid', 'taboo').replace(/[.。]/g, ' ').trim(),
     chongsha: chongsha && chongsha !== '无' ? chongsha : base.chongsha,
-    stars: '⭐'.repeat(parseInt(getVal('score', 'Score', 'pingfen', 'star')) || 4),
+    // 本地修正，同步保留: 星星数钳制 0-5 (上游异常值曾可撑爆大号运势卡), 无值默认 4
+    stars: '⭐'.repeat((() => { const n = parseInt(getVal('score', 'Score', 'pingfen', 'star')); return isNaN(n) ? 4 : Math.max(0, Math.min(5, n)) })()),
     fetched: true,
   }
 }
 
-/** 按显示宽度折行 (汉字宽 2), 中/大号宜忌行用, 原版算法 */
+/** 按显示宽度折行 (汉字宽 2), 中/大号宜忌行用。
+ * 本地修正，同步保留: 按词条切分 (空格/，分隔, 分隔符保留在行内), 不再按单字切
+ * (原算法会把「雨水」拆到两行); 单个词条本身超宽时才按字兜底硬切。 */
 export function splitTextToLines(str: string, maxW: number): string[] {
   if (!str) return []
+  const width = (s: string) => [...s].reduce((sum, c) => sum + (c.charCodeAt(0) > 255 ? 2 : 1.1), 0)
+  // 词条切分: 含 ， 时按 ， 切 (节气项「雨水 48天」内部空格不拆);
+  // 否则按空格切 (宜忌词条)。分隔符附在词条尾, 拼回即原文
+  const tokens = (/[，,]/.test(str)
+    ? str.match(/[^，,]+[，,]?/gu)
+    : str.match(/[^\s]+\s*|\s+/gu)) || []
   const lines: string[] = []
   let line = '', w = 0
-  for (const token of str.match(/[\d\/a-zA-Z.\-]+|./gu) || []) {
-    const tw = [...token].reduce((sum, c) => sum + (c.charCodeAt(0) > 255 ? 2 : 1.1), 0)
-    if (w + tw > maxW) {
-      lines.push(line.replace(/^[，\s]+|[，\s]+$/g, ''))
+  const push = () => {
+    const t = line.replace(/^[，\s]+|[，\s]+$/g, '')
+    if (t) lines.push(t)
+    line = ''; w = 0
+  }
+  for (const token of tokens) {
+    const tw = width(token)
+    if (tw > maxW) {
+      // 超宽单词条兜底: 先收当前行, 再按字硬切该词条
+      if (line) push()
+      let chunk = '', cw = 0
+      for (const ch of token) {
+        const chw = width(ch)
+        if (cw + chw > maxW && chunk) { lines.push(chunk.replace(/^[，\s]+|[，\s]+$/g, '')); chunk = ch; cw = chw }
+        else { chunk += ch; cw += chw }
+      }
+      line = chunk; w = cw
+    } else if (w + tw > maxW) {
+      push()
       line = token; w = tw
     } else {
       line += token; w += tw
     }
   }
-  if (line) lines.push(line.replace(/^[，\s]+|[，\s]+$/g, ''))
+  if (line) push()
   return lines
 }

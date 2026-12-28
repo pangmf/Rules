@@ -3,7 +3,7 @@
 // 系统液态玻璃: 根走 widgetBackground regularMaterial, Clear/Tinted 下系统自动换玻璃;
 // 内嵌卡片只用半透明语义色填充, 不用实色底盖住玻璃
 
-import { VStack, HStack, ZStack, Text, Image, Spacer, Capsule, Rectangle, RoundedRectangle } from 'scripting'
+import { VStack, HStack, ZStack, Text, Image, Spacer, Capsule, RoundedRectangle } from 'scripting'
 import type { DynamicShapeStyle } from 'scripting'
 
 import { splitTextToLines, type AlmanacData } from './core'
@@ -53,22 +53,17 @@ function Root(props: { inApp?: boolean; padding: number; spacing: number; childr
       </ZStack>
     )
   }
-  // 背景层单独铺满: widgetBackground 只画在根视图 bounds 内, 系统内容边距会留一圈黑边;
-  // Rectangle + ignoresSafeArea 把材质扩到小组件边缘, 内容位置不变。材质与 SGCC/三网等
-  // 其他脚本统一 regularMaterial; widgetBackground 在 Clear/Tinted/透明模式自动跳过。
-  return (
-    <ZStack frame={{ maxWidth: 'infinity', maxHeight: 'infinity' }}>
-      <Rectangle fill="clear" widgetBackground="regularMaterial" ignoresSafeArea />
-      {content}
-    </ZStack>
-  )
+  // 本地修正，同步保留: widgetBackground 直接挂根 ZStack (同油价/三网已验证写法),
+  // 系统把材质铺满整个小组件含内容边距; 之前挂子 Rectangle + ignoresSafeArea
+  // 在小组件环境不扩边, 四周留黑边。Clear/Tinted/透明模式系统自动换液态玻璃。
+  return <ZStack frame={{ maxWidth: 'infinity', maxHeight: 'infinity' }} widgetBackground="regularMaterial">{content}</ZStack>
 }
 
 /** 金色玻璃胶囊角标 (星座 / 周次 / 教学周)
  * compact (小/中号): 教学3周·摩羯座 / 第52周 短文案; 大号用全文案。
  * 之前教学周+星座、周次长文案与日期行抢宽, 右上角被挤压截断:
  * 改短文案 + 单个 Text + fixedSize, 胶囊按内容定宽, 日期行先缩小。 */
-function Badge(props: { data: AlmanacData; size: number; compact?: boolean }) {
+function Badge(props: { data: AlmanacData; size: number; compact?: boolean; padH?: number }) {
   const d = props.data
   const teach = props.compact ? d.teachingWeekShort : d.teachingWeek
   const top = props.compact ? d.topTextShort : d.topText
@@ -76,7 +71,7 @@ function Badge(props: { data: AlmanacData; size: number; compact?: boolean }) {
   return (
     <HStack
       spacing={3}
-      padding={{ horizontal: 8, vertical: 3 }}
+      padding={{ horizontal: props.padH ?? 8, vertical: 3 }}
       background={<Capsule fill={dyn(TINT.gold)} />}
       fixedSize
     >
@@ -91,11 +86,15 @@ type RowConfig = { fz: number; cfz: number; icz: number; lw: number; maxW: numbe
 /** 宜/忌/冲煞/节气一行: 标签列 + 折行文本; 大号整组一张语义玻璃卡 */
 function InfoRow(props: {
   raw: string; icon: string; color: Pair; label: string; tint: TintKey
-  config: RowConfig; card?: boolean
+  config: RowConfig; card?: boolean; maxLines?: number
 }) {
   const { config } = props
   if (!props.raw) return null
-  const lines = splitTextToLines(props.raw, config.maxW)
+  // 本地修正，同步保留: 限行截断省略, 防宜忌长文把中/大号撑出高度预算
+  const all = splitTextToLines(props.raw, config.maxW)
+  const lines = props.maxLines && all.length > props.maxLines
+    ? [...all.slice(0, props.maxLines - 1), `${all[props.maxLines - 1]}…`]
+    : all
   const body = (
     // firstTextBaseline: 左标签与右首行共基线; 之前 top 对齐 + 右侧长行被 minScaleFactor
     // 缩小 (节气行最明显), 左右看着不在同一行
@@ -114,7 +113,7 @@ function InfoRow(props: {
   if (!props.card) return body
   return (
     <VStack
-      padding={{ horizontal: 10, vertical: 7 }}
+      padding={{ horizontal: 10, vertical: 5 }}
       frame={{ maxWidth: 'infinity', alignment: 'leading' }}
       background={<RoundedRectangle cornerRadius={15} style="continuous" fill={dyn(TINT[props.tint])} />}
     >
@@ -123,11 +122,11 @@ function InfoRow(props: {
   )
 }
 
-function rows(d: AlmanacData, config: RowConfig, card: boolean) {
+function rows(d: AlmanacData, config: RowConfig, card: boolean, yiJiMaxLines?: number) {
   return (
-    <VStack alignment="leading" spacing={card ? 7 : 5} frame={{ maxWidth: 'infinity', alignment: 'leading' }}>
-      <InfoRow raw={d.yi} icon="checkmark.circle.fill" color={YI} label="宜" tint="yi" config={config} card={card} />
-      <InfoRow raw={d.ji} icon="xmark.circle.fill" color={JI} label="忌" tint="ji" config={config} card={card} />
+    <VStack alignment="leading" spacing={5} frame={{ maxWidth: 'infinity', alignment: 'leading' }}>
+      <InfoRow raw={d.yi} icon="checkmark.circle.fill" color={YI} label="宜" tint="yi" config={config} card={card} maxLines={yiJiMaxLines} />
+      <InfoRow raw={d.ji} icon="xmark.circle.fill" color={JI} label="忌" tint="ji" config={config} card={card} maxLines={yiJiMaxLines} />
       <InfoRow raw={card ? d.chongsha : `${d.chongsha}  |  运势: ${d.stars}`} icon="shield.lefthalf.filled" color={GOLD} label="冲煞" tint="gold" config={config} card={card} />
       <InfoRow raw={(card ? d.upcomingTermsLarge : d.upcomingTerms).join('，')} icon="leaf.arrow.circlepath" color={TERM} label="节气" tint="term" config={config} card={card} />
     </VStack>
@@ -153,11 +152,13 @@ function SmallView(props: { data: AlmanacData; inApp?: boolean }) {
         <Spacer minLength={2} />
         {/* 角标与月/周上下叠放右对齐: 教学周+星座横排会挤出小号宽度 */}
         <VStack alignment="trailing" spacing={3}>
-          <Badge data={d} size={9} compact />
+          {/* 本地修正，同步保留: 小号角标 8pt + 横 padding 6, 教学周+星座总宽 144.8>136 挤边缘 */}
+          <Badge data={d} size={8} compact padH={6} />
           <Text font={11} fontWeight="bold" foregroundStyle="secondaryLabel" lineLimit={1} fixedSize>{`${d.month}月 · 周${d.weekday}`}</Text>
         </VStack>
       </HStack>
-      <Text font={12} fontWeight="bold" foregroundStyle={dyn(GOLD)} lineLimit={1} minScaleFactor={0.75}>{d.lunarLine}</Text>
+      {/* 本地修正，同步保留: 节气日农历行变长, 11pt + minScaleFactor 0.7 防截断 */}
+      <Text font={11} fontWeight="bold" foregroundStyle={dyn(GOLD)} lineLimit={1} minScaleFactor={0.7}>{d.lunarLine}</Text>
       {labeled('checkmark.circle.fill', YI, '宜', d.yi, 1)}
       {labeled('xmark.circle.fill', JI, '忌', d.ji, 2)}
       <Spacer minLength={0} />
@@ -184,7 +185,8 @@ function MediumView(props: { data: AlmanacData; inApp?: boolean }) {
         <Badge data={d} size={11} compact />
       </HStack>
       <Text font={14} fontWeight="bold" foregroundStyle={dyn(GOLD)} lineLimit={1} minScaleFactor={0.8}>{d.lunarLine}</Text>
-      {rows(d, { fz: 13, cfz: 11, icz: 14, lw: 56, maxW: 50 }, false)}
+      {/* 本地修正，同步保留: 中号宜/忌各限 1 行截断省略, 任一 >10 项折 2 行总高 164-178>158 */}
+      {rows(d, { fz: 13, cfz: 11, icz: 14, lw: 56, maxW: 50 }, false, 1)}
       <Spacer minLength={0} />
     </Root>
   )
@@ -194,37 +196,39 @@ function MediumView(props: { data: AlmanacData; inApp?: boolean }) {
 function LargeView(props: { data: AlmanacData; inApp?: boolean }) {
   const d = props.data
   const pct = Math.round(d.dayOfYear / d.yearDays * 100)
-  const stat = (label: string, value: string) => (
+  const stat = (label: string, value: string, valueSize = 13) => (
     <VStack
       alignment="leading" spacing={2}
-      padding={{ horizontal: 10, vertical: 7 }}
+      padding={{ horizontal: 10, vertical: 5 }}
       frame={{ maxWidth: 'infinity', alignment: 'leading' }}
       background={<RoundedRectangle cornerRadius={15} style="continuous" fill={dyn(TINT.gold)} />}
     >
       <Text font={10} fontWeight="regular" foregroundStyle={dyn(BODY)} lineLimit={1}>{label}</Text>
-      <Text font={14} fontWeight="bold" foregroundStyle="label" lineLimit={1} minScaleFactor={0.75}>{value}</Text>
+      <Text font={valueSize} fontWeight="bold" foregroundStyle="label" lineLimit={1} minScaleFactor={0.75}>{value}</Text>
     </VStack>
   )
   return (
-    <Root inApp={props.inApp} padding={14} spacing={8}>
+    <Root inApp={props.inApp} padding={14} spacing={6}>
       <HStack spacing={5}>
         <Image systemName="calendar" font={19} foregroundStyle="label" />
         <Text font={18} fontWeight="bold" foregroundStyle="label" lineLimit={1} minScaleFactor={0.65}>{d.dateLine}</Text>
         <Spacer minLength={4} />
-        <Badge data={d} size={12} compact />
+        <Badge data={d} size={11} compact />
       </HStack>
       <VStack
-        padding={{ horizontal: 10, vertical: 7 }}
+        padding={{ horizontal: 10, vertical: 5 }}
         frame={{ maxWidth: 'infinity', alignment: 'leading' }}
         background={<RoundedRectangle cornerRadius={15} style="continuous" fill={dyn(TINT.gold)} />}
       >
         <Text font={16} fontWeight="bold" foregroundStyle={dyn(GOLD)} lineLimit={1} minScaleFactor={0.85}>{d.lunarLine}</Text>
       </VStack>
-      {rows(d, { fz: 14, cfz: 12, icz: 15, lw: 60, maxW: 36 }, true)}
+      {/* 本地修正，同步保留: 大号 maxW 36→40 + 宜/忌限 3 行, 原总高超 354 约 30pt */}
+      {rows(d, { fz: 14, cfz: 12, icz: 15, lw: 60, maxW: 40 }, true, 3)}
       <Spacer minLength={0} />
       <HStack spacing={8} frame={{ maxWidth: 'infinity' }}>
-        {stat('运势', d.stars)}
-        {stat('本年', `第${d.weekNo}周 · ${pct}%`)}
+        {/* 本地修正，同步保留: 星星 12pt (emoji 光学偏大), 本年短文案, 三卡值字号统一 13/星 12 */}
+        {stat('运势', d.stars || '—', 12)}
+        {stat('本年', `${d.weekNo}周·${pct}%`)}
         {stat('下一节气', d.upcomingTerms[0] || '—')}
       </HStack>
     </Root>

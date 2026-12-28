@@ -28,7 +28,8 @@ async function run() {
   } catch (e) {
     log(`小组件 ${slot} 画不出来: ${(e as Error).message}`)
     now.done()
-    Widget.present(<VStack><Text font={12} multilineTextAlignment="center">快递取件没画出来, 点开看看</Text></VStack>, next)
+    // 本地修正，同步保留: 错误兜底视图也挂根 widgetBackground, 原无背景留黑边
+    Widget.present(<VStack padding={14} frame={{ maxWidth: "infinity", maxHeight: "infinity" }} widgetBackground="regularMaterial"><Text font={12} multilineTextAlignment="center">快递取件没画出来, 点开看看</Text></VStack>, next)
   }
 }
 

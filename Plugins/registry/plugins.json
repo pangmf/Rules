@@ -2411,7 +2411,7 @@
    "scripting": {
     "kind": "native",
     "path": "Plugins/scripting/almanac/",
-    "note": "Scripting 组件 v1.0.6，本地由 Egern 岁时黄历小组件转换，系统液态玻璃；remoteResource 指本仓库 imarkr zip"
+    "note": "Scripting 组件 v1.0.6，本地由 Egern 岁时黄历小组件转换，系统液态玻璃；remoteResource 指本仓库 imarkr zip；本地修正同步保留：背景挂根 widgetBackground 消黑边、中号宜忌限1行/大号限3行截断省略、折行按词条切不拆节气名、小号角标8pt/农历11pt、大号角标11pt+本年短文案+星星钳制0-5"
    }
   },
   {
@@ -2467,7 +2467,7 @@
    "scripting": {
     "kind": "native",
     "path": "Plugins/scripting/oil-price/",
-    "note": "Scripting 组件 v1.0.3，本地由 Egern 今日油价小组件转换，系统液态玻璃；remoteResource 指本仓库 imarkr zip"
+    "note": "Scripting 组件 v1.0.4，本地由 Egern 今日油价小组件转换，系统液态玻璃；remoteResource 指本仓库 imarkr zip；本地修正同步保留：小号四卡降字号防超高、中号信息卡省2pt、锁屏长条 minScaleFactor 0.85"
    }
   },
   {
@@ -4202,7 +4202,7 @@
     "kind": "native",
     "path": "Plugins/scripting/express/",
     "source_url": "https://github.com/MaYIHEI/patch/tree/main/scripting/express",
-    "note": "Scripting 组件 v3.10.12（本地液态玻璃修正，同步保留），remoteResource 改指本仓库 imarkr zip"
+    "note": "Scripting 组件 v3.10.13（本地液态玻璃修正，同步保留），remoteResource 改指本仓库 imarkr zip；本地修正同步保留：错误兜底视图挂根 widgetBackground 消黑边"
    },
    "exclusive": null,
    "reka": {
@@ -4346,7 +4346,7 @@
     "kind": "native",
     "path": "Plugins/scripting/SGCC_Mod/",
     "source_url": "https://github.com/jpcnmm2/Scripting/tree/master/SGCC_Mod",
-    "note": "Scripting 组件 v1.3.9，国网 App 官方直连免代理重写；remoteResource 改指本仓库 imarkr zip；本地修正系统液态玻璃 (regularMaterial+glassEffect) + 大/中/小号及锁屏尺寸适配 + BoxJS 导入签到合集账号 + 预设样式库取代三栏组合定制 + 账户长 ID 显示修复，同步保留"
+    "note": "Scripting 组件 v1.3.10，国网 App 官方直连免代理重写；remoteResource 改指本仓库 imarkr zip；本地修正系统液态玻璃 (regularMaterial+glassEffect) + 大/中/小号及锁屏尺寸适配 + BoxJS 导入签到合集账号 + 预设样式库取代三栏组合定制 + 账户长 ID 显示修复，同步保留；背景挂根 widgetBackground 消黑边 + 大数值单行缩放，同步保留"
    },
    "exclusive": null,
    "reka": {

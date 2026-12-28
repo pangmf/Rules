@@ -58,7 +58,7 @@ import {
 } from './lib/calc'
 import { applyStylePreset, type BillViewModel, type SGCCSettings, type MetricKey, type RowDisplayMode } from './lib/types'
 
-let settings = applyStylePreset(loadSettings())
+let settings = loadSettings()  // 原始设置; 样式按尺寸在 WidgetView 里解析 (小/中/大各一套)
 
 /** 小组件尺寸: 大/中/小 + 锁屏, 按 Widget.family 分发布局 (本地修正, 同步保留) */
 type Family = 'systemSmall' | 'systemMedium' | 'systemLarge' | 'systemExtraLarge' | 'accessoryCircular' | 'accessoryRectangular' | 'accessoryInline'
@@ -668,7 +668,7 @@ function DayFeeMetric({ vm, settings, align = 'leading' }: { vm: BillViewModel; 
           lineLimit={1}
           minScaleFactor={0.75}
         >
-          {vm.dayFee.toFixed(settings.dayFeeDecimals)}
+          {vm.dayFee.toFixed(st.dayFeeDecimals)}
         </Text>
         <Text font={10} fontWeight="semibold" foregroundStyle={labelColor}>
           度
@@ -798,6 +798,8 @@ function MetricItem({
       return <DayChart data={vm.dayElePq} chartH={chartH} maxWidth={chartMaxWidth} />
     case 'monthForecast':
       return <MonthForecastMetric vm={vm} align={align} />
+    case 'step':
+      return <StepRow step={vm.step} yearUsage={vm.yearUsage} barStyle={settings.stepBarStyle} barWidth={chartMaxWidth ?? BAR_WIDTH} />
     case 'none':
       return null
   }
@@ -820,10 +822,13 @@ function GroupRow({
   const rightKey: MetricKey =
     groupNum === 1 ? settings.group1Right : groupNum === 2 ? settings.group2Right : settings.group3Right
 
-  const hasChart = leftKey === 'dayChart' || rightKey === 'dayChart'
-  // 图表可用宽 = 右栏内宽 - 对侧指标预留 (近日用电含 3 位整数约 76) - Spacer 最小 8
-  const otherKey = leftKey === 'dayChart' ? rightKey : leftKey
-  const chartMaxWidth = otherKey === 'none' ? RIGHT_INNER - 8 : RIGHT_INNER - 76 - 8
+  const isWide = (k: MetricKey) => k === 'dayChart' || k === 'step'
+  const hasChart = isWide(leftKey) || isWide(rightKey)
+  // 图表/阶梯条可用宽 = 右栏内宽 - 对侧指标预留 (近日用电含 3 位整数约 76) - Spacer 最小 8; 两侧都宽则平分
+  const otherKey = isWide(leftKey) ? rightKey : leftKey
+  const chartMaxWidth = isWide(leftKey) && isWide(rightKey)
+    ? (RIGHT_INNER - 8) / 2
+    : otherKey === 'none' ? RIGHT_INNER - 8 : RIGHT_INNER - 76 - 8
 
   if (leftKey === 'none' && rightKey === 'none') {
     return <Spacer minLength={0} />
@@ -1072,22 +1077,25 @@ function Root({ children }: { children?: any }) {
 }
 
 /** 中号: 原三栏布局不变 */
-function MediumView({ vm, logoImage, inApp }: { vm: BillViewModel; logoImage?: UIImage | null; inApp?: boolean }) {
+function MediumView({ vm, logoImage, inApp, settings: st }: { vm: BillViewModel; logoImage?: UIImage | null; inApp?: boolean; settings: SGCCSettings }) {
   const height = inApp ? 158 : Math.max(145, Math.min(170, Widget.displaySize?.height ?? 158))
   return (
     <HStack spacing={0}>
       <VStack spacing={0} frame={{ width: PANEL_WIDTH }}>
-        <LeftPanel vm={vm} settings={settings} logoImage={logoImage} />
+        <LeftPanel vm={vm} settings={st} logoImage={logoImage} />
       </VStack>
-      <RightPanel vm={vm} settings={settings} height={height} />
+      <RightPanel vm={vm} settings={st} height={height} />
     </HStack>
   )
 }
 
 /** 小号: 户名 + 主金额 + 本月电量/近日用电 + 更新时间 */
-function SmallView({ vm }: { vm: BillViewModel }) {
-  const { label, amount, amountColor } = balanceInfo(vm, settings)
-  const title = settings.showConsName && vm.consName ? vm.consName : '网上国网'
+function SmallView({ vm, settings: st }: { vm: BillViewModel; settings: SGCCSettings }) {
+  const { label, amount, amountColor } = balanceInfo(vm, st)
+  const title = st.showConsName && vm.consName ? vm.consName : '网上国网'
+  const wide = (k: MetricKey) => k === 'dayChart' || k === 'step'
+  const leftW = st.smallRight === 'none' ? 130 : wide(st.smallLeft) && wide(st.smallRight) ? 62 : wide(st.smallLeft) ? 64 : undefined
+  const rightW = st.smallLeft === 'none' ? 130 : wide(st.smallLeft) && wide(st.smallRight) ? 62 : wide(st.smallRight) ? 64 : undefined
   return (
     <VStack
       alignment="leading"
@@ -1116,10 +1124,10 @@ function SmallView({ vm }: { vm: BillViewModel }) {
         </HStack>
       </VStack>
       <Spacer minLength={2} />
-      <HStack alignment="firstTextBaseline" spacing={0} frame={{ maxWidth: 'infinity' }}>
-        <Metric label="本月电量" value={vm.currentMonthEle.toFixed(0)} unit="度" />
+      <HStack alignment="bottom" spacing={0} frame={{ maxWidth: 'infinity' }}>
+        <MetricItem vm={vm} settings={st} metricKey={st.smallLeft} chartH={26} chartMaxWidth={leftW} />
         <Spacer minLength={4} />
-        <DayFeeMetric vm={vm} settings={settings} align="trailing" />
+        <MetricItem vm={vm} settings={st} metricKey={st.smallRight} align="trailing" chartH={26} chartMaxWidth={rightW} />
       </HStack>
       <HStack spacing={3}>
         <Image
@@ -1139,14 +1147,14 @@ function SmallView({ vm }: { vm: BillViewModel }) {
 
 /** 大号: 上半中号三栏 + 下半阶梯/年度指标 + 大柱图 (上半已有近日图时改月度图, 不重复);
  *  柱高按总高反算撑满下半, 不再留约 58pt 空白 */
-function LargeView({ vm, logoImage, inApp }: { vm: BillViewModel; logoImage?: UIImage | null; inApp?: boolean }) {
-  const hasStepRow = [settings.row1Display, settings.row2Display, settings.row3Display].includes('step')
+function LargeView({ vm, logoImage, inApp, settings: st }: { vm: BillViewModel; logoImage?: UIImage | null; inApp?: boolean; settings: SGCCSettings }) {
+  const hasStepRow = [st.row1Display, st.row2Display, st.row3Display].includes('step')
   const hasChartRow = ([1, 2, 3] as const).some(r => rowHasChart(settings, r))
   const useMonthChart = hasChartRow && vm.monthElePq.length > 1
   const width = inApp ? 338 : WIDGET_WIDTH
   const height = inApp ? 354 : Math.max(330, Math.min(390, Widget.displaySize?.height ?? 354))
   const upperH = 172
-  const blockH = hasStepRow ? 34 : 41
+  const blockH = lowerMetrics ? 34 : 41
   // 下半: padding 14+16 + 两段 spacing 14 + block + 图表行 = height - 上半 - 分隔线
   const chartRowH = Math.max(64, Math.min(104, height - upperH - 0.5 - 30 - 28 - blockH))
   const innerW = Math.max(width - 40, 120)
@@ -1155,15 +1163,15 @@ function LargeView({ vm, logoImage, inApp }: { vm: BillViewModel; logoImage?: UI
     <VStack alignment="leading" spacing={0} frame={{ maxWidth: 'infinity', maxHeight: 'infinity' }}>
       <HStack spacing={0} frame={{ maxWidth: 'infinity', height: upperH }}>
         <VStack spacing={0} frame={{ width: PANEL_WIDTH }}>
-          <LeftPanel vm={vm} settings={settings} logoImage={logoImage} />
+          <LeftPanel vm={vm} settings={st} logoImage={logoImage} />
         </VStack>
-        <RightPanel vm={vm} settings={settings} height={upperH} />
+        <RightPanel vm={vm} settings={st} height={upperH} />
       </HStack>
       <VStack padding={{ horizontal: 20 }} frame={{ maxWidth: 'infinity' }}>
         <ThinLine />
       </VStack>
       <VStack alignment="leading" spacing={14} padding={{ horizontal: 20, top: 14, bottom: 16 }} frame={{ maxWidth: 'infinity' }}>
-        {hasStepRow ? (
+        {lowerMetrics ? (
           <HStack alignment="firstTextBaseline" spacing={0} frame={{ maxWidth: 'infinity' }}>
             <Metric label="年度电费" value={vm.yearFee.toFixed(2)} unit="元" />
             <Spacer minLength={4} />
@@ -1174,7 +1182,7 @@ function LargeView({ vm, logoImage, inApp }: { vm: BillViewModel; logoImage?: UI
             <Metric label="上月电量" value={vm.monthUsage.toFixed(0)} unit="度" align="trailing" />
           </HStack>
         ) : (
-          <StepRow step={vm.step} yearUsage={vm.yearUsage} barStyle={settings.stepBarStyle} barWidth={innerW} />
+          <StepRow step={vm.step} yearUsage={vm.yearUsage} barStyle={st.stepBarStyle} barWidth={innerW} />
         )}
         <Spacer minLength={0} />
         {useMonthChart ? (
@@ -1185,8 +1193,8 @@ function LargeView({ vm, logoImage, inApp }: { vm: BillViewModel; logoImage?: UI
             <Spacer minLength={8} />
             <DayChart
               data={vm.dayElePq}
-              days={Math.max(settings.dayAmount, 14)}
-              chartH={chartRowH - (settings.showChartDateRange ? 13 : 0)}
+              days={Math.max(st.dayAmount, 14)}
+              chartH={chartRowH - (st.showChartDateRange ? 13 : 0)}
               maxWidth={chartBudget}
               fillWidth
             />
@@ -1198,8 +1206,8 @@ function LargeView({ vm, logoImage, inApp }: { vm: BillViewModel; logoImage?: UI
 }
 
 /** 锁屏: 只给主金额 + 本月/近日 (系统单色渲染) */
-function AccessoryView({ vm, family = FAMILY }: { vm: BillViewModel; family?: Family }) {
-  const { label, amount } = balanceInfo(vm, settings)
+function AccessoryView({ vm, family = FAMILY, settings: st }: { vm: BillViewModel; family?: Family; settings: SGCCSettings }) {
+  const { label, amount } = balanceInfo(vm, st)
   if (family === 'accessoryCircular') {
     return (
       <VStack spacing={0} frame={{ maxWidth: 'infinity', maxHeight: 'infinity' }}>
@@ -1226,21 +1234,23 @@ function AccessoryView({ vm, family = FAMILY }: { vm: BillViewModel; family?: Fa
           {`${label} ${amount.toFixed(2)}元`}
         </Text>
         <Text font={11} lineLimit={1} minScaleFactor={0.8}>
-          {`本月 ${vm.currentMonthEle.toFixed(0)}度 · 近日 ${vm.dayFee.toFixed(settings.dayFeeDecimals)}度`}
+          {`本月 ${vm.currentMonthEle.toFixed(0)}度 · 近日 ${vm.dayFee.toFixed(st.dayFeeDecimals)}度`}
         </Text>
       </VStack>
     </HStack>
   )
 }
 
-function WidgetView({ vm, logoImage, family = FAMILY, inApp }: { vm: BillViewModel; logoImage?: UIImage | null; family?: Family; inApp?: boolean }) {
-  if (family.startsWith('accessory')) return <AccessoryView vm={vm} family={family} />
+function WidgetView({ vm, logoImage, family = FAMILY, inApp, settingsOverride }: { vm: BillViewModel; logoImage?: UIImage | null; family?: Family; inApp?: boolean; settingsOverride?: SGCCSettings }) {
+  // 按尺寸解析样式: 预览传当前设置即实时生效, 不等存档/刷新 (本地修正, 同步保留)
+  const st = applyStylePreset(settingsOverride ?? settings, family)
+  if (family.startsWith('accessory')) return <AccessoryView vm={vm} family={family} settings={st} />
   const body = family === 'systemSmall' ? (
-    <SmallView vm={vm} />
+    <SmallView vm={vm} settings={st} />
   ) : family === 'systemLarge' || family === 'systemExtraLarge' ? (
-    <LargeView vm={vm} logoImage={logoImage} inApp={inApp} />
+    <LargeView vm={vm} logoImage={logoImage} inApp={inApp} settings={st} />
   ) : (
-    <MediumView vm={vm} logoImage={logoImage} inApp={inApp} />
+    <MediumView vm={vm} logoImage={logoImage} inApp={inApp} settings={st} />
   )
   // App 内预览: widgetBackground 不生效, 垫 regularMaterial 圆角卡 (同黄历 inApp)
   if (inApp) {
@@ -1405,7 +1415,7 @@ async function main() {
 
 /** App 内预览 (配置页小组件页用): 重新读设置后按指定尺寸渲染; 本地修正，同步保留 */
 export function refreshPreviewSettings() {
-  settings = applyStylePreset(loadSettings())
+  settings = loadSettings()
   chartColor = settings.chartColor as ShapeStyle
   accentColor = settings.accentColor as ShapeStyle
   chartHex = settings.chartColor

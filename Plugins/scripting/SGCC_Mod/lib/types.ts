@@ -223,7 +223,17 @@ export type MetricKey =
   | 'remainFee'
   | 'dayChart'
   | 'monthForecast'
+  | 'step'
   | 'none'
+
+/** 自定义组合可选指标 (全部指标, 样式库自定义编辑器用; 本地修正, 同步保留) */
+export const METRIC_OPTIONS: [MetricKey, string][] = [
+  ['monthForecast', '本月电费'], ['currentMonthEle', '本月电量'],
+  ['monthFee', '上期电费'], ['monthUsage', '上月电量'],
+  ['yearFee', '年度电费'], ['yearUsage', '年度电量'],
+  ['remainFee', '电费余额'], ['dayFee', '近日用电'],
+  ['dayChart', '近日用电图表'], ['step', '阶梯电量'], ['none', '不显示'],
+]
 
 /** 每行显示模式：组合一/二/三 或 阶梯电量 */
 export type RowDisplayMode = 'group1' | 'group2' | 'group3' | 'step'
@@ -312,8 +322,30 @@ export interface SGCCSettings {
   step3: number
   /** 自定义户名，按账户下标存放（index -> 户名）。桌面小组件参数可复用它们区分多户 */
   accNames: string[]
-  /** 预设样式 id（样式库选择，取代三栏/组合自由定制；本地修正，同步保留） */
+  /** 中号预设样式 id（'custom' = 用上面的三栏/组合字段自定义；本地修正，同步保留） */
   stylePreset: string
+  /** 小号预设样式 id（'custom' = 用 smallLeft/smallRight 自定义） */
+  stylePresetSmall: string
+  /** 小号底部左侧指标 */
+  smallLeft: MetricKey
+  /** 小号底部右侧指标 */
+  smallRight: MetricKey
+  /** 大号预设样式 id（'follow' 跟随中号 / 'custom' 用 large* 字段自定义） */
+  stylePresetLarge: string
+  /** 大号上半三栏/组合（自定义时用） */
+  largeRow1Display: RowDisplayMode
+  largeRow2Display: RowDisplayMode
+  largeRow3Display: RowDisplayMode
+  largeGroup1Left: MetricKey
+  largeGroup1Right: MetricKey
+  largeGroup2Left: MetricKey
+  largeGroup2Right: MetricKey
+  largeGroup3Left: MetricKey
+  largeGroup3Right: MetricKey
+  /** 大号下半指标块：auto 自动 / metrics 四指标 / step 阶梯条 */
+  largeLowerBlock: 'auto' | 'metrics' | 'step'
+  /** 大号下半图表：auto 自动 / day 近日用电 / month 月度用电 */
+  largeLowerChart: 'auto' | 'day' | 'month'
 }
 
 export const DEFAULT_SETTINGS: SGCCSettings = {
@@ -357,9 +389,24 @@ export const DEFAULT_SETTINGS: SGCCSettings = {
   step3: 0,
   accNames: [],
   stylePreset: 'classic',
+  stylePresetSmall: 'classic',
+  smallLeft: 'currentMonthEle',
+  smallRight: 'dayFee',
+  stylePresetLarge: 'follow',
+  largeRow1Display: 'group1',
+  largeRow2Display: 'step',
+  largeRow3Display: 'group3',
+  largeGroup1Left: 'yearFee',
+  largeGroup1Right: 'monthUsage',
+  largeGroup2Left: 'yearUsage',
+  largeGroup2Right: 'currentMonthEle',
+  largeGroup3Left: 'dayChart',
+  largeGroup3Right: 'dayFee',
+  largeLowerBlock: 'auto',
+  largeLowerChart: 'auto',
 }
 
-/* ── 预设样式库（本地修正，同步保留）：组合做成预设示例，取消三栏/组合自由定制 ── */
+/* ── 预设样式库（本地修正，同步保留）：小/中/大各一套预设 + 自定义组合 ── */
 export interface StylePreset {
   id: string; name: string; desc: string; icon: string
   rows: [RowDisplayMode, RowDisplayMode, RowDisplayMode]
@@ -384,13 +431,103 @@ export const STYLE_PRESETS: StylePreset[] = [
   { id: 'minimal', name: '简洁', icon: 'rectangle.compress.vertical', desc: '只看本月电费电量与余额/近日用电',
     rows: ['group1', 'group2', 'group3'],
     groups: [['monthForecast', 'currentMonthEle'], ['remainFee', 'dayFee'], ['none', 'none']] },
+  { id: 'full', name: '年度全览', icon: 'calendar', desc: '年度电费电量、本月电费电量、图表与近日用电',
+    rows: ['group1', 'group2', 'group3'],
+    groups: [['yearFee', 'yearUsage'], ['monthForecast', 'currentMonthEle'], ['dayChart', 'dayFee']] },
+  { id: 'balance', name: '余额', icon: 'wallet.pass.fill', desc: '电费余额/上期电费、本月电费电量、阶梯电量',
+    rows: ['group1', 'group2', 'step'],
+    groups: [['remainFee', 'monthFee'], ['monthForecast', 'currentMonthEle'], ['dayChart', 'dayFee']] },
+  { id: 'last', name: '上期回顾', icon: 'clock.arrow.circlepath', desc: '上期电费/上月电量、年度电费电量、阶梯电量',
+    rows: ['group1', 'group2', 'step'],
+    groups: [['monthFee', 'monthUsage'], ['yearFee', 'yearUsage'], ['dayChart', 'dayFee']] },
+  { id: 'month', name: '本月', icon: 'chart.pie.fill', desc: '本月电费电量、余额/近日用电、近日用电图表',
+    rows: ['group1', 'group2', 'group3'],
+    groups: [['monthForecast', 'currentMonthEle'], ['remainFee', 'dayFee'], ['dayChart', 'none']] },
 ]
 export const presetById = (id: string) => STYLE_PRESETS.find(p => p.id === id) ?? STYLE_PRESETS[0]
-/** 把预设套到设置上（覆盖旧三栏/组合字段，旧存档自动迁移到所选预设） */
-export function applyStylePreset(s: SGCCSettings): SGCCSettings {
-  const p = presetById(s.stylePreset)
+
+/** 小号预设：底部一对指标（主金额固定在上方） */
+export interface SmallStylePreset {
+  id: string; name: string; desc: string; icon: string
+  left: MetricKey; right: MetricKey
+}
+export const SMALL_STYLE_PRESETS: SmallStylePreset[] = [
+  { id: 'classic', name: '经典', icon: 'rectangle.3.group.fill', desc: '本月电量 / 近日用电', left: 'currentMonthEle', right: 'dayFee' },
+  { id: 'fee', name: '电费优先', icon: 'yensign.circle.fill', desc: '本月电费 / 电费余额', left: 'monthForecast', right: 'remainFee' },
+  { id: 'usage', name: '电量优先', icon: 'bolt.fill', desc: '本月电量 / 上月电量', left: 'currentMonthEle', right: 'monthUsage' },
+  { id: 'year', name: '年度', icon: 'calendar', desc: '年度电费 / 年度电量', left: 'yearFee', right: 'yearUsage' },
+  { id: 'last', name: '上期回顾', icon: 'clock.arrow.circlepath', desc: '上期电费 / 上月电量', left: 'monthFee', right: 'monthUsage' },
+  { id: 'chart', name: '图表', icon: 'chart.bar.fill', desc: '近日用电图表 / 近日用电', left: 'dayChart', right: 'dayFee' },
+  { id: 'step', name: '阶梯', icon: 'stairs', desc: '整行阶梯电量进度', left: 'step', right: 'none' },
+  { id: 'minimal', name: '简洁', icon: 'rectangle.compress.vertical', desc: '只看本月电费', left: 'monthForecast', right: 'none' },
+]
+export const smallPresetById = (id: string) => SMALL_STYLE_PRESETS.find(p => p.id === id) ?? SMALL_STYLE_PRESETS[0]
+
+/** 大号预设：上半三栏组合 + 下半指标块/图表 */
+export interface LargeStylePreset extends StylePreset {
+  lowerBlock: 'auto' | 'metrics' | 'step'
+  lowerChart: 'auto' | 'day' | 'month'
+}
+export const LARGE_STYLE_PRESETS: LargeStylePreset[] = [
+  { id: 'classic', name: '经典', icon: 'rectangle.3.group.fill', desc: '上半经典三栏，下半四指标 + 月度用电图',
+    rows: ['group1', 'step', 'group3'],
+    groups: [['yearFee', 'monthUsage'], ['yearUsage', 'currentMonthEle'], ['dayChart', 'dayFee']],
+    lowerBlock: 'metrics', lowerChart: 'month' },
+  { id: 'fee', name: '电费优先', icon: 'yensign.circle.fill', desc: '上半电费组合，下半阶梯条 + 近日用电图',
+    rows: ['group1', 'group2', 'step'],
+    groups: [['monthForecast', 'remainFee'], ['monthFee', 'yearFee'], ['dayChart', 'dayFee']],
+    lowerBlock: 'step', lowerChart: 'day' },
+  { id: 'usage', name: '电量优先', icon: 'bolt.fill', desc: '上半电量组合，下半阶梯条 + 月度用电图',
+    rows: ['group1', 'group2', 'group3'],
+    groups: [['currentMonthEle', 'monthUsage'], ['yearUsage', 'dayFee'], ['dayChart', 'none']],
+    lowerBlock: 'step', lowerChart: 'month' },
+  { id: 'chart', name: '图表', icon: 'chart.bar.fill', desc: '上半图表打头，下半四指标 + 近日用电大图',
+    rows: ['group3', 'group1', 'group2'],
+    groups: [['monthForecast', 'currentMonthEle'], ['yearFee', 'yearUsage'], ['dayChart', 'dayFee']],
+    lowerBlock: 'metrics', lowerChart: 'day' },
+  { id: 'step', name: '阶梯', icon: 'stairs', desc: '上半阶梯打头，下半四指标 + 月度用电图',
+    rows: ['step', 'group1', 'group3'],
+    groups: [['monthForecast', 'currentMonthEle'], ['yearFee', 'yearUsage'], ['dayChart', 'dayFee']],
+    lowerBlock: 'metrics', lowerChart: 'month' },
+  { id: 'full', name: '年度全览', icon: 'calendar', desc: '上半年度/本月全指标，下半阶梯条 + 月度用电图',
+    rows: ['group1', 'group2', 'group3'],
+    groups: [['yearFee', 'yearUsage'], ['monthForecast', 'currentMonthEle'], ['dayChart', 'dayFee']],
+    lowerBlock: 'step', lowerChart: 'month' },
+  { id: 'minimal', name: '简洁', icon: 'rectangle.compress.vertical', desc: '上半只看本月与余额，下半四指标 + 近日用电图',
+    rows: ['group1', 'group2', 'group3'],
+    groups: [['monthForecast', 'currentMonthEle'], ['remainFee', 'dayFee'], ['none', 'none']],
+    lowerBlock: 'metrics', lowerChart: 'day' },
+]
+export const largePresetById = (id: string) => LARGE_STYLE_PRESETS.find(p => p.id === id) ?? LARGE_STYLE_PRESETS[0]
+
+function withRowsGroups(s: SGCCSettings, p: StylePreset): SGCCSettings {
   return { ...s, row1Display: p.rows[0], row2Display: p.rows[1], row3Display: p.rows[2],
     group1Left: p.groups[0][0], group1Right: p.groups[0][1],
     group2Left: p.groups[1][0], group2Right: p.groups[1][1],
     group3Left: p.groups[2][0], group3Right: p.groups[2][1] }
+}
+
+/** 按尺寸把所选预设/自定义组合套到设置上（返回副本，不改存档；旧存档自动迁移） */
+export function applyStylePreset(s: SGCCSettings, family: string = 'systemMedium'): SGCCSettings {
+  if (family === 'systemSmall') {
+    if (s.stylePresetSmall === 'custom') return s
+    const p = smallPresetById(s.stylePresetSmall)
+    return { ...s, smallLeft: p.left, smallRight: p.right }
+  }
+  if (family === 'systemLarge' || family === 'systemExtraLarge') {
+    if (s.stylePresetLarge === 'follow' || !s.stylePresetLarge) {
+      return { ...applyStylePreset(s, 'systemMedium'), largeLowerBlock: 'auto', largeLowerChart: 'auto' }
+    }
+    if (s.stylePresetLarge === 'custom') {
+      return { ...s,
+        row1Display: s.largeRow1Display, row2Display: s.largeRow2Display, row3Display: s.largeRow3Display,
+        group1Left: s.largeGroup1Left, group1Right: s.largeGroup1Right,
+        group2Left: s.largeGroup2Left, group2Right: s.largeGroup2Right,
+        group3Left: s.largeGroup3Left, group3Right: s.largeGroup3Right }
+    }
+    const p = largePresetById(s.stylePresetLarge)
+    return { ...withRowsGroups(s, p), largeLowerBlock: p.lowerBlock, largeLowerChart: p.lowerChart }
+  }
+  if (s.stylePreset === 'custom') return s
+  return withRowsGroups(s, presetById(s.stylePreset))
 }

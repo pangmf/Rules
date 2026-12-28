@@ -1,6 +1,6 @@
 # Reka 使用手册
 
-`Reka.yaml` 含分流规则、策略组、DNS；41 个模块（39 个启用、2 个关闭，与设备端实际安装列表同步；IP 检测工具箱已转 Loon 版入仓）单列在 `Modules.json`，适用于 Reka（iOS），分流参考 Egern 配置。
+`Reka.yaml` 含分流规则、策略组、DNS；40 个模块（38 个启用、2 个关闭，与设备端实际安装列表同步；IP 检测工具箱已转 Loon 版入仓）单列在 `Modules.json`，适用于 Reka（iOS），分流参考 Egern 配置。
 
 ## 快速导入
 

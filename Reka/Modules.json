@@ -25,7 +25,7 @@
   },
   {
     "enabled": true,
-    "id": "ip-toolbox",
+    "id": "iptoolbox",
     "name": "IP 检测工具箱（并发版）",
     "url": "https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/loon/IPToolbox.lpx"
   },
@@ -85,9 +85,9 @@
   },
   {
     "enabled": true,
-    "id": "pddpure",
+    "id": "pddpure-surge",
     "name": "Hey拼多多！",
-    "url": "https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/loon/PDDPure.lpx"
+    "url": "https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/surge/PDDPure.sgmodule"
   },
   {
     "enabled": true,
@@ -115,15 +115,9 @@
   },
   {
     "enabled": true,
-    "id": "chinamobile",
-    "name": "中国移动",
-    "url": "https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/loon/ChinaMobile.lpx"
-  },
-  {
-    "enabled": true,
-    "id": "cmcc",
-    "name": "中国移动签到",
-    "url": "https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/loon/cmcc.lpx"
+    "id": "chinamobile-tag36",
+    "name": "中国移动 · 净化与签到（Tag36）",
+    "url": "https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/loon/ChinaMobile.Tag36.lpx"
   },
   {
     "enabled": true,

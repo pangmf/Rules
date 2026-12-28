@@ -101,7 +101,7 @@ export type AlmanacData = {
   topIcon: string       // sparkles / list.number
   topText: string       // 摩羯座 / 本年第52周 · 第362天
   topTextShort: string  // 摩羯座 / 第52周 (小/中号角标, 防右上角挤压截断)
-  teachingWeek: string  // 教学第3周 / 未开学 / '' (仅星座模式)
+  teachingWeek: string  // 教学第3周 / 未开学 / '' (星座/周次模式均显示)
   teachingWeekShort: string // 教学3周 / 未开学 / ''
   weekNo: number        // 本年第几周 (大号底栏)
   dayOfYear: number     // 本年第几天
@@ -123,7 +123,7 @@ function beijingNow(): Date {
 }
 
 function teachingWeekText(s: Settings, y: number, m: number, d: number): string {
-  if (s.mode !== 'astro' || !s.showTeachingWeek || !s.teachingWeekStart.trim()) return ''
+  if (!s.showTeachingWeek || !s.teachingWeekStart.trim()) return ''
   const tStart = new Date(s.teachingWeekStart.trim().replace(/-/g, '/'))
   if (isNaN(tStart.getTime())) return ''
   const diffDays = Math.floor(

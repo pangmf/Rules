@@ -45,18 +45,23 @@ function Root(props: { inApp?: boolean; padding: number; spacing: number; childr
     return (
       <ZStack
         frame={{ maxWidth: 'infinity', maxHeight: 'infinity' }}
-        background={<RoundedRectangle cornerRadius={22} style="continuous" fill="regularMaterial" />}
+        background={<RoundedRectangle cornerRadius={22} fill="regularMaterial" />}
         clipShape={{ type: 'rect', cornerRadius: 22 }}
-        overlay={<RoundedRectangle cornerRadius={22} style="continuous" stroke={{ shapeStyle: { light: 'rgba(0,0,0,0.08)', dark: 'rgba(255,255,255,0.1)' } as DynamicShapeStyle, strokeStyle: { lineWidth: 0.5 } }} />}
+        overlay={<RoundedRectangle cornerRadius={22} stroke={{ shapeStyle: { light: 'rgba(0,0,0,0.08)', dark: 'rgba(255,255,255,0.1)' } as DynamicShapeStyle, strokeStyle: { lineWidth: 0.5 } }} />}
       >
         {content}
       </ZStack>
     )
   }
-  // 本地修正，同步保留: widgetBackground 直接挂根 ZStack (同油价/三网已验证写法),
-  // 系统把材质铺满整个小组件含内容边距; 之前挂子 Rectangle + ignoresSafeArea
-  // 在小组件环境不扩边, 四周留黑边。Clear/Tinted/透明模式系统自动换液态玻璃。
-  return <ZStack frame={{ maxWidth: 'infinity', maxHeight: 'infinity' }} widgetBackground="regularMaterial">{content}</ZStack>
+  // 本地修正，同步保留: 背景填充参照三网 sanwang Root 重构——桌面根 ZStack
+  // widgetBackground="regularMaterial" + clipped, 内容 VStack clipped, 不垫背景层;
+  // App 预览 RoundedRectangle(22) regularMaterial + clipShape + 描边 overlay。
+  // Clear/Tinted/透明模式系统自动换液态玻璃。
+  return (
+    <ZStack frame={{ maxWidth: 'infinity', maxHeight: 'infinity' }} widgetBackground="regularMaterial" clipped>
+      {content}
+    </ZStack>
+  )
 }
 
 /** 金色玻璃胶囊角标 (星座 / 周次 / 教学周)

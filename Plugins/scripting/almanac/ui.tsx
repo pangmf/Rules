@@ -17,6 +17,8 @@ const GOLD: Pair = { light: '#9A6B12', dark: '#E3B557' }
 const YI: Pair = { light: '#2E8045', dark: '#32D74B' }
 const JI: Pair = { light: '#CA3B32', dark: '#FF453A' }
 const TERM: Pair = { light: '#2F6B57', dark: '#7FC8A9' }
+// 右侧内容: 参照三网组件「话费余额」标签 (Label 11pt regular, th.t2 次级灰)
+const BODY: Pair = { light: '#6E6E73', dark: '#98989F' }
 // 内嵌玻璃卡填充: 语义色 alpha 0.12
 const TINT = {
   yi: { light: 'rgba(46,128,69,0.12)', dark: 'rgba(50,215,75,0.12)' },
@@ -80,25 +82,27 @@ function Badge(props: { data: AlmanacData; size: number }) {
   )
 }
 
-type RowConfig = { fz: number; icz: number; lw: number; maxW: number }
+type RowConfig = { fz: number; cfz: number; icz: number; lw: number; maxW: number }
 
 /** 宜/忌/冲煞/节气一行: 标签列 + 折行文本; 大号整组一张语义玻璃卡 */
 function InfoRow(props: {
   raw: string; icon: string; color: Pair; label: string; tint: TintKey
-  config: RowConfig; card?: boolean; contentColor?: Pair
+  config: RowConfig; card?: boolean
 }) {
   const { config } = props
   if (!props.raw) return null
   const lines = splitTextToLines(props.raw, config.maxW)
   const body = (
-    <HStack spacing={4} alignment="top" frame={{ maxWidth: 'infinity', alignment: 'leading' }}>
-      <HStack spacing={2} frame={{ width: config.lw, alignment: 'leading' }}>
+    // firstTextBaseline: 左标签与右首行共基线; 之前 top 对齐 + 右侧长行被 minScaleFactor
+    // 缩小 (节气行最明显), 左右看着不在同一行
+    <HStack spacing={4} alignment="firstTextBaseline" frame={{ maxWidth: 'infinity', alignment: 'leading' }}>
+      <HStack spacing={2} alignment="firstTextBaseline" frame={{ width: config.lw, alignment: 'leading' }}>
         <Image systemName={props.icon} font={config.icz} foregroundStyle={dyn(props.color)} />
         <Text font={config.fz} fontWeight="bold" foregroundStyle={dyn(props.color)} lineLimit={1}>{props.label}</Text>
       </HStack>
       <VStack alignment="leading" spacing={2} frame={{ maxWidth: 'infinity', alignment: 'leading' }}>
         {lines.map(l => (
-          <Text font={config.fz} fontWeight="semibold" foregroundStyle={props.contentColor ? dyn(props.contentColor) : 'label'} lineLimit={1} minScaleFactor={0.85}>{l}</Text>
+          <Text font={config.cfz} fontWeight="regular" foregroundStyle={dyn(BODY)} lineLimit={1} minScaleFactor={0.85}>{l}</Text>
         ))}
       </VStack>
     </HStack>
@@ -121,7 +125,7 @@ function rows(d: AlmanacData, config: RowConfig, card: boolean) {
       <InfoRow raw={d.yi} icon="checkmark.circle.fill" color={YI} label="宜" tint="yi" config={config} card={card} />
       <InfoRow raw={d.ji} icon="xmark.circle.fill" color={JI} label="忌" tint="ji" config={config} card={card} />
       <InfoRow raw={`${d.chongsha}  |  运势: ${d.stars}`} icon="shield.lefthalf.filled" color={GOLD} label="冲煞" tint="gold" config={config} card={card} />
-      <InfoRow raw={(card ? d.upcomingTermsLarge : d.upcomingTerms).join('，')} icon="leaf.arrow.circlepath" color={TERM} label="节气" tint="term" config={config} card={card} contentColor={TERM} />
+      <InfoRow raw={(card ? d.upcomingTermsLarge : d.upcomingTerms).join('，')} icon="leaf.arrow.circlepath" color={TERM} label="节气" tint="term" config={config} card={card} />
     </VStack>
   )
 }
@@ -129,10 +133,10 @@ function rows(d: AlmanacData, config: RowConfig, card: boolean) {
 /** 小号: 大日期 + 农历行 + 宜忌单行 + 冲煞 + 下一节气 */
 function SmallView(props: { data: AlmanacData; inApp?: boolean }) {
   const d = props.data
-  const oneLine = (icon: string, color: Pair, text: string, size: number, fg: Pair | 'label') => text ? (
-    <HStack spacing={5}>
+  const oneLine = (icon: string, color: Pair, text: string, size: number) => text ? (
+    <HStack spacing={5} alignment="firstTextBaseline">
       <Image systemName={icon} font={10} foregroundStyle={dyn(color)} />
-      <Text font={size} fontWeight="semibold" foregroundStyle={fg === 'label' ? 'label' : dyn(fg)} lineLimit={1} minScaleFactor={0.75}>{text.replace(/\s+/g, ' ')}</Text>
+      <Text font={size} fontWeight="regular" foregroundStyle={dyn(BODY)} lineLimit={1} minScaleFactor={0.75}>{text.replace(/\s+/g, ' ')}</Text>
     </HStack>
   ) : null
   return (
@@ -153,11 +157,11 @@ function SmallView(props: { data: AlmanacData; inApp?: boolean }) {
         ) : <Badge data={d} size={9} />}
       </HStack>
       <Text font={11} fontWeight="bold" foregroundStyle={dyn(GOLD)} lineLimit={1} minScaleFactor={0.75}>{d.lunarLine}</Text>
-      {oneLine('checkmark.circle.fill', YI, d.yi, 11, 'label')}
-      {oneLine('xmark.circle.fill', JI, d.ji, 11, 'label')}
+      {oneLine('checkmark.circle.fill', YI, d.yi, 11)}
+      {oneLine('xmark.circle.fill', JI, d.ji, 11)}
       <Spacer minLength={2} />
-      {oneLine('shield.lefthalf.filled', GOLD, d.chongsha, 10, 'label')}
-      {oneLine('leaf.arrow.circlepath', TERM, d.upcomingTerms[0] || '', 10, TERM)}
+      {oneLine('shield.lefthalf.filled', GOLD, d.chongsha, 10)}
+      {oneLine('leaf.arrow.circlepath', TERM, d.upcomingTerms[0] || '', 10)}
     </Root>
   )
 }
@@ -174,7 +178,7 @@ function MediumView(props: { data: AlmanacData; inApp?: boolean }) {
         <Badge data={d} size={11} />
       </HStack>
       <Text font={14} fontWeight="bold" foregroundStyle={dyn(GOLD)} lineLimit={1} minScaleFactor={0.8}>{d.lunarLine}</Text>
-      {rows(d, { fz: 13, icz: 14, lw: 56, maxW: 44 }, false)}
+      {rows(d, { fz: 13, cfz: 11, icz: 14, lw: 56, maxW: 50 }, false)}
       <Spacer minLength={0} />
     </Root>
   )
@@ -198,7 +202,7 @@ function LargeView(props: { data: AlmanacData; inApp?: boolean }) {
       >
         <Text font={15} fontWeight="bold" foregroundStyle={dyn(GOLD)} lineLimit={1} minScaleFactor={0.85}>{d.lunarLine}</Text>
       </VStack>
-      {rows(d, { fz: 14, icz: 15, lw: 60, maxW: 37 }, true)}
+      {rows(d, { fz: 14, cfz: 12, icz: 15, lw: 60, maxW: 42 }, true)}
       <Spacer minLength={0} />
     </Root>
   )

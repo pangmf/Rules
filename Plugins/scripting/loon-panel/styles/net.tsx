@@ -14,7 +14,7 @@ import { ModeIntent, SwitchIntent, CheckIntent, FastestIntent, TurnGroupsIntent,
 import { mainGroupLeaf, checkText } from './node'
 import {
   Root, Header, Num, Empty, Cell, Dot, Pill, Spark, Uptime, RefreshButton, ModeTap, Bar, usageColor, latencyColor, latencyInk, latencyText, nodeLabel, asnText, flag, ago, hhmm,
-  mediaColor, mediaWord, chunk, withAlpha, OK, BAD, WARN, type Ctx,
+  mediaColor, mediaWord, chunk, withAlpha, middleFit, OK, BAD, WARN, type Ctx,
 } from '../ui'
 
 const NO_LOON = '读不到 Loon 数据\n打开 App 看排查步骤'
@@ -87,17 +87,18 @@ function MediaGrid(props: { ctx: Ctx; cols: number; title: string }) {
   if (!ctx.loon) return <NoLoon ctx={ctx} title={props.title} />
   const u = unlockNode(ctx.loon, ctx.prefs)
   const list = (u?.list ?? []).slice(0, 6)
+  const sm = cols === 2   // 小号 3 行: 紧凑档, 否则第三行被裁; 中号 2 行保持原尺寸
   return (
-    <Root ctx={ctx} spacing={6}>
+    <Root ctx={ctx} spacing={sm ? 4 : 6}>
       <Header ctx={ctx} title={props.title} font={12} right={cols === 3 && u ? `${nodeLabel(u.node, ctx.loon.nodes[u.node])}` : u?.group} />
       {list.length ? (
-        <VStack spacing={4} frame={{ maxHeight: 'infinity', alignment: 'top' }}>
+        <VStack spacing={sm ? 3 : 4} frame={{ maxHeight: 'infinity', alignment: 'top' }}>
           {chunk(list, cols).map(row => (
-            <HStack spacing={4}>
+            <HStack spacing={sm ? 3 : 4}>
               {row.map(m => (
-                <VStack alignment="leading" spacing={0} padding={{ horizontal: 6, vertical: 4 }} frame={{ maxWidth: 'infinity', alignment: 'leading' }} background={<RoundedRectangle cornerRadius={8} fill={th.card} />}>
-                  <Text font={11} foregroundStyle={th.t1} lineLimit={1} minScaleFactor={0.7}>{m.name}</Text>
-                  <Text font={10} fontWeight="medium" foregroundStyle={mediaColor(m)} lineLimit={1} minScaleFactor={0.7}>{mediaWord(m)}</Text>
+                <VStack alignment="leading" spacing={0} padding={{ horizontal: 6, vertical: sm ? 2 : 4 }} frame={{ maxWidth: 'infinity', alignment: 'leading' }} background={<RoundedRectangle cornerRadius={8} fill={th.card} />}>
+                  <Text font={sm ? 10 : 11} foregroundStyle={th.t1} lineLimit={1} minScaleFactor={0.7}>{m.name}</Text>
+                  <Text font={sm ? 9 : 10} fontWeight="medium" foregroundStyle={mediaColor(m)} lineLimit={1} minScaleFactor={0.7}>{mediaWord(m)}</Text>
                 </VStack>
               ))}
               {row.length < cols ? Array.from({ length: cols - row.length }, () => <VStack frame={{ maxWidth: 'infinity' }} />) : null}
@@ -305,10 +306,10 @@ function PickerGroups(props: { ctx: Ctx }) {
   const { list, page, pages } = groupPage(ctx.loon!, ctx.prefs, per)
   const rows = chunk(list, 3)
   return (
-    <Root ctx={ctx} spacing={6}>
+    <Root ctx={ctx} spacing={5}>
       <Header ctx={ctx} title="策略组" trailing={<HStack spacing={6}><PageButton ctx={ctx} page={page} pages={pages} /><ModeTap ctx={ctx} /></HStack>} />
       {rows.map(row => (
-        <HStack spacing={6}>
+        <HStack spacing={5}>
           {row.map(g => <GroupCell ctx={ctx} g={g} />)}
           {Array.from({ length: 3 - row.length }, () => <VStack frame={{ maxWidth: 'infinity' }} />)}
         </HStack>
@@ -345,9 +346,9 @@ export function PickerStyle(props: { ctx: Ctx }) {
     const going = !ctx.inApp && readPending()?.group === end.group && readPending()?.node === name
     return (
       <Tap ctx={ctx} intent={sub && !isAuto(name) ? EnterPickIntent({ name }) : !on && !loon.stale ? SwitchIntent({ group: end.group, node: end.node, via: JSON.stringify(route.slice(0, -1)) }) : undefined}>
-        <VStack alignment="leading" spacing={2} padding={{ horizontal: 10, vertical: 4 }} frame={few ? { maxWidth: 'infinity', minHeight: 50, maxHeight: 50, alignment: 'leading' } : { maxWidth: 'infinity', maxHeight: 'infinity', alignment: 'leading' }} background={<RoundedRectangle cornerRadius={12} style="continuous" fill={on ? th.accent : th.card} />}>
-          <Text font={11} foregroundStyle={on ? '#FFFFFF' : th.t2} lineLimit={1} minScaleFactor={0.7}>{sub ? (isAuto(name) ? name : `${name} ›`) : nodeLabel(name, r)}</Text>
-          <Text font={14} fontWeight="semibold" fontDesign="rounded" monospacedDigit foregroundStyle={on ? '#FFFFFF' : name === 'DIRECT' ? OK : r ? latencyInk(ctx, r) : th.t3} lineLimit={1} minScaleFactor={0.7}>{going ? '切换中' : name === 'DIRECT' ? '直连' : latencyText(r)}</Text>
+        <VStack alignment="leading" spacing={1} padding={{ horizontal: 10, vertical: 3 }} frame={few ? { maxWidth: 'infinity', minHeight: 50, maxHeight: 50, alignment: 'leading' } : { maxWidth: 'infinity', maxHeight: 'infinity', alignment: 'leading' }} background={<RoundedRectangle cornerRadius={12} style="continuous" fill={on ? th.accent : th.card} />}>
+          <Text font={10} foregroundStyle={on ? '#FFFFFF' : th.t2} lineLimit={1} minScaleFactor={0.7}>{sub ? (isAuto(name) ? name : `${name} ›`) : nodeLabel(name, r)}</Text>
+          <Text font={13} fontWeight="semibold" fontDesign="rounded" monospacedDigit foregroundStyle={on ? '#FFFFFF' : name === 'DIRECT' ? OK : r ? latencyInk(ctx, r) : th.t3} lineLimit={1} minScaleFactor={0.7}>{going ? '切换中' : name === 'DIRECT' ? '直连' : latencyText(r)}</Text>
         </VStack>
       </Tap>
     )
@@ -384,15 +385,16 @@ export function GroupCell(props: { ctx: Ctx; g: Group }) {
   const direct = g.leaf === 'DIRECT'   // 不走节点, 没有延迟可看
   const r = g.gone || direct ? undefined : loon.nodes[g.leaf]
   const going = ctx.inApp ? null : readPending()
+  const big = ctx.size === 'l'   // 中号 2 行 / 大号 5 行都要装下: 卡片从约 58pt 压到中 47.5 / 大 54
   return (
     <Tap ctx={ctx} intent={g.subs.length && !isAuto(g.name) && !loon.stale ? OpenPickIntent({ group: g.name, owner: ctx.size }) : undefined}>
-      <Cell ctx={ctx}>
+      <Cell ctx={ctx} gap={big ? 1 : 0} pad={big ? 5 : 4}>
         <HStack spacing={3}>
           <Text font={10} foregroundStyle={th.t2} lineLimit={1}>{g.name}</Text>
           {loon.locks?.[g.name] ? <Image systemName="lock.fill" font={8} foregroundStyle={th.t3} /> : null}
         </HStack>
-        <Text font={15} fontWeight="semibold" fontDesign="rounded" monospacedDigit foregroundStyle={direct ? OK : latencyInk(ctx, r)} lineLimit={1}>{direct ? '直连' : latencyText(r)}</Text>
-        <Text font={10} foregroundStyle={going?.group === g.name ? th.accent : g.gone ? WARN : th.t3} lineLimit={1} minScaleFactor={0.85}>{going?.group === g.name ? `切换到 ${going.node}` : g.gone ? '节点已失效' : direct ? '不走代理' : nodeLabel(g.leaf, r)}</Text>
+        <Text font={big ? 15 : 13} fontWeight="semibold" fontDesign="rounded" monospacedDigit foregroundStyle={direct ? OK : latencyInk(ctx, r)} lineLimit={1}>{direct ? '直连' : latencyText(r)}</Text>
+        <Text font={10} foregroundStyle={going?.group === g.name ? th.accent : g.gone ? WARN : th.t3} lineLimit={1} minScaleFactor={0.85}>{going?.group === g.name ? `切换到 ${going.node}` : g.gone ? '节点已失效' : direct ? '不走代理' : middleFit(nodeLabel(g.leaf, r), big ? 13 : 7.2)}</Text>
       </Cell>
     </Tap>
   )
@@ -452,15 +454,15 @@ function OverviewFrame(props: { ctx: Ctx; title: string; children?: any }) {
   const { ctx } = props
   const { list: groups, page, pages } = groupPage(ctx.loon!, ctx.prefs, 4)
   return (
-    <Root ctx={ctx} spacing={6}>
+    <Root ctx={ctx} spacing={5}>
       <Header ctx={ctx} title={props.title} trailing={<HStack spacing={6}><PageButton ctx={ctx} page={page} pages={pages} /><ModeTap ctx={ctx} /></HStack>} />
       <HStack spacing={6} alignment="top" fixedSize={{ horizontal: false, vertical: true }}>
         <VStack alignment="leading" spacing={3} padding={{ trailing: 6, vertical: 2 }} frame={{ minWidth: 112, maxWidth: 112, maxHeight: 'infinity', alignment: 'topLeading' }}>
           {props.children}
         </VStack>
-        <VStack spacing={6} frame={{ maxWidth: 'infinity' }}>
+        <VStack spacing={5} frame={{ maxWidth: 'infinity' }}>
           {chunk(groups, 2).map(row => (
-            <HStack spacing={6}>
+            <HStack spacing={5}>
               {row.map(g => <GroupCell ctx={ctx} g={g} />)}
               {row.length < 2 ? <VStack frame={{ maxWidth: 'infinity' }} /> : null}
             </HStack>
@@ -604,7 +606,7 @@ function PingCards(props: { ctx: Ctx; d: Deep }) {
         const p = d.ping?.find(x => x.isp === isp)
         const way = d.inbound?.find(x => x.isp === isp)
         return (
-          <Cell ctx={ctx}>
+          <Cell ctx={ctx} pad={5}>
             <Text font={11} foregroundStyle={th.t2}>{ISP[isp]}</Text>
             <Num value={p?.avg !== undefined ? `${Math.round(p.avg)}ms` : '-'} size={17} color={pingColor(p?.avg, p?.loss) === OK ? th.t1 : pingColor(p?.avg, p?.loss)} />
             <Text font={10} monospacedDigit foregroundStyle={th.t3} lineLimit={1}>{p ? `丢包 ${p.loss ?? 0}%` : ' '}</Text>
@@ -690,7 +692,7 @@ export function ReportStyle(props: { ctx: Ctx }) {
   const media = (d.media ?? []).filter(m => m.status === 'yes').map(m => m.name)
   const stab = d.stability?.length ? d.stability.reduce((a, s) => ({ ok: a.ok + s.ok, total: a.total + s.total }), { ok: 0, total: 0 }) : null
   return (
-    <Root ctx={ctx} spacing={6}>
+    <Root ctx={ctx} spacing={5}>
       <Header ctx={ctx} title="线路体检报告" font={14} right={`${ago(d.t)} 检测`} />
       <Text font={13} fontWeight="semibold" foregroundStyle={th.t1} lineLimit={1}>{nodeLabel(hit.node, loon.nodes[hit.node])}</Text>
       <Text font={10} foregroundStyle={th.t2} lineLimit={1}>{[d.basic?.ip, d.basic?.asn ? `AS${d.basic.asn}` : '', d.basic?.org].filter(Boolean).join(' · ')}</Text>

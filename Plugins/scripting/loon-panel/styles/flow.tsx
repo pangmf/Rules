@@ -183,9 +183,9 @@ export function HoursStyle(props: { ctx: Ctx }) {
   if (!ctx.subs.length) return <NoSub ctx={ctx} title="今天每小时" />
   const slow = Math.max(0, ...ctx.subs.map(s => s.interval))
   return (
-    <Root ctx={ctx} spacing={5}>
+    <Root ctx={ctx} spacing={4}>
       <Header ctx={ctx} title="今天每小时" right={`合计 ${fmtBytes(all.today)}${all.peakHour >= 0 ? ` · 高峰 ${all.peakHour} 点` : ''}`} />
-      <HourBars ctx={ctx} values={all.hourly} height={78} />
+      <HourBars ctx={ctx} values={all.hourly} height={72} />
       <HStack>
         {['0', '6', '12', '18'].map(x => <Text font={9} foregroundStyle={th.t3} frame={{ maxWidth: 'infinity', alignment: 'leading' }}>{x}</Text>)}
       </HStack>

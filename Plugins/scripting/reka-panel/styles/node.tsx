@@ -28,12 +28,12 @@ export function NodeStyle(props: { ctx: Ctx }) {
   if (!ctx.reka || !leaf) return <Root ctx={ctx}><Header ctx={ctx} title="当前节点" font={12} /><Empty ctx={ctx} icon="bolt.horizontal.circle" text={NO_LOON} /></Root>
   const r = leaf.r
   return (
-    <Root ctx={ctx} spacing={4}>
+    <Root ctx={ctx} spacing={3}>
       <Header ctx={ctx} title={leaf.group} font={12} trailing={<ModeTap ctx={ctx} />} />
       <Spacer minLength={0} />
-      <Text font={15} fontWeight="semibold" foregroundStyle={th.t1} lineLimit={2} minScaleFactor={0.7}>{nodeLabel(leaf.name, r)}</Text>
+      <Text font={14} fontWeight="semibold" foregroundStyle={th.t1} lineLimit={2} minScaleFactor={0.7}>{nodeLabel(leaf.name, r)}</Text>
       <HStack alignment="lastTextBaseline" spacing={3}>
-        <Num value={r ? (r.ok ? r.ms : '超时') : '未测'} size={r?.ok ? 34 : 22} color={latencyInk(ctx, r)} weight="bold" />
+        <Num value={r ? (r.ok ? r.ms : '超时') : '未测'} size={r?.ok ? 28 : 22} color={latencyInk(ctx, r)} weight="bold" />
         {r?.ok ? <Text font={12} fontWeight="medium" foregroundStyle={th.t3}>ms</Text> : null}
         <Spacer minLength={2} />
         <Spark ctx={ctx} h={r?.h} width={46} height={18} />

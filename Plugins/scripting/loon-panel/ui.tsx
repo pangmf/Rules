@@ -162,6 +162,18 @@ export function fullLabel(name: string, r?: NodeResult): string {
 /** 短名: 小组件和首页用, 去掉开头的 [标签] 和 | 后面的倍率 */
 export const nodeLabel = (name: string, r?: NodeResult) => fullLabel(name.replace(/^\[[^\]]*\]\s*/, '').replace(/\s*[|｜丨│].*$/, '') || name, r)
 
+/** 窄格子里的长名字: 中间省略, 保住尾号 (尾截断会把「香港 01」截成「香港 0」); budget 按汉字个数估宽, ASCII 算半个 */
+export function middleFit(s: string, budget: number): string {
+  const w = (c: string) => (c.codePointAt(0)! < 0x1100 ? 0.55 : 1)
+  const chars = Array.from(s)
+  if (chars.reduce((a, c) => a + w(c), 0) <= budget) return s
+  let tail = '', tw = 0
+  for (let i = chars.length - 1; i >= 0 && tw + w(chars[i]) <= budget * 0.45; i--) { tail = chars[i] + tail; tw += w(chars[i]) }
+  let head = '', hw = 0
+  for (const c of chars) { if (hw + w(c) > budget - tw - 0.6) break; head += c; hw += w(c) }
+  return `${head}…${tail}`
+}
+
 export const asnText = (r?: NodeResult) => [r?.asn ? `AS${r.asn}` : '', r?.org ?? ''].filter(Boolean).join(' ')
 
 // ─────────────────────────────────────────────────────────────
@@ -173,14 +185,22 @@ const PAD: Record<Size, number> = { s: 14, m: 14, l: 16 }
 export function Root(props: { ctx: Ctx; spacing?: number; children?: any }) {
   const { ctx } = props
   const { th } = ctx
-  // 本地修正，同步保留: 去掉自定义背景图层 (内容层实图会盖住系统液态玻璃);
-  // 素净走系统材质 widgetBackground, Clear/Tinted 下系统自动换玻璃; 自定义纯色仍走 widgetBackground
+  // 本地修正，同步保留: 素净走系统材质 widgetBackground, Clear/Tinted 下系统自动换玻璃; 自定义纯色仍走 widgetBackground
+  // 自定义图片必须恢复背景图层, 否则 th.bg 是纯黑底, 选图后只剩黑底 (图层只放 background, 不参与内容布局)
+  const img = th.image
+  const backdrop = img ? (
+    <ZStack>
+      <Image filePath={img.path} resizable scaleToFill blur={img.blur} />
+      {img.dim > 0 ? <Rectangle fill={`rgba(0,0,0,${img.dim})`} /> : null}
+    </ZStack>
+  ) : undefined
   const content = (
     <VStack
       alignment="leading"
       spacing={props.spacing ?? 8}
       padding={PAD[ctx.size]}
       frame={{ maxWidth: 'infinity', maxHeight: 'infinity', alignment: 'topLeading' }}
+      background={backdrop}
       clipped
     >
       {props.children}
@@ -223,9 +243,9 @@ export function Header(props: { ctx: Ctx; title: string; right?: string; rightCo
   return (
     <HStack spacing={5}>
       <Logo size={(props.font ?? 13) + 3} ctx={props.ctx} />
-      <Text font={props.font ?? 13} fontWeight="semibold" foregroundStyle={th.t1} lineLimit={1}>{props.title}</Text>
+      <Text font={props.font ?? 13} fontWeight="semibold" foregroundStyle={th.t1} lineLimit={1} minScaleFactor={0.8}>{props.title}</Text>
       <Spacer minLength={4} />
-      {props.right ? <Text font={11} foregroundStyle={props.rightColor ?? th.t3} lineLimit={1}>{props.right}</Text> : null}
+      {props.right ? <Text font={11} foregroundStyle={props.rightColor ?? th.t3} lineLimit={1} minScaleFactor={0.7} frame={{ maxWidth: props.ctx.size === 's' ? 44 : props.ctx.size === 'm' ? 150 : 180, alignment: 'trailing' }}>{props.right}</Text> : null}
       {props.trailing}
       <RefreshButton ctx={props.ctx} />
     </HStack>
@@ -258,9 +278,9 @@ export function RefreshButton(props: { ctx: Ctx }) {
 }
 
 /** 小卡片: 网格和并排对比都用它 */
-export function Cell(props: { ctx: Ctx; gap?: number; children?: any }) {
+export function Cell(props: { ctx: Ctx; gap?: number; pad?: number; children?: any }) {
   return (
-    <VStack alignment="leading" spacing={props.gap ?? 1} padding={{ horizontal: 10, vertical: 7 }} frame={{ maxWidth: 'infinity', alignment: 'leading' }} background={<RoundedRectangle cornerRadius={12} style="continuous" fill={props.ctx.th.card} />}>
+    <VStack alignment="leading" spacing={props.gap ?? 1} padding={{ horizontal: 10, vertical: props.pad ?? 7 }} frame={{ maxWidth: 'infinity', alignment: 'leading' }} background={<RoundedRectangle cornerRadius={12} style="continuous" fill={props.ctx.th.card} />}>
       {props.children}
     </VStack>
   )

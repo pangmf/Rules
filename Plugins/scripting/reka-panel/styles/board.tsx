@@ -33,7 +33,7 @@ function ModeBar(props: { ctx: Ctx }) {
         const on = m.id === cur
         return (
           <Tap ctx={ctx} intent={ctx.reka && !on ? ModeIntent({ mode: m.id }) : undefined}>
-            <HStack spacing={4} padding={{ vertical: 6 }} frame={{ maxWidth: 'infinity' }} background={<Capsule fill={on ? th.accent : th.card} />}>
+            <HStack spacing={4} padding={{ vertical: 5 }} frame={{ maxWidth: 'infinity' }} background={<Capsule fill={on ? th.accent : th.card} />}>
               <Image systemName={m.icon} font={11} fontWeight="semibold" foregroundStyle={on ? '#FFFFFF' : th.t2} />
               <Text font={12} fontWeight="semibold" foregroundStyle={on ? '#FFFFFF' : th.t2}>{m.name}</Text>
             </HStack>
@@ -41,7 +41,7 @@ function ModeBar(props: { ctx: Ctx }) {
         )
       })}
       <Tap ctx={ctx} intent={ctx.reka && !ctx.reka.stale ? CheckIntent(undefined) : undefined}>
-        <Image systemName="stethoscope" font={12} fontWeight="semibold" foregroundStyle={th.t2} padding={{ horizontal: 9, vertical: 7 }} background={<Capsule fill={th.card} />} />
+        <Image systemName="stethoscope" font={12} fontWeight="semibold" foregroundStyle={th.t2} padding={{ horizontal: 9, vertical: 6 }} background={<Capsule fill={th.card} />} />
       </Tap>
     </HStack>
   )
@@ -60,7 +60,7 @@ export function BoardStyle(props: { ctx: Ctx }) {
   const unlock = reka ? unlockNode(reka, ctx.prefs) : undefined
   const media = unlock?.list ?? []
   return (
-    <Root ctx={ctx} spacing={6}>
+    <Root ctx={ctx} spacing={5}>
       <HStack spacing={6}>
         <Logo size={18} ctx={ctx} />
         <Text font={15} fontWeight="bold" foregroundStyle={th.t1}>Reka 面板</Text>
@@ -72,7 +72,7 @@ export function BoardStyle(props: { ctx: Ctx }) {
       <ModeBar ctx={ctx} />
 
       {subs.length ? (
-        <VStack spacing={6}>
+        <VStack spacing={5}>
           <Section ctx={ctx} title="机场" right={ctx.subs.length > 2 ? `共 ${ctx.subs.length} 个` : undefined} />
           {subs.map(s => (
             <HStack spacing={8}>
@@ -94,9 +94,9 @@ export function BoardStyle(props: { ctx: Ctx }) {
       ) : null}
       <Section ctx={ctx} title="策略组" right={health && health.total ? `${health.ok}/${health.total} 可用` : undefined} trailing={<PageButton ctx={ctx} page={page} pages={pages} />} />
       {reka ? (
-        <VStack spacing={6}>
+        <VStack spacing={5}>
           {chunk(groups, 2).map(row => (
-            <HStack spacing={6}>
+            <HStack spacing={5}>
               {row.map(g => <GroupCell ctx={ctx} g={g} />)}
               {row.length < 2 ? <Spacer /> : null}
             </HStack>
@@ -108,10 +108,10 @@ export function BoardStyle(props: { ctx: Ctx }) {
 
       <Spacer minLength={0} />
       {leaf ? (
-        <VStack spacing={3} padding={{ horizontal: 10, vertical: 6 }} background={<RoundedRectangle cornerRadius={12} style="continuous" fill={th.card} />}>
+        <VStack spacing={3} padding={{ horizontal: 10, vertical: 5 }} background={<RoundedRectangle cornerRadius={12} style="continuous" fill={th.card} />}>
           {subs.length > 1 ? null : (
             <HStack spacing={8}>
-              <Num value={latencyText(leaf.r)} size={20} color={latencyInk(ctx, leaf.r)} />
+              <Num value={latencyText(leaf.r)} size={18} color={latencyInk(ctx, leaf.r)} />
               <Text font={10} foregroundStyle={th.t3} lineLimit={1}>{nodeLabel(leaf.name, leaf.r)}</Text>
               <Spacer minLength={4} />
               <Spark ctx={ctx} h={leaf.r?.h} width={96} height={20} tone={th.accent} />

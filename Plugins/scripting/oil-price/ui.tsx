@@ -87,7 +87,7 @@ function Sparkline(props: { series: number[]; color: string; width: number; heig
   )
 }
 
-type CardOpts = { label: number; price: number; delta: number; padV: number; padH: number; gap: number; radius: number; height?: number; width?: number; spark?: boolean }
+type CardOpts = { label: number; price: number; delta: number; padV: number; padH: number; gap: number; radius: number; height?: number; width?: number; spark?: boolean; hideMine?: boolean }
 
 function PriceCard(props: { view: OilView; fuel: Fuel; opts: CardOpts }) {
   const { view, fuel, opts: o } = props
@@ -112,7 +112,7 @@ function PriceCard(props: { view: OilView; fuel: Fuel; opts: CardOpts }) {
       <HStack spacing={3}>
         <Circle fill={fuel.hex} frame={{ width: 5, height: 5 }} />
         <Text font={o.label} fontWeight="semibold" foregroundStyle={fuel.hex} lineLimit={1}>{fuel.label}</Text>
-        {mine ? <Text font={8} fontWeight="medium" foregroundStyle="secondaryLabel" lineLimit={1}>常用</Text> : null}
+        {mine && !o.hideMine ? <Text font={8} fontWeight="medium" foregroundStyle="secondaryLabel" lineLimit={1}>常用</Text> : null}
       </HStack>
       <Text font={o.price} fontWeight="bold" fontDesign="rounded" monospacedDigit foregroundStyle="label" lineLimit={1} minScaleFactor={0.8}>
         {f && Number.isFinite(f.price) ? f.price.toFixed(2) : '--'}
@@ -247,7 +247,8 @@ function Root(props: { inApp?: boolean; padding: number | { horizontal: number; 
 
 function Small(props: { view: OilView; inApp?: boolean }) {
   const { view } = props
-  const o: CardOpts = { label: 10, price: 15, delta: 9, padV: 5, padH: 3, gap: 1, radius: 10 }
+  // 小号卡窄, 「常用」二字挤截油号, 隐藏文字只留描边标识
+  const o: CardOpts = { label: 10, price: 15, delta: 9, padV: 5, padH: 3, gap: 1, radius: 10, hideMine: true }
   return (
     <Root inApp={props.inApp} padding={11} spacing={6}>
       <HStack spacing={4} frame={{ maxWidth: 'infinity' }}>

@@ -445,7 +445,9 @@ async function queryAccount(app, a) {
   let monthTotal = NaN;
   for (let off = 0; off < 2; off++) {
     let y = n.y, m = n.m - off; if (m < 1) { m += 12; y -= 1; }
-    const [s, e] = monthRange(y, m);
+    let [s, e] = monthRange(y, m);
+    // 本地修正，同步保留：本月查询结束日钳到今天，未来日期国网可能返回空列表致近日用电丢失
+    if (off === 0) { const today = ymd(n.y, n.m, n.d); if (e > today) e = today; }
     try {
       const d = await app.authed(P_DAILY, { serviceCode: 'BCP_000026', source: 'app', target: a.pro, data: { acctId: 'acctid01', channelCode: 'SGAPP', consNo: a.src, consNosrc: a.src, endTime: e, consType: consType(a), funcCode: 'ALIPAY_01', orgNo: a.org, proCode: a.pro, promotCode: '1', promotType: '1', serialNo: '', srvCode: '', startTime: s, userName: 'acctid01' } });
       (Array.isArray(d.sevenEleList) ? d.sevenEleList : []).forEach((x) => {
@@ -530,7 +532,8 @@ async function queryAccount(app, a) {
     userInfo: { consNo: a.consNo, consNo_dst: a.src, consName_dst: a.name, orgName: a.orgName, proNo: a.pro },
     arrearsOfFees: owe > 0,
     eleBill,
-    dayElecQuantity31: { sevenEleList: daily },
+    // 本地修正，同步保留：日用电按日期去重+降序，近日用电取最新一天不依赖拼接顺序
+    dayElecQuantity31: { sevenEleList: [...new Map(daily.filter((x) => x.day.length === 8 && x.dayElePq !== '-').map((x) => [x.day, x])).values()].sort((a, b) => b.day.localeCompare(a.day)) },
     monthElecQuantity: { mothEleList: bills, dataInfo: { totalEleNum: yearPq, totalEleCost: yearAmt } },
     stepElecQuantity: [
       {

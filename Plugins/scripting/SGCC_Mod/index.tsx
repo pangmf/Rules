@@ -67,7 +67,7 @@ const G = {
 type Account = { index: number; consNo: string; consName: string }
 
 /** 脚本版本号（与 script.json 保持一致） */
-const SCRIPT_VERSION = '1.3.13'
+const SCRIPT_VERSION = '1.3.14'
 const HAS_GLASS = Number((Device.systemVersion || '0').split('.')[0]) >= 26
 
 type PatchFn = <K extends keyof SGCCSettings>(key: K, value: SGCCSettings[K]) => void

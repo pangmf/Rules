@@ -17,10 +17,15 @@ function round2(n: number): number {
 export function normalizeDayEle(account: RawAccount): DayEle[] {
   const list = account.dayElecQuantity31?.sevenEleList
   if (!Array.isArray(list)) return []
-  return list
-    .filter(item => item.dayElePq !== '-')
-    .map(item => ({
-      label: String(item.day ?? ''),
+  // 本地修正，同步保留：按日期去重+降序排序。接口本月/上月两次查询拼接顺序不保证，
+  // 此前直接取 [0] 当最新一天、reverse 取最近 n 天，顺序一乱近日用电就丢/错位。
+  const byDay = new Map<string, DayEle>()
+  for (const item of list) {
+    const label = String(item.day ?? '').replace(/\D/g, '').slice(0, 8)
+    if (label.length !== 8 || item.dayElePq === '-' || item.dayElePq == null || item.dayElePq === '') continue
+    if (!Number.isFinite(parseFloat(String(item.dayElePq)))) continue
+    byDay.set(label, {
+      label,
       elePq: num(item.dayElePq),
       t: num(item.thisTPq),
       p: num(item.thisPPq),
@@ -28,7 +33,9 @@ export function normalizeDayEle(account: RawAccount): DayEle[] {
       v: num(item.thisVPq),
       dv: num(item.thisDVPq),
       amt: num(item.thisAmt),
-    }))
+    })
+  }
+  return [...byDay.values()].sort((a, b) => b.label.localeCompare(a.label))
 }
 
 /** 归一化按月用电 */
@@ -635,7 +642,8 @@ export function buildMonthForecast(
  */
 export function recentDays(dayElePq: DayEle[], n: number): DayEle[] {
   if (n <= 0) return []
-  return [...dayElePq].reverse().slice(-n)
+  // 按日期升序取最近 n 天，不依赖接口返回顺序（本地修正，同步保留）
+  return [...dayElePq].sort((a, b) => a.label.localeCompare(b.label)).slice(-n)
 }
 
 /** 把 20260821 格式化为 08-21 */

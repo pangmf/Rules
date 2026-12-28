@@ -121,6 +121,41 @@ function readCachedAccounts(): RawAccount[] | null {
   return null
 }
 
+
+/**
+ * 本地修正，同步保留：新拉取的日用电与缓存按日合并（新值优先）。
+ * 国网日用电接口偶发返回空/残缺列表，此前直接覆盖缓存会把近日用电整段弄丢；
+ * 合并后即使本次只拿到上月或空列表，缓存里的近日数据仍保留。
+ */
+function mergeDailyWithCache(fresh: RawAccount[], cached: RawAccount[] | null): RawAccount[] {
+  if (!cached?.length) return fresh
+  const cachedByCons = new Map(cached.map(a => [String(a.userInfo?.consNo ?? ''), a]))
+  return fresh.map((a, i) => {
+    const old = cachedByCons.get(String(a.userInfo?.consNo ?? '')) ?? cached[i]
+    const oldList = old?.dayElecQuantity31?.sevenEleList
+    if (!Array.isArray(oldList) || !oldList.length) return a
+    const byDay = new Map<string, unknown>()
+    for (const item of oldList) {
+      const day = String((item as { day?: unknown })?.day ?? '').replace(/\D/g, '').slice(0, 8)
+      if (day.length === 8) byDay.set(day, item)
+    }
+    const freshList = a.dayElecQuantity31?.sevenEleList
+    for (const item of Array.isArray(freshList) ? freshList : []) {
+      const day = String((item as { day?: unknown })?.day ?? '').replace(/\D/g, '').slice(0, 8)
+      if (day.length === 8 && (item as { dayElePq?: unknown })?.dayElePq !== '-') byDay.set(day, item)
+    }
+    const merged = [...byDay.entries()]
+      .sort((x, y) => y[0].localeCompare(x[0]))
+      .slice(0, 62)
+      .map(([, v]) => v)
+    return {
+      ...a,
+      dayElecQuantity31: { sevenEleList: merged as RawAccount['dayElecQuantity31']['sevenEleList'] },
+      monthTotal: Number.isFinite(a.monthTotal) ? a.monthTotal : old?.monthTotal,
+    }
+  })
+}
+
 /** 拉取账户数组：优先新鲜缓存 → 在线请求（重试）→ 过期缓存 */
 async function fetchAccounts(
   settings: SGCCSettings,
@@ -138,7 +173,7 @@ async function fetchAccounts(
   let lastError: unknown = null
   for (let attempt = 0; attempt < MAX_ATTEMPTS; attempt++) {
     try {
-      const accounts = await requestOnce(settings)
+      const accounts = mergeDailyWithCache(await requestOnce(settings), cached)
       writeCache(CACHE_KEY, JSON.stringify(accounts))
       console.log('在线请求成功')
       return { accounts, fromCache: false, age: 0 }

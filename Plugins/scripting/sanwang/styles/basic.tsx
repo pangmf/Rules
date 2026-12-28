@@ -5,7 +5,7 @@ import { VStack, HStack, ZStack, Text, Spacer, Gauge, AccessoryWidgetBackground,
 
 import { formatFlow, type Account } from '../api'
 import {
-  Root, Header, SyncTap, Brand, CARRIER_NAME, carrierOf, Num, Label, Balance, Cell, Stat, Bar, MeterStack, ErrorBox, LockPreview, lockFg, primary, metersOf, amount, totalText,
+  Root, Header, SyncTap, Brand, CARRIER_NAME, carrierOf, Num, Label, Balance, Cell, Stat, Bar, MeterStack, ErrorBox, LockPreview, lockFg, primary, metersOf, amount, compactAmount, shortAmount, totalText,
   levelTag, levelCell, infoCells, pointsText, balanceColor, balanceLabel, RED, type Ctx, type Meter,
 } from '../ui'
 
@@ -20,15 +20,15 @@ export function NoData(props: { ctx: Ctx }) {
 function MeterCard(props: { ctx: Ctx; m: Meter; detail?: boolean; big?: boolean; roomy?: boolean }) {
   const { ctx, m } = props
   return (
-    <Cell ctx={ctx} gap={props.big ? 8 : 4}>
+    <Cell ctx={ctx} gap={props.big ? 8 : props.roomy ? 3 : 4}>
       <HStack alignment="lastTextBaseline" spacing={2}>
         <Label ctx={ctx} text={m.label} />
         <Spacer />
-        <Num value={amount(m.key, m.remain)} size={props.big ? 22 : props.roomy ? 20 : 17} color={ctx.th.t1} />
+        <Num value={compactAmount(m.key, m.remain)} size={props.big ? 22 : props.roomy ? 19 : 17} color={ctx.th.t1} />
         <Text font={11} foregroundStyle={ctx.th.t3}>{`/${totalText(m.key, m.total)}`}</Text>
       </HStack>
-      <Bar ctx={ctx} percent={m.percent} height={props.big ? 8 : props.roomy ? 7 : 5} />
-      {props.detail ? <Text font={11} foregroundStyle={ctx.th.t3} lineLimit={1} minScaleFactor={0.8}>{`已用 ${amount(m.key, m.used)} · 剩 ${Math.round(m.percent)}%`}</Text> : null}
+      <Bar ctx={ctx} percent={m.percent} height={props.big ? 8 : props.roomy ? 6 : 5} />
+      {props.detail ? <Text font={11} foregroundStyle={ctx.th.t3} lineLimit={1} minScaleFactor={0.8}>{`已用 ${compactAmount(m.key, m.used)} · 剩 ${Math.round(m.percent)}%`}</Text> : null}
     </Cell>
   )
 }
@@ -41,7 +41,7 @@ function SlimCard(props: { ctx: Ctx; m: Meter }) {
       <HStack alignment="lastTextBaseline" spacing={2}>
         <Label ctx={ctx} text={m.label} />
         <Spacer />
-        <Num value={amount(m.key, m.remain)} size={14} color={ctx.th.t1} />
+        <Num value={compactAmount(m.key, m.remain)} size={14} color={ctx.th.t1} />
         <Text font={10} foregroundStyle={ctx.th.t3}>{`/${totalText(m.key, m.total)}`}</Text>
       </HStack>
       <Bar ctx={ctx} percent={m.percent} height={4} />
@@ -119,8 +119,11 @@ export function AdaptiveStyle(props: { ctx: Ctx }) {
   }
   const u = a.user
   const stats = infoCells(a)
+  // 本地修正，同步保留: 大号三项原约 348pt > 可用 322pt 裁底; 三项时根距 14→8、卡距 6→5
+  // (配合 MeterCard roomy 数字 20→19/条 7→6/卡内距 4→3, 估算约 312pt); 一二项排版不变
+  const tight = ms.length === 3
   return (
-    <Root ctx={ctx} spacing={14}>
+    <Root ctx={ctx} spacing={tight ? 8 : 14}>
       <Header ctx={ctx} sub={[u?.channel?.replace(/(移动|联通)$/, ''), u?.brand].filter(Boolean).join(' · ')} />
       <HStack alignment="bottom">
         <Balance ctx={ctx} a={a} size={44} />
@@ -132,7 +135,7 @@ export function AdaptiveStyle(props: { ctx: Ctx }) {
           </VStack>
         ) : null}
       </HStack>
-      <VStack spacing={6}>{ms.map(m => <MeterCard ctx={ctx} m={m} detail={ms.length < 3} big={ms.length === 1} roomy={ms.length === 3} />)}</VStack>
+      <VStack spacing={tight ? 5 : 6}>{ms.map(m => <MeterCard ctx={ctx} m={m} detail={ms.length < 3} big={ms.length === 1} roomy={ms.length === 3} />)}</VStack>
       <Spacer />
       <HStack spacing={6}>{stats.map(([l, v]) => <Stat ctx={ctx} label={l} value={v} />)}</HStack>
     </Root>
@@ -191,7 +194,7 @@ export function BigBalanceStyle(props: { ctx: Ctx }) {
       <HStack spacing={4}>
         {metersOf(a).map(m => (
           <VStack spacing={1} frame={{ maxWidth: 'infinity' }}>
-            <Num value={amount(m.key, m.remain)} size={12} color={ctx.th.t1} />
+            <Num value={shortAmount(m.key, m.remain)} size={12} color={ctx.th.t1} />
             <Label ctx={ctx} text={m.label} size={10} color={ctx.th.t3} />
           </VStack>
         ))}

@@ -5,7 +5,7 @@ import { VStack, HStack, Text, Spacer, Image, Button, Rectangle } from 'scriptin
 import type { DynamicShapeStyle } from 'scripting'
 
 import {
-  Root, Header, NameTag, Brand, SyncTap, Tabs, tabsFull, pageIndex, Num, Label, Cell, Stat, Bar, MeterLine, MeterStack, ErrorBox, errorText, metersOf, amount, totalText, balanceColor, balanceLabel, pointsText, netText, resetDays, RED, ORANGE, type Ctx, type Slot,
+  Root, Header, NameTag, Brand, SyncTap, Tabs, tabsFull, pageIndex, Num, Label, Cell, Stat, Bar, MeterLine, MeterStack, ErrorBox, errorText, metersOf, shortAmount, totalText, balanceColor, balanceLabel, pointsText, netText, resetDays, RED, ORANGE, type Ctx, type Slot,
 } from '../ui'
 import { PageIntent } from '../app_intents'
 import { NoData } from './basic'
@@ -61,7 +61,7 @@ export function DualStyle(props: { ctx: Ctx }) {
           <VStack alignment="leading" spacing={ms.length > 2 ? 2 : 5}>
             {ms.map(m => (
               <VStack alignment="leading" spacing={3}>
-                <Text font={10} foregroundStyle={ctx.th.t2} lineLimit={1} minScaleFactor={0.8}>{`${m.label} ${amount(m.key, m.remain)}`}</Text>
+                <Text font={10} foregroundStyle={ctx.th.t2} lineLimit={1} minScaleFactor={0.8}>{`${m.label} ${shortAmount(m.key, m.remain)}`}</Text>
                 <Bar ctx={ctx} percent={m.percent} height={4} />
               </VStack>
             ))}

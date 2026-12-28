@@ -6,7 +6,7 @@ import { VStack, HStack, Text, Spacer, Rectangle } from 'scripting'
 import type { DynamicShapeStyle } from 'scripting'
 
 import {
-  Root, Header, Brand, SyncTap, Section, NameTag, Tabs, tabsFull, Num, Label, Cell, Bar, ErrorBox, errorText, pageIndex, metersOf, amount, shortAmount, totalText, month, forecast, md, levelTag, infoCells, resetDays, pointsText,
+  Root, Header, Brand, SyncTap, Section, NameTag, Tabs, tabsFull, Num, Label, Cell, Bar, ErrorBox, errorText, pageIndex, metersOf, amount, compactAmount, shortAmount, totalText, month, forecast, md, levelTag, infoCells, resetDays, pointsText,
   balanceColor, balanceLabel, RED, type Ctx, type Meter, type Slot,
 } from '../ui'
 import type { Account } from '../api'
@@ -21,14 +21,14 @@ export function planShort(m: Meter, slot: Slot): { text: string; bad: boolean } 
   const f = forecast(m, slot.hist)
   if (f.runOut) return { text: `${new Date(f.runOut).getDate()}日用完`, bad: true }
   if (f.avg !== null) return { text: '够到月底', bad: false }
-  return { text: `每天 ${amount(m.key, f.perDay)}`, bad: false }
+  return { text: `每天 ${compactAmount(m.key, f.perDay)}`, bad: false }
 }
 
 /** 今天 · 日均 · 每天可用 */
 function detailOf(m: Meter, slot: Slot): string {
   const f = forecast(m, slot.hist)
   const today = slot.hist?.today(m.key) ?? null
-  return [today !== null ? `今天 ${amount(m.key, today)}` : '', f.avg !== null ? `日均 ${amount(m.key, f.avg)}` : '', `每天可用 ${amount(m.key, f.perDay)}`].filter(Boolean).join(' · ')
+  return [today !== null ? `今天 ${compactAmount(m.key, today)}` : '', f.avg !== null ? `日均 ${compactAmount(m.key, f.avg)}` : '', `每天可用 ${compactAmount(m.key, f.perDay)}`].filter(Boolean).join(' · ')
 }
 
 /** 一行额度: 标签列 | 剩余/总量 + 预测, 进度条 (+ 明细) | 百分比列 */
@@ -41,7 +41,7 @@ function MeterRow(props: { ctx: Ctx; m: Meter; slot: Slot; detail?: string; noTo
       <Text font={props.big ? 13 : 12} fontWeight="medium" foregroundStyle={th.t1} frame={{ width: 28, alignment: 'leading' }}>{m.label}</Text>
       <VStack alignment="leading" spacing={3} frame={{ maxWidth: 'infinity' }}>
         <HStack spacing={2}>
-          <Text font={props.big ? 11 : 10} monospacedDigit foregroundStyle={th.t2} lineLimit={1} minScaleFactor={0.85}>{props.noTotal ? amount(m.key, m.remain) : `${amount(m.key, m.remain)} / ${totalText(m.key, m.total)}`}</Text>
+          <Text font={props.big ? 11 : 10} monospacedDigit foregroundStyle={th.t2} lineLimit={1} minScaleFactor={0.85}>{props.noTotal ? compactAmount(m.key, m.remain) : `${compactAmount(m.key, m.remain)} / ${totalText(m.key, m.total)}`}</Text>
           <Spacer minLength={4} />
           {props.planBelow ? null : <Text font={10} fontWeight="medium" foregroundStyle={plan.bad ? dyn(RED) : th.t3} lineLimit={1}>{plan.text}</Text>}
         </HStack>
@@ -63,7 +63,7 @@ function HeroMeter(props: { ctx: Ctx; m: Meter; slot: Slot; size: number }) {
       <HStack alignment="lastTextBaseline" spacing={3}>
         <Label ctx={ctx} text={m.label} />
         <Spacer minLength={4} />
-        <Num value={amount(m.key, m.remain)} size={props.size} color={ctx.th.t1} />
+        <Num value={compactAmount(m.key, m.remain)} size={props.size} color={ctx.th.t1} />
         <Text font={11} foregroundStyle={ctx.th.t3}>{`/${totalText(m.key, m.total)}`}</Text>
       </HStack>
       <Bar ctx={ctx} percent={m.percent} height={7} tick={(1 - month().elapsed) * 100} />

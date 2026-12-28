@@ -7,7 +7,7 @@ import type { DynamicShapeStyle } from 'scripting'
 
 import { formatFlow, type Account } from '../api'
 import {
-  Root, Header, Num, Label, Cell, Stat, Bar, MeterLine, LockPreview, lockFg, primary, metersOf, amount, month, forecast, tightest, md,
+  Root, Header, Num, Label, Cell, Stat, Bar, MeterLine, LockPreview, lockFg, primary, metersOf, amount, compactAmount, month, forecast, tightest, md,
   RED, GREEN, ORANGE, type Ctx, type Meter, type Paint,
 } from '../ui'
 import type { Hist } from '../history'
@@ -50,7 +50,7 @@ const weekLabels = (n: number) => Array.from({ length: n }, (_, i) => WEEK[new D
 function planText(m: Meter, hist?: Hist) {
   const f = forecast(m, hist)
   if (f.runOut) return { text: `约 ${md(f.runOut)} 用完`, bad: true }
-  return { text: `每天可用 ${amount(m.key, f.perDay)}${f.avg !== null ? ' · 够到月底' : ''}`, bad: false }
+  return { text: `每天可用 ${compactAmount(m.key, f.perDay)}${f.avg !== null ? ' · 够到月底' : ''}`, bad: false }
 }
 
 // ─────────────────────────────────────────────────────────────
@@ -245,7 +245,7 @@ function ForecastSmall(props: { ctx: Ctx; p: Slot & { account: Account } }) {
       <Header ctx={ctx} />
       <Spacer />
       <Label ctx={ctx} text={f.runOut ? `${m.label}约` : `${m.label}每天可用`} />
-      <Num value={f.runOut ? `${new Date(f.runOut).getDate()} 日` : amount(m.key, f.perDay)} size={36} color={f.runOut ? dyn(RED) : ctx.th.t1} />
+      <Num value={f.runOut ? `${new Date(f.runOut).getDate()} 日` : compactAmount(m.key, f.perDay)} size={36} color={f.runOut ? dyn(RED) : ctx.th.t1} />
       <Label ctx={ctx} text={f.runOut ? `用完 · 早 ${f.shortDays} 天` : `剩 ${amount(m.key, m.remain)}`} />
       <Spacer />
       <Bar ctx={ctx} percent={m.percent} height={6} tick={(1 - month().elapsed) * 100} />
@@ -265,17 +265,20 @@ export function ForecastStyle(props: { ctx: Ctx }) {
   const tick = (1 - mo.elapsed) * 100
   const ms = metersOf(p.account)
   const big = ctx.size === 'l'
+  // 本地修正，同步保留: 中号三项原约 147pt > 可用 130pt 裁底; 压缩字号/条高/间距并去掉无页脚时的 Spacer
+  // (数字 13→12、条 6→4、行内距 3→2、注距 2→1、根距 4→2, 估算约 125pt)
+  const tight = !big && ms.length > 2
   const rows = ms.map(m => {
     const plan = planText(m, p.hist)
-    const line = <MeterLine ctx={ctx} m={m} total={big} font={big ? 17 : 13} bar={big ? 7 : 6} tick={tick} />
+    const line = <MeterLine ctx={ctx} m={m} total={big} font={big ? 17 : tight ? 12 : 13} bar={big ? 7 : tight ? 4 : 6} gap={tight ? 2 : undefined} tick={tick} />
     const note = <Text font={big ? 11 : 10} foregroundStyle={plan.bad ? (RED as DynamicShapeStyle) : ctx.th.t3} lineLimit={1}>{plan.text}</Text>
-    return big ? <Cell ctx={ctx} gap={5}>{line}{note}</Cell> : <VStack alignment="leading" spacing={2}>{line}{note}</VStack>
+    return big ? <Cell ctx={ctx} gap={5}>{line}{note}</Cell> : <VStack alignment="leading" spacing={tight ? 1 : 2}>{line}{note}</VStack>
   })
   return (
-    <Root ctx={ctx} spacing={big ? 10 : ms.length > 2 ? 4 : 8}>
+    <Root ctx={ctx} spacing={big ? 10 : tight ? 2 : 8}>
       <Header ctx={ctx} sub={`第 ${mo.day} 天 · 已过 ${Math.round(mo.elapsed * 100)}%`} />
       {rows}
-      <Spacer />
+      {tight ? null : <Spacer />}
       {big && ms.length < 3 ? (
         <VStack alignment="leading" spacing={4}>
           <Label ctx={ctx} text="通用近 7 天每天用量" />
@@ -334,10 +337,11 @@ export function MonthStyle(props: { ctx: Ctx }) {
               const v = r[ci]
               const dayNo = ri * 7 + ci - pad + 1
               if (dayNo < 1 || dayNo > mo.dim) return <RoundedRectangle cornerRadius={5} fill="rgba(0,0,0,0)" frame={{ maxWidth: 'infinity', height: 26 }} />
-              const fill: Paint = typeof v === 'number' ? `rgba(52,199,89,${(0.18 + (v / max) * 0.82).toFixed(2)})` : ctx.th.card
+              const alpha = typeof v === 'number' ? 0.18 + (v / max) * 0.82 : 0
+              const fill: Paint = typeof v === 'number' ? `rgba(52,199,89,${alpha.toFixed(2)})` : ctx.th.card
               return (
                 <RoundedRectangle cornerRadius={5} fill={fill} frame={{ maxWidth: 'infinity', height: 26 }}
-                  overlay={<Text font={10} foregroundStyle={typeof v === 'number' || dayNo === mo.day ? ctx.th.t1 : ctx.th.t3} fontWeight={dayNo === mo.day ? 'semibold' : 'regular'}>{String(dayNo)}</Text>} />
+                  overlay={<Text font={10} foregroundStyle={alpha > 0.5 ? '#000000' : typeof v === 'number' || dayNo === mo.day ? ctx.th.t1 : ctx.th.t3} fontWeight={dayNo === mo.day ? 'semibold' : 'regular'}>{String(dayNo)}</Text>} />
               )
             })}
           </HStack>

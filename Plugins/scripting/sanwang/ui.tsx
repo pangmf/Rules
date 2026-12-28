@@ -16,9 +16,11 @@ type Pair = { light: string; dark: string }
 export type { Key }
 export type Paint = Color | DynamicShapeStyle
 
-export const GREEN: Pair = { light: '#34C759', dark: '#30D158' }
-export const ORANGE: Pair = { light: '#FF9500', dark: '#FF9F0A' }
-export const RED: Pair = { light: '#FF3B30', dark: '#FF453A' }
+// 本地修正，同步保留: 状态色按 WCAG 加深浅色 / 提亮深色红, 小字在底色与卡片面上均 >=4.5:1
+// (原浅绿/橙对白仅 2.2:1、浅红 3.6:1; 深红在深卡面上仅 3.8:1)
+export const GREEN: Pair = { light: '#177245', dark: '#30D158' }
+export const ORANGE: Pair = { light: '#9A5B00', dark: '#FF9F0A' }
+export const RED: Pair = { light: '#D70015', dark: '#FF6961' }
 
 const PLAIN = {
   bg: { light: '#FFFFFF', dark: '#1C1C1E' },
@@ -26,8 +28,10 @@ const PLAIN = {
   card: { light: 'rgba(120,120,128,0.12)', dark: 'rgba(120,120,128,0.24)' },
   border: { light: 'rgba(0,0,0,0.08)', dark: 'rgba(255,255,255,0.1)' },
   t1: { light: '#1C1C1E', dark: '#FFFFFF' },
-  t2: { light: '#6E6E73', dark: '#98989F' },
-  t3: { light: '#8E8E93', dark: '#8E8E93' },
+  // 本地修正，同步保留: 灰字加深浅色 / 提亮深色, t2/t3 小字在底色与卡片面上均 >=4.5:1
+  // (原 t3 浅色对白 3.3:1、深色在深卡面上 3.9:1; 原 t2 在卡面上 4.4:1)
+  t2: { light: '#54545A', dark: '#AEAEB4' },
+  t3: { light: '#636368', dark: '#A1A1A6' },
   track: { light: '#E5E5EA', dark: '#3A3A3C' },
 }
 
@@ -86,7 +90,8 @@ export function makeTheme(look: Look): Theme {
     bg: image ? '#000000' : look.color,
     card: dark ? 'rgba(255,255,255,0.12)' : 'rgba(255,255,255,0.6)',
     border: ink(dark ? 0.14 : 0.08),
-    t1: text, t2: ink(dark ? 0.72 : 0.62), t3: ink(dark ? 0.5 : 0.42), track,
+    // 本地修正，同步保留: 自定义灰字 alpha 加深 (原黑字 t3 0.42 对白仅约 3:1)
+    t1: text, t2: ink(dark ? 0.8 : 0.74), t3: ink(dark ? 0.66 : 0.62), track,
     accent: look.accent,
     image,
     trackPair: { light: track, dark: track },
@@ -149,12 +154,21 @@ export function metersOf(a: Account): Meter[] {
 /** 流量按 G / M, 语音按分钟 */
 export const amount = (key: Key, v: number) => (key === 'voice' ? `${Math.round(v)}分` : formatFlow(v))
 
-/** 窄格子用的短写: 64.84G → 64G, 不到 10G 留一位小数 4.38G → 4.4G */
-export const shortAmount = (key: Key, v: number) =>
-  amount(key, v).replace(/^(\d+\.\d+)G$/, (_, n) => `${Number(n) < 10 ? Number(n).toFixed(1) : Math.trunc(Number(n))}G`)
+/** 窄格子用的短写: 64.84G → 64G, 不到 10G 留一位小数 4.38G → 4.4G;
+ *  语音满一万分改万分: 12345分 → 1.2万分, 123456分 → 12万分, 1234567分 → 123万分 (七位全量在窄格截断) */
+export const shortAmount = (key: Key, v: number) => {
+  if (key === 'voice' && Math.abs(v) >= 10000) {
+    const w = v / 10000
+    return `${Math.abs(w) < 10 ? Number(w.toFixed(1)) : Math.round(w)}万分`
+  }
+  return amount(key, v).replace(/^(\d+\.\d+)G$/, (_, n) => `${Number(n) < 10 ? Number(n).toFixed(1) : Math.trunc(Number(n))}G`)
+}
 
-/** 总量: 196.00G 写成 196G, 省宽度 */
-export const totalText = (key: Key, v: number) => amount(key, v).replace(/\.00G$/, 'G')
+/** 流量保留全量、只把满一万分的语音缩写: 卡片/行内剩余量用, 不丢流量小数 */
+export const compactAmount = (key: Key, v: number) => (key === 'voice' ? shortAmount(key, v) : amount(key, v))
+
+/** 总量: 196.00G 写成 196G, 语音满一万分写万分, 省宽度 */
+export const totalText = (key: Key, v: number) => compactAmount(key, v).replace(/\.00G$/, 'G')
 
 /** 剩余比例: > 50% 绿, 20-50% 橙, < 20% 红 */
 export const levelColor = (percent: number): Pair => (percent < 20 ? RED : percent <= 50 ? ORANGE : GREEN)
@@ -244,8 +258,16 @@ export function Root(props: { ctx: Ctx; spacing?: number; children?: any }) {
   const { ctx } = props
   const { th } = ctx
   const bg = th.bg
-  // 本地修正，同步保留: 去掉自定义背景图层 (内容层实图会盖住系统液态玻璃);
-  // 素净走系统材质 widgetBackground, Clear/Tinted 下系统自动换玻璃; 自定义纯色仍走 widgetBackground
+  // 本地修正，同步保留: 自定义图片恢复图片层 (此前只剩 bg=#000 纯黑, blur/dim 无处生效);
+  // 素净仍走系统材质 widgetBackground, Clear/Tinted 下系统自动换玻璃; 自定义纯色仍走 widgetBackground 不变。
+  // 图片层垫在内容下: scaleToFill 铺满 + 负 padding 扩边防模糊露边 + 暗化层; widgetBackground 留黑兜底
+  const img = th.image
+  const imageLayer = img ? (
+    <ZStack frame={{ maxWidth: 'infinity', maxHeight: 'infinity' }} allowsHitTesting={false}>
+      <Image filePath={img.path} resizable scaleToFill frame={{ maxWidth: 'infinity', maxHeight: 'infinity' }} padding={-Math.ceil(img.blur * 1.5)} blur={img.blur} />
+      {img.dim > 0 ? <Rectangle fill={`rgba(0,0,0,${img.dim})`} frame={{ maxWidth: 'infinity', maxHeight: 'infinity' }} /> : null}
+    </ZStack>
+  ) : null
   const content = (
     <VStack
       alignment="leading"
@@ -265,11 +287,17 @@ export function Root(props: { ctx: Ctx; spacing?: number; children?: any }) {
         clipShape={{ type: 'rect', cornerRadius: 22 }}
         overlay={<RoundedRectangle cornerRadius={22} stroke={{ shapeStyle: th.border, strokeStyle: { lineWidth: 0.5 } }} />}
       >
+        {imageLayer}
         {content}
       </ZStack>
     )
   }
-  return <ZStack frame={{ maxWidth: 'infinity', maxHeight: 'infinity' }} widgetBackground={th.custom ? bg : 'regularMaterial'}>{content}</ZStack>
+  return (
+    <ZStack frame={{ maxWidth: 'infinity', maxHeight: 'infinity' }} widgetBackground={th.custom ? bg : 'regularMaterial'} clipped>
+      {imageLayer}
+      {content}
+    </ZStack>
+  )
 }
 
 // ─────────────────────────────────────────────────────────────
@@ -342,12 +370,12 @@ export function Header(props: { ctx: Ctx; sub?: string; right?: any; slots?: Slo
 export function MeterStack(props: { ctx: Ctx; ms: Meter[]; total?: boolean }) {
   const { ctx, ms, total } = props
   if (ms.length === 0) return null
-  if (ms.length === 1) return <MeterLine ctx={ctx} m={ms[0]} total bar={6} note={`已用 ${amount(ms[0].key, ms[0].used)} · 剩 ${Math.round(ms[0].percent)}%`} />
+  if (ms.length === 1) return <MeterLine ctx={ctx} m={ms[0]} total bar={6} note={`已用 ${compactAmount(ms[0].key, ms[0].used)} · 剩 ${Math.round(ms[0].percent)}%`} />
   if (ms.length === 2) return <VStack spacing={6}>{ms.map(m => <MeterLine ctx={ctx} m={m} total={total} />)}</VStack>
   return (
     <VStack spacing={6}>
       <MeterLine ctx={ctx} m={ms[0]} total={total} />
-      <HStack spacing={8}>{ms.slice(1, 3).map(m => <MeterLine ctx={ctx} m={m} font={11} bar={4} />)}</HStack>
+      <HStack spacing={8}>{ms.slice(1, 3).map(m => <MeterLine ctx={ctx} m={m} font={11} bar={4} short />)}</HStack>
     </VStack>
   )
 }
@@ -487,14 +515,14 @@ export function VBar(props: { ctx: Ctx; percent: number; width?: number }) {
 }
 
 /** 一行额度: 标签 + 剩余 (+ 总量), 下面进度条 */
-export function MeterLine(props: { ctx: Ctx; m: Meter; font?: number; bar?: number; total?: boolean; tick?: number; note?: string }) {
+export function MeterLine(props: { ctx: Ctx; m: Meter; font?: number; bar?: number; total?: boolean; tick?: number; note?: string; short?: boolean; gap?: number }) {
   const { ctx, m } = props
   return (
-    <VStack alignment="leading" spacing={3} frame={{ maxWidth: 'infinity' }}>
+    <VStack alignment="leading" spacing={props.gap ?? 3} frame={{ maxWidth: 'infinity' }}>
       <HStack alignment="lastTextBaseline" spacing={2}>
         <Label ctx={ctx} text={m.label} />
         <Spacer minLength={4} />
-        <Num value={amount(m.key, m.remain)} size={props.font ?? 13} color={ctx.th.t1} />
+        <Num value={props.short ? shortAmount(m.key, m.remain) : compactAmount(m.key, m.remain)} size={props.font ?? 13} color={ctx.th.t1} />
         {props.total ? <Text font={10} foregroundStyle={ctx.th.t3} lineLimit={1}>{`/${totalText(m.key, m.total)}`}</Text> : null}
       </HStack>
       <Bar ctx={ctx} percent={m.percent} height={props.bar ?? 5} tick={props.tick} />

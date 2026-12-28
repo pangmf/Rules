@@ -2411,7 +2411,7 @@
    "scripting": {
     "kind": "native",
     "path": "Plugins/scripting/almanac/",
-    "note": "Scripting 组件 v1.0.4，本地由 Egern 岁时黄历小组件转换，系统液态玻璃；配置页参照三网 (底栏小组件/设置，尺寸切换/舞台预览/立即刷新)，本地修正同步保留；remoteResource 指本仓库 imarkr zip"
+    "note": "Scripting 组件 v1.0.3，本地由 Egern 岁时黄历小组件转换，系统液态玻璃；remoteResource 指本仓库 imarkr zip"
    }
   },
   {
@@ -4346,7 +4346,7 @@
     "kind": "native",
     "path": "Plugins/scripting/SGCC_Mod/",
     "source_url": "https://github.com/jpcnmm2/Scripting/tree/master/SGCC_Mod",
-    "note": "Scripting 组件 v1.3.7，国网 App 官方直连免代理重写；remoteResource 改指本仓库 imarkr zip；本地修正系统液态玻璃 (regularMaterial+glassEffect) + 大/中/小号及锁屏尺寸适配 + 配置页参照三网 (底栏小组件/账号/设置，尺寸切换/舞台预览/立即刷新)，同步保留"
+    "note": "Scripting 组件 v1.3.7，国网 App 官方直连免代理重写；remoteResource 改指本仓库 imarkr zip；本地修正系统液态玻璃 (regularMaterial+glassEffect) + 大/中/小号及锁屏尺寸适配 + BoxJS 导入签到合集账号，同步保留"
    },
    "exclusive": null,
    "reka": {

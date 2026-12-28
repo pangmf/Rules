@@ -32,22 +32,18 @@ import {
   Image,
   Widget,
   ScrollView,
-  Tab,
-  TabView,
-  ZStack,
-  useEffect,
   useState,
   useObservable,
+  NavigationDestination,
   Device,
   RoundedRectangle,
   type Color,
 } from 'scripting'
 import { loadSettings, saveSettings, resetSettings } from './lib/store'
-import { getBillData, listAccounts, sendSmsCode } from './lib/api'
+import { listAccounts, sendSmsCode } from './lib/api'
+import { importFromBoxJS } from './lib/boxjs'
 import { clearCache, writeCache, CACHE_DIR } from './lib/cache'
-import { DEFAULT_SETTINGS, type BillViewModel, type SGCCSettings, type MetricKey, type RowDisplayMode } from './lib/types'
-import { SGCCWidgetView, sgccDemoViewModel, refreshPreviewSettings, type SGCCFamily } from './widget'
-import { Block, Chip, Grid, Group, InfoRow, NavTile, Page, PickerRow, SmallButton, Stage, ActionRow, NavRow } from './kit'
+import { DEFAULT_SETTINGS, type SGCCSettings, type MetricKey, type RowDisplayMode } from './lib/types'
 
 /* ------------------------------------------------------------------ */
 /* Genesis 设计符号（极简卡片世界观）                                  */
@@ -78,13 +74,13 @@ type Node = JSX.Element | string | number | null
 /* ------------------------------------------------------------------ */
 
 /** 页面主背景 + 滚动容器 */
-function GPage({ children, nav, large, bar }: { children: any; nav?: string; large?: boolean; bar?: any }) {
+function GPage({ children, nav, navigationDestination }: { children: any; nav?: string; navigationDestination?: any }) {
   return (
     <ScrollView
       navigationTitle={nav ?? ''}
-      navigationBarTitleDisplayMode={large ? 'large' : nav ? 'inline' : 'automatic'}
-      background={<Rectangle fill="systemGroupedBackground" ignoresSafeArea />}
-      toolbar={bar}
+      navigationBarTitleDisplayMode={nav ? 'inline' : 'automatic'}
+      background={G.bg}
+      navigationDestination={navigationDestination}
     >
       <VStack alignment="leading" spacing={0} padding={{ horizontal: 16, vertical: 16 }}>
         {children}
@@ -722,70 +718,10 @@ function MultiConfigView({ settings, patchAccName, addAccount, removeAccount }: 
 }
 
 /* ------------------------------------------------------------------ */
-/* 主页: 参照三网组件配置页 — 底栏三页                                */
-/* 小组件 (尺寸切换/舞台预览/立即刷新/其他尺寸/样式与外观) / 账号 / 设置 */
+/* 主页：设置骨架                                                  */
 /* ------------------------------------------------------------------ */
 
-const BOX: Record<string, { width: number; height: number }> = {
-  systemSmall: { width: 158, height: 158 },
-  systemMedium: { width: 338, height: 158 },
-  systemLarge: { width: 338, height: 354 },
-  accessoryRectangular: { width: 172, height: 76 },
-}
-const FAMILY_NAME: Record<string, string> = {
-  systemSmall: '小号', systemMedium: '中号', systemLarge: '大号', accessoryRectangular: '锁屏长条',
-}
-const SIZES: SGCCFamily[] = ['systemSmall', 'systemMedium', 'systemLarge', 'accessoryRectangular']
-const GALLERY: Record<string, number> = { systemSmall: 0.8, systemMedium: 0.62, systemLarge: 0.5 }
-
-const hhmm = (t: number) => {
-  const d = new Date(t)
-  return `${String(d.getHours()).padStart(2, '0')}:${String(d.getMinutes()).padStart(2, '0')}`
-}
-
-function logoImage() {
-  try { return UIImage.fromFile(`${Script.directory}/logo.png`) } catch { return null }
-}
-
-/** 按真实尺寸渲染预览; scale < 1 时整体缩小 (同三网 Preview) */
-function Preview(props: { family: SGCCFamily; vm: BillViewModel; scale?: number }) {
-  const box = BOX[props.family]
-  const k = props.scale ?? 1
-  const room = props.family.startsWith('system') ? 12 : 0
-  return (
-    <ZStack frame={{ width: box.width * k, height: (box.height + room) * k }}>
-      <VStack frame={{ width: box.width, height: box.height + room }} scaleEffect={k}>
-        <SGCCWidgetView vm={props.vm} logoImage={logoImage()} family={props.family} inApp />
-      </VStack>
-    </ZStack>
-  )
-}
-
-type Shared = {
-  settings: SGCCSettings
-  patch: PatchFn
-  patchAccName: (index: number, value: string) => void
-  addAccount: () => void
-  removeAccount: (index: number) => void
-  accounts: Account[]
-  status: string
-  setStatus: (s: string) => void
-  loading: boolean
-  loadAccountList: () => Promise<void>
-  sendSms: () => Promise<void>
-  vm: BillViewModel
-  vmReal: boolean
-  refreshPreview: (force?: boolean) => Promise<void>
-  resetAll: () => void
-  tapVersion: () => void
-  devUnlocked: boolean
-  probeReport: string
-  runProbe: () => Promise<void>
-  copyProbe: () => Promise<void>
-  saveProbe: () => void
-}
-
-function Home() {
+function SettingsView() {
   const dismiss = Navigation.useDismiss()
   const [settings, setSettings] = useState<SGCCSettings>(loadSettings)
   const [accounts, setAccounts] = useState<Account[]>([])
@@ -794,37 +730,18 @@ function Home() {
   const [probeReport, setProbeReport] = useState('')
   const [tapCount, setTapCount] = useState(0)
   const [devUnlocked, setDevUnlocked] = useState(false)
-  const [vm, setVm] = useState<BillViewModel>(() => sgccDemoViewModel())
-  const [vmReal, setVmReal] = useState(false)
-  const tab = useObservable<number>(0)
+  // 二级页面推送栈：空=根页，['display']=显示设置页，['names']=多户配置页
+  const path = useObservable<string[]>([])
 
-  useEffect(() => { refreshPreview() }, [])
-
-  /** 预览数据: 有账号走接口 (force 时绕缓存), 失败/未填账号用演示数据 */
-  async function refreshPreview(force = false) {
-    const s = loadSettings()
-    if (!s.phone || !s.password) { setVm(sgccDemoViewModel()); setVmReal(false); return }
-    try {
-      const data = await getBillData(force ? { ...s, interval: 0 } : s)
-      const customName = s.accNames[s.accountIndex]?.trim()
-      setVm(customName ? { ...data, consName: customName } : data)
-      setVmReal(true)
-    } catch {
-      setVm(sgccDemoViewModel())
-      setVmReal(false)
-    }
-  }
-
-  const save = (next: SGCCSettings) => {
-    try { saveSettings(next) } catch (e) { console.warn('自动保存失败', e) }
-    refreshPreviewSettings()
-    Widget.reloadAll()
-  }
-
-  const patch: PatchFn = (key, value) => {
+  const patch = <K extends keyof SGCCSettings>(key: K, value: SGCCSettings[K]) => {
     setSettings(prev => {
       const next = { ...prev, [key]: value }
-      save(next)
+      // 自动保存：每次改动立即落盘，无需保存按钮
+      try {
+        saveSettings(next)
+      } catch (e) {
+        console.warn('自动保存失败', e)
+      }
       return next
     })
   }
@@ -834,29 +751,47 @@ function Home() {
       const accNames = [...(prev.accNames ?? [])]
       accNames[index] = value
       const next = { ...prev, accNames }
-      save(next)
+      // 自动保存：每次改动立即落盘
+      try {
+        saveSettings(next)
+      } catch (e) {
+        console.warn('自动保存失败', e)
+      }
       return next
     })
   }
 
+  // 添加账户：在现有户名列表末尾追加一个空槽位
   const addAccount = () => {
     setSettings(prev => {
-      const next = { ...prev, accNames: [...(prev.accNames ?? []), ''] }
-      save(next)
+      const accNames = [...(prev.accNames ?? [])]
+      accNames.push('')
+      const next = { ...prev, accNames }
+      try {
+        saveSettings(next)
+      } catch (e) {
+        console.warn('自动保存失败', e)
+      }
       return next
     })
   }
 
+  // 删除账户：移除指定槽位
   const removeAccount = (index: number) => {
     setSettings(prev => {
       const accNames = [...(prev.accNames ?? [])]
       if (index < 0 || index >= accNames.length) return prev
       accNames.splice(index, 1)
       const next = { ...prev, accNames }
-      save(next)
+      try {
+        saveSettings(next)
+      } catch (e) {
+        console.warn('自动保存失败', e)
+      }
       return next
     })
   }
+
 
   const loadAccountList = async () => {
     if (loading) return
@@ -866,7 +801,6 @@ function Home() {
       const list = await listAccounts(loadSettings())
       setAccounts(list)
       setStatus(`已获取 ${list.length} 个账户`)
-      await refreshPreview(true)
     } catch (e) {
       setStatus(`获取失败：${e instanceof Error ? e.message : e}`)
     } finally {
@@ -889,278 +823,345 @@ function Home() {
     }
   }
 
-  const shared: Shared = {
-    settings, patch, patchAccName, addAccount, removeAccount,
-    accounts, status, setStatus, loading, loadAccountList, sendSms,
-    vm, vmReal, refreshPreview,
-    resetAll: () => {
-      resetSettings()
-      setSettings({ ...DEFAULT_SETTINGS })
-      refreshPreviewSettings()
-      Widget.reloadAll()
-      setStatus('已恢复默认设置')
-    },
-    tapVersion: () => {
-      const next = tapCount + 1
-      if (next >= 5) { setDevUnlocked(true); setTapCount(0) } else setTapCount(next)
-    },
-    devUnlocked, probeReport,
-    runProbe: async () => {
-      if (loading) return
-      setLoading(true)
-      setStatus('正在请求国网接口…')
-      try {
-        const { probeRawFields } = await import('./lib/probe')
-        setProbeReport(await probeRawFields(settings))
-        setStatus('探测完成，结果见下方')
-      } catch (e) {
-        setStatus('探测失败：' + (e instanceof Error ? e.message : String(e)))
-      } finally {
-        setLoading(false)
-      }
-    },
-    copyProbe: async () => {
-      try {
-        await Pasteboard.setString(probeReport)
-        setStatus('已复制到剪贴板')
-      } catch (e) {
-        setStatus('复制失败：' + (e instanceof Error ? e.message : String(e)))
-      }
-    },
-    saveProbe: () => {
-      try {
-        writeCache('probe-report.txt', probeReport)
-        setStatus('已保存：' + CACHE_DIR + '/probe-report.txt')
-      } catch (e) {
-        setStatus('保存失败：' + (e instanceof Error ? e.message : String(e)))
-      }
-    },
-  }
-  const close = <Button title="关闭" action={dismiss} />
-
-  return (
-    <TabView selection={tab}>
-      <Tab title="小组件" systemImage="square.grid.2x2.fill" value={0}>
-        <NavigationStack><WidgetTab shared={shared} close={close} toAccounts={() => tab.setValue(1)} /></NavigationStack>
-      </Tab>
-      <Tab title="账号" systemImage="person.crop.circle.fill" value={1}>
-        <NavigationStack><AccountsTab shared={shared} close={close} /></NavigationStack>
-      </Tab>
-      <Tab title="设置" systemImage="gearshape.fill" value={2}>
-        <NavigationStack><SettingsTab shared={shared} close={close} /></NavigationStack>
-      </Tab>
-    </TabView>
-  )
-}
-
-// ─────────────────────────────────────────────────────────────
-// 小组件页: 尺寸切换 + 舞台预览 + 立即刷新 + 其他尺寸 + 样式/外观
-// ─────────────────────────────────────────────────────────────
-function WidgetTab(props: { shared: Shared; close: any; toAccounts: () => void }) {
-  const { shared } = props
-  const [family, setFamily] = useState<SGCCFamily>('systemMedium')
-  const [refreshText, setRefreshText] = useState('')
-  const more = SIZES.filter(f => f !== family)
-  const hasAccount = !!(shared.settings.phone && shared.settings.password)
-
-  async function refreshNow() {
-    setRefreshText('刷新中...')
-    await shared.refreshPreview(true)
-    Widget.reloadAll()
-    setRefreshText(`已刷新 ${hhmm(Date.now())}`)
+  // 从 BoxJS 导入签到合集存的国网账号（手机号/密码/验证码 + 设备种子）
+  const importBoxJS = async () => {
+    if (loading) return
+    setLoading(true)
+    setStatus('正在从 BoxJS 导入…')
+    try {
+      const acc = await importFromBoxJS()
+      setSettings(prev => {
+        const next = { ...prev, phone: acc.phone, password: acc.password, smsCode: acc.smsCode }
+        try { saveSettings(next) } catch (e) { console.warn('自动保存失败', e) }
+        return next
+      })
+      const masked = `${acc.phone.slice(0, 3)}****${acc.phone.slice(-4)}`
+      setStatus(`已从 BoxJS 导入账号 ${masked}${acc.hasDevice ? '（含设备种子，免新设备验证）' : ''}，点「获取账户列表」确认`)
+    } catch (e) {
+      setStatus(`导入失败：${e instanceof Error ? e.message : e}`)
+    } finally {
+      setLoading(false)
+    }
   }
 
   return (
-    <Page title="小组件" large bar={{ cancellationAction: props.close }}>
-      {!hasAccount ? (
-        <Group>
-          <HStack spacing={12} padding={{ horizontal: 14, vertical: 11 }}>
-            <Chip icon="person.crop.circle.badge.plus" />
-            <VStack alignment="leading" spacing={2}>
-              <Text font={15} foregroundStyle="label">还没有填国网账号</Text>
-              <Text font={12} foregroundStyle="secondaryLabel">下面是演示数据; 到「账号」填手机号与密码</Text>
+    <NavigationStack path={path}>
+      <GPage
+        nav="国家电网"
+        navigationDestination={
+          <NavigationDestination>
+            {(page: string) =>
+              page === 'display' ? (
+                <DisplaySettingsView settings={settings} patch={patch} />
+              ) : page === 'names' ? (
+                <MultiConfigView settings={settings} patchAccName={patchAccName} addAccount={addAccount} removeAccount={removeAccount} />
+              ) : (
+                <GPage nav="">
+                  <VStack alignment="leading" spacing={0} frame={{ maxWidth: 'infinity' }}>
+                    <Text font={13} foregroundStyle={G.sub}>
+                      未知页面
+                    </Text>
+                  </VStack>
+                </GPage>
+              )
+            }
+          </NavigationDestination>
+        }
+      >
+        {/* 国网官方接口 */}
+        <GSectionHeader title="国网官方接口" />
+        <GCard>
+          <VStack alignment="leading" spacing={0} frame={{ maxWidth: 'infinity' }}>
+            <TextField
+              title="手机号"
+              prompt="网上国网 App 登录手机号"
+              value={settings.phone}
+              onChanged={v => patch('phone', v)}
+              frame={{ height: 40 }}
+            />
+            <GHairline />
+            <SecureField
+              title="登录密码"
+              prompt="网上国网 App 登录密码"
+              value={settings.password}
+              onChanged={v => patch('password', v)}
+              frame={{ height: 40 }}
+            />
+            <GHairline />
+            <TextField
+              title="短信验证码"
+              prompt="新设备验证时填入 6 位验证码"
+              value={settings.smsCode}
+              onChanged={v => patch('smsCode', v)}
+              frame={{ height: 40 }}
+            />
+            <VStack alignment="leading" spacing={0} padding={{ top: 12 }} frame={{ maxWidth: 'infinity' }}>
+              <GFillButton title={loading ? '导入中…' : '从 BoxJS 导入账号'} action={importBoxJS} disabled={loading} icon="square.and.arrow.down" />
             </VStack>
-            <Spacer />
-            <SmallButton title="去填写" action={props.toAccounts} />
-          </HStack>
-        </Group>
-      ) : null}
-      <VStack spacing={14} frame={{ maxWidth: 'infinity' }}>
-        <Picker title="尺寸" value={family} onChanged={(v: any) => setFamily(v as SGCCFamily)} pickerStyle="segmented">
-          <Text tag="systemSmall">小</Text>
-          <Text tag="systemMedium">中</Text>
-          <Text tag="systemLarge">大</Text>
-          <Text tag="accessoryRectangular">锁屏</Text>
-        </Picker>
-        <Stage>
-          <Preview family={family} vm={shared.vm} scale={family === 'systemLarge' ? 0.92 : 1} />
-          <Text font={12} foregroundStyle="secondaryLabel">
-            {`网上国网 · ${FAMILY_NAME[family]}${shared.vmReal ? '' : ' · 演示数据'}`}
-          </Text>
-          <SmallButton icon="arrow.clockwise" title={refreshText || '立即刷新'} disabled={refreshText === '刷新中...'} action={refreshNow} />
-        </Stage>
-      </VStack>
-      <Block title="其他尺寸">
-        <ScrollView axes="horizontal" scrollIndicator="hidden">
-          <HStack spacing={12} alignment="top">
-            {more.map(f => (
-              <Button action={() => setFamily(f)} buttonStyle="plain">
-                <VStack spacing={6}>
-                  <Preview family={f} vm={shared.vm} scale={GALLERY[f] ?? 1} />
-                  <Text font={12} foregroundStyle="secondaryLabel" lineLimit={1}>{FAMILY_NAME[f]}</Text>
+            <VStack alignment="leading" spacing={0} padding={{ top: 10 }} frame={{ maxWidth: 'infinity' }}>
+              <GFillButton title={loading ? '发送中…' : '发送短信验证码'} action={sendSms} disabled={loading} icon="paperplane" />
+            </VStack>
+            <VStack alignment="leading" spacing={0} padding={{ top: 10 }} frame={{ maxWidth: 'infinity' }}>
+              <GNote>直连国网 App 官方接口，无需代理重写。可点「从 BoxJS 导入账号」直接导入签到合集里存的手机号密码（保持 Loon 开启），或手动填写，再点「获取账户列表」。首次登录新设备时国网会要求短信验证：点「发送短信验证码」，收到后填入验证码，重新获取即可。账号密码仅保存在本机钥匙串（Keychain），改动即时自动保存。</GNote>
+            </VStack>
+          </VStack>
+        </GCard>
+
+        {/* 账户 */}
+        <VStack alignment="leading" spacing={0} padding={{ top: 20 }} frame={{ maxWidth: 'infinity' }}>
+          <GSectionHeader title="账户" />
+          <GCard>
+            <VStack alignment="leading" spacing={0} frame={{ maxWidth: 'infinity' }}>
+              <GFillButton title={loading ? '获取中…' : '获取账户列表'} action={loadAccountList} disabled={loading} icon="person.crop.circle" />
+              {accounts.length > 0 ? (
+                <VStack alignment="leading" spacing={0} padding={{ top: 12 }} frame={{ maxWidth: 'infinity' }}>
+                  <Picker
+                    title="当前账户"
+                    value={settings.accountIndex}
+                    onChanged={(v: number) => patch('accountIndex', v)}
+                    pickerStyle="menu"
+                  >
+                    {accounts.map(a => (
+                      <Text key={String(a.index)} tag={a.index}>
+                        {a.consName || `账户 ${a.index + 1}`}
+                      </Text>
+                    ))}
+                  </Picker>
                 </VStack>
-              </Button>
-            ))}
-          </HStack>
-        </ScrollView>
-      </Block>
-      <VStack alignment="leading" spacing={8}>
-        <Grid>
-          <NavTile icon="square.grid.2x2" title="换个样式" value="三栏组合" destination={<DisplaySettingsView settings={shared.settings} patch={shared.patch} />} />
-          <NavTile icon="paintpalette" title="外观" value="素净" destination={<AppearancePage shared={shared} />} />
-        </Grid>
-        <Text font={12} foregroundStyle="secondaryLabel" padding={{ horizontal: 20 }}>
-          加到桌面: 长按桌面空白处 → + → 搜 Scripting → 选「网上国网」; 多户时在每个小组件参数里填户名或 1/2/3, 参数填 demo 看演示数据。
-        </Text>
-      </VStack>
-    </Page>
-  )
-}
+              ) : (
+                <VStack alignment="leading" spacing={0} padding={{ top: 12 }} frame={{ maxWidth: 'infinity' }}>
+                  <GRow label="账户下标">
+                    <Text font={13} foregroundStyle={G.sub}>{settings.accountIndex}</Text>
+                  </GRow>
+                </VStack>
+              )}
+              {status ? (
+                <VStack alignment="leading" spacing={0} padding={{ top: 10 }} frame={{ maxWidth: 'infinity' }}>
+                  <GNote>{status}</GNote>
+                </VStack>
+              ) : null}
+              <GHairline />
+              <VStack alignment="leading" spacing={0} padding={{ top: 4 }} frame={{ maxWidth: 'infinity' }}>
+                <GNavRow icon="person.2" title="多户配置" onPress={() => path.setValue(['names'])} />
+              </VStack>
+            </VStack>
+          </GCard>
+        </VStack>
 
-/** 外观: 系统液态玻璃素净 + 主题色/柱状图颜色 (与显示设置同一份) */
-function AppearancePage(props: { shared: Shared }) {
-  const { shared } = props
-  const [family, setFamily] = useState<SGCCFamily>('systemMedium')
-  return (
-    <Page title="外观">
-      <Stage>
-        <Preview family={family} vm={shared.vm} scale={family === 'systemLarge' ? 0.8 : 1} />
-        <Text font={12} foregroundStyle="secondaryLabel">{`网上国网 · ${FAMILY_NAME[family]}`}</Text>
-      </Stage>
-      <Picker title="尺寸" value={family} onChanged={(v: any) => setFamily(v as SGCCFamily)} pickerStyle="segmented">
-        <Text tag="systemSmall">小</Text>
-        <Text tag="systemMedium">中</Text>
-        <Text tag="systemLarge">大</Text>
-      </Picker>
-      <Group title="外观" note="素净: 背景走系统材质 regularMaterial, 跟随深浅色; 桌面 Clear/Tinted 模式下系统自动换液态玻璃, 不盖自定义背景。">
-        <InfoRow icon="paintpalette" title="外观" value="素净" />
-        <HStack spacing={14} padding={{ horizontal: 14, vertical: 11 }} frame={{ maxWidth: 'infinity', minHeight: 48 }}>
-          <Chip icon="paintbrush" />
-          <Text font={16} foregroundStyle="label">主题色</Text>
-          <Spacer minLength={8} />
-          <ColorPicker title="" value={shared.settings.accentColor as Color} onChanged={v => shared.patch('accentColor', v as string)} supportsOpacity={false} />
-        </HStack>
-        <HStack spacing={14} padding={{ horizontal: 14, vertical: 11 }} frame={{ maxWidth: 'infinity', minHeight: 48 }}>
-          <Chip icon="chart.bar" />
-          <Text font={16} foregroundStyle="label">柱状图颜色</Text>
-          <Spacer minLength={8} />
-          <ColorPicker title="" value={shared.settings.chartColor as Color} onChanged={v => shared.patch('chartColor', v as string)} supportsOpacity={false} />
-        </HStack>
-      </Group>
-    </Page>
-  )
-}
+        {/* 显示：显示配置入口 */}
+        <VStack alignment="leading" spacing={0} padding={{ top: 20 }} frame={{ maxWidth: 'infinity' }}>
+          <GSectionHeader title="显示" />
+          <GCard padding={8}>
+            <VStack alignment="leading" spacing={0} frame={{ maxWidth: 'infinity' }}>
+              <GNavRow icon="slider.horizontal.3" title="显示配置" onPress={() => path.setValue(['display'])} />
+            </VStack>
+          </GCard>
+        </VStack>
 
-// ─────────────────────────────────────────────────────────────
-// 账号页: 国网官方接口 + 账户
-// ─────────────────────────────────────────────────────────────
-function AccountsTab(props: { shared: Shared; close: any }) {
-  const { shared } = props
-  const { settings, patch } = shared
-  return (
-    <Page title="账号" large bar={{ cancellationAction: props.close }}>
-      <Group title="国网官方接口" note="直连国网 App 官方接口，无需代理重写。填写手机号与登录密码，再点「获取账户列表」。首次登录新设备时国网会要求短信验证：点「发送短信验证码」，收到后填入验证码，重新获取即可。账号密码仅保存在本机钥匙串（Keychain），改动即时自动保存。">
-        <HStack spacing={14} padding={{ horizontal: 14, vertical: 11 }} frame={{ maxWidth: 'infinity', minHeight: 48 }}>
-          <Chip icon="iphone" />
-          <TextField title="手机号" prompt="网上国网 App 登录手机号" value={settings.phone} onChanged={v => patch('phone', v)} />
-        </HStack>
-        <HStack spacing={14} padding={{ horizontal: 14, vertical: 11 }} frame={{ maxWidth: 'infinity', minHeight: 48 }}>
-          <Chip icon="lock" />
-          <SecureField title="登录密码" prompt="网上国网 App 登录密码" value={settings.password} onChanged={v => patch('password', v)} />
-        </HStack>
-        <HStack spacing={14} padding={{ horizontal: 14, vertical: 11 }} frame={{ maxWidth: 'infinity', minHeight: 48 }}>
-          <Chip icon="message" />
-          <TextField title="短信验证码" prompt="新设备验证时填入 6 位验证码" value={settings.smsCode} onChanged={v => patch('smsCode', v)} />
-        </HStack>
-        <ActionRow icon="paperplane" title={shared.loading ? '发送中…' : '发送短信验证码'} disabled={shared.loading} action={shared.sendSms} />
-      </Group>
-      <Group title="账户" note={shared.status || undefined}>
-        <ActionRow icon="person.crop.circle" title={shared.loading ? '获取中…' : '获取账户列表'} disabled={shared.loading} action={shared.loadAccountList} />
-        {shared.accounts.length > 0 ? (
-          <PickerRow
-            icon="person"
-            title="当前账户"
-            value={settings.accountIndex}
-            options={shared.accounts.map(a => [a.index, a.consName || `账户 ${a.index + 1}`] as [number, string])}
-            onChanged={v => { patch('accountIndex', v); shared.refreshPreview() }}
-          />
-        ) : (
-          <InfoRow icon="person" title="账户下标" value={String(settings.accountIndex)} />
-        )}
-        <NavRow
-          icon="person.2"
-          title="多户配置"
-          destination={<MultiConfigView settings={settings} patchAccName={shared.patchAccName} addAccount={shared.addAccount} removeAccount={shared.removeAccount} />}
-        />
-      </Group>
-    </Page>
-  )
-}
+        {/* 数据 */}
+        <VStack alignment="leading" spacing={0} padding={{ top: 20 }} frame={{ maxWidth: 'infinity' }}>
+          <GSectionHeader title="数据" />
+          <GCard>
+            <VStack alignment="leading" spacing={0} frame={{ maxWidth: 'infinity' }}>
+              <GRow label="刷新间隔">
+                <Picker
+                  title=""
+                  value={settings.interval}
+                  onChanged={(v: number) => patch('interval', v)}
+                  pickerStyle="menu"
+                >
+                  {[240, 360, 480, 720, 1440].map(n => (
+                    <Text key={String(n)} tag={n}>{`${n / 60} 小时`}</Text>
+                  ))}
+                </Picker>
+              </GRow>
+              <GHairline />
+              <VStack alignment="leading" spacing={0} padding={{ top: 12 }} frame={{ maxWidth: 'infinity' }}>
+                <GFillButton title="清除缓存" action={() => { clearCache(); setStatus('缓存已清除') }} danger icon="trash" />
+              </VStack>
+              <VStack alignment="leading" spacing={0} padding={{ top: 10 }} frame={{ maxWidth: 'infinity' }}>
+                <GNote>刷新间隔越短越耗流量。数据来自国网 App 官方直连接口。「清除缓存」会同时清空登录会话，下次刷新需重新登录。</GNote>
+              </VStack>
+            </VStack>
+          </GCard>
+        </VStack>
 
-// ─────────────────────────────────────────────────────────────
-// 设置页: 数据 / 显示 / 关于 / 恢复默认 / 开发者工具
-// ─────────────────────────────────────────────────────────────
-function SettingsTab(props: { shared: Shared; close: any }) {
-  const { shared } = props
-  const { settings, patch } = shared
-  return (
-    <Page title="设置" large bar={{ cancellationAction: props.close }}>
-      <Group title="数据" note="刷新间隔越短越耗流量。数据来自国网 App 官方直连接口。「清除缓存」会同时清空登录会话，下次刷新需重新登录。">
-        <PickerRow
-          icon="clock"
-          title="刷新间隔"
-          value={settings.interval}
-          options={[240, 360, 480, 720, 1440].map(n => [n, `${n / 60} 小时`] as [number, string])}
-          onChanged={v => patch('interval', v)}
-        />
-        <ActionRow
-          icon="trash"
-          color="systemRed"
-          title="清除缓存"
-          destructive
-          action={() => { clearCache(); shared.setStatus('缓存已清除') }}
-        />
-      </Group>
-      <Group title="显示">
-        <NavRow icon="slider.horizontal.3" title="显示配置" destination={<DisplaySettingsView settings={settings} patch={patch} />} />
-      </Group>
-      <Group title="关于" note={shared.status || undefined}>
-        <InfoRow icon="info.circle" title="版本" value={SCRIPT_VERSION} />
-      </Group>
-      <Group>
-        <ActionRow icon="arrow.counterclockwise" color="systemRed" title="恢复默认设置" destructive action={shared.resetAll} />
-      </Group>
-      <VStack alignment="center" spacing={0} frame={{ maxWidth: 'infinity' }}>
-        <Text font="caption" foregroundStyle={G.sub} onTapGesture={shared.tapVersion}>
-          {`国网组件 · 版本 ${SCRIPT_VERSION}（连点 5 次解锁诊断）`}
-        </Text>
-      </VStack>
-      {shared.devUnlocked ? (
-        <Group title="开发者工具" note={shared.probeReport || shared.status || undefined}>
-          <ActionRow icon="waveform.path.ecg" title={shared.loading ? '探测中…' : '导出接口原始字段'} disabled={shared.loading} action={shared.runProbe} />
-          {shared.probeReport ? <ActionRow icon="doc.on.doc" title="复制报告到剪贴板" action={shared.copyProbe} /> : null}
-          {shared.probeReport ? <ActionRow icon="square.and.arrow.down" title="保存报告到文件" action={shared.saveProbe} /> : null}
-        </Group>
-      ) : null}
-    </Page>
+        {/* 预览 */}
+        <VStack alignment="leading" spacing={0} padding={{ top: 20 }} frame={{ maxWidth: 'infinity' }}>
+          <GSectionHeader title="预览" />
+          <GCard>
+            <VStack alignment="leading" spacing={0} frame={{ maxWidth: 'infinity' }}>
+              <GFillButton
+                title="预览小号小组件"
+                icon="eye"
+                action={async () => {
+                  await Widget.preview<'真实数据' | '演示数据'>({
+                    family: 'systemSmall',
+                    parameters: {
+                      options: {
+                        '真实数据': '',
+                        '演示数据': 'demo',
+                      },
+                      default: '真实数据',
+                    },
+                  })
+                }}
+              />
+              <GFillButton
+                title="预览中号小组件"
+                icon="eye"
+                action={async () => {
+                  await Widget.preview<'真实数据' | '演示数据'>({
+                    family: 'systemMedium',
+                    parameters: {
+                      options: {
+                        '真实数据': '',
+                        '演示数据': 'demo',
+                      },
+                      default: '真实数据',
+                    },
+                  })
+                }}
+              />
+              <GFillButton
+                title="预览大号小组件"
+                icon="eye"
+                action={async () => {
+                  await Widget.preview<'真实数据' | '演示数据'>({
+                    family: 'systemLarge',
+                    parameters: {
+                      options: {
+                        '真实数据': '',
+                        '演示数据': 'demo',
+                      },
+                      default: '真实数据',
+                    },
+                  })
+                }}
+              />
+              <VStack alignment="leading" spacing={0} padding={{ top: 10 }} frame={{ maxWidth: 'infinity' }}>
+                <GNote>预览页顶部可切换参数：「真实数据」走接口（读取的是已保存的设置，改动后请先保存），「演示数据」不联网、用于校对布局。</GNote>
+              </VStack>
+            </VStack>
+          </GCard>
+        </VStack>
+
+        {/* 恢复默认 */}
+        <VStack alignment="leading" spacing={0} padding={{ top: 20 }} frame={{ maxWidth: 'infinity' }}>
+          <GCard>
+            <VStack alignment="leading" spacing={0} frame={{ maxWidth: 'infinity' }}>
+              <GFillButton
+                title="恢复默认设置"
+                danger
+                icon="arrow.counterclockwise"
+                action={() => {
+                  resetSettings()
+                  setSettings({ ...DEFAULT_SETTINGS })
+                  setStatus('已恢复默认设置')
+                }}
+              />
+            </VStack>
+          </GCard>
+        </VStack>
+
+        {/* 版本号：连点 5 次解锁诊断区 */}
+        <VStack alignment="center" spacing={0} padding={{ top: 22 }} frame={{ maxWidth: 'infinity' }}>
+          <Text
+            font="caption"
+            foregroundStyle={G.sub}
+            onTapGesture={() => {
+              const next = tapCount + 1
+              if (next >= 5) {
+                setDevUnlocked(true)
+                setTapCount(0)
+              } else {
+                setTapCount(next)
+              }
+            }}
+          >
+            {`国网组件 · 版本 ${SCRIPT_VERSION}`}
+          </Text>
+        </VStack>
+
+        {devUnlocked ? (
+          <VStack alignment="leading" spacing={0} padding={{ top: 20 }} frame={{ maxWidth: 'infinity' }}>
+            <GSectionHeader title="开发者工具" />
+            <GCard>
+              <VStack alignment="leading" spacing={0} frame={{ maxWidth: 'infinity' }}>
+                <GFillButton
+                  title={loading ? '探测中…' : '导出接口原始字段'}
+                  action={async () => {
+                    if (loading) return
+                    setLoading(true)
+                    setStatus('正在请求国网接口…')
+                    try {
+                      const { probeRawFields } = await import('./lib/probe')
+                      const report = await probeRawFields(settings)
+                      setProbeReport(report)
+                      setLoading(false)
+                      setStatus('探测完成，结果见下方')
+                    } catch (e) {
+                      setLoading(false)
+                      setStatus('探测失败：' + (e instanceof Error ? e.message : String(e)))
+                    }
+                  }}
+                  disabled={loading}
+                  icon="waveform.path.ecg"
+                />
+                {probeReport ? (
+                  <VStack alignment="leading" spacing={0} padding={{ top: 12 }} frame={{ maxWidth: 'infinity' }}>
+                    <GSecondaryButton
+                      title="复制报告到剪贴板"
+                      action={async () => {
+                        try {
+                          await Pasteboard.setString(probeReport)
+                          setStatus('已复制到剪贴板')
+                        } catch (e) {
+                          setStatus('复制失败：' + (e instanceof Error ? e.message : String(e)))
+                        }
+                      }}
+                    />
+                  </VStack>
+                ) : null}
+                {probeReport ? (
+                  <VStack alignment="leading" spacing={0} padding={{ top: 10 }} frame={{ maxWidth: 'infinity' }}>
+                    <GSecondaryButton
+                      title="保存报告到文件"
+                      action={() => {
+                        try {
+                          writeCache('probe-report.txt', probeReport)
+                          setStatus('已保存：' + CACHE_DIR + '/probe-report.txt')
+                        } catch (e) {
+                          setStatus('保存失败：' + (e instanceof Error ? e.message : String(e)))
+                        }
+                      }}
+                    />
+                  </VStack>
+                ) : null}
+                {status ? (
+                  <VStack alignment="leading" spacing={0} padding={{ top: 10 }} frame={{ maxWidth: 'infinity' }}>
+                    <GNote>{status}</GNote>
+                  </VStack>
+                ) : null}
+                {probeReport ? (
+                  <VStack alignment="leading" spacing={0} padding={{ top: 10 }} frame={{ maxWidth: 'infinity' }}>
+                    <Text font="caption" foregroundStyle={G.sub}>{probeReport}</Text>
+                  </VStack>
+                ) : null}
+              </VStack>
+            </GCard>
+          </VStack>
+        ) : null}
+      </GPage>
+    </NavigationStack>
   )
 }
 
 async function run() {
-  await Navigation.present({ element: <Home />, modalPresentationStyle: 'fullScreen', swipeBackBehavior: 'dismiss' })
+  await Navigation.present(<SettingsView />)
   Script.exit()
 }
 
-export { Home, DisplaySettingsView, MultiConfigView }
+export { SettingsView, DisplaySettingsView, MultiConfigView }
 
 run()

@@ -1,12 +1,12 @@
 {
- "total": 239,
- "registry": 158,
+ "total": 240,
+ "registry": 159,
  "counts": {
   "loon": 97,
   "qx": 89,
   "egern": 8,
   "surge": 33,
-  "scripting": 6,
+  "scripting": 7,
   "reka": 6
  },
  "modules": [
@@ -2772,6 +2772,18 @@
   },
   {
    "client": "scripting",
+   "name": "Reka 面板",
+   "desc": "机场用量趋势和预测、节点延迟与解锁体检、Reka 模式和节点切换，数据走 Reka MCP。",
+   "author": "pangmf",
+   "category": "工具",
+   "icon": "",
+   "path": "Plugins/scripting/reka-panel/",
+   "raw": "",
+   "import": "scripting://import_scripts?urls=%5B%22https%3A%2F%2Fwww.imarkr.com%2Fapi%2Fgithub%2Fdownload%2Fpangmf%2FRules%2FPlugins%2Fscripting%2Freka-panel.zip%3Fbranch%3Dmaster%22%5D",
+   "source": ""
+  },
+  {
+   "client": "scripting",
    "name": "网上国网",
    "desc": "",
    "author": "jpcnmm",
@@ -2809,7 +2821,7 @@
   {
    "client": "reka",
    "name": "今日油价",
-   "desc": "92/95/98/柴油实时油价、调价倒计时与预测、加满一箱花费，Home 面板液态玻璃（系统 frost/well 材质）。由 Egern 小组件转换。",
+   "desc": "92/95/98/柴油实时油价、调价倒计时与预测、加满一箱花费，Home 面板液态玻璃（系统 frost 液态玻璃材质）。由 Egern 小组件转换。",
    "author": "pangmf",
    "category": "功能增强",
    "icon": "",
@@ -2869,7 +2881,7 @@
   {
    "client": "reka",
    "name": "岁时黄历",
-   "desc": "农历干支生肖、宜忌冲煞运势、二十四节气，Home 面板液态玻璃（系统 frost/well 材质）。由 Egern 小组件转换。",
+   "desc": "农历干支生肖、宜忌冲煞运势、二十四节气，Home 面板液态玻璃（系统 frost 液态玻璃材质）。由 Egern 小组件转换。",
    "author": "pangmf",
    "category": "功能增强",
    "icon": "",

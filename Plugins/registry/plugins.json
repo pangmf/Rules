@@ -3,32 +3,32 @@
  "generated_from": "master a986e0b",
  "note": "阶段1注册表：四端对照（Loon/Egern/QX/Surge），kind 判定见 README",
  "counts": {
-  "entries": 158,
+  "entries": 159,
   "loon": {
    "native": 97,
-   "none": 57,
+   "none": 58,
    "converted": 4
   },
   "qx": {
-   "none": 69,
+   "none": 70,
    "native": 89
   },
   "egern": {
    "reference": 96,
    "native": 5,
-   "none": 54,
+   "none": 55,
    "exclusive": 3
   },
   "surge": {
-   "none": 125,
+   "none": 126,
    "native": 33
   },
   "scripting": {
    "none": 152,
-   "native": 6
+   "native": 7
   },
   "reka": {
-   "none": 152,
+   "none": 153,
    "native": 6
   }
  },
@@ -2411,7 +2411,7 @@
    "scripting": {
     "kind": "native",
     "path": "Plugins/scripting/almanac/",
-    "note": "Scripting 组件 v1.0.1，本地由 Egern 岁时黄历小组件转换，系统液态玻璃；remoteResource 指本仓库 imarkr zip"
+    "note": "Scripting 组件 v1.0.0，本地由 Egern 岁时黄历小组件转换，系统液态玻璃；remoteResource 指本仓库 imarkr zip"
    }
   },
   {
@@ -2467,7 +2467,7 @@
    "scripting": {
     "kind": "native",
     "path": "Plugins/scripting/oil-price/",
-    "note": "Scripting 组件 v1.0.1，本地由 Egern 今日油价小组件转换，系统液态玻璃；remoteResource 指本仓库 imarkr zip"
+    "note": "Scripting 组件 v1.0.0，本地由 Egern 今日油价小组件转换，系统液态玻璃；remoteResource 指本仓库 imarkr zip"
    }
   },
   {
@@ -4283,6 +4283,40 @@
     "kind": "native",
     "path": "Plugins/reka/RekaPanel.rkmod",
     "note": "本地由 Scripting Loon 面板转换，Reka 策略组/节点+机场用量 Home 面板液态玻璃"
+   }
+  },
+  {
+   "id": "reka-panel",
+   "name": "Reka 面板",
+   "author": "pangmf[https://github.com/pangmf/Rules]",
+   "category": [
+    "工具"
+   ],
+   "loon": {
+    "kind": "none",
+    "note": "Scripting 组件"
+   },
+   "egern": {
+    "kind": "none",
+    "note": "Scripting 组件"
+   },
+   "qx": {
+    "kind": "none",
+    "note": "Scripting 组件"
+   },
+   "surge": {
+    "kind": "none",
+    "note": "Scripting 组件"
+   },
+   "scripting": {
+    "kind": "native",
+    "path": "Plugins/scripting/reka-panel/",
+    "note": "Scripting 组件 v1.0.0，以 MaYIHEI loon-panel 为蓝本本地转换，数据走 Reka MCP（本机 127.0.0.1:9090/mcp 或 Tailscale），系统液态玻璃；remoteResource 改指本仓库 imarkr zip，同步保留"
+   },
+   "exclusive": null,
+   "reka": {
+    "kind": "none",
+    "note": "Scripting 组件，经 MCP 调 Reka"
    }
   },
   {

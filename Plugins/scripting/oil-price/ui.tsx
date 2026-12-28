@@ -239,10 +239,12 @@ function Root(props: { inApp?: boolean; padding: number | { horizontal: number; 
       </ZStack>
     )
   }
-  // 本地修正，同步保留: 不垫最底层背景填充, 只挂根 widgetBackground 系统液态玻璃
-  // (Pan 2026-12-29; 同黄历/三网/SGCC 写法), Clear/Tinted/透明模式系统自动换玻璃。
+  // 本地修正，同步保留: 不垫任何背景层, 只挂根 widgetBackground 系统液态玻璃,
+  // 且根不加 clipped (同黄历写法): clipped 会把材质裁在系统内容边距内,
+  // 桌面上留一圈黑边 + 内层灰框 (Pan 2026-12-29 实测); 不裁系统才把材质
+  // 铺满整个小组件。Clear/Tinted/透明模式系统自动换玻璃。
   return (
-    <ZStack frame={{ maxWidth: 'infinity', maxHeight: 'infinity' }} widgetBackground="regularMaterial" clipped>
+    <ZStack frame={{ maxWidth: 'infinity', maxHeight: 'infinity' }} widgetBackground="regularMaterial">
       {content}
     </ZStack>
   )

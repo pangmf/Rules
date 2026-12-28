@@ -1,6 +1,6 @@
 // 今日油价 · Reka 原生面板（reka/1）
 // 由 Egern 小组件 Oil_Widget.js 转换：中石化接口/调价日历/预测逻辑不变，
-// 界面改 Reka Home 面板 view 节点，背景用系统 frost/well 半透明材质（液态玻璃）。
+// 界面按 Egern 中号小组件样式重构：四张彩色油号卡 + 底部调价信息条（Reka view 节点，well 材质）。
 const BASE = 'https://cx.sinopecsales.com/yjkqiantai';
 const QYJ_BASE = 'http://m.qiyoujiage.com';
 const PROVINCES = {
@@ -231,7 +231,7 @@ export default async function (ctx) {
     const pr = await loadPrediction(httpCtx, provinceCode);
     if (pr && pr.nextMD) win = adjustWindow(now, pr.nextMD) || win;
     if (pr && pr.flat) trend = { label: '预测', text: '搁浅 / 不调整', tone: 'secondary' };
-    else if (pr && !pr.none) trend = { label: '预测', text: `${pr.up ? '↑' : '↓'} ${pr.minV.toFixed(2)}${pr.maxV !== pr.minV ? '-' + pr.maxV.toFixed(2) : ''} 元/升`, tone: pr.up ? 'bad' : 'good' };
+    else if (pr && !pr.none) trend = { label: '预测', up: pr.up, minV: pr.minV, maxV: pr.maxV, text: `${pr.up ? '↑' : '↓'}${pr.minV.toFixed(2)}${pr.maxV !== pr.minV ? '-' + pr.maxV.toFixed(2) : ''}`, tone: pr.up ? 'bad' : 'good' };
   } catch (_) {}
   if (!trend) {
     const offs = Object.values(state.fuels).filter(Boolean).map(v => v.offset).filter(v => v);
@@ -242,50 +242,70 @@ export default async function (ctx) {
     }
   }
   const FUELS = [
-    { id: '92', label: '92#', key: 'p92', tone: 'warn' },
-    { id: '95', label: '95#', key: 'p95', tone: 'coral' },
-    { id: '98', label: '98#', key: 'p98', tone: 'tide' },
+    { id: '92', label: '92号', key: 'p92', tone: 'warn' },
+    { id: '95', label: '95号', key: 'p95', tone: 'coral' },
+    { id: '98', label: '98号', key: 'p98', tone: 'tide' },
     { id: '柴油', label: '柴油', key: 'diesel', tone: 'good' }
   ];
   const cards = FUELS.filter(f => state.fuels[f.key]).map(f => {
     const v = state.fuels[f.key];
     const mine = f.id === myFuel;
-    return { type: 'vstack', spacing: 3, padding: { h: 2, v: 4 },
+    return { type: 'vstack', spacing: 4, padding: { h: 6, v: 10 }, background: 'well', cornerRadius: 14, border: true,
       children: [
-        { type: 'hstack', spacing: 4, children: [
-          { type: 'text', style: 'caption', weight: 'bold', color: f.tone, text: f.label },
-          ...(mine ? [{ type: 'badge', text: '常用', tone: 'warn' }] : [])
+        { type: 'hstack', spacing: 4, align: 'center', children: [
+          { type: 'text', style: 'caption', weight: 'bold', color: f.tone, text: `● ${f.label}` },
+          ...(mine ? [{ type: 'text', style: 'caption', color: 'secondary', text: '常用' }] : [])
         ]},
         { type: 'text', style: 'headline', weight: 'bold', monospacedDigits: true, text: v.price.toFixed(2) },
         { type: 'text', style: 'caption', color: v.offset > 0 ? 'bad' : v.offset < 0 ? 'good' : 'secondary',
-          text: v.offset ? `${v.offset > 0 ? '▲' : '▼'}${Math.abs(v.offset).toFixed(2)}` : '持平' }
+          text: v.offset ? `${v.offset > 0 ? '↑' : '↓'}${Math.abs(v.offset).toFixed(2)}` : '持平' }
       ]};
   });
   const mineFuel = FUELS.find(f => f.id === myFuel) || FUELS[0];
   const mineVal = state.fuels[mineFuel.key];
-  const fillLine = mineVal ? `加满一箱（${tank}L ${mineFuel.label}）约 ¥${(mineVal.price * tank).toFixed(0)}${mineVal.offset ? `，本轮${mineVal.offset > 0 ? '多花' : '少花'} ¥${Math.abs(mineVal.offset * tank).toFixed(1)}` : ''}` : '';
-  const series = mineVal && mineVal.series ? mineVal.series.slice(-12) : [];
+  let fillText = '', fillDelta = null;
+  if (mineVal) {
+    fillText = `${mineFuel.label}加满 ${tank}L ¥${(mineVal.price * tank).toFixed(1)}`;
+    if (trend && trend.minV != null) {
+      const lo = (trend.minV * tank).toFixed(1), hi = (trend.maxV * tank).toFixed(1);
+      fillDelta = { text: `下轮预计${trend.up ? '多花' : '省'} ¥${lo === hi ? lo : lo + '-' + hi}`, tone: trend.up ? 'bad' : 'good' };
+    } else if (mineVal.offset) {
+      fillDelta = { text: `本轮${mineVal.offset > 0 ? '多花' : '少花'} ¥${Math.abs(mineVal.offset * tank).toFixed(1)}`, tone: mineVal.offset > 0 ? 'bad' : 'good' };
+    }
+  }
+  const upd = new Date(state.updatedAt || Date.now());
+  const updText = `更新 ${pad(upd.getMonth() + 1)}-${pad(upd.getDate())} ${pad(upd.getHours())}:${pad(upd.getMinutes())}`;
   const contentLines = FUELS.filter(f => state.fuels[f.key]).map(f => `${f.label} ${state.fuels[f.key].price.toFixed(2)}`).join(' · ');
   return {
     title, icon: 'fuelpump.fill', tone: 'accent', chrome: 'minimal',
-    content: `${contentLines}${win ? `\n下次调价 ${win.dateStr}（${win.countdown}后）` : ''}${trend ? ` ${trend.label} ${trend.text}` : ''}\n${fillLine}${error ? '\n（缓存数据）' : ''}`,
-    view: { type: 'vstack', spacing: 8, padding: 12, background: 'well', cornerRadius: 20, border: true, children: [
+    content: `${contentLines}${win ? `\n🕐下轮 ${win.shortDate} · ${win.countdown}后` : ''}${trend ? ` 下轮预测 ${trend.text}` : ''}\n💧${fillText}${fillDelta ? ` · ${fillDelta.text}` : ''}${error ? '\n（缓存数据）' : ''}`,
+    view: { type: 'vstack', spacing: 10, padding: 14, background: 'well', cornerRadius: 20, border: true, children: [
       { type: 'hstack', spacing: 8, align: 'center', children: [
-        { type: 'icon', symbol: 'fuelpump.fill', size: 16, color: 'accent' },
+        { type: 'icon', symbol: 'fuelpump.fill', size: 16, color: 'warn' },
         { type: 'text', style: 'headline', weight: 'bold', text: title },
         { type: 'spacer' },
-        ...(trend ? [{ type: 'badge', text: `${trend.label} ${trend.text}`, tone: trend.tone === 'bad' ? 'error' : trend.tone === 'good' ? 'good' : 'neutral' }] : [])
+        { type: 'text', style: 'caption', color: 'secondary', text: updText + (error ? '（缓存）' : '') }
       ]},
       { type: 'grid', columns: 4, spacing: 8, children: cards },
-      ...(series.length >= 2 ? [{ type: 'bars', values: series, height: 36, color: mineFuel.tone }] : []),
-      ...(win ? [
-        { type: 'hstack', spacing: 6, children: [
-          { type: 'icon', symbol: 'clock', size: 12, color: 'secondary' },
-          { type: 'text', style: 'caption', color: 'secondary', text: `下次调价 ${win.dateStr} · ${win.countdown}后` }
-        ]},
-        { type: 'progress', value: win.progress, height: 5, tone: win.urgent ? 'warn' : 'tide' }
-      ] : [{ type: 'text', style: 'caption', color: 'secondary', text: '调价日历待公布' }]),
-      ...(fillLine ? [{ type: 'text', style: 'caption', color: 'secondary', text: fillLine + (error ? '（缓存）' : '') }] : [])
+      { type: 'vstack', spacing: 6, padding: { h: 10, v: 8 }, background: 'well', cornerRadius: 14, border: true, children: [
+        ...(win ? [
+          { type: 'hstack', spacing: 6, align: 'center', children: [
+            { type: 'icon', symbol: 'clock.fill', size: 12, color: 'bad' },
+            { type: 'text', style: 'caption', weight: 'bold', text: `下轮 ${win.shortDate}` },
+            { type: 'text', style: 'caption', weight: 'bold', color: 'bad', text: `${win.countdown}后` },
+            { type: 'spacer' },
+            ...(trend ? [{ type: 'text', style: 'caption', color: 'secondary', text: '下轮预测' },
+              { type: 'text', style: 'caption', weight: 'bold', color: trend.tone, text: trend.text }] : [])
+          ]},
+          { type: 'progress', value: win.progress, height: 5, tone: 'error' }
+        ] : [{ type: 'text', style: 'caption', color: 'secondary', text: '调价日历待公布' }]),
+        ...(fillText ? [{ type: 'hstack', spacing: 6, align: 'center', children: [
+          { type: 'icon', symbol: 'drop.fill', size: 12, color: 'warn' },
+          { type: 'text', style: 'caption', text: fillText },
+          ...(fillDelta ? [{ type: 'text', style: 'caption', color: 'secondary', text: '·' },
+            { type: 'text', style: 'caption', weight: 'bold', color: fillDelta.tone, text: fillDelta.text }] : [])
+        ]}] : [])
+      ]}
     ]}
   };
 }

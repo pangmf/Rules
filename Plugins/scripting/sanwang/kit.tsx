@@ -10,7 +10,7 @@ const RADIUS = HAS_GLASS ? 26 : 12   // 和系统 List 的卡片一致, 两种�
 const MARGIN = HAS_GLASS ? 20 : 16
 
 const SEPARATOR: Color = 'separator'
-const CARD: Color = 'secondarySystemGroupedBackground'
+// 本地修正，同步保留: 卡片改系统液态玻璃 (iOS 26+ glassEffect), 低版本 regularMaterial, 不再实色
 
 /** 页面: 系统底色 + 可滚动内容 */
 // 注意: 自定义组件上的 padding、toolbar、frame 这类属性名, Scripting 会再当修饰符应用一次, 这里的属性都避开这些名字
@@ -35,7 +35,7 @@ export function Card(props: { radius?: number; inner?: number; tall?: number; ch
       spacing={0}
       padding={props.inner ?? 0}
       frame={{ maxWidth: 'infinity', minHeight: props.tall, alignment: 'topLeading' }}
-      background={<RoundedRectangle cornerRadius={props.radius ?? RADIUS} style="continuous" fill={CARD} />}
+      {...(HAS_GLASS ? { glassEffect: { type: 'rect', cornerRadius: props.radius ?? RADIUS } } : { background: <RoundedRectangle cornerRadius={props.radius ?? RADIUS} style="continuous" fill="regularMaterial" /> })}
     >
       {props.children}
     </VStack>

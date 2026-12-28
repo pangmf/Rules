@@ -4178,7 +4178,7 @@
     "kind": "native",
     "path": "Plugins/scripting/express/",
     "source_url": "https://github.com/MaYIHEI/patch/tree/main/scripting/express",
-    "note": "Scripting 组件 v3.10.11，remoteResource 改指本仓库 imarkr zip"
+    "note": "Scripting 组件 v3.10.12（本地液态玻璃修正，同步保留），remoteResource 改指本仓库 imarkr zip"
    },
    "exclusive": null
   },
@@ -4209,7 +4209,7 @@
     "kind": "native",
     "path": "Plugins/scripting/sanwang/",
     "source_url": "https://github.com/MaYIHEI/patch/tree/main/scripting/sanwang",
-    "note": "Scripting 组件 v3.1.1，remoteResource 改指本仓库 imarkr zip"
+    "note": "Scripting 组件 v3.1.2（本地液态玻璃修正，同步保留），remoteResource 改指本仓库 imarkr zip"
    },
    "exclusive": null
   },
@@ -4242,7 +4242,7 @@
     "kind": "native",
     "path": "Plugins/scripting/loon-panel/",
     "source_url": "https://github.com/MaYIHEI/patch/tree/main/scripting/loon-panel",
-    "note": "Scripting 组件 v1.0.9，remoteResource 改指本仓库 imarkr zip"
+    "note": "Scripting 组件 v1.0.10（本地液态玻璃修正，同步保留），remoteResource 改指本仓库 imarkr zip"
    },
    "exclusive": null
   },

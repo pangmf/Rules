@@ -1,5 +1,5 @@
 // 样式目录: 名字、说明、支持的尺寸. 桌面和 App 里的预览都从这里画
-import { Image, Rectangle, RoundedRectangle, VStack, ZStack } from "scripting"
+import { Rectangle, RoundedRectangle, ZStack } from "scripting"
 import { getDefaults } from "../look"
 import type { Family, Paint } from "../look"
 import { Large, Medium, Small } from "./board"
@@ -30,16 +30,16 @@ export const defaultOf = (f: Family): Style => { const all = stylesFor(f), id = 
 /** 桌面参数里写样式名. 没写、写错或这个尺寸没有的, 用默认的 */
 export const styleOf = (param: string | null | undefined, f: Family) => stylesFor(f).find(s => s.name === param?.trim()) ?? defaultOf(f)
 
-const Backdrop = ({ paint }: { paint: Paint }) => paint.photo ? <ZStack><Image image={paint.photo.img} resizable scaleToFill blur={paint.photo.blur} /><Rectangle fill="black" opacity={paint.photo.dim} /></ZStack> : <Rectangle fill="clear" />
+// 本地修正，同步保留: 去掉自定义背景图层, 素净走系统材质 widgetBackground (Clear/Tinted 下系统换液态玻璃), 自定义纯色仍走 widgetBackground
 /** 画一个小组件. App 里预览时自己画底色和圆角 */
 export function draw(style: Style, family: Family, paint: Paint, p: P) {
   setPaint(paint)
   const View = style.views[family]!, node = <View {...p} />
   if (family.startsWith("accessory")) return node
   const shown = { frame: { maxWidth: "infinity", maxHeight: "infinity" } as const, foregroundStyle: C.label }
-  if (!paint.inApp) return <ZStack {...shown} {...(paint.back ? { widgetBackground: paint.back } : {})} background={<Backdrop paint={paint} />} clipped>{node}</ZStack>
+  if (!paint.inApp) return <ZStack {...shown} widgetBackground={paint.back ?? "regularMaterial"} clipped>{node}</ZStack>
   return (
-    <ZStack {...shown} background={<ZStack><Rectangle fill={paint.back ?? "secondarySystemGroupedBackground"} /><Backdrop paint={paint} /></ZStack>} clipShape={{ type: "rect", cornerRadius: 24, style: "continuous" }}
+    <ZStack {...shown} background={<Rectangle fill={paint.back ?? "regularMaterial"} />} clipShape={{ type: "rect", cornerRadius: 24, style: "continuous" }}
       overlay={<RoundedRectangle cornerRadius={24} style="continuous" stroke={{ shapeStyle: "separator", strokeStyle: { lineWidth: 0.5 } }} />}>{node}</ZStack>
   )
 }

@@ -41,7 +41,7 @@ export function DouyinPage(props: { onDone: () => void; bar?: any }) {
       <Head a={BRANDS.dy} />
       {busy ? <Card inner={18}><HStack spacing={10}><ProgressView /><Text font={FONT.text}>登录好了，正在读订单…</Text></HStack></Card>
         : note && web ? <Wide text="再试一次" act={() => { finish(web) }} />
-          : web ? <WebView controller={web} frame={{ maxWidth: 'infinity', height: 420 }} clipShape={{ type: 'rect', cornerRadius: RADIUS, style: 'continuous' }} background={<RoundedRectangle cornerRadius={RADIUS} style="continuous" fill="secondarySystemGroupedBackground" />} /> : <ProgressView />}
+          : web ? <WebView controller={web} frame={{ maxWidth: 'infinity', height: 420 }} clipShape={{ type: 'rect', cornerRadius: RADIUS, style: 'continuous' }} background={<RoundedRectangle cornerRadius={RADIUS} style="continuous" fill="regularMaterial" />} /> : <ProgressView />}
       <Note text={note || '上面是抖音官方的登录面板，填手机号和验证码，要滑块验证时也在里面完成，登录好了会自动读订单。登录信息只存在这台设备的钥匙串里，只发给抖音。抖音、极速版和头条用同一个账号买的都能看到。'} color={note ? ink(STATE.warn) : undefined} />
     </Page>
   )

@@ -198,7 +198,7 @@ export function Counts(props: { items: Item[]; go: (id: string) => void }) {
   const { wait, now, rest, done } = sortOut(props.items), all: [string, number, string][] = [['待取', wait.length, 'wait'], ['派送中', now.length, 'now'], ['在路上', rest.length, 'rest'], ['已签收', done.length, 'done']]
   return <HStack spacing={8}>{all.map(([name, n, id]) => (
     <Button key={`n-${id}`} buttonStyle="plain" disabled={!n} action={() => { HapticFeedback.selection(); props.go(id) }}>
-      <VStack spacing={0} padding={{ vertical: 9 }} frame={{ maxWidth: 'infinity' }} background={<RoundedRectangle cornerRadius={18} style="continuous" fill="secondarySystemGroupedBackground" />} contentShape="rect">
+      <VStack spacing={0} padding={{ vertical: 9 }} frame={{ maxWidth: 'infinity' }} background={<RoundedRectangle cornerRadius={18} style="continuous" fill="regularMaterial" />} contentShape="rect">
         <Text font={24} fontWeight="bold" fontDesign="rounded" foregroundStyle={!n ? 'tertiaryLabel' : id === 'wait' ? ACCENT : 'label'} contentTransition="numericText">{String(n)}</Text><Text font={FONT.note} foregroundStyle="secondaryLabel">{name}</Text>
       </VStack>
     </Button>

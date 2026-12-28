@@ -22,7 +22,8 @@ export const RED: Pair = { light: '#FF3B30', dark: '#FF453A' }
 
 const PLAIN = {
   bg: { light: '#FFFFFF', dark: '#1C1C1E' },
-  card: { light: '#F2F2F7', dark: '#2C2C2E' },
+  // 本地修正，同步保留: 卡片改半透明系统填充, 不盖住系统液态玻璃 (Clear/Tinted 下保留 alpha)
+  card: { light: 'rgba(120,120,128,0.12)', dark: 'rgba(120,120,128,0.24)' },
   border: { light: 'rgba(0,0,0,0.08)', dark: 'rgba(255,255,255,0.1)' },
   t1: { light: '#1C1C1E', dark: '#FFFFFF' },
   t2: { light: '#6E6E73', dark: '#98989F' },
@@ -243,20 +244,14 @@ export function Root(props: { ctx: Ctx; spacing?: number; children?: any }) {
   const { ctx } = props
   const { th } = ctx
   const bg = th.bg
-  const img = th.image
-  const backdrop = img ? (
-    <ZStack>
-      <Image filePath={img.path} resizable scaleToFill blur={img.blur} />
-      {img.dim > 0 ? <Rectangle fill={`rgba(0,0,0,${img.dim})`} /> : null}
-    </ZStack>
-  ) : undefined
+  // 本地修正，同步保留: 去掉自定义背景图层 (内容层实图会盖住系统液态玻璃);
+  // 素净走系统材质 widgetBackground, Clear/Tinted 下系统自动换玻璃; 自定义纯色仍走 widgetBackground
   const content = (
     <VStack
       alignment="leading"
       spacing={props.spacing ?? 8}
       padding={PAD[ctx.size]}
       frame={{ maxWidth: 'infinity', maxHeight: 'infinity', alignment: 'topLeading' }}
-      background={backdrop}
       clipped
     >
       {props.children}
@@ -266,7 +261,7 @@ export function Root(props: { ctx: Ctx; spacing?: number; children?: any }) {
     return (
       <ZStack
         frame={{ maxWidth: 'infinity', maxHeight: 'infinity' }}
-        background={<RoundedRectangle cornerRadius={22} fill={bg} />}
+        background={<RoundedRectangle cornerRadius={22} fill={th.custom ? bg : 'regularMaterial'} />}
         clipShape={{ type: 'rect', cornerRadius: 22 }}
         overlay={<RoundedRectangle cornerRadius={22} stroke={{ shapeStyle: th.border, strokeStyle: { lineWidth: 0.5 } }} />}
       >
@@ -274,7 +269,7 @@ export function Root(props: { ctx: Ctx; spacing?: number; children?: any }) {
       </ZStack>
     )
   }
-  return <ZStack frame={{ maxWidth: 'infinity', maxHeight: 'infinity' }} widgetBackground={bg}>{content}</ZStack>
+  return <ZStack frame={{ maxWidth: 'infinity', maxHeight: 'infinity' }} widgetBackground={th.custom ? bg : 'regularMaterial'}>{content}</ZStack>
 }
 
 // ─────────────────────────────────────────────────────────────

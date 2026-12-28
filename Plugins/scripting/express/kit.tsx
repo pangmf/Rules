@@ -60,7 +60,7 @@ export function Page(props: { title: string; hue?: string; bar?: any; reload?: (
 export function Card(props: { inner?: number; also?: Also; children?: any }) {
   const card = (
     <VStack alignment="leading" spacing={0} padding={props.inner ?? PAD} frame={{ maxWidth: 'infinity', alignment: 'topLeading' }}
-      background={<RoundedRectangle cornerRadius={RADIUS} style="continuous" fill="secondarySystemGroupedBackground" />}>{props.children}</VStack>
+      {...(HAS_GLASS ? { glassEffect: { type: "rect", cornerRadius: RADIUS } } : { background: <RoundedRectangle cornerRadius={RADIUS} style="continuous" fill="regularMaterial" /> })}>{props.children}</VStack>
   )
   return props.also ? <Swipe also={props.also}>{card}</Swipe> : card
 }
@@ -74,7 +74,7 @@ export function Stack(props: { parts: { key: string; also?: Also; line?: number;
         const mine = up === p.key, a = !i || mine || up === parts[i - 1].key ? RADIUS : 0, b = i === parts.length - 1 || mine || up === parts[i + 1].key ? RADIUS : 0
         const slab = (
           <VStack alignment="leading" spacing={0} frame={{ maxWidth: 'infinity', alignment: 'topLeading' }}
-            background={<UnevenRoundedRectangle topLeadingRadius={a} topTrailingRadius={a} bottomLeadingRadius={b} bottomTrailingRadius={b} style="continuous" fill="secondarySystemGroupedBackground" />}>
+            background={<UnevenRoundedRectangle topLeadingRadius={a} topTrailingRadius={a} bottomLeadingRadius={b} bottomTrailingRadius={b} style="continuous" fill="regularMaterial" />}>
             {i && p.line !== undefined ? <VStack spacing={0} opacity={a ? 0 : 1}><Rule left={p.line} /></VStack> : null}{p.view}
           </VStack>
         )
@@ -177,7 +177,7 @@ export function Pills<T extends string>(props: { all: [T, string][]; now: T; pic
           const on = v === props.now
           return (
             <Button key={v} buttonStyle="plain" action={() => { HapticFeedback.selection(); props.pick(v) }}>
-              <Text font={FONT.text} fontWeight="semibold" foregroundStyle={on ? 'white' : 'label'} padding={{ horizontal: tight ? 12 : 16, vertical: 9 }} {...(on ? { background: <Capsule fill={ACCENT} /> } : HAS_GLASS ? { glassEffect: 'capsule' } : { background: <Capsule fill={tight ? 'regularMaterial' : 'secondarySystemGroupedBackground'} /> })} contentShape="capsule">{name}</Text>
+              <Text font={FONT.text} fontWeight="semibold" foregroundStyle={on ? 'white' : 'label'} padding={{ horizontal: tight ? 12 : 16, vertical: 9 }} {...(on ? { background: <Capsule fill={ACCENT} /> } : HAS_GLASS ? { glassEffect: 'capsule' } : { background: <Capsule fill={'regularMaterial'} /> })} contentShape="capsule">{name}</Text>
             </Button>
           )
         })}

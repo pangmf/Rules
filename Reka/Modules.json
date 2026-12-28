@@ -84,6 +84,12 @@
     "url": "https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/loon/WeiboPure.lpx"
   },
   {
+    "enabled": false,
+    "id": "pddpure",
+    "name": "Hey拼多多！",
+    "url": "https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/loon/PDDPure.lpx"
+  },
+  {
     "enabled": true,
     "id": "pddpure-surge",
     "name": "Hey拼多多！",
@@ -238,11 +244,5 @@
     "id": "startupads",
     "name": "墨鱼去开屏2.0",
     "url": "https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/loon/StartUpAds.lpx"
-  },
-  {
-    "enabled": false,
-    "id": "pddpure",
-    "name": "Hey拼多多！",
-    "url": "https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/loon/PDDPure.lpx"
   }
 ]

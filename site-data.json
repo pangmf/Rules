@@ -2288,7 +2288,7 @@
    "path": "Plugins/egern/module/iRingo.WeatherKit.Rewrite.yaml",
    "raw": "https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/egern/module/iRingo.WeatherKit.Rewrite.yaml",
    "import": "https://egernapp.com/modules/new?name=%EF%A3%BF%20iRingo%3A%20%F0%9F%8C%A4%20%EF%A3%BFWeatherKit&url=https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/egern/module/iRingo.WeatherKit.Rewrite.yaml",
-   "source": ""
+   "source": "https://raw.githubusercontent.com/NSRingo/WeatherKit/main/modules/iRingo.WeatherKit.Rewrite.yaml"
   },
   {
    "client": "egern",
@@ -2384,7 +2384,7 @@
    "path": "Plugins/surge/Tieba.Lite.sgmodule",
    "raw": "https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/surge/Tieba.Lite.sgmodule",
    "import": "https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/surge/Tieba.Lite.sgmodule",
-   "source": ""
+   "source": "https://raw.githubusercontent.com/nekosayax/TiebaLite/main/Tieba.Lite.sgmodule"
   },
   {
    "client": "surge",
@@ -2564,7 +2564,7 @@
    "path": "Plugins/surge/iRingo.WeatherKit.Rewrite.sgmodule",
    "raw": "https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/surge/iRingo.WeatherKit.Rewrite.sgmodule",
    "import": "https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/surge/iRingo.WeatherKit.Rewrite.sgmodule",
-   "source": ""
+   "source": "https://raw.githubusercontent.com/NSRingo/WeatherKit/main/modules/iRingo.WeatherKit.Rewrite.sgmodule"
   },
   {
    "client": "surge",
@@ -2576,7 +2576,7 @@
    "path": "Plugins/surge/JDPure.sgmodule",
    "raw": "https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/surge/JDPure.sgmodule",
    "import": "https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/surge/JDPure.sgmodule",
-   "source": ""
+   "source": "https://raw.githubusercontent.com/Hey-sayiwanna/Surge-Modules/main/JDPure.sgmodule"
   },
   {
    "client": "surge",

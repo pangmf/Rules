@@ -3,6 +3,9 @@ const ITEMS = [
   { k: "signAll", n: "每日自动签到" },
   { k: "hideVideoPost", n: "隐藏推荐页视频帖" },
   { k: "hideLotteryPost", n: "隐藏推荐页抽奖帖" },
+  { k: "hideGamePromo", n: "隐藏推荐页游戏推广帖" },
+  { k: "hideInterestForum", n: "隐藏推荐页你可能感兴趣的吧" },
+  { k: "hideHotCard", n: "隐藏推荐页实时热点" },
   { k: "hideTopMaterial", n: "隐藏首页顶栏有料" },
   { k: "hideTopLive", n: "隐藏首页顶栏直播" },
   { k: "hideSearchWord", n: "隐藏搜索框热词" },
@@ -27,13 +30,18 @@ const ITEMS = [
   { k: "hideSidebarPromo", n: "隐藏侧栏推广入口" },
   { k: "hideSidebarTools", n: "隐藏侧栏社区工具" },
   { k: "hideSidebarAssets", n: "隐藏侧栏社区资产" },
-  { k: "hideSidebarLeisure", n: "隐藏侧栏休闲娱乐" }
+  { k: "hideSidebarLeisure", n: "隐藏侧栏休闲娱乐" },
+  { k: "hideAccountLevel", n: "隐藏用户账号等级" },
+  { k: "hideForumLevel", n: "隐藏用户吧等级" },
+  { k: "hideVipIcon", n: "隐藏用户 VIP 图标" },
+  { k: "hidePersonalIcon", n: "隐藏用户印记徽章" },
+  { k: "hideAchievementIcon", n: "隐藏用户成就徽章" }
 ];
 export default async function (ctx) {
   const url = ctx.request.url;
   if (!ctx.response && url.includes("/c/f/forum/gethistoryforum")) {
-    let reqText = "";
-    try { reqText = await ctx.request.text(); } catch (e) {}
+    let reqText;
+    try { reqText = await ctx.request.text(); } catch (e) { return; }
     if (/(?:^|&)subapp_type=tieba(?:&|$)/.test(reqText)) {
       ctx.request.headers.set("X-TiebaLite-Quick", "1");
       return { headers: ctx.request.headers, body: reqText };
@@ -44,6 +52,20 @@ export default async function (ctx) {
   try { const raw = ctx.storage.get("TiebaConfig"); if (raw) saved = JSON.parse(raw); } catch (e) {}
   const cur = {};
   for (const it of ITEMS) cur[it.k] = (it.k in saved ? saved[it.k] === 1 : ctx.env[it.k] === "true") ? 1 : 0;
+
+function removeProfileBadges(holder) {
+  if (!holder) return;
+  const hidden = {};
+  if (cur.hideAccountLevel) hidden.user_growth_level = 1;
+  if (cur.hideForumLevel) hidden.forum_level = 1;
+  if (cur.hideVipIcon) hidden.vip = 1;
+  if (cur.hidePersonalIcon) hidden.personal_icon = 1;
+  if (cur.hideAchievementIcon) { hidden.achievement_forum_icon = 1; hidden.achievement_forum = 1; }
+  if (!Object.keys(hidden).length) return;
+  const head = holder.user_show_info && holder.user_show_info.feed_head;
+  if (head && Array.isArray(head.main_data)) head.main_data = head.main_data.filter(item => !(item && Array.isArray(item.business_info) && item.business_info.some(e => e && e.key === "icon_type" && hidden[e.value])));
+  if (Array.isArray(holder.show_icon_list)) holder.show_icon_list = holder.show_icon_list.filter(item => !(item && (hidden[item.type] || hidden[item.sub_type])));
+}
   let obj = null;
   try { obj = JSON.parse(await ctx.response.text()); } catch (e) {}
   if (!obj) return;
@@ -53,7 +75,7 @@ export default async function (ctx) {
     if (obj.floating_icon) obj.floating_icon = null;
     if (obj.advertisement_config && obj.advertisement_config.advertisement_str) obj.advertisement_config = null;
     if (obj.cloud_control_data_info && obj.cloud_control_data_info.common_config && obj.cloud_control_data_info.common_config.external_abtest_switch) obj.cloud_control_data_info.common_config.external_abtest_switch = null;
-    if (obj.config && Array.isArray(obj.config.switch)) for (const s of obj.config.switch) if (["platform_csj_init", "platform_ks_init", "platform_gdt_init", "platform_baidu_bqt_init", "platform_jy_init", "platform_ubix_init", "platform_hw_init", "ad_baichuan_open"].includes(s.name) && s.type !== "0") s.type = "0";
+    if (obj.config && Array.isArray(obj.config.switch)) for (const s of obj.config.switch) if (["platform_csj_init", "platform_ks_init", "platform_gdt_init", "platform_baidu_bqt_init", "platform_jy_init", "platform_ubix_init", "platform_hw_init", "ad_baichuan_open"].includes(s.name) && "type" in s && s.type !== "0") s.type = "0";
     if (obj.screen_fill_data_result) {
       if (obj.screen_fill_data_result.screen_fill_advertisement_bear_switch === "1") obj.screen_fill_data_result.screen_fill_advertisement_bear_switch = "0";
       if (obj.screen_fill_data_result.screen_fill_advertisement_plj_cpc_switch === "1") obj.screen_fill_data_result.screen_fill_advertisement_plj_cpc_switch = "0";
@@ -64,12 +86,13 @@ export default async function (ctx) {
     if (Array.isArray(obj.index_tab_info)) obj.index_tab_info = obj.index_tab_info.filter(t => t.show_type !== "1" && t.activity_scene_id == null);
     if (Array.isArray(obj.new_index_tab_info)) obj.new_index_tab_info = obj.new_index_tab_info.filter(t => t.show_type !== "1");
     for (const key of ["index_tab_info", "new_index_tab_info"]) if (Array.isArray(obj[key])) for (const t of obj[key]) {
-      if (cur.hideTopMaterial && t.tab_code === "material") t.tab_name = " ";
-      if (cur.hideTopLive && t.tab_code === "live") t.tab_name = " ";
+      if (cur.hideTopMaterial && t.tab_code === "material" && "tab_name" in t) t.tab_name = " ";
+      if (cur.hideTopLive && t.tab_code === "live" && "tab_name" in t) t.tab_name = " ";
     }
     return doneBody();
   }
   if (url.includes("/c/u/user/profile")) {
+    removeProfileBadges(obj.user);
     if (obj.vip_banner && typeof obj.vip_banner === "object") {
       const entry = "https://tieba.baidu.com/tbpure/settings";
       obj.vip_banner.title = "贴吧 Lite";
@@ -95,6 +118,10 @@ export default async function (ctx) {
     }
     return doneBody();
   }
+  if (url.includes("/c/u/feed/userpost")) {
+    removeProfileBadges(obj.author);
+    return doneBody();
+  }
   if (url.includes("/c/f/sidebar/home")) {
     if (cur.hideSidebarPromo) { if (obj.game_center) obj.game_center = null; if (Array.isArray(obj.task_list) && obj.task_list.length) obj.task_list = []; if (obj.aiapps) obj.aiapps = null; }
     if (obj.vip_banner && cur.hideSidebarPromo) obj.vip_banner = null;
@@ -116,6 +143,7 @@ export default async function (ctx) {
   }
   if (url.includes("/c/f/frs/frsBottom")) {
     if (cur.hideForumActivity) if (obj.card_activity) obj.card_activity = null;
+    if (cur.hideForumActivity && Array.isArray(obj.frs_bottom?.frs_activity?.activity_list) && obj.frs_bottom.frs_activity.activity_list.length) obj.frs_bottom.frs_activity.activity_list = [];
     if (cur.hideFriendForum) if (obj.friend_forum) obj.friend_forum = null;
     if (obj.business_promot?.is_ad) obj.business_promot = null;
     if (obj.activityhead?.is_ad) obj.activityhead = null;

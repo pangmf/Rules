@@ -1,306 +1,502 @@
-(s=>{s.symbol=Symbol.for("protobuf-ts/unknown"),s.onRead=(e,r,t,a,n)=>{(i(r)?r[s.symbol]:r[s.symbol]=[]).push({no:t,wireType:a,data:n})},s.onWrite=(e,r,t)=>{for(var{no:a,wireType:n,data:i}of s.list(r))t.tag(a,n).raw(i)},s.list=(e,r)=>i(e)?(e=e[s.symbol],r?e.filter(e=>e.no==r):e):[],s.last=(e,r)=>s.list(e,r).slice(-1)[0];let i=e=>e&&Array.isArray(e[s.symbol])})(UnknownFieldHandler=UnknownFieldHandler||{});var UnknownFieldHandler,WireType=(e=>(e[e.Varint=0]="Varint",e[e.Bit64=1]="Bit64",e[e.LengthDelimited=2]="LengthDelimited",e[e.StartGroup=3]="StartGroup",e[e.EndGroup=4]="EndGroup",e[e.Bit32=5]="Bit32",e))(WireType||{});let MESSAGE_TYPE=Symbol.for("protobuf-ts/message-type");function lowerCamelCase(r){let t=!1;var a=[];for(let e=0;e<r.length;e++){var n=r.charAt(e);"_"==n?t=!0:/\d/.test(n)?(a.push(n),t=!0):t?(a.push(n.toUpperCase()),t=!1):0==e?a.push(n.toLowerCase()):a.push(n)}return a.join("")}var ScalarType=(e=>(e[e.DOUBLE=1]="DOUBLE",e[e.FLOAT=2]="FLOAT",e[e.INT64=3]="INT64",e[e.UINT64=4]="UINT64",e[e.INT32=5]="INT32",e[e.FIXED64=6]="FIXED64",e[e.FIXED32=7]="FIXED32",e[e.BOOL=8]="BOOL",e[e.STRING=9]="STRING",e[e.BYTES=12]="BYTES",e[e.UINT32=13]="UINT32",e[e.SFIXED32=15]="SFIXED32",e[e.SFIXED64=16]="SFIXED64",e[e.SINT32=17]="SINT32",e[e.SINT64=18]="SINT64",e))(ScalarType||{}),LongType=(e=>(e[e.BIGINT=0]="BIGINT",e[e.STRING=1]="STRING",e[e.NUMBER=2]="NUMBER",e))(LongType||{}),RepeatType=(e=>(e[e.NO=0]="NO",e[e.PACKED=1]="PACKED",e[e.UNPACKED=2]="UNPACKED",e))(RepeatType||{});function normalizeFieldInfo(e){var r;return e.localName=null!=(r=e.localName)?r:lowerCamelCase(e.name),e.jsonName=null!=(r=e.jsonName)?r:lowerCamelCase(e.name),e.repeat=null!=(r=e.repeat)?r:0,e.opt=null!=(r=e.opt)?r:!e.repeat&&!e.oneof&&"message"==e.kind,e}function isOneofGroup(e){if("object"!=typeof e||null===e||!e.hasOwnProperty("oneofKind"))return!1;switch(typeof e.oneofKind){case"string":return void 0===e[e.oneofKind]?!1:2==Object.keys(e).length;case"undefined":return 1==Object.keys(e).length;default:return!1}}class ReflectionTypeCheck{constructor(e){this.fields=null!=(e=e.fields)?e:[]}prepare(){if(!this.data){var e,r=[],t=[],a=[];for(e of this.fields)if(e.oneof)a.includes(e.oneof)||(a.push(e.oneof),r.push(e.oneof),t.push(e.oneof));else switch(t.push(e.localName),e.kind){case"scalar":case"enum":e.opt&&!e.repeat||r.push(e.localName);break;case"message":e.repeat&&r.push(e.localName);break;case"map":r.push(e.localName)}this.data={req:r,known:t,oneofs:Object.values(a)}}}is(e,a,n=!1){if(!(a<0)){if(null==e||"object"!=typeof e)return!1;this.prepare();let r=Object.keys(e),t=this.data;if(r.length<t.req.length||t.req.some(e=>!r.includes(e)))return!1;if(!n&&r.some(e=>!t.known.includes(e)))return!1;if(!(a<1)){for(var i of t.oneofs){let r=e[i];if(!isOneofGroup(r))return!1;if(void 0!==r.oneofKind){i=this.fields.find(e=>e.localName===r.oneofKind);if(!i)return!1;if(!this.field(r[r.oneofKind],i,n,a))return!1}}for(var s of this.fields)if(void 0===s.oneof&&!this.field(e[s.localName],s,n,a))return!1}}return!0}field(e,r,t,a){var n=r.repeat;switch(r.kind){case"scalar":return void 0===e?r.opt:n?this.scalars(e,r.T,a,r.L):this.scalar(e,r.T,r.L);case"enum":return void 0===e?r.opt:n?this.scalars(e,ScalarType.INT32,a):this.scalar(e,ScalarType.INT32);case"message":return void 0===e?!0:n?this.messages(e,r.T(),t,a):this.message(e,r.T(),t,a);case"map":if("object"!=typeof e||null===e)return!1;if(a<2)return!0;if(!this.mapKeys(e,r.K,a))return!1;switch(r.V.kind){case"scalar":return this.scalars(Object.values(e),r.V.T,a,r.V.L);case"enum":return this.scalars(Object.values(e),ScalarType.INT32,a);case"message":return this.messages(Object.values(e),r.V.T(),t,a)}}return!0}message(e,r,t,a){return t?r.isAssignable(e,a):r.is(e,a)}messages(r,t,e,a){if(!Array.isArray(r))return!1;if(!(a<2))if(e){for(let e=0;e<r.length&&e<a;e++)if(!t.isAssignable(r[e],a-1))return!1}else for(let e=0;e<r.length&&e<a;e++)if(!t.is(r[e],a-1))return!1;return!0}scalar(e,r,t){var a=typeof e;switch(r){case ScalarType.UINT64:case ScalarType.FIXED64:case ScalarType.INT64:case ScalarType.SFIXED64:case ScalarType.SINT64:switch(t){case LongType.BIGINT:return"bigint"==a;case LongType.NUMBER:return"number"==a&&!isNaN(e);default:return"string"==a}case ScalarType.BOOL:return"boolean"==a;case ScalarType.STRING:return"string"==a;case ScalarType.BYTES:return e instanceof Uint8Array;case ScalarType.DOUBLE:case ScalarType.FLOAT:return"number"==a&&!isNaN(e);default:return"number"==a&&Number.isInteger(e)}}scalars(r,t,a,n){if(!Array.isArray(r))return!1;if(!(a<2)&&Array.isArray(r))for(let e=0;e<r.length&&e<a;e++)if(!this.scalar(r[e],t,n))return!1;return!0}mapKeys(e,r,t){var a=Object.keys(e);switch(r){case ScalarType.INT32:case ScalarType.FIXED32:case ScalarType.SFIXED32:case ScalarType.SINT32:case ScalarType.UINT32:return this.scalars(a.slice(0,t).map(e=>parseInt(e)),r,t);case ScalarType.BOOL:return this.scalars(a.slice(0,t).map(e=>"true"==e||"false"!=e&&e),r,t);default:return this.scalars(a,r,t,LongType.STRING)}}}function typeofJsonValue(e){var r=typeof e;if("object"==r){if(Array.isArray(e))return"array";if(null===e)return"null"}return r}function isJsonObject(e){return null!==e&&"object"==typeof e&&!Array.isArray(e)}let encTable="ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/".split(""),decTable=[];for(let e=0;e<encTable.length;e++)decTable[encTable[e].charCodeAt(0)]=e;function base64decode(r){let e=3*r.length/4,t=("="==r[r.length-2]?e-=2:"="==r[r.length-1]&&--e,new Uint8Array(e)),a=0,n=0,i,s=0;for(let e=0;e<r.length;e++){if(void 0===(i=decTable[r.charCodeAt(e)]))switch(r[e]){case"=":n=0;case"\n":case"\r":case"\t":case" ":continue;default:throw Error("invalid base64 string.")}switch(n){case 0:s=i,n=1;break;case 1:t[a++]=s<<2|(48&i)>>4,s=i,n=2;break;case 2:t[a++]=(15&s)<<4|(60&i)>>2,s=i,n=3;break;case 3:t[a++]=(3&s)<<6|i,n=0}}if(1==n)throw Error("invalid base64 string.");return t.subarray(0,a)}function base64encode(r){let t="",a=0,n,i=0;for(let e=0;e<r.length;e++)switch(n=r[e],a){case 0:t+=encTable[n>>2],i=(3&n)<<4,a=1;break;case 1:t+=encTable[i|n>>4],i=(15&n)<<2,a=2;break;case 2:t=(t+=encTable[i|n>>6])+encTable[63&n],a=0}return a&&(t=t+encTable[i]+"=",1==a)&&(t+="="),t}function varint64read(){let r=0,t=0;for(let e=0;e<28;e+=7){var a=this.buf[this.pos++];if(r|=(127&a)<<e,0==(128&a))return this.assertBounds(),[r,t]}var e=this.buf[this.pos++];if(r|=(15&e)<<28,t=(112&e)>>4,0==(128&e))return this.assertBounds(),[r,t];for(let e=3;e<=31;e+=7){var n=this.buf[this.pos++];if(t|=(127&n)<<e,0==(128&n))return this.assertBounds(),[r,t]}throw new Error("invalid varint")}function varint64write(r,t,a){for(let e=0;e<28;e+=7){var n=r>>>e,i=!(n>>>7==0&&0==t);if(a.push(255&(i?128|n:n)),!i)return}var e=r>>>28&15|(7&t)<<4,s=!(t>>3==0);if(a.push(255&(s?128|e:e)),s){for(let e=3;e<31;e+=7){var o=t>>>e,l=!(o>>>7==0);if(a.push(255&(l?128|o:o)),!l)return}a.push(t>>>31&1)}}decTable["-".charCodeAt(0)]=encTable.indexOf("+"),decTable["_".charCodeAt(0)]=encTable.indexOf("/");let TWO_PWR_32_DBL$1=4294967296;function int64fromString(t){var e="-"==t[0];e&&(t=t.slice(1));let a=0,n=0;function r(e,r){e=Number(t.slice(e,r));n*=1e6,(a=1e6*a+e)>=TWO_PWR_32_DBL$1&&(n+=a/TWO_PWR_32_DBL$1|0,a%=TWO_PWR_32_DBL$1)}return r(-24,-18),r(-18,-12),r(-12,-6),r(-6),[e,a,n]}function int64toString(e,r){if(r>>>0<=2097151)return""+(TWO_PWR_32_DBL$1*r+(e>>>0));var t=(e>>>24|r<<8)>>>0&16777215,r=r>>16&65535;let a=(16777215&e)+6777216*t+6710656*r,n=t+8147497*r,i=2*r;function s(e,r){e=e?String(e):"";return r?"0000000".slice(e.length)+e:e}return 1e7<=a&&(n+=Math.floor(a/1e7),a%=1e7),1e7<=n&&(i+=Math.floor(n/1e7),n%=1e7),s(i,0)+s(n,i)+s(a,1)}function varint32write(r,t){if(0<=r){for(;127<r;)t.push(127&r|128),r>>>=7;t.push(r)}else{for(let e=0;e<9;e++)t.push(127&r|128),r>>=7;t.push(1)}}function varint32read(){let r=this.buf[this.pos++];var e=127&r;if(0==(128&r))return this.assertBounds(),e;if(e|=(127&(r=this.buf[this.pos++]))<<7,0==(128&r))return this.assertBounds(),e;if(e|=(127&(r=this.buf[this.pos++]))<<14,0==(128&r))return this.assertBounds(),e;if(e|=(127&(r=this.buf[this.pos++]))<<21,0==(128&r))return this.assertBounds(),e;e|=(15&(r=this.buf[this.pos++]))<<28;for(let e=5;0!=(128&r)&&e<10;e++)r=this.buf[this.pos++];if(0!=(128&r))throw new Error("invalid varint");return this.assertBounds(),e>>>0}let BI;function detectBi(){var e=new DataView(new ArrayBuffer(8)),r=void 0!==globalThis.BigInt&&"function"==typeof e.getBigInt64&&"function"==typeof e.getBigUint64&&"function"==typeof e.setBigInt64&&"function"==typeof e.setBigUint64;BI=r?{MIN:BigInt("-9223372036854775808"),MAX:BigInt("9223372036854775807"),UMIN:BigInt("0"),UMAX:BigInt("18446744073709551615"),C:BigInt,V:e}:void 0}function assertBi(e){if(!e)throw new Error("BigInt unavailable, see https://github.com/timostamm/protobuf-ts/blob/v1.0.8/MANUAL.md#bigint-support")}detectBi();let RE_DECIMAL_STR=/^-?[0-9]+$/,TWO_PWR_32_DBL=4294967296,HALF_2_PWR_32=2147483648;class SharedPbLong{constructor(e,r){this.lo=0|e,this.hi=0|r}isZero(){return 0==this.lo&&0==this.hi}toNumber(){var e=this.hi*TWO_PWR_32_DBL+(this.lo>>>0);if(Number.isSafeInteger(e))return e;throw new Error("cannot convert to safe number")}}let _PbULong=class extends SharedPbLong{static from(e){if(BI)switch(typeof e){case"string":if("0"==e)return this.ZERO;if(""==e)throw new Error("string is no integer");e=BI.C(e);case"number":if(0===e)return this.ZERO;e=BI.C(e);case"bigint":if(!e)return this.ZERO;if(e<BI.UMIN)throw new Error("signed value for ulong");if(e>BI.UMAX)throw new Error("ulong too large");return BI.V.setBigUint64(0,e,!0),new _PbULong(BI.V.getInt32(0,!0),BI.V.getInt32(4,!0))}else switch(typeof e){case"string":if("0"==e)return this.ZERO;if(e=e.trim(),!RE_DECIMAL_STR.test(e))throw new Error("string is no integer");var[r,t,a]=int64fromString(e);if(r)throw new Error("signed value for ulong");return new _PbULong(t,a);case"number":if(0==e)return this.ZERO;if(!Number.isSafeInteger(e))throw new Error("number is no integer");if(e<0)throw new Error("signed value for ulong");return new _PbULong(e,e/TWO_PWR_32_DBL)}throw new Error("unknown value "+typeof e)}toString(){return BI?this.toBigInt().toString():int64toString(this.lo,this.hi)}toBigInt(){return assertBi(BI),BI.V.setInt32(0,this.lo,!0),BI.V.setInt32(4,this.hi,!0),BI.V.getBigUint64(0,!0)}},PbULong=_PbULong,_PbLong=(PbULong.ZERO=new _PbULong(0,0),class extends SharedPbLong{static from(e){if(BI)switch(typeof e){case"string":if("0"==e)return this.ZERO;if(""==e)throw new Error("string is no integer");e=BI.C(e);case"number":if(0===e)return this.ZERO;e=BI.C(e);case"bigint":if(!e)return this.ZERO;if(e<BI.MIN)throw new Error("signed long too small");if(e>BI.MAX)throw new Error("signed long too large");return BI.V.setBigInt64(0,e,!0),new _PbLong(BI.V.getInt32(0,!0),BI.V.getInt32(4,!0))}else switch(typeof e){case"string":if("0"==e)return this.ZERO;if(e=e.trim(),!RE_DECIMAL_STR.test(e))throw new Error("string is no integer");var[r,t,a]=int64fromString(e);if(r){if(a>HALF_2_PWR_32||a==HALF_2_PWR_32&&0!=t)throw new Error("signed long too small")}else if(a>=HALF_2_PWR_32)throw new Error("signed long too large");t=new _PbLong(t,a);return r?t.negate():t;case"number":if(0==e)return this.ZERO;if(Number.isSafeInteger(e))return 0<e?new _PbLong(e,e/TWO_PWR_32_DBL):new _PbLong(-e,-e/TWO_PWR_32_DBL).negate();throw new Error("number is no integer")}throw new Error("unknown value "+typeof e)}isNegative(){return 0!=(this.hi&HALF_2_PWR_32)}negate(){let e=~this.hi,r=this.lo;return r?r=1+~r:e+=1,new _PbLong(r,e)}toString(){var e;return BI?this.toBigInt().toString():this.isNegative()?"-"+int64toString((e=this.negate()).lo,e.hi):int64toString(this.lo,this.hi)}toBigInt(){return assertBi(BI),BI.V.setInt32(0,this.lo,!0),BI.V.setInt32(4,this.hi,!0),BI.V.getBigInt64(0,!0)}}),PbLong=_PbLong;function assert(e,r){if(!e)throw new Error(r)}PbLong.ZERO=new _PbLong(0,0);let FLOAT32_MAX=34028234663852886e22,FLOAT32_MIN=-34028234663852886e22,UINT32_MAX=4294967295,INT32_MAX=2147483647,INT32_MIN=-2147483648;function assertInt32(e){if("number"!=typeof e)throw new Error("invalid int 32: "+typeof e);if(!Number.isInteger(e)||e>INT32_MAX||e<INT32_MIN)throw new Error("invalid int 32: "+e)}function assertUInt32(e){if("number"!=typeof e)throw new Error("invalid uint 32: "+typeof e);if(!Number.isInteger(e)||e>UINT32_MAX||e<0)throw new Error("invalid uint 32: "+e)}function assertFloat32(e){if("number"!=typeof e)throw new Error("invalid float 32: "+typeof e);if(Number.isFinite(e)&&(e>FLOAT32_MAX||e<FLOAT32_MIN))throw new Error("invalid float 32: "+e)}function reflectionLongConvert(e,r){switch(r){case LongType.BIGINT:return e.toBigInt();case LongType.NUMBER:return e.toNumber();default:return e.toString()}}class ReflectionJsonReader{constructor(e){this.info=e}prepare(){var e,r;if(void 0===this.fMap){this.fMap={};for(r of null!=(e=this.info.fields)?e:[])this.fMap[r.name]=r,this.fMap[r.jsonName]=r,this.fMap[r.localName]=r}}assert(e,r,t){if(!e){let e=typeofJsonValue(t);throw"number"!=e&&"boolean"!=e||(e=t.toString()),new Error(`Cannot parse JSON ${e} for ${this.info.typeName}#`+r)}}read(e,r,t){this.prepare();var a,n,i=[];for([a,n]of Object.entries(e)){var s=this.fMap[a];if(!s){if(t.ignoreUnknownFields)continue;throw new Error(`Found unknown field while reading ${this.info.typeName} from JSON format. JSON key: `+a)}var o,l=s.localName;let e;if(s.oneof){if(null===n&&("enum"!==s.kind||"google.protobuf.NullValue"!==s.T()[0]))continue;if(i.includes(s.oneof))throw new Error(`Multiple members of the oneof group "${s.oneof}" of ${this.info.typeName} are present in JSON.`);i.push(s.oneof),e=r[s.oneof]={oneofKind:l}}else e=r;if("map"==s.kind){if(null!==n){this.assert(isJsonObject(n),s.name,n);var c,u,f=e[l];for([c,u]of Object.entries(n)){this.assert(null!==u,s.name+" map value",null);let e;switch(s.V.kind){case"message":e=s.V.T().internalJsonRead(u,t);break;case"enum":if(!1===(e=this.enum(s.V.T(),u,s.name,t.ignoreUnknownFields)))continue;break;case"scalar":e=this.scalar(u,s.V.T,s.V.L,s.name)}this.assert(void 0!==e,s.name+" map value",u);let r=c;s.K==ScalarType.BOOL&&(r="true"==r||"false"!=r&&r),f[r=this.scalar(r,s.K,LongType.STRING,s.name).toString()]=e}}}else if(s.repeat){if(null!==n){this.assert(Array.isArray(n),s.name,n);var h,p=e[l];for(h of n){this.assert(null!==h,s.name,null);let e;switch(s.kind){case"message":e=s.T().internalJsonRead(h,t);break;case"enum":if(!1===(e=this.enum(s.T(),h,s.name,t.ignoreUnknownFields)))continue;break;case"scalar":e=this.scalar(h,s.T,s.L,s.name)}this.assert(void 0!==e,s.name,n),p.push(e)}}}else switch(s.kind){case"message":null===n&&"google.protobuf.Value"!=s.T().typeName?this.assert(void 0===s.oneof,s.name+" (oneof member)",null):e[l]=s.T().internalJsonRead(n,t,e[l]);break;case"enum":null!==n&&!1!==(o=this.enum(s.T(),n,s.name,t.ignoreUnknownFields))&&(e[l]=o);break;case"scalar":null!==n&&(e[l]=this.scalar(n,s.T,s.L,s.name))}}}enum(r,t,a,n){if("google.protobuf.NullValue"==r[0]&&assert(null===t||"NULL_VALUE"===t,`Unable to parse field ${this.info.typeName}#${a}, enum ${r[0]} only accepts null.`),null===t)return 0;switch(typeof t){case"number":return assert(Number.isInteger(t),`Unable to parse field ${this.info.typeName}#${a}, enum can only be integral number, got ${t}.`),t;case"string":let e=t;r[2]&&t.substring(0,r[2].length)===r[2]&&(e=t.substring(r[2].length));var i=r[1][e];return void 0===i&&n?!1:(assert("number"==typeof i,`Unable to parse field ${this.info.typeName}#${a}, enum ${r[0]} has no value for "${t}".`),i)}assert(!1,`Unable to parse field ${this.info.typeName}#${a}, cannot parse enum value from ${typeof t}".`)}scalar(r,t,a,e){let n;try{switch(t){case ScalarType.DOUBLE:case ScalarType.FLOAT:if(null===r)return 0;if("NaN"===r)return Number.NaN;if("Infinity"===r)return Number.POSITIVE_INFINITY;if("-Infinity"===r)return Number.NEGATIVE_INFINITY;if(""===r)n="empty string";else if("string"==typeof r&&r.trim().length!==r.length)n="extra whitespace";else if("string"==typeof r||"number"==typeof r){var i=Number(r);if(Number.isNaN(i))n="not a number";else{if(Number.isFinite(i))return t==ScalarType.FLOAT&&assertFloat32(i),i;n="too large or small"}}break;case ScalarType.INT32:case ScalarType.FIXED32:case ScalarType.SFIXED32:case ScalarType.SINT32:case ScalarType.UINT32:if(null===r)return 0;let e;if("number"==typeof r?e=r:""===r?n="empty string":"string"==typeof r&&(r.trim().length!==r.length?n="extra whitespace":e=Number(r)),void 0===e)break;return(t==ScalarType.UINT32?assertUInt32:assertInt32)(e),e;case ScalarType.INT64:case ScalarType.SFIXED64:case ScalarType.SINT64:if(null===r)return reflectionLongConvert(PbLong.ZERO,a);if("number"!=typeof r&&"string"!=typeof r)break;return reflectionLongConvert(PbLong.from(r),a);case ScalarType.FIXED64:case ScalarType.UINT64:if(null===r)return reflectionLongConvert(PbULong.ZERO,a);if("number"!=typeof r&&"string"!=typeof r)break;return reflectionLongConvert(PbULong.from(r),a);case ScalarType.BOOL:if(null===r)return!1;if("boolean"!=typeof r)break;return r;case ScalarType.STRING:if(null===r)return"";if("string"!=typeof r){n="extra whitespace";break}try{encodeURIComponent(r)}catch(e){0;break}return r;case ScalarType.BYTES:if(null===r||""===r)return new Uint8Array(0);if("string"!=typeof r)break;return base64decode(r)}}catch(e){n=e.message}this.assert(!1,e+(n?" - "+n:""),r)}}class ReflectionJsonWriter{constructor(e){this.fields=null!=(e=e.fields)?e:[]}write(e,r){var t,a,n,i={},s=e;for(t of this.fields)t.oneof?(a=s[t.oneof]).oneofKind===t.localName&&(n="scalar"==t.kind||"enum"==t.kind?{...r,emitDefaultValues:!0}:r,assert(void 0!==(a=this.field(t,a[t.localName],n))),i[r.useProtoFieldName?t.name:t.jsonName]=a):void 0!==(n=this.field(t,s[t.localName],r))&&(i[r.useProtoFieldName?t.name:t.jsonName]=n);return i}field(r,t,a){let e=void 0;if("map"==r.kind){assert("object"==typeof t&&null!==t);var n={};switch(r.V.kind){case"scalar":for(var[i,s]of Object.entries(t)){s=this.scalar(r.V.T,s,r.name,!1,!0);assert(void 0!==s),n[i.toString()]=s}break;case"message":var o,l,c=r.V.T();for([o,l]of Object.entries(t)){var u=this.message(c,l,r.name,a);assert(void 0!==u),n[o.toString()]=u}break;case"enum":var f,h,p=r.V.T();for([f,h]of Object.entries(t)){assert(void 0===h||"number"==typeof h);var g=this.enum(p,h,r.name,!1,!0,a.enumAsInteger);assert(void 0!==g),n[f.toString()]=g}}(a.emitDefaultValues||0<Object.keys(n).length)&&(e=n)}else if(r.repeat){assert(Array.isArray(t));var d=[];switch(r.kind){case"scalar":for(let e=0;e<t.length;e++){var y=this.scalar(r.T,t[e],r.name,r.opt,!0);assert(void 0!==y),d.push(y)}break;case"enum":var T=r.T();for(let e=0;e<t.length;e++){assert(void 0===t[e]||"number"==typeof t[e]);var b=this.enum(T,t[e],r.name,r.opt,!0,a.enumAsInteger);assert(void 0!==b),d.push(b)}break;case"message":var m=r.T();for(let e=0;e<t.length;e++){var I=this.message(m,t[e],r.name,a);assert(void 0!==I),d.push(I)}}(a.emitDefaultValues||0<d.length||a.emitDefaultValues)&&(e=d)}else switch(r.kind){case"scalar":e=this.scalar(r.T,t,r.name,r.opt,a.emitDefaultValues);break;case"enum":e=this.enum(r.T(),t,r.name,r.opt,a.emitDefaultValues,a.enumAsInteger);break;case"message":e=this.message(r.T(),t,r.name,a)}return e}enum(e,r,t,a,n,i){if("google.protobuf.NullValue"==e[0])return n||a?null:void 0;if(void 0===r)assert(a);else if(0!==r||n||a)return assert("number"==typeof r),assert(Number.isInteger(r)),i||!e[1].hasOwnProperty(r)?r:e[2]?e[2]+e[1][r]:e[1][r]}message(e,r,t,a){return void 0===r?a.emitDefaultValues?null:void 0:e.internalJsonWrite(r,a)}scalar(e,r,t,a,n){if(void 0===r)assert(a);else{var i=n||a;switch(e){case ScalarType.INT32:case ScalarType.SFIXED32:case ScalarType.SINT32:return 0===r?i?0:void 0:(assertInt32(r),r);case ScalarType.FIXED32:case ScalarType.UINT32:return 0===r?i?0:void 0:(assertUInt32(r),r);case ScalarType.FLOAT:assertFloat32(r);case ScalarType.DOUBLE:return 0===r?i?0:void 0:(assert("number"==typeof r),Number.isNaN(r)?"NaN":r===Number.POSITIVE_INFINITY?"Infinity":r===Number.NEGATIVE_INFINITY?"-Infinity":r);case ScalarType.STRING:return""===r?i?"":void 0:(assert("string"==typeof r),r);case ScalarType.BOOL:return!1===r?!i&&void 0:(assert("boolean"==typeof r),r);case ScalarType.UINT64:case ScalarType.FIXED64:assert("number"==typeof r||"string"==typeof r||"bigint"==typeof r);var s=PbULong.from(r);return s.isZero()&&!i?void 0:s.toString();case ScalarType.INT64:case ScalarType.SFIXED64:case ScalarType.SINT64:assert("number"==typeof r||"string"==typeof r||"bigint"==typeof r);s=PbLong.from(r);return s.isZero()&&!i?void 0:s.toString();case ScalarType.BYTES:return(assert(r instanceof Uint8Array),r.byteLength)?base64encode(r):i?"":void 0}}}}function reflectionScalarDefault(e,r=LongType.STRING){switch(e){case ScalarType.BOOL:return!1;case ScalarType.UINT64:case ScalarType.FIXED64:return reflectionLongConvert(PbULong.ZERO,r);case ScalarType.INT64:case ScalarType.SFIXED64:case ScalarType.SINT64:return reflectionLongConvert(PbLong.ZERO,r);case ScalarType.DOUBLE:case ScalarType.FLOAT:return 0;case ScalarType.BYTES:return new Uint8Array(0);case ScalarType.STRING:return"";default:return 0}}class ReflectionBinaryReader{constructor(e){this.info=e}prepare(){var e;this.fieldNoToField||(e=null!=(e=this.info.fields)?e:[],this.fieldNoToField=new Map(e.map(e=>[e.no,e])))}read(a,n,i,e){this.prepare();for(var r=void 0===e?a.len:a.pos+e;a.pos<r;){var[t,s]=a.tag(),o=this.fieldNoToField.get(t);if(o){let e=n,r=o.repeat,t=o.localName;switch(o.oneof&&(e=e[o.oneof]).oneofKind!==t&&(e=n[o.oneof]={oneofKind:t}),o.kind){case"scalar":case"enum":var l="enum"==o.kind?ScalarType.INT32:o.T,c="scalar"==o.kind?o.L:void 0;if(r){var u=e[t];if(s==WireType.LengthDelimited&&l!=ScalarType.STRING&&l!=ScalarType.BYTES)for(var f=a.uint32()+a.pos;a.pos<f;)u.push(this.scalar(a,l,c));else u.push(this.scalar(a,l,c))}else e[t]=this.scalar(a,l,c);break;case"message":r?(h=e[t],p=o.T().internalBinaryRead(a,a.uint32(),i),h.push(p)):e[t]=o.T().internalBinaryRead(a,a.uint32(),i,e[t]);break;case"map":var[h,p]=this.mapEntry(o,a,i);e[t][h]=p}}else{var g=i.readUnknownField;if("throw"==g)throw new Error(`Unknown field ${t} (wire type ${s}) for `+this.info.typeName);var d=a.skip(s);!1!==g&&(!0===g?UnknownFieldHandler.onRead:g)(this.info.typeName,n,t,s,d)}}}mapEntry(e,r,t){var a=r.uint32(),n=r.pos+a;let i=void 0,s=void 0;for(;r.pos<n;){var[o,l]=r.tag();switch(o){case 1:i=e.K==ScalarType.BOOL?r.bool().toString():this.scalar(r,e.K,LongType.STRING);break;case 2:switch(e.V.kind){case"scalar":s=this.scalar(r,e.V.T,e.V.L);break;case"enum":s=r.int32();break;case"message":s=e.V.T().internalBinaryRead(r,r.uint32(),t)}break;default:throw new Error(`Unknown field ${o} (wire type ${l}) in map entry for ${this.info.typeName}#`+e.name)}}if(void 0===i&&(a=reflectionScalarDefault(e.K),i=e.K==ScalarType.BOOL?a.toString():a),void 0===s)switch(e.V.kind){case"scalar":s=reflectionScalarDefault(e.V.T,e.V.L);break;case"enum":s=0;break;case"message":s=e.V.T().create()}return[i,s]}scalar(e,r,t){switch(r){case ScalarType.INT32:return e.int32();case ScalarType.STRING:return e.string();case ScalarType.BOOL:return e.bool();case ScalarType.DOUBLE:return e.double();case ScalarType.FLOAT:return e.float();case ScalarType.INT64:return reflectionLongConvert(e.int64(),t);case ScalarType.UINT64:return reflectionLongConvert(e.uint64(),t);case ScalarType.FIXED64:return reflectionLongConvert(e.fixed64(),t);case ScalarType.FIXED32:return e.fixed32();case ScalarType.BYTES:return e.bytes();case ScalarType.UINT32:return e.uint32();case ScalarType.SFIXED32:return e.sfixed32();case ScalarType.SFIXED64:return reflectionLongConvert(e.sfixed64(),t);case ScalarType.SINT32:return e.sint32();case ScalarType.SINT64:return reflectionLongConvert(e.sint64(),t)}}}class ReflectionBinaryWriter{constructor(e){this.info=e}prepare(){var e;this.fields||(e=this.info.fields?this.info.fields.concat():[],this.fields=e.sort((e,r)=>e.no-r.no))}write(n,i,s){this.prepare();for(var o of this.fields){let e,r,t=o.repeat,a=o.localName;if(o.oneof){var l=n[o.oneof];if(l.oneofKind!==a)continue;e=l[a],r=!0}else e=n[a],r=!1;switch(o.kind){case"scalar":case"enum":var c="enum"==o.kind?ScalarType.INT32:o.T;if(t)if(assert(Array.isArray(e)),t==RepeatType.PACKED)this.packed(i,c,o.no,e);else for(var u of e)this.scalar(i,c,o.no,u,!0);else void 0===e?assert(o.opt):this.scalar(i,c,o.no,e,r||o.opt);break;case"message":if(t){assert(Array.isArray(e));for(var f of e)this.message(i,s,o.T(),o.no,f)}else this.message(i,s,o.T(),o.no,e);break;case"map":assert("object"==typeof e&&null!==e);for(var[h,p]of Object.entries(e))this.mapEntry(i,s,o,h,p)}}var e=s.writeUnknownFields;!1!==e&&(!0===e?UnknownFieldHandler.onWrite:e)(this.info.typeName,n,i)}mapEntry(e,r,t,a,n){e.tag(t.no,WireType.LengthDelimited),e.fork();let i=a;switch(t.K){case ScalarType.INT32:case ScalarType.FIXED32:case ScalarType.UINT32:case ScalarType.SFIXED32:case ScalarType.SINT32:i=Number.parseInt(a);break;case ScalarType.BOOL:assert("true"==a||"false"==a),i="true"==a}switch(this.scalar(e,t.K,1,i,!0),t.V.kind){case"scalar":this.scalar(e,t.V.T,2,n,!0);break;case"enum":this.scalar(e,ScalarType.INT32,2,n,!0);break;case"message":this.message(e,r,t.V.T(),2,n)}e.join()}message(e,r,t,a,n){void 0!==n&&(t.internalBinaryWrite(n,e.tag(a,WireType.LengthDelimited).fork(),r),e.join())}scalar(e,r,t,a,n){var[r,i,s]=this.scalarInfo(r,a);s&&!n||(e.tag(t,r),e[i](a))}packed(r,e,t,a){if(a.length){assert(e!==ScalarType.BYTES&&e!==ScalarType.STRING),r.tag(t,WireType.LengthDelimited),r.fork();var[,n]=this.scalarInfo(e);for(let e=0;e<a.length;e++)r[n](a[e]);r.join()}}scalarInfo(e,r){let t=WireType.Varint,a;var n=void 0===r;let i=0===r;switch(e){case ScalarType.INT32:a="int32";break;case ScalarType.STRING:i=n||!r.length,t=WireType.LengthDelimited,a="string";break;case ScalarType.BOOL:i=!1===r,a="bool";break;case ScalarType.UINT32:a="uint32";break;case ScalarType.DOUBLE:t=WireType.Bit64,a="double";break;case ScalarType.FLOAT:t=WireType.Bit32,a="float";break;case ScalarType.INT64:i=n||PbLong.from(r).isZero(),a="int64";break;case ScalarType.UINT64:i=n||PbULong.from(r).isZero(),a="uint64";break;case ScalarType.FIXED64:i=n||PbULong.from(r).isZero(),t=WireType.Bit64,a="fixed64";break;case ScalarType.BYTES:i=n||!r.byteLength,t=WireType.LengthDelimited,a="bytes";break;case ScalarType.FIXED32:t=WireType.Bit32,a="fixed32";break;case ScalarType.SFIXED32:t=WireType.Bit32,a="sfixed32";break;case ScalarType.SFIXED64:i=n||PbLong.from(r).isZero(),t=WireType.Bit64,a="sfixed64";break;case ScalarType.SINT32:a="sint32";break;case ScalarType.SINT64:i=n||PbLong.from(r).isZero(),a="sint64"}return[t,a,n||i]}}function reflectionCreate(e){var r,t=e.messagePrototype?Object.create(e.messagePrototype):Object.defineProperty({},MESSAGE_TYPE,{value:e});for(r of e.fields){var a=r.localName;if(!r.opt)if(r.oneof)t[r.oneof]={oneofKind:void 0};else if(r.repeat)t[a]=[];else switch(r.kind){case"scalar":t[a]=reflectionScalarDefault(r.T,r.L);break;case"enum":t[a]=0;break;case"map":t[a]={}}}return t}function reflectionMergePartial(e,r,t){let a,n=t,i;for(var s of e.fields){var o=s.localName;if(s.oneof){var l=n[s.oneof];if(null==(null==l?void 0:l.oneofKind))continue;if(a=l[o],(i=r[s.oneof]).oneofKind=l.oneofKind,null==a){delete i[o];continue}}else if(a=n[o],i=r,null==a)continue;switch(s.repeat&&(i[o].length=a.length),s.kind){case"scalar":case"enum":if(s.repeat)for(let e=0;e<a.length;e++)i[o][e]=a[e];else i[o]=a;break;case"message":var c=s.T();if(s.repeat)for(let e=0;e<a.length;e++)i[o][e]=c.create(a[e]);else void 0===i[o]?i[o]=c.create(a):c.mergePartial(i[o],a);break;case"map":switch(s.V.kind){case"scalar":case"enum":Object.assign(i[o],a);break;case"message":var u,f=s.V.T();for(u of Object.keys(a))i[o][u]=f.create(a[u])}}}}let defaultsWrite$1={emitDefaultValues:!1,enumAsInteger:!1,useProtoFieldName:!1,prettySpaces:0},defaultsRead$1={ignoreUnknownFields:!1};function jsonReadOptions(e){return e?{...defaultsRead$1,...e}:defaultsRead$1}function jsonWriteOptions(e){return e?{...defaultsWrite$1,...e}:defaultsWrite$1}function reflectionEquals(e,r,t){if(r!==t){if(!r||!t)return!1;for(var a of e.fields){var n=a.localName,i=(a.oneof?r[a.oneof]:r)[n],s=(a.oneof?t[a.oneof]:t)[n];switch(a.kind){case"enum":case"scalar":var o="enum"==a.kind?ScalarType.INT32:a.T;if((a.repeat?repeatedPrimitiveEq:primitiveEq)(o,i,s))break;return!1;case"map":if("message"==a.V.kind?repeatedMsgEq(a.V.T(),objectValues(i),objectValues(s)):repeatedPrimitiveEq("enum"==a.V.kind?ScalarType.INT32:a.V.T,objectValues(i),objectValues(s)))break;return!1;case"message":o=a.T();if(a.repeat?repeatedMsgEq(o,i,s):o.equals(i,s))break;return!1}}}return!0}let objectValues=Object.values;function primitiveEq(e,r,t){if(r!==t){if(e!==ScalarType.BYTES)return!1;var a=r,n=t;if(a.length!==n.length)return!1;for(let e=0;e<a.length;e++)if(a[e]!=n[e])return!1}return!0}function repeatedPrimitiveEq(r,t,a){if(t.length!==a.length)return!1;for(let e=0;e<t.length;e++)if(!primitiveEq(r,t[e],a[e]))return!1;return!0}function repeatedMsgEq(r,t,a){if(t.length!==a.length)return!1;for(let e=0;e<t.length;e++)if(!r.equals(t[e],a[e]))return!1;return!0}let defaultsWrite={writeUnknownFields:!0,writerFactory:()=>new BinaryWriter};function binaryWriteOptions(e){return e?{...defaultsWrite,...e}:defaultsWrite}class BinaryWriter{constructor(e){this.stack=[],this.textEncoder=null!=e?e:new TextEncoder,this.chunks=[],this.buf=[]}finish(){this.chunks.push(new Uint8Array(this.buf));let r=0;for(let e=0;e<this.chunks.length;e++)r+=this.chunks[e].length;var t=new Uint8Array(r);let a=0;for(let e=0;e<this.chunks.length;e++)t.set(this.chunks[e],a),a+=this.chunks[e].length;return this.chunks=[],t}fork(){return this.stack.push({chunks:this.chunks,buf:this.buf}),this.chunks=[],this.buf=[],this}join(){var e=this.finish(),r=this.stack.pop();if(r)return this.chunks=r.chunks,this.buf=r.buf,this.uint32(e.byteLength),this.raw(e);throw new Error("invalid state, fork stack empty")}tag(e,r){return this.uint32((e<<3|r)>>>0)}raw(e){return this.buf.length&&(this.chunks.push(new Uint8Array(this.buf)),this.buf=[]),this.chunks.push(e),this}uint32(e){for(assertUInt32(e);127<e;)this.buf.push(127&e|128),e>>>=7;return this.buf.push(e),this}int32(e){return assertInt32(e),varint32write(e,this.buf),this}bool(e){return this.buf.push(e?1:0),this}bytes(e){return this.uint32(e.byteLength),this.raw(e)}string(e){e=this.textEncoder.encode(e);return this.uint32(e.byteLength),this.raw(e)}float(e){assertFloat32(e);var r=new Uint8Array(4);return new DataView(r.buffer).setFloat32(0,e,!0),this.raw(r)}double(e){var r=new Uint8Array(8);return new DataView(r.buffer).setFloat64(0,e,!0),this.raw(r)}fixed32(e){assertUInt32(e);var r=new Uint8Array(4);return new DataView(r.buffer).setUint32(0,e,!0),this.raw(r)}sfixed32(e){assertInt32(e);var r=new Uint8Array(4);return new DataView(r.buffer).setInt32(0,e,!0),this.raw(r)}sint32(e){return assertInt32(e),varint32write(e=(e<<1^e>>31)>>>0,this.buf),this}sfixed64(e){var r=new Uint8Array(8),t=new DataView(r.buffer),e=PbLong.from(e);return t.setInt32(0,e.lo,!0),t.setInt32(4,e.hi,!0),this.raw(r)}fixed64(e){var r=new Uint8Array(8),t=new DataView(r.buffer),e=PbULong.from(e);return t.setInt32(0,e.lo,!0),t.setInt32(4,e.hi,!0),this.raw(r)}int64(e){e=PbLong.from(e);return varint64write(e.lo,e.hi,this.buf),this}sint64(e){var e=PbLong.from(e),r=e.hi>>31;return varint64write(e.lo<<1^r,(e.hi<<1|e.lo>>>31)^r,this.buf),this}uint64(e){e=PbULong.from(e);return varint64write(e.lo,e.hi,this.buf),this}}let defaultsRead={readUnknownField:!0,readerFactory:e=>new BinaryReader(e)};function binaryReadOptions(e){return e?{...defaultsRead,...e}:defaultsRead}class BinaryReader{constructor(e,r){this.varint64=varint64read,this.uint32=varint32read,this.buf=e,this.len=e.length,this.pos=0,this.view=new DataView(e.buffer,e.byteOffset,e.byteLength),this.textDecoder=null!=r?r:new TextDecoder("utf-8",{fatal:!0,ignoreBOM:!0})}tag(){var e=this.uint32(),r=e>>>3,e=7&e;if(r<=0||e<0||5<e)throw new Error("illegal tag: field no "+r+" wire type "+e);return[r,e]}skip(e){var r,t=this.pos;switch(e){case WireType.Varint:for(;128&this.buf[this.pos++];);break;case WireType.Bit64:this.pos+=4;case WireType.Bit32:this.pos+=4;break;case WireType.LengthDelimited:var a=this.uint32();this.pos+=a;break;case WireType.StartGroup:for(;(r=this.tag()[1])!==WireType.EndGroup;)this.skip(r);break;default:throw new Error("cant skip wire type "+e)}return this.assertBounds(),this.buf.subarray(t,this.pos)}assertBounds(){if(this.pos>this.len)throw new RangeError("premature EOF")}int32(){return 0|this.uint32()}sint32(){var e=this.uint32();return e>>>1^-(1&e)}int64(){return new PbLong(...this.varint64())}uint64(){return new PbULong(...this.varint64())}sint64(){var[e,r]=this.varint64(),t=-(1&e),e=(e>>>1|(1&r)<<31)^t,r=r>>>1^t;return new PbLong(e,r)}bool(){var[e,r]=this.varint64();return 0!==e||0!==r}fixed32(){return this.view.getUint32((this.pos+=4)-4,!0)}sfixed32(){return this.view.getInt32((this.pos+=4)-4,!0)}fixed64(){return new PbULong(this.sfixed32(),this.sfixed32())}sfixed64(){return new PbLong(this.sfixed32(),this.sfixed32())}float(){return this.view.getFloat32((this.pos+=4)-4,!0)}double(){return this.view.getFloat64((this.pos+=8)-8,!0)}bytes(){var e=this.uint32(),r=this.pos;return this.pos+=e,this.assertBounds(),this.buf.subarray(r,r+e)}string(){return this.textDecoder.decode(this.bytes())}}let baseDescriptors=Object.getOwnPropertyDescriptors(Object.getPrototypeOf({}));class MessageType{constructor(e,r,t){this.defaultCheckDepth=16,this.typeName=e,this.fields=r.map(normalizeFieldInfo),this.options=null!=t?t:{},this.messagePrototype=Object.create(null,{...baseDescriptors,[MESSAGE_TYPE]:{value:this}}),this.refTypeCheck=new ReflectionTypeCheck(this),this.refJsonReader=new ReflectionJsonReader(this),this.refJsonWriter=new ReflectionJsonWriter(this),this.refBinReader=new ReflectionBinaryReader(this),this.refBinWriter=new ReflectionBinaryWriter(this)}create(e){var r=reflectionCreate(this);return void 0!==e&&reflectionMergePartial(this,r,e),r}clone(e){var r=this.create();return reflectionMergePartial(this,r,e),r}equals(e,r){return reflectionEquals(this,e,r)}is(e,r=this.defaultCheckDepth){return this.refTypeCheck.is(e,r,!1)}isAssignable(e,r=this.defaultCheckDepth){return this.refTypeCheck.is(e,r,!0)}mergePartial(e,r){reflectionMergePartial(this,e,r)}fromBinary(e,r){r=binaryReadOptions(r);return this.internalBinaryRead(r.readerFactory(e),e.byteLength,r)}fromJson(e,r){return this.internalJsonRead(e,jsonReadOptions(r))}fromJsonString(e,r){e=JSON.parse(e);return this.fromJson(e,r)}toJson(e,r){return this.internalJsonWrite(e,jsonWriteOptions(r))}toJsonString(e,r){var e=this.toJson(e,r);return JSON.stringify(e,null,null!=(e=null==r?void 0:r.prettySpaces)?e:0)}toBinary(e,r){r=binaryWriteOptions(r);return this.internalBinaryWrite(e,r.writerFactory(),r).finish()}internalJsonRead(e,r,t){if(null===e||"object"!=typeof e||Array.isArray(e))throw new Error(`Unable to parse message ${this.typeName} from JSON ${typeofJsonValue(e)}.`);return t=null!=t?t:this.create(),this.refJsonReader.read(e,t,r),t}internalJsonWrite(e,r){return this.refJsonWriter.write(e,r)}internalBinaryWrite(e,r,t){return this.refBinWriter.write(e,r,t),r}internalBinaryRead(e,r,t,a){a=null!=a?a:this.create();return this.refBinReader.read(e,a,t,r),a}}
-
-class FrsPageResIdl$Type extends MessageType{constructor(){super("FrsPageResIdl",[{no:2,name:"data",kind:"message",T:()=>FrsPageDataRes}])}create(e){var n=globalThis.Object.create(this.messagePrototype);return void 0!==e&&reflectionMergePartial(this,n,e),n}internalBinaryRead(e,n,r,a){for(var t=null!=a?a:this.create(),i=e.pos+n;e.pos<i;){var[s,o]=e.tag();if(2===s)t.data=FrsPageDataRes.internalBinaryRead(e,e.uint32(),r,t.data);else{var l=r.readUnknownField;if("throw"===l)throw new globalThis.Error(`Unknown field ${s} (wire type ${o}) for `+this.typeName);var d=e.skip(o);!1!==l&&(!0===l?UnknownFieldHandler.onRead:l)(this.typeName,t,s,o,d)}}return t}internalBinaryWrite(e,n,r){e.data&&FrsPageDataRes.internalBinaryWrite(e.data,n.tag(2,WireType.LengthDelimited).fork(),r).join();r=r.writeUnknownFields;return!1!==r&&(1==r?UnknownFieldHandler.onWrite:r)(this.typeName,e,n),n}}let FrsPageResIdl=new FrsPageResIdl$Type;class FrsPageDataRes$Type extends MessageType{constructor(){super("FrsPageDataRes",[{no:2,name:"forum",kind:"message",T:()=>ForumInfo},{no:7,name:"thread_list",kind:"message",repeat:2,T:()=>ThreadInfo},{no:23,name:"activityhead",kind:"message",T:()=>ActivityHead},{no:116,name:"live_fuse_forum",kind:"message",repeat:2,T:()=>LiveFuseForumData},{no:126,name:"page_data",kind:"message",T:()=>PageData}])}create(e){var n=globalThis.Object.create(this.messagePrototype);return n.threadList=[],n.liveFuseForum=[],void 0!==e&&reflectionMergePartial(this,n,e),n}internalBinaryRead(e,n,r,a){for(var t=null!=a?a:this.create(),i=e.pos+n;e.pos<i;){var[s,o]=e.tag();switch(s){case 2:t.forum=ForumInfo.internalBinaryRead(e,e.uint32(),r,t.forum);break;case 7:t.threadList.push(ThreadInfo.internalBinaryRead(e,e.uint32(),r));break;case 23:t.activityhead=ActivityHead.internalBinaryRead(e,e.uint32(),r,t.activityhead);break;case 116:t.liveFuseForum.push(LiveFuseForumData.internalBinaryRead(e,e.uint32(),r));break;case 126:t.pageData=PageData.internalBinaryRead(e,e.uint32(),r,t.pageData);break;default:var l=r.readUnknownField;if("throw"===l)throw new globalThis.Error(`Unknown field ${s} (wire type ${o}) for `+this.typeName);var d=e.skip(o);!1!==l&&(!0===l?UnknownFieldHandler.onRead:l)(this.typeName,t,s,o,d)}}return t}internalBinaryWrite(n,r,a){n.forum&&ForumInfo.internalBinaryWrite(n.forum,r.tag(2,WireType.LengthDelimited).fork(),a).join();for(let e=0;e<n.threadList.length;e++)ThreadInfo.internalBinaryWrite(n.threadList[e],r.tag(7,WireType.LengthDelimited).fork(),a).join();n.activityhead&&ActivityHead.internalBinaryWrite(n.activityhead,r.tag(23,WireType.LengthDelimited).fork(),a).join();for(let e=0;e<n.liveFuseForum.length;e++)LiveFuseForumData.internalBinaryWrite(n.liveFuseForum[e],r.tag(116,WireType.LengthDelimited).fork(),a).join();n.pageData&&PageData.internalBinaryWrite(n.pageData,r.tag(126,WireType.LengthDelimited).fork(),a).join();var e=a.writeUnknownFields;return!1!==e&&(1==e?UnknownFieldHandler.onWrite:e)(this.typeName,n,r),r}}let FrsPageDataRes=new FrsPageDataRes$Type;class PageData$Type extends MessageType{constructor(){super("PageData",[{no:2,name:"feed_list",kind:"message",repeat:2,T:()=>LayoutFactory}])}create(e){var n=globalThis.Object.create(this.messagePrototype);return n.feedList=[],void 0!==e&&reflectionMergePartial(this,n,e),n}internalBinaryRead(e,n,r,a){for(var t=null!=a?a:this.create(),i=e.pos+n;e.pos<i;){var[s,o]=e.tag();if(2===s)t.feedList.push(LayoutFactory.internalBinaryRead(e,e.uint32(),r));else{var l=r.readUnknownField;if("throw"===l)throw new globalThis.Error(`Unknown field ${s} (wire type ${o}) for `+this.typeName);var d=e.skip(o);!1!==l&&(!0===l?UnknownFieldHandler.onRead:l)(this.typeName,t,s,o,d)}}return t}internalBinaryWrite(n,r,a){for(let e=0;e<n.feedList.length;e++)LayoutFactory.internalBinaryWrite(n.feedList[e],r.tag(2,WireType.LengthDelimited).fork(),a).join();var e=a.writeUnknownFields;return!1!==e&&(1==e?UnknownFieldHandler.onWrite:e)(this.typeName,n,r),r}}let PageData=new PageData$Type;class ForumInfo$Type extends MessageType{constructor(){super("ForumInfo",[{no:33,name:"banner_list",kind:"message",T:()=>BannerList}])}create(e){var n=globalThis.Object.create(this.messagePrototype);return void 0!==e&&reflectionMergePartial(this,n,e),n}internalBinaryRead(e,n,r,a){for(var t=null!=a?a:this.create(),i=e.pos+n;e.pos<i;){var[s,o]=e.tag();if(33===s)t.bannerList=BannerList.internalBinaryRead(e,e.uint32(),r,t.bannerList);else{var l=r.readUnknownField;if("throw"===l)throw new globalThis.Error(`Unknown field ${s} (wire type ${o}) for `+this.typeName);var d=e.skip(o);!1!==l&&(!0===l?UnknownFieldHandler.onRead:l)(this.typeName,t,s,o,d)}}return t}internalBinaryWrite(e,n,r){e.bannerList&&BannerList.internalBinaryWrite(e.bannerList,n.tag(33,WireType.LengthDelimited).fork(),r).join();r=r.writeUnknownFields;return!1!==r&&(1==r?UnknownFieldHandler.onWrite:r)(this.typeName,e,n),n}}let ForumInfo=new ForumInfo$Type;class ActivityHead$Type extends MessageType{constructor(){super("ActivityHead",[{no:13,name:"is_ad",kind:"scalar",T:8}])}create(e){var n=globalThis.Object.create(this.messagePrototype);return n.isAd=!1,void 0!==e&&reflectionMergePartial(this,n,e),n}internalBinaryRead(e,n,r,a){for(var t=null!=a?a:this.create(),i=e.pos+n;e.pos<i;){var[s,o]=e.tag();if(13===s)t.isAd=e.bool();else{var l=r.readUnknownField;if("throw"===l)throw new globalThis.Error(`Unknown field ${s} (wire type ${o}) for `+this.typeName);var d=e.skip(o);!1!==l&&(!0===l?UnknownFieldHandler.onRead:l)(this.typeName,t,s,o,d)}}return t}internalBinaryWrite(e,n,r){!1!==e.isAd&&n.tag(13,WireType.Varint).bool(e.isAd);r=r.writeUnknownFields;return!1!==r&&(1==r?UnknownFieldHandler.onWrite:r)(this.typeName,e,n),n}}let ActivityHead=new ActivityHead$Type;class LiveFuseForumData$Type extends MessageType{constructor(){super("LiveFuseForumData",[{no:1,name:"online_users",kind:"scalar",T:9}])}create(e){var n=globalThis.Object.create(this.messagePrototype);return n.onlineUsers="",void 0!==e&&reflectionMergePartial(this,n,e),n}internalBinaryRead(e,n,r,a){for(var t=null!=a?a:this.create(),i=e.pos+n;e.pos<i;){var[s,o]=e.tag();if(1===s)t.onlineUsers=e.string();else{var l=r.readUnknownField;if("throw"===l)throw new globalThis.Error(`Unknown field ${s} (wire type ${o}) for `+this.typeName);var d=e.skip(o);!1!==l&&(!0===l?UnknownFieldHandler.onRead:l)(this.typeName,t,s,o,d)}}return t}internalBinaryWrite(e,n,r){""!==e.onlineUsers&&n.tag(1,WireType.LengthDelimited).string(e.onlineUsers);r=r.writeUnknownFields;return!1!==r&&(1==r?UnknownFieldHandler.onWrite:r)(this.typeName,e,n),n}}let LiveFuseForumData=new LiveFuseForumData$Type;class PbPageResIdl$Type extends MessageType{constructor(){super("PbPageResIdl",[{no:2,name:"data",kind:"message",T:()=>PbPageDataRes}])}create(e){var n=globalThis.Object.create(this.messagePrototype);return void 0!==e&&reflectionMergePartial(this,n,e),n}internalBinaryRead(e,n,r,a){for(var t=null!=a?a:this.create(),i=e.pos+n;e.pos<i;){var[s,o]=e.tag();if(2===s)t.data=PbPageDataRes.internalBinaryRead(e,e.uint32(),r,t.data);else{var l=r.readUnknownField;if("throw"===l)throw new globalThis.Error(`Unknown field ${s} (wire type ${o}) for `+this.typeName);var d=e.skip(o);!1!==l&&(!0===l?UnknownFieldHandler.onRead:l)(this.typeName,t,s,o,d)}}return t}internalBinaryWrite(e,n,r){e.data&&PbPageDataRes.internalBinaryWrite(e.data,n.tag(2,WireType.LengthDelimited).fork(),r).join();r=r.writeUnknownFields;return!1!==r&&(1==r?UnknownFieldHandler.onWrite:r)(this.typeName,e,n),n}}let PbPageResIdl=new PbPageResIdl$Type;class PbPageDataRes$Type extends MessageType{constructor(){super("PbPageDataRes",[{no:12,name:"banner_list",kind:"message",T:()=>BannerList},{no:55,name:"recom_ala_info",kind:"message",T:()=>AlaLiveInfo},{no:6,name:"post_list",kind:"message",repeat:2,T:()=>Post}])}create(e){var n=globalThis.Object.create(this.messagePrototype);return n.postList=[],void 0!==e&&reflectionMergePartial(this,n,e),n}internalBinaryRead(e,n,r,a){for(var t=null!=a?a:this.create(),i=e.pos+n;e.pos<i;){var[s,o]=e.tag();switch(s){case 12:t.bannerList=BannerList.internalBinaryRead(e,e.uint32(),r,t.bannerList);break;case 55:t.recomAlaInfo=AlaLiveInfo.internalBinaryRead(e,e.uint32(),r,t.recomAlaInfo);break;case 6:t.postList.push(Post.internalBinaryRead(e,e.uint32(),r));break;default:var l=r.readUnknownField;if("throw"===l)throw new globalThis.Error(`Unknown field ${s} (wire type ${o}) for `+this.typeName);var d=e.skip(o);!1!==l&&(!0===l?UnknownFieldHandler.onRead:l)(this.typeName,t,s,o,d)}}return t}internalBinaryWrite(n,r,a){for(let e=0;e<n.postList.length;e++)Post.internalBinaryWrite(n.postList[e],r.tag(6,WireType.LengthDelimited).fork(),a).join();n.bannerList&&BannerList.internalBinaryWrite(n.bannerList,r.tag(12,WireType.LengthDelimited).fork(),a).join(),n.recomAlaInfo&&AlaLiveInfo.internalBinaryWrite(n.recomAlaInfo,r.tag(55,WireType.LengthDelimited).fork(),a).join();var e=a.writeUnknownFields;return!1!==e&&(1==e?UnknownFieldHandler.onWrite:e)(this.typeName,n,r),r}}let PbPageDataRes=new PbPageDataRes$Type;class PbListResIdl$Type extends MessageType{constructor(){super("PbListResIdl",[{no:2,name:"data",kind:"message",T:()=>PbListDataRes}])}create(e){var n=globalThis.Object.create(this.messagePrototype);return void 0!==e&&reflectionMergePartial(this,n,e),n}internalBinaryRead(e,n,r,a){for(var t=null!=a?a:this.create(),i=e.pos+n;e.pos<i;){var[s,o]=e.tag();if(2===s)t.data=PbListDataRes.internalBinaryRead(e,e.uint32(),r,t.data);else{var l=r.readUnknownField;if("throw"===l)throw new globalThis.Error(`Unknown field ${s} (wire type ${o}) for `+this.typeName);var d=e.skip(o);!1!==l&&(!0===l?UnknownFieldHandler.onRead:l)(this.typeName,t,s,o,d)}}return t}internalBinaryWrite(e,n,r){e.data&&PbListDataRes.internalBinaryWrite(e.data,n.tag(2,WireType.LengthDelimited).fork(),r).join();r=r.writeUnknownFields;return!1!==r&&(1==r?UnknownFieldHandler.onWrite:r)(this.typeName,e,n),n}}let PbListResIdl=new PbListResIdl$Type;class PbListDataRes$Type extends MessageType{constructor(){super("PbListDataRes",[{no:6,name:"first_floor",kind:"message",T:()=>Post}])}create(e){var n=globalThis.Object.create(this.messagePrototype);return void 0!==e&&reflectionMergePartial(this,n,e),n}internalBinaryRead(e,n,r,a){for(var t=null!=a?a:this.create(),i=e.pos+n;e.pos<i;){var[s,o]=e.tag();if(6===s)t.firstFloor=Post.internalBinaryRead(e,e.uint32(),r,t.firstFloor);else{var l=r.readUnknownField;if("throw"===l)throw new globalThis.Error(`Unknown field ${s} (wire type ${o}) for `+this.typeName);var d=e.skip(o);!1!==l&&(!0===l?UnknownFieldHandler.onRead:l)(this.typeName,t,s,o,d)}}return t}internalBinaryWrite(e,n,r){e.firstFloor&&Post.internalBinaryWrite(e.firstFloor,n.tag(6,WireType.LengthDelimited).fork(),r).join();r=r.writeUnknownFields;return!1!==r&&(1==r?UnknownFieldHandler.onWrite:r)(this.typeName,e,n),n}}let PbListDataRes=new PbListDataRes$Type;class GetFeedAdResIdl$Type extends MessageType{constructor(){super("GetFeedAdResIdl",[{no:2,name:"data",kind:"message",T:()=>GetFeedAdDataRes}])}create(e){var n=globalThis.Object.create(this.messagePrototype);return void 0!==e&&reflectionMergePartial(this,n,e),n}internalBinaryRead(e,n,r,a){for(var t=null!=a?a:this.create(),i=e.pos+n;e.pos<i;){var[s,o]=e.tag();if(2===s)t.data=GetFeedAdDataRes.internalBinaryRead(e,e.uint32(),r,t.data);else{var l=r.readUnknownField;if("throw"===l)throw new globalThis.Error(`Unknown field ${s} (wire type ${o}) for `+this.typeName);var d=e.skip(o);!1!==l&&(!0===l?UnknownFieldHandler.onRead:l)(this.typeName,t,s,o,d)}}return t}internalBinaryWrite(e,n,r){e.data&&GetFeedAdDataRes.internalBinaryWrite(e.data,n.tag(2,WireType.LengthDelimited).fork(),r).join();r=r.writeUnknownFields;return!1!==r&&(1==r?UnknownFieldHandler.onWrite:r)(this.typeName,e,n),n}}let GetFeedAdResIdl=new GetFeedAdResIdl$Type;class GetFeedAdDataRes$Type extends MessageType{constructor(){super("GetFeedAdDataRes",[{no:1,name:"recom",kind:"message",repeat:2,T:()=>App},{no:2,name:"frs",kind:"message",repeat:2,T:()=>App},{no:3,name:"pb_banner",kind:"message",repeat:2,T:()=>App},{no:4,name:"pb_comment",kind:"message",repeat:2,T:()=>App}])}create(e){var n=globalThis.Object.create(this.messagePrototype);return n.recom=[],n.frs=[],n.pbBanner=[],n.pbComment=[],void 0!==e&&reflectionMergePartial(this,n,e),n}internalBinaryRead(e,n,r,a){for(var t=null!=a?a:this.create(),i=e.pos+n;e.pos<i;){var[s,o]=e.tag();switch(s){case 1:t.recom.push(App.internalBinaryRead(e,e.uint32(),r));break;case 2:t.frs.push(App.internalBinaryRead(e,e.uint32(),r));break;case 3:t.pbBanner.push(App.internalBinaryRead(e,e.uint32(),r));break;case 4:t.pbComment.push(App.internalBinaryRead(e,e.uint32(),r));break;default:var l=r.readUnknownField;if("throw"===l)throw new globalThis.Error(`Unknown field ${s} (wire type ${o}) for `+this.typeName);var d=e.skip(o);!1!==l&&(!0===l?UnknownFieldHandler.onRead:l)(this.typeName,t,s,o,d)}}return t}internalBinaryWrite(n,r,a){for(let e=0;e<n.recom.length;e++)App.internalBinaryWrite(n.recom[e],r.tag(1,WireType.LengthDelimited).fork(),a).join();for(let e=0;e<n.frs.length;e++)App.internalBinaryWrite(n.frs[e],r.tag(2,WireType.LengthDelimited).fork(),a).join();for(let e=0;e<n.pbBanner.length;e++)App.internalBinaryWrite(n.pbBanner[e],r.tag(3,WireType.LengthDelimited).fork(),a).join();for(let e=0;e<n.pbComment.length;e++)App.internalBinaryWrite(n.pbComment[e],r.tag(4,WireType.LengthDelimited).fork(),a).join();var e=a.writeUnknownFields;return!1!==e&&(1==e?UnknownFieldHandler.onWrite:e)(this.typeName,n,r),r}}let GetFeedAdDataRes=new GetFeedAdDataRes$Type;class AdBidResIdl$Type extends MessageType{constructor(){super("AdBidResIdl",[{no:2,name:"data",kind:"message",T:()=>AdBidDataRes}])}create(e){var n=globalThis.Object.create(this.messagePrototype);return void 0!==e&&reflectionMergePartial(this,n,e),n}internalBinaryRead(e,n,r,a){for(var t=null!=a?a:this.create(),i=e.pos+n;e.pos<i;){var[s,o]=e.tag();if(2===s)t.data=AdBidDataRes.internalBinaryRead(e,e.uint32(),r,t.data);else{var l=r.readUnknownField;if("throw"===l)throw new globalThis.Error(`Unknown field ${s} (wire type ${o}) for `+this.typeName);var d=e.skip(o);!1!==l&&(!0===l?UnknownFieldHandler.onRead:l)(this.typeName,t,s,o,d)}}return t}internalBinaryWrite(e,n,r){e.data&&AdBidDataRes.internalBinaryWrite(e.data,n.tag(2,WireType.LengthDelimited).fork(),r).join();r=r.writeUnknownFields;return!1!==r&&(1==r?UnknownFieldHandler.onWrite:r)(this.typeName,e,n),n}}let AdBidResIdl=new AdBidResIdl$Type;class AdBidDataRes$Type extends MessageType{constructor(){super("AdBidDataRes",[{no:1,name:"banner_list",kind:"message",T:()=>BannerList}])}create(e){var n=globalThis.Object.create(this.messagePrototype);return void 0!==e&&reflectionMergePartial(this,n,e),n}internalBinaryRead(e,n,r,a){for(var t=null!=a?a:this.create(),i=e.pos+n;e.pos<i;){var[s,o]=e.tag();if(1===s)t.bannerList=BannerList.internalBinaryRead(e,e.uint32(),r,t.bannerList);else{var l=r.readUnknownField;if("throw"===l)throw new globalThis.Error(`Unknown field ${s} (wire type ${o}) for `+this.typeName);var d=e.skip(o);!1!==l&&(!0===l?UnknownFieldHandler.onRead:l)(this.typeName,t,s,o,d)}}return t}internalBinaryWrite(e,n,r){e.bannerList&&BannerList.internalBinaryWrite(e.bannerList,n.tag(1,WireType.LengthDelimited).fork(),r).join();r=r.writeUnknownFields;return!1!==r&&(1==r?UnknownFieldHandler.onWrite:r)(this.typeName,e,n),n}}let AdBidDataRes=new AdBidDataRes$Type;class PersonalizedResIdl$Type extends MessageType{constructor(){super("PersonalizedResIdl",[{no:2,name:"data",kind:"message",T:()=>PersonalizedDataRes}])}create(e){var n=globalThis.Object.create(this.messagePrototype);return void 0!==e&&reflectionMergePartial(this,n,e),n}internalBinaryRead(e,n,r,a){for(var t=null!=a?a:this.create(),i=e.pos+n;e.pos<i;){var[s,o]=e.tag();if(2===s)t.data=PersonalizedDataRes.internalBinaryRead(e,e.uint32(),r,t.data);else{var l=r.readUnknownField;if("throw"===l)throw new globalThis.Error(`Unknown field ${s} (wire type ${o}) for `+this.typeName);var d=e.skip(o);!1!==l&&(!0===l?UnknownFieldHandler.onRead:l)(this.typeName,t,s,o,d)}}return t}internalBinaryWrite(e,n,r){e.data&&PersonalizedDataRes.internalBinaryWrite(e.data,n.tag(2,WireType.LengthDelimited).fork(),r).join();r=r.writeUnknownFields;return!1!==r&&(1==r?UnknownFieldHandler.onWrite:r)(this.typeName,e,n),n}}let PersonalizedResIdl=new PersonalizedResIdl$Type;class PersonalizedDataRes$Type extends MessageType{constructor(){super("PersonalizedDataRes",[{no:9,name:"banner_list",kind:"message",T:()=>BannerList},{no:2,name:"thread_list",kind:"message",repeat:2,T:()=>ThreadInfo},{no:17,name:"live_answer",kind:"message",T:()=>LiveAnswer}])}create(e){var n=globalThis.Object.create(this.messagePrototype);return n.threadList=[],void 0!==e&&reflectionMergePartial(this,n,e),n}internalBinaryRead(e,n,r,a){for(var t=null!=a?a:this.create(),i=e.pos+n;e.pos<i;){var[s,o]=e.tag();switch(s){case 9:t.bannerList=BannerList.internalBinaryRead(e,e.uint32(),r,t.bannerList);break;case 2:t.threadList.push(ThreadInfo.internalBinaryRead(e,e.uint32(),r));break;case 17:t.liveAnswer=LiveAnswer.internalBinaryRead(e,e.uint32(),r,t.liveAnswer);break;default:var l=r.readUnknownField;if("throw"===l)throw new globalThis.Error(`Unknown field ${s} (wire type ${o}) for `+this.typeName);var d=e.skip(o);!1!==l&&(!0===l?UnknownFieldHandler.onRead:l)(this.typeName,t,s,o,d)}}return t}internalBinaryWrite(n,r,a){for(let e=0;e<n.threadList.length;e++)ThreadInfo.internalBinaryWrite(n.threadList[e],r.tag(2,WireType.LengthDelimited).fork(),a).join();n.bannerList&&BannerList.internalBinaryWrite(n.bannerList,r.tag(9,WireType.LengthDelimited).fork(),a).join(),n.liveAnswer&&LiveAnswer.internalBinaryWrite(n.liveAnswer,r.tag(17,WireType.LengthDelimited).fork(),a).join();var e=a.writeUnknownFields;return!1!==e&&(1==e?UnknownFieldHandler.onWrite:e)(this.typeName,n,r),r}}let PersonalizedDataRes=new PersonalizedDataRes$Type;class LiveAnswer$Type extends MessageType{constructor(){super("LiveAnswer",[{no:1,name:"banner_url",kind:"scalar",T:9}])}create(e){var n=globalThis.Object.create(this.messagePrototype);return n.bannerUrl="",void 0!==e&&reflectionMergePartial(this,n,e),n}internalBinaryRead(e,n,r,a){for(var t=null!=a?a:this.create(),i=e.pos+n;e.pos<i;){var[s,o]=e.tag();if(1===s)t.bannerUrl=e.string();else{var l=r.readUnknownField;if("throw"===l)throw new globalThis.Error(`Unknown field ${s} (wire type ${o}) for `+this.typeName);var d=e.skip(o);!1!==l&&(!0===l?UnknownFieldHandler.onRead:l)(this.typeName,t,s,o,d)}}return t}internalBinaryWrite(e,n,r){""!==e.bannerUrl&&n.tag(1,WireType.LengthDelimited).string(e.bannerUrl);r=r.writeUnknownFields;return!1!==r&&(1==r?UnknownFieldHandler.onWrite:r)(this.typeName,e,n),n}}let LiveAnswer=new LiveAnswer$Type;class ThreadListResIdl$Type extends MessageType{constructor(){super("ThreadListResIdl",[{no:2,name:"data",kind:"message",T:()=>ThreadListDataRes}])}create(e){var n=globalThis.Object.create(this.messagePrototype);return void 0!==e&&reflectionMergePartial(this,n,e),n}internalBinaryRead(e,n,r,a){for(var t=null!=a?a:this.create(),i=e.pos+n;e.pos<i;){var[s,o]=e.tag();if(2===s)t.data=ThreadListDataRes.internalBinaryRead(e,e.uint32(),r,t.data);else{var l=r.readUnknownField;if("throw"===l)throw new globalThis.Error(`Unknown field ${s} (wire type ${o}) for `+this.typeName);var d=e.skip(o);!1!==l&&(!0===l?UnknownFieldHandler.onRead:l)(this.typeName,t,s,o,d)}}return t}internalBinaryWrite(e,n,r){e.data&&ThreadListDataRes.internalBinaryWrite(e.data,n.tag(2,WireType.LengthDelimited).fork(),r).join();r=r.writeUnknownFields;return!1!==r&&(1==r?UnknownFieldHandler.onWrite:r)(this.typeName,e,n),n}}let ThreadListResIdl=new ThreadListResIdl$Type;class ThreadListDataRes$Type extends MessageType{constructor(){super("ThreadListDataRes",[{no:3,name:"banner_list",kind:"message",T:()=>BannerList}])}create(e){var n=globalThis.Object.create(this.messagePrototype);return void 0!==e&&reflectionMergePartial(this,n,e),n}internalBinaryRead(e,n,r,a){for(var t=null!=a?a:this.create(),i=e.pos+n;e.pos<i;){var[s,o]=e.tag();if(3===s)t.bannerList=BannerList.internalBinaryRead(e,e.uint32(),r,t.bannerList);else{var l=r.readUnknownField;if("throw"===l)throw new globalThis.Error(`Unknown field ${s} (wire type ${o}) for `+this.typeName);var d=e.skip(o);!1!==l&&(!0===l?UnknownFieldHandler.onRead:l)(this.typeName,t,s,o,d)}}return t}internalBinaryWrite(e,n,r){e.bannerList&&BannerList.internalBinaryWrite(e.bannerList,n.tag(3,WireType.LengthDelimited).fork(),r).join();r=r.writeUnknownFields;return!1!==r&&(1==r?UnknownFieldHandler.onWrite:r)(this.typeName,e,n),n}}let ThreadListDataRes=new ThreadListDataRes$Type;class GeneralTabListResIdl$Type extends MessageType{constructor(){super("GeneralTabListResIdl",[{no:2,name:"data",kind:"message",T:()=>GeneralTabListDataRes}])}create(e){var n=globalThis.Object.create(this.messagePrototype);return void 0!==e&&reflectionMergePartial(this,n,e),n}internalBinaryRead(e,n,r,a){for(var t=null!=a?a:this.create(),i=e.pos+n;e.pos<i;){var[s,o]=e.tag();if(2===s)t.data=GeneralTabListDataRes.internalBinaryRead(e,e.uint32(),r,t.data);else{var l=r.readUnknownField;if("throw"===l)throw new globalThis.Error(`Unknown field ${s} (wire type ${o}) for `+this.typeName);var d=e.skip(o);!1!==l&&(!0===l?UnknownFieldHandler.onRead:l)(this.typeName,t,s,o,d)}}return t}internalBinaryWrite(e,n,r){e.data&&GeneralTabListDataRes.internalBinaryWrite(e.data,n.tag(2,WireType.LengthDelimited).fork(),r).join();r=r.writeUnknownFields;return!1!==r&&(1==r?UnknownFieldHandler.onWrite:r)(this.typeName,e,n),n}}let GeneralTabListResIdl=new GeneralTabListResIdl$Type;class GeneralTabListDataRes$Type extends MessageType{constructor(){super("GeneralTabListDataRes",[{no:10,name:"app_list",kind:"message",repeat:2,T:()=>App}])}create(e){var n=globalThis.Object.create(this.messagePrototype);return n.appList=[],void 0!==e&&reflectionMergePartial(this,n,e),n}internalBinaryRead(e,n,r,a){for(var t=null!=a?a:this.create(),i=e.pos+n;e.pos<i;){var[s,o]=e.tag();if(10===s)t.appList.push(App.internalBinaryRead(e,e.uint32(),r));else{var l=r.readUnknownField;if("throw"===l)throw new globalThis.Error(`Unknown field ${s} (wire type ${o}) for `+this.typeName);var d=e.skip(o);!1!==l&&(!0===l?UnknownFieldHandler.onRead:l)(this.typeName,t,s,o,d)}}return t}internalBinaryWrite(n,r,a){for(let e=0;e<n.appList.length;e++)App.internalBinaryWrite(n.appList[e],r.tag(10,WireType.LengthDelimited).fork(),a).join();var e=a.writeUnknownFields;return!1!==e&&(1==e?UnknownFieldHandler.onWrite:e)(this.typeName,n,r),r}}let GeneralTabListDataRes=new GeneralTabListDataRes$Type;class BannerList$Type extends MessageType{constructor(){super("BannerList",[{no:1,name:"app",kind:"message",repeat:2,T:()=>App},{no:5,name:"pb_banner_ad",kind:"message",T:()=>App}])}create(e){var n=globalThis.Object.create(this.messagePrototype);return n.app=[],void 0!==e&&reflectionMergePartial(this,n,e),n}internalBinaryRead(e,n,r,a){for(var t=null!=a?a:this.create(),i=e.pos+n;e.pos<i;){var[s,o]=e.tag();switch(s){case 1:t.app.push(App.internalBinaryRead(e,e.uint32(),r));break;case 5:t.pbBannerAd=App.internalBinaryRead(e,e.uint32(),r,t.pbBannerAd);break;default:var l=r.readUnknownField;if("throw"===l)throw new globalThis.Error(`Unknown field ${s} (wire type ${o}) for `+this.typeName);var d=e.skip(o);!1!==l&&(!0===l?UnknownFieldHandler.onRead:l)(this.typeName,t,s,o,d)}}return t}internalBinaryWrite(n,r,a){for(let e=0;e<n.app.length;e++)App.internalBinaryWrite(n.app[e],r.tag(1,WireType.LengthDelimited).fork(),a).join();n.pbBannerAd&&App.internalBinaryWrite(n.pbBannerAd,r.tag(5,WireType.LengthDelimited).fork(),a).join();var e=a.writeUnknownFields;return!1!==e&&(1==e?UnknownFieldHandler.onWrite:e)(this.typeName,n,r),r}}let BannerList=new BannerList$Type;class App$Type extends MessageType{constructor(){super("App",[{no:30,name:"goods_info",kind:"message",repeat:2,T:()=>GoodsInfo},{no:38,name:"live_ad",kind:"message",T:()=>LiveAdData}])}create(e){var n=globalThis.Object.create(this.messagePrototype);return n.goodsInfo=[],void 0!==e&&reflectionMergePartial(this,n,e),n}internalBinaryRead(e,n,r,a){for(var t=null!=a?a:this.create(),i=e.pos+n;e.pos<i;){var[s,o]=e.tag();switch(s){case 30:t.goodsInfo.push(GoodsInfo.internalBinaryRead(e,e.uint32(),r));break;case 38:t.liveAd=LiveAdData.internalBinaryRead(e,e.uint32(),r,t.liveAd);break;default:var l=r.readUnknownField;if("throw"===l)throw new globalThis.Error(`Unknown field ${s} (wire type ${o}) for `+this.typeName);var d=e.skip(o);!1!==l&&(!0===l?UnknownFieldHandler.onRead:l)(this.typeName,t,s,o,d)}}return t}internalBinaryWrite(n,r,a){for(let e=0;e<n.goodsInfo.length;e++)GoodsInfo.internalBinaryWrite(n.goodsInfo[e],r.tag(30,WireType.LengthDelimited).fork(),a).join();n.liveAd&&LiveAdData.internalBinaryWrite(n.liveAd,r.tag(38,WireType.LengthDelimited).fork(),a).join();var e=a.writeUnknownFields;return!1!==e&&(1==e?UnknownFieldHandler.onWrite:e)(this.typeName,n,r),r}}let App=new App$Type;class LiveAdData$Type extends MessageType{constructor(){super("LiveAdData",[{no:1,name:"recom_ala_info",kind:"message",T:()=>AlaLiveInfo}])}create(e){var n=globalThis.Object.create(this.messagePrototype);return void 0!==e&&reflectionMergePartial(this,n,e),n}internalBinaryRead(e,n,r,a){for(var t=null!=a?a:this.create(),i=e.pos+n;e.pos<i;){var[s,o]=e.tag();if(1===s)t.recomAlaInfo=AlaLiveInfo.internalBinaryRead(e,e.uint32(),r,t.recomAlaInfo);else{var l=r.readUnknownField;if("throw"===l)throw new globalThis.Error(`Unknown field ${s} (wire type ${o}) for `+this.typeName);var d=e.skip(o);!1!==l&&(!0===l?UnknownFieldHandler.onRead:l)(this.typeName,t,s,o,d)}}return t}internalBinaryWrite(e,n,r){e.recomAlaInfo&&AlaLiveInfo.internalBinaryWrite(e.recomAlaInfo,n.tag(1,WireType.LengthDelimited).fork(),r).join();r=r.writeUnknownFields;return!1!==r&&(1==r?UnknownFieldHandler.onWrite:r)(this.typeName,e,n),n}}let LiveAdData=new LiveAdData$Type;class GoodsInfo$Type extends MessageType{constructor(){super("GoodsInfo",[{no:1,name:"id",kind:"scalar",T:5}])}create(e){var n=globalThis.Object.create(this.messagePrototype);return void(n.id=0)!==e&&reflectionMergePartial(this,n,e),n}internalBinaryRead(e,n,r,a){for(var t=null!=a?a:this.create(),i=e.pos+n;e.pos<i;){var[s,o]=e.tag();if(1===s)t.id=e.int32();else{var l=r.readUnknownField;if("throw"===l)throw new globalThis.Error(`Unknown field ${s} (wire type ${o}) for `+this.typeName);var d=e.skip(o);!1!==l&&(!0===l?UnknownFieldHandler.onRead:l)(this.typeName,t,s,o,d)}}return t}internalBinaryWrite(e,n,r){0!==e.id&&n.tag(1,WireType.Varint).int32(e.id);r=r.writeUnknownFields;return!1!==r&&(1==r?UnknownFieldHandler.onWrite:r)(this.typeName,e,n),n}}let GoodsInfo=new GoodsInfo$Type;class ThreadInfo$Type extends MessageType{constructor(){super("ThreadInfo",[{no:79,name:"video_info",kind:"message",T:()=>VideoInfo},{no:113,name:"ala_info",kind:"message",T:()=>AlaLiveInfo}])}create(e){var n=globalThis.Object.create(this.messagePrototype);return void 0!==e&&reflectionMergePartial(this,n,e),n}internalBinaryRead(e,n,r,a){for(var t=null!=a?a:this.create(),i=e.pos+n;e.pos<i;){var[s,o]=e.tag();switch(s){case 79:t.videoInfo=VideoInfo.internalBinaryRead(e,e.uint32(),r,t.videoInfo);break;case 113:t.alaInfo=AlaLiveInfo.internalBinaryRead(e,e.uint32(),r,t.alaInfo);break;default:var l=r.readUnknownField;if("throw"===l)throw new globalThis.Error(`Unknown field ${s} (wire type ${o}) for `+this.typeName);var d=e.skip(o);!1!==l&&(!0===l?UnknownFieldHandler.onRead:l)(this.typeName,t,s,o,d)}}return t}internalBinaryWrite(e,n,r){e.videoInfo&&VideoInfo.internalBinaryWrite(e.videoInfo,n.tag(79,WireType.LengthDelimited).fork(),r).join(),e.alaInfo&&AlaLiveInfo.internalBinaryWrite(e.alaInfo,n.tag(113,WireType.LengthDelimited).fork(),r).join();r=r.writeUnknownFields;return!1!==r&&(1==r?UnknownFieldHandler.onWrite:r)(this.typeName,e,n),n}}let ThreadInfo=new ThreadInfo$Type;class AlaLiveInfo$Type extends MessageType{constructor(){super("AlaLiveInfo",[{no:1,name:"live_id",kind:"scalar",T:4,L:0}])}create(e){var n=globalThis.Object.create(this.messagePrototype);return n.liveId=0n,void 0!==e&&reflectionMergePartial(this,n,e),n}internalBinaryRead(e,n,r,a){for(var t=null!=a?a:this.create(),i=e.pos+n;e.pos<i;){var[s,o]=e.tag();if(1===s)t.liveId=e.uint64().toBigInt();else{var l=r.readUnknownField;if("throw"===l)throw new globalThis.Error(`Unknown field ${s} (wire type ${o}) for `+this.typeName);var d=e.skip(o);!1!==l&&(!0===l?UnknownFieldHandler.onRead:l)(this.typeName,t,s,o,d)}}return t}internalBinaryWrite(e,n,r){0n!==e.liveId&&n.tag(1,WireType.Varint).uint64(e.liveId);r=r.writeUnknownFields;return!1!==r&&(1==r?UnknownFieldHandler.onWrite:r)(this.typeName,e,n),n}}let AlaLiveInfo=new AlaLiveInfo$Type;class Post$Type extends MessageType{constructor(){super("Post",[{no:54,name:"outer_item",kind:"message",T:()=>Item},{no:67,name:"novel_recom_card",kind:"message",T:()=>NovelRecomCard}])}create(e){var n=globalThis.Object.create(this.messagePrototype);return void 0!==e&&reflectionMergePartial(this,n,e),n}internalBinaryRead(e,n,r,a){for(var t=null!=a?a:this.create(),i=e.pos+n;e.pos<i;){var[s,o]=e.tag();switch(s){case 54:t.outerItem=Item.internalBinaryRead(e,e.uint32(),r,t.outerItem);break;case 67:t.novelRecomCard=NovelRecomCard.internalBinaryRead(e,e.uint32(),r,t.novelRecomCard);break;default:var l=r.readUnknownField;if("throw"===l)throw new globalThis.Error(`Unknown field ${s} (wire type ${o}) for `+this.typeName);var d=e.skip(o);!1!==l&&(!0===l?UnknownFieldHandler.onRead:l)(this.typeName,t,s,o,d)}}return t}internalBinaryWrite(e,n,r){e.outerItem&&Item.internalBinaryWrite(e.outerItem,n.tag(54,WireType.LengthDelimited).fork(),r).join(),e.novelRecomCard&&NovelRecomCard.internalBinaryWrite(e.novelRecomCard,n.tag(67,WireType.LengthDelimited).fork(),r).join();r=r.writeUnknownFields;return!1!==r&&(1==r?UnknownFieldHandler.onWrite:r)(this.typeName,e,n),n}}let Post=new Post$Type;class Item$Type extends MessageType{constructor(){super("Item",[{no:1,name:"item_id",kind:"scalar",T:3,L:0}])}create(e){var n=globalThis.Object.create(this.messagePrototype);return n.itemId=0n,void 0!==e&&reflectionMergePartial(this,n,e),n}internalBinaryRead(e,n,r,a){for(var t=null!=a?a:this.create(),i=e.pos+n;e.pos<i;){var[s,o]=e.tag();if(1===s)t.itemId=e.int64().toBigInt();else{var l=r.readUnknownField;if("throw"===l)throw new globalThis.Error(`Unknown field ${s} (wire type ${o}) for `+this.typeName);var d=e.skip(o);!1!==l&&(!0===l?UnknownFieldHandler.onRead:l)(this.typeName,t,s,o,d)}}return t}internalBinaryWrite(e,n,r){0n!==e.itemId&&n.tag(1,WireType.Varint).int64(e.itemId);r=r.writeUnknownFields;return!1!==r&&(1==r?UnknownFieldHandler.onWrite:r)(this.typeName,e,n),n}}let Item=new Item$Type;class NovelRecomCard$Type extends MessageType{constructor(){super("NovelRecomCard",[{no:1,name:"icon_url",kind:"scalar",T:9}])}create(e){var n=globalThis.Object.create(this.messagePrototype);return n.iconUrl="",void 0!==e&&reflectionMergePartial(this,n,e),n}internalBinaryRead(e,n,r,a){for(var t=null!=a?a:this.create(),i=e.pos+n;e.pos<i;){var[s,o]=e.tag();if(1===s)t.iconUrl=e.string();else{var l=r.readUnknownField;if("throw"===l)throw new globalThis.Error(`Unknown field ${s} (wire type ${o}) for `+this.typeName);var d=e.skip(o);!1!==l&&(!0===l?UnknownFieldHandler.onRead:l)(this.typeName,t,s,o,d)}}return t}internalBinaryWrite(e,n,r){""!==e.iconUrl&&n.tag(1,WireType.LengthDelimited).string(e.iconUrl);r=r.writeUnknownFields;return!1!==r&&(1==r?UnknownFieldHandler.onWrite:r)(this.typeName,e,n),n}}let NovelRecomCard=new NovelRecomCard$Type;class VideoInfo$Type extends MessageType{constructor(){super("VideoInfo",[{no:1,name:"video_md5",kind:"scalar",T:9}])}create(e){var n=globalThis.Object.create(this.messagePrototype);return n.videoMd5="",void 0!==e&&reflectionMergePartial(this,n,e),n}internalBinaryRead(e,n,r,a){for(var t=null!=a?a:this.create(),i=e.pos+n;e.pos<i;){var[s,o]=e.tag();if(1===s)t.videoMd5=e.string();else{var l=r.readUnknownField;if("throw"===l)throw new globalThis.Error(`Unknown field ${s} (wire type ${o}) for `+this.typeName);var d=e.skip(o);!1!==l&&(!0===l?UnknownFieldHandler.onRead:l)(this.typeName,t,s,o,d)}}return t}internalBinaryWrite(e,n,r){""!==e.videoMd5&&n.tag(1,WireType.LengthDelimited).string(e.videoMd5);r=r.writeUnknownFields;return!1!==r&&(1==r?UnknownFieldHandler.onWrite:r)(this.typeName,e,n),n}}let VideoInfo=new VideoInfo$Type;class LayoutFactory$Type extends MessageType{constructor(){super("LayoutFactory",[{no:2,name:"feed",kind:"message",T:()=>FeedLayout}])}create(e){var n=globalThis.Object.create(this.messagePrototype);return void 0!==e&&reflectionMergePartial(this,n,e),n}internalBinaryRead(e,n,r,a){for(var t=null!=a?a:this.create(),i=e.pos+n;e.pos<i;){var[s,o]=e.tag();if(2===s)t.feed=FeedLayout.internalBinaryRead(e,e.uint32(),r,t.feed);else{var l=r.readUnknownField;if("throw"===l)throw new globalThis.Error(`Unknown field ${s} (wire type ${o}) for `+this.typeName);var d=e.skip(o);!1!==l&&(!0===l?UnknownFieldHandler.onRead:l)(this.typeName,t,s,o,d)}}return t}internalBinaryWrite(e,n,r){e.feed&&FeedLayout.internalBinaryWrite(e.feed,n.tag(2,WireType.LengthDelimited).fork(),r).join();r=r.writeUnknownFields;return!1!==r&&(1==r?UnknownFieldHandler.onWrite:r)(this.typeName,e,n),n}}let LayoutFactory=new LayoutFactory$Type;class FeedLayout$Type extends MessageType{constructor(){super("FeedLayout",[{no:5,name:"business_info",kind:"message",repeat:2,T:()=>FeedKV}])}create(e){var n=globalThis.Object.create(this.messagePrototype);return n.businessInfo=[],void 0!==e&&reflectionMergePartial(this,n,e),n}internalBinaryRead(e,n,r,a){for(var t=null!=a?a:this.create(),i=e.pos+n;e.pos<i;){var[s,o]=e.tag();if(5===s)t.businessInfo.push(FeedKV.internalBinaryRead(e,e.uint32(),r));else{var l=r.readUnknownField;if("throw"===l)throw new globalThis.Error(`Unknown field ${s} (wire type ${o}) for `+this.typeName);var d=e.skip(o);!1!==l&&(!0===l?UnknownFieldHandler.onRead:l)(this.typeName,t,s,o,d)}}return t}internalBinaryWrite(n,r,a){for(let e=0;e<n.businessInfo.length;e++)FeedKV.internalBinaryWrite(n.businessInfo[e],r.tag(5,WireType.LengthDelimited).fork(),a).join();var e=a.writeUnknownFields;return!1!==e&&(1==e?UnknownFieldHandler.onWrite:e)(this.typeName,n,r),r}}let FeedLayout=new FeedLayout$Type;class FeedKV$Type extends MessageType{constructor(){super("FeedKV",[{no:1,name:"key",kind:"scalar",T:9},{no:2,name:"value",kind:"scalar",T:9}])}create(e){var n=globalThis.Object.create(this.messagePrototype);return n.key="",n.value="",void 0!==e&&reflectionMergePartial(this,n,e),n}internalBinaryRead(e,n,r,a){for(var t=null!=a?a:this.create(),i=e.pos+n;e.pos<i;){var[s,o]=e.tag();switch(s){case 1:t.key=e.string();break;case 2:t.value=e.string();break;default:var l=r.readUnknownField;if("throw"===l)throw new globalThis.Error(`Unknown field ${s} (wire type ${o}) for `+this.typeName);var d=e.skip(o);!1!==l&&(!0===l?UnknownFieldHandler.onRead:l)(this.typeName,t,s,o,d)}}return t}internalBinaryWrite(e,n,r){""!==e.key&&n.tag(1,WireType.LengthDelimited).string(e.key),""!==e.value&&n.tag(2,WireType.LengthDelimited).string(e.value);r=r.writeUnknownFields;return!1!==r&&(1==r?UnknownFieldHandler.onWrite:r)(this.typeName,e,n),n}}let FeedKV=new FeedKV$Type;
-
 const parsedArgs = JSON.parse($argument);
 let tiebaArgs = {};
-for (const k of ["hideRecForum","hideHotTopic","hideHotDiscuss","hideVideoPost","hideLotteryPost","hideDailyTopic","hideFrsLotteryPost"]) tiebaArgs[k] = parsedArgs[k] === 1 ? 1 : 0;
-try { const savedCfg = JSON.parse($persistentStore.read("TiebaConfig") || "{}"); for (const k of ["hideRecForum","hideHotTopic","hideHotDiscuss","hideVideoPost","hideLotteryPost","hideDailyTopic","hideFrsLotteryPost"]) if (k in savedCfg) tiebaArgs[k] = savedCfg[k] === 1 ? 1 : 0; } catch (e) {}
+for (const k of ["hideRecForum","hideHotTopic","hideHotDiscuss","hideVideoPost","hideLotteryPost","hideGamePromo","hideInterestForum","hideHotCard","hideDailyTopic","hideFrsLotteryPost","hideAccountLevel","hideForumLevel","hideVipIcon","hidePersonalIcon","hideAchievementIcon"]) tiebaArgs[k] = parsedArgs[k] === 1 ? 1 : 0;
+try { const savedCfg = JSON.parse($persistentStore.read("TiebaConfig") || "{}"); for (const k of ["hideRecForum","hideHotTopic","hideHotDiscuss","hideVideoPost","hideLotteryPost","hideGamePromo","hideInterestForum","hideHotCard","hideDailyTopic","hideFrsLotteryPost","hideAccountLevel","hideForumLevel","hideVipIcon","hidePersonalIcon","hideAchievementIcon"]) if (k in savedCfg) tiebaArgs[k] = savedCfg[k] === 1 ? 1 : 0; } catch (e) {}
 const resStatus = $response.status;
 if(resStatus !== 200) {
     $done({});
 } else {
     const url = $request.url;
     const binaryBody = $response.body;
-    let body;
-
-    if (url.includes("frs/page")) {
-        const frsPageResIdlObj = FrsPageResIdl.fromBinary(binaryBody,{readUnknownField: true});
-
-        let changed = removeGoodsInfo(frsPageResIdlObj.data.forum?.bannerList?.app);
-        const threadCount = frsPageResIdlObj.data.threadList?.length || 0;
-        frsPageResIdlObj.data.threadList = removeThread(frsPageResIdlObj.data.threadList, false, tiebaArgs.hideFrsLotteryPost === 1);
-        if ((frsPageResIdlObj.data.threadList?.length || 0) !== threadCount) changed = true;
-
-        if (frsPageResIdlObj.data.liveFuseForum?.length) {
-            frsPageResIdlObj.data.liveFuseForum = [];
-            changed = true;
-        }
-
-        if(frsPageResIdlObj.data.activityhead?.isAd){
-            frsPageResIdlObj.data.activityhead = null;
-            changed = true;
-        }
-
-        const unknownFields = Symbol.for('protobuf-ts/unknown');
-        if (frsPageResIdlObj.data[unknownFields]?.some(f => f.no === 99 || f.no === 100)) { frsPageResIdlObj.data[unknownFields] = frsPageResIdlObj.data[unknownFields].filter(f => f.no !== 99 && f.no !== 100); changed = true; }
-        if (frsPageResIdlObj.data.forum?.[unknownFields]?.some(f => f.no === 32)) { frsPageResIdlObj.data.forum[unknownFields] = frsPageResIdlObj.data.forum[unknownFields].filter(f => f.no !== 32); changed = true; }
-
-        if(frsPageResIdlObj.data.pageData?.feedList?.length){
-            const feedCount = frsPageResIdlObj.data.pageData.feedList.length;
-            frsPageResIdlObj.data.pageData.feedList = frsPageResIdlObj.data.pageData.feedList.filter(item => {
-                if (tiebaArgs.hideRecForum === 1 && hasCardId(item, 'recommend_forum')) return false;
-                if (tiebaArgs.hideHotTopic === 1 && hasCardId(item, 'hot_topic_card')) return false;
-                if (tiebaArgs.hideDailyTopic === 1 && hasCardId(item, 'daily_topic_card')) return false;
-                if(item.feed == null || item.feed.businessInfo == null){
-                    return true;
-                }
-                const isLive = item.feed.businessInfo.some(el => el.key === 'is_live_card' && el.value === '1');
-                if (isLive) return false;
-                if (tiebaArgs.hideRecForum === 1 && item.feed.businessInfo.some(el => el.key === 'recommend_forum' || el.key === 'rec_forum_card_scene')) return false;
-                if (tiebaArgs.hideHotTopic === 1 && item.feed.businessInfo.some(el => el.key === 'hot_topic_card' || el.key === 'feed_hot_topic')) return false;
-                if (tiebaArgs.hideDailyTopic === 1 && item.feed.businessInfo.some(el => el.key === 'card_type' && el.value === 'daily_topic_card')) return false;
-                if (tiebaArgs.hideHotDiscuss === 1 && item.feed.businessInfo.some(el => el.key === 'card_type' && el.value === 'comment_live_card')) return false;
-                if (tiebaArgs.hideFrsLotteryPost === 1 && item.feed.businessInfo.some(el => el.key === 'thread_type' && el.value === '76')) return false;
-                return true;
+    let body = binaryBody instanceof Uint8Array ? binaryBody : new Uint8Array(binaryBody);
+    if (url.includes("frs/page")) body = editData(body, data => editFields(data, (f, content) => {
+        if (f.no === 99 || f.no === 100 || f.no === 116) return null;
+        if (f.no === 23) return scalarTruthy(content, 13) ? null : undefined;
+        if (f.no === 2) return editFields(content, (g, forum) => {
+            if (g.no === 32) return null;
+            if (g.no === 33) return clearBannerGoods(forum);
+            return undefined;
+        });
+        if (f.no === 7) return threadDrop(content, false, tiebaArgs.hideFrsLotteryPost === 1, false) ? null : undefined;
+        if (f.no === 126) return editFields(content, (g, page) => g.no === 2 && feedDrop(page) ? null : undefined);
+        return undefined;
+    }));
+    else if (url.includes("ad/getFeedAd")) body = editData(body, data => editFields(data, f => f.no >= 1 && f.no <= 4 ? null : undefined));
+    else if (url.includes("b/ad/adBid")) body = editData(body, data => editFields(data, (f, content) => f.no === 1 ? editFields(content, (g, banner) => {
+        if (g.no === 5) return null;
+        if (g.no === 1) return dropFieldsIn(banner, [30]);
+        return undefined;
+    }) : undefined));
+    else if (url.includes("pb/page")) {
+        if (url.includes("302001")) body = editData(body, data => editFields(data, (f, content) => {
+            if (f.no === 12) return editFields(content, (g, banner) => {
+                if (g.no === 1) return dropFieldsIn(banner, [30]);
+                if (g.no === 5) return dropFieldsIn(banner, [30, 38]);
+                return undefined;
             });
-            if (frsPageResIdlObj.data.pageData.feedList.length !== feedCount) changed = true;
-        }
-
-        body = changed ? FrsPageResIdl.toBinary(frsPageResIdlObj) : binaryBody;
-    } else if (url.includes("ad/getFeedAd")) {
-        const getFeedAdResIdlObj = GetFeedAdResIdl.fromBinary(binaryBody,{readUnknownField: true});
-
-        if(getFeedAdResIdlObj.data && (getFeedAdResIdlObj.data.recom?.length || getFeedAdResIdlObj.data.frs?.length || getFeedAdResIdlObj.data.pbBanner?.length || getFeedAdResIdlObj.data.pbComment?.length)){
-            getFeedAdResIdlObj.data.recom = [];
-            getFeedAdResIdlObj.data.frs = [];
-            getFeedAdResIdlObj.data.pbBanner = [];
-            getFeedAdResIdlObj.data.pbComment = [];
-            body = GetFeedAdResIdl.toBinary(getFeedAdResIdlObj);
-        } else {
-            body = binaryBody;
-        }
-    } else if (url.includes("b/ad/adBid")) {
-        const adBidResIdlObj = AdBidResIdl.fromBinary(binaryBody,{readUnknownField: true});
-        let changed = removeGoodsInfo(adBidResIdlObj.data?.bannerList?.app);
-        if(adBidResIdlObj.data?.bannerList?.pbBannerAd) {
-            adBidResIdlObj.data.bannerList.pbBannerAd = null;
-            changed = true;
-        }
-        body = changed ? AdBidResIdl.toBinary(adBidResIdlObj) : binaryBody;
-    } else if (url.includes("pb/page")) {
-        const isOldPbPage = url.includes("302001");
-        if(!isOldPbPage){
-            if(url.includes("309751")){
-                const pbListResIdlObj = PbListResIdl.fromBinary(binaryBody,{readUnknownField: true});
-                let isModify = false;
-                const stripPostAd = (post) => {
-                    let changed = false;
-                    if(post.outerItem){ post.outerItem = null; changed = true; }
-                    if(post.novelRecomCard){ post.novelRecomCard = null; changed = true; }
-                    const unknownFields = post[Symbol.for('protobuf-ts/unknown')];
-                    if(unknownFields?.some(f => f.no === 55)){
-                        post[Symbol.for('protobuf-ts/unknown')] = unknownFields.filter(f => f.no !== 55);
-                        changed = true;
-                    }
-                    return changed;
-                };
-                if(pbListResIdlObj.data?.firstFloor && stripPostAd(pbListResIdlObj.data.firstFloor)){
-                    isModify = true;
-                }
-                const dataUnknown = pbListResIdlObj.data?.[Symbol.for('protobuf-ts/unknown')];
-                if(dataUnknown?.length){
-                    for(const field of dataUnknown){
-                        if(field.no === 7 && field.wireType === 2){
-                            let offset = 0, declared = 0, shift = 0, terminated = false;
-                            while(offset < field.data.length && shift < 35){
-                                const byte = field.data[offset++];
-                                declared += (byte & 0x7f) * Math.pow(2, shift);
-                                shift += 7;
-                                if(!(byte & 0x80)){ terminated = true; break; }
-                            }
-                            if(terminated && offset + declared <= field.data.length){
-                            const post = Post.fromBinary(field.data.subarray(offset, offset + declared),{readUnknownField: true});
-                            if(stripPostAd(post)){
-                                const postBinary = Post.toBinary(post);
-                                const prefix = [];
-                                let length = postBinary.length;
-                                while(length > 0x7f){ prefix.push((length & 0x7f) | 0x80); length >>= 7; }
-                                prefix.push(length);
-                                const merged = new Uint8Array(prefix.length + postBinary.length);
-                                merged.set(prefix);
-                                merged.set(postBinary, prefix.length);
-                                field.data = merged;
-                                isModify = true;
-                            }
-                            }
-                        }
-                    }
-                }
-                if(isModify){
-                    body = PbListResIdl.toBinary(pbListResIdlObj);
-                } else {
-                    body = binaryBody;
-                }
-            } else {
-                body = binaryBody;
-            }
-        } else {
-            const pbPageResIdlObj = PbPageResIdl.fromBinary(binaryBody,{readUnknownField: true});
-            let changed = removeGoodsInfo(pbPageResIdlObj.data.bannerList?.app);
-
-            const bannerGoodsInfoLength = pbPageResIdlObj.data.bannerList?.pbBannerAd?.goodsInfo?.length;
-            if (bannerGoodsInfoLength) {
-                pbPageResIdlObj.data.bannerList.pbBannerAd.goodsInfo = [];
-                changed = true;
-            }
-            if(pbPageResIdlObj.data.bannerList?.pbBannerAd?.liveAd){
-                pbPageResIdlObj.data.bannerList.pbBannerAd.liveAd = null;
-                changed = true;
-            }
-
-            if(pbPageResIdlObj.data.recomAlaInfo?.liveId){
-                pbPageResIdlObj.data.recomAlaInfo = null;
-                changed = true;
-            }
-
-            if(pbPageResIdlObj.data.postList?.length){
-                for (const post of pbPageResIdlObj.data.postList) {
-                    if(post.outerItem){
-                        post.outerItem = null;
-                        changed = true;
-                    }
-                    if(post.novelRecomCard){
-                        post.novelRecomCard = null;
-                        changed = true;
-                    }
-                    const unknownFields = post[Symbol.for('protobuf-ts/unknown')];
-                    if(unknownFields?.some(f => f.no === 55)){
-                        post[Symbol.for('protobuf-ts/unknown')] = unknownFields.filter(f => f.no !== 55);
-                        changed = true;
-                    }
-                }
-            }
-            body = changed ? PbPageResIdl.toBinary(pbPageResIdlObj) : binaryBody;
-        }
-    } else if (url.includes("excellent/personalized")) {
-
-        const personalizedResIdlObj = PersonalizedResIdl.fromBinary(binaryBody,{readUnknownField: true});
-        let changed = removeGoodsInfo(personalizedResIdlObj.data.bannerList?.app);
-        const threadCount = personalizedResIdlObj.data.threadList?.length || 0;
-        personalizedResIdlObj.data.threadList = removeThread(personalizedResIdlObj.data.threadList,
-            tiebaArgs.hideVideoPost === 1, tiebaArgs.hideLotteryPost === 1);
-        if ((personalizedResIdlObj.data.threadList?.length || 0) !== threadCount) changed = true;
-        if(personalizedResIdlObj.data.liveAnswer){
-            personalizedResIdlObj.data.liveAnswer = null;
-            changed = true;
-        }
-        if (tiebaArgs.hideLotteryPost === 1 && removeBrandLottery(personalizedResIdlObj.data)) changed = true;
-        body = changed ? PersonalizedResIdl.toBinary(personalizedResIdlObj) : binaryBody;
-    } else if (url.includes("frs/threadlist")) {
-        const threadListResIdlObj = ThreadListResIdl.fromBinary(binaryBody,{readUnknownField: true});
-
-        const changed = removeGoodsInfo(threadListResIdlObj.data.bannerList?.app);
-
-        body = changed ? ThreadListResIdl.toBinary(threadListResIdlObj) : binaryBody;
-    } else if (url.includes("frs/generalTabList")) {
-        const generalTabListResIdlObj = GeneralTabListResIdl.fromBinary(binaryBody,{readUnknownField: true});
-
-        const changed = removeGoodsInfo(generalTabListResIdlObj.data.appList);
-
-        body = changed ? GeneralTabListResIdl.toBinary(generalTabListResIdlObj) : binaryBody;
+            if (f.no === 55) return scalarTruthy(content, 1) ? null : undefined;
+            if (f.no === 6) return dropFieldsIn(content, [54, 55, 67]);
+            return undefined;
+        }));
+        else if (url.includes("309751")) body = editData(body, data => editFields(data, (f, content) => f.no === 6 || f.no === 7 ? dropFieldsIn(content, [54, 55, 67]) : undefined));
     }
+    else if (url.includes("excellent/personalized")) body = editData(body, data => editFields(data, (f, content) => {
+        if (f.no === 17) return null;
+        if (f.no === 9) return clearBannerGoods(content);
+        if (f.no === 2) return threadDrop(content, tiebaArgs.hideVideoPost === 1, tiebaArgs.hideLotteryPost === 1, tiebaArgs.hideGamePromo === 1) ? null : undefined;
+        if (f.no === 27) return filterLayout(content);
+        return undefined;
+    }));
+    else if (url.includes("frs/threadlist")) body = editData(body, data => editFields(data, (f, content) => f.no === 3 ? clearBannerGoods(content) : undefined));
+    else if (url.includes("frs/generalTabList")) body = editData(body, data => editFields(data, (f, content) => f.no === 10 ? dropFieldsIn(content, [30]) : undefined));
+    if (url.includes("frs/page") || url.includes("frs/threadlist") || url.includes("frs/generalTabList") || url.includes("pb/page") || url.includes("excellent/personalized")) body = removeUserBadges(body, tiebaArgs, url);
 
     $done({body});
 }
 
-function hasCardId(item, word) {
-    const fields = item[Symbol.for('protobuf-ts/unknown')] || [];
+function editData(bytes, edit) {
+    return editFields(bytes, (f, content) => f.no === 2 ? edit(content) : undefined);
+}
+
+function editFields(bytes, edit) {
+    const fields = parseFields(bytes);
+    if (!fields) return bytes;
+    let changed = false;
+    const parts = [];
     for (const f of fields) {
-        const data = f.data;
-        for (let i = 0; i + word.length < data.length; i++) {
-            if (data[i] !== word.length) continue;
-            let match = true;
-            for (let j = 0; j < word.length; j++) {
-                if (data[i + 1 + j] !== word.charCodeAt(j)) { match = false; break; }
-            }
-            if (match) return true;
+        if (f.wireType !== 2) { parts.push(bytes.subarray(f.start, f.end)); continue; }
+        const content = bytes.subarray(f.contentStart, f.end);
+        const result = edit(f, content);
+        if (result === undefined) parts.push(bytes.subarray(f.start, f.end));
+        else if (result === null) changed = true;
+        else if (result === content) parts.push(bytes.subarray(f.start, f.end));
+        else { parts.push(encodeField(f.no, result)); changed = true; }
+    }
+    if (!changed) return bytes;
+    const total = parts.reduce((sum, p) => sum + p.length, 0);
+    const out = new Uint8Array(total);
+    let offset = 0;
+    for (const p of parts) { out.set(p, offset); offset += p.length; }
+    return out;
+}
+
+function dropFieldsIn(bytes, numbers) {
+    return editFields(bytes, f => numbers.includes(f.no) ? null : undefined);
+}
+
+function clearBannerGoods(banner) {
+    return editFields(banner, (f, app) => f.no === 1 ? dropFieldsIn(app, [30]) : undefined);
+}
+
+function scalarTruthy(bytes, no) {
+    const fields = parseFields(bytes);
+    if (!fields) return false;
+    for (const f of fields) {
+        if (f.no !== no) continue;
+        if (f.wireType === 0) {
+            const v = readVarint(bytes, f.contentStart);
+            return !!v && !!v[0];
+        }
+        if (f.wireType === 2) return f.end > f.contentStart;
+        return true;
+    }
+    return false;
+}
+
+function threadDrop(thread, filterVideo, filterLottery, filterGame) {
+    const fields = parseFields(thread);
+    if (!fields) return false;
+    for (const f of fields) {
+        if (f.no === 113) return true;
+        if (filterVideo && f.no === 79) return true;
+        if (filterLottery && f.no === 249) return true;
+        if (filterLottery && f.no === 26 && f.wireType === 0) {
+            const v = readVarint(thread, f.contentStart);
+            if (v && v[0] === 76) return true;
+        }
+        if (filterGame && f.no === 234 && f.wireType === 2) {
+            const kv = thread.subarray(f.contentStart, f.end);
+            const kvFields = parseFields(kv);
+            if (kvFields && fieldString(kv, kvFields, 1) === "card_type" && fieldString(kv, kvFields, 2) === "jointGame") return true;
         }
     }
     return false;
 }
 
-function removeGoodsInfo(app) {
-    let changed = false;
-    if (app?.length) {
-        app.forEach(item => {
-            if (item.goodsInfo?.length) {
-                item.goodsInfo = [];
-                changed = true;
-            }
-        })
-
+function feedDrop(item) {
+    const fields = parseFields(item);
+    if (!fields) return false;
+    const type = fieldString(item, fields, 1);
+    if (tiebaArgs.hideRecForum === 1 && type === "sideway_vertical") {
+        const payload = fields.find(f => f.no === 15 && f.wireType === 2);
+        if (payload && nestedFieldString(item.subarray(payload.contentStart, payload.end), [4, 1]) === "recommend_forum") return true;
     }
-    return changed;
+    if (tiebaArgs.hideHotTopic === 1 && type === "hot_topic_card") return true;
+    if (tiebaArgs.hideDailyTopic === 1 && hasCardId(item, "daily_topic_card")) return true;
+    const feedField = fields.find(f => f.no === 2 && f.wireType === 2);
+    if (!feedField) return false;
+    const feed = item.subarray(feedField.contentStart, feedField.end);
+    const feedFields = parseFields(feed);
+    if (!feedFields) return false;
+    for (const f of feedFields) {
+        if (f.no !== 5 || f.wireType !== 2) continue;
+        const kv = feed.subarray(f.contentStart, f.end);
+        const kvFields = parseFields(kv);
+        if (!kvFields) continue;
+        const key = fieldString(kv, kvFields, 1);
+        const value = fieldString(kv, kvFields, 2);
+        if (key === "is_live_card" && value === "1") return true;
+        if (tiebaArgs.hideRecForum === 1 && (key === "recommend_forum" || key === "rec_forum_card_scene")) return true;
+        if (tiebaArgs.hideHotTopic === 1 && (key === "hot_topic_card" || key === "feed_hot_topic")) return true;
+        if (tiebaArgs.hideDailyTopic === 1 && key === "card_type" && value === "daily_topic_card") return true;
+        if (tiebaArgs.hideHotDiscuss === 1 && key === "card_type" && value === "comment_live_card") return true;
+        if (tiebaArgs.hideFrsLotteryPost === 1 && key === "thread_type" && value === "76") return true;
+    }
+    return false;
 }
 
-function removeThread(threadList, filterVideo, filterLottery) {
-    let newThreadList = threadList;
-    if(threadList?.length){
-        newThreadList = threadList.filter(item => {
-            if(item.alaInfo || (filterLottery && item[Symbol.for('protobuf-ts/unknown')]?.some(f => f.no === 249 || (f.no === 26 && f.data[0] === 76)))){
-                return false;
-            } else if(filterVideo && item.videoInfo){
-                return false;
-            }
-            return true;
-        });
-    }
-    return newThreadList;
-}
-
-function containsBytes(data, word) {
-    for (let i = 0; i + word.length <= data.length; i++) {
+function hasCardId(bytes, word) {
+    for (let i = 0; i + word.length < bytes.length; i++) {
+        if (bytes[i] !== word.length) continue;
         let match = true;
         for (let j = 0; j < word.length; j++) {
-            if (data[i + j] !== word.charCodeAt(j)) { match = false; break; }
+            if (bytes[i + 1 + j] !== word.charCodeAt(j)) { match = false; break; }
         }
         if (match) return true;
     }
     return false;
 }
 
-function removeBrandLottery(data) {
-    const unknownFields = Symbol.for('protobuf-ts/unknown');
-    const fields = data?.[unknownFields];
-    if (!fields?.length) return false;
-    let changed = false;
-    const kept = [];
-    for (const f of fields) {
-        if (f.no !== 27 || !containsBytes(f.data, 'brandLotteryAd')) { kept.push(f); continue; }
-        let pos = 0, len = 0, shift = 0;
-        while (pos < f.data.length) { const b = f.data[pos++]; len |= (b & 127) << shift; if (b < 128) break; shift += 7; }
-        if (pos + len !== f.data.length) { kept.push(f); continue; }
-        const entries = [];
-        let ok = true;
-        while (pos < f.data.length) {
-            const start = pos;
-            let tag = 0; shift = 0;
-            while (pos < f.data.length) { const b = f.data[pos++]; tag |= (b & 127) << shift; if (b < 128) break; shift += 7; }
-            if ((tag >> 3) !== 1 || (tag & 7) !== 2) { ok = false; break; }
-            let entryLen = 0; shift = 0;
-            while (pos < f.data.length) { const b = f.data[pos++]; entryLen |= (b & 127) << shift; if (b < 128) break; shift += 7; }
-            pos += entryLen;
-            if (pos > f.data.length) { ok = false; break; }
-            entries.push(f.data.subarray(start, pos));
+function filterLayout(layout) {
+    return editFields(layout, (f, entry) => {
+        if (f.no !== 1) return undefined;
+        if (tiebaArgs.hideLotteryPost === 1 && layoutEntryMatch(entry, "brandLotteryAd")) return null;
+        if (tiebaArgs.hideGamePromo === 1 && layoutEntryMatch(entry, "jointGame")) return null;
+        if (tiebaArgs.hideInterestForum === 1 && layoutEntryMatch(entry, "recommend_forum")) return null;
+        if (tiebaArgs.hideHotCard === 1 && layoutEntryMatch(entry, "hot_card")) return null;
+        return undefined;
+    });
+}
+
+function nestedFieldString(bytes, path) {
+    let current = bytes;
+    for (let i = 0; i < path.length; i++) {
+        if (!current) return "";
+        const fields = parseFields(current);
+        if (!fields) return "";
+        if (i === path.length - 1) return fieldString(current, fields, path[i]);
+        const next = fields.find(f => f.no === path[i] && f.wireType === 2);
+        if (!next) return "";
+        current = current.subarray(next.contentStart, next.end);
+    }
+    return "";
+}
+
+function layoutEntryMatch(content, kind) {
+    const fields = parseFields(content);
+    if (!fields) return false;
+    const type = fieldString(content, fields, 1);
+    if (kind === "hot_card") return type === "hot_card" || type === "multi_thread_card";
+    if (kind === "recommend_forum") {
+        if (type !== "sideway_vertical") return false;
+        const payload = fields.find(f => f.no === 15 && f.wireType === 2);
+        return !!payload && nestedFieldString(content.subarray(payload.contentStart, payload.end), [4, 1]) === "recommend_forum";
+    }
+    if (type !== "feed") return false;
+    const feedField = fields.find(f => f.no === 2 && f.wireType === 2);
+    if (!feedField) return false;
+    const feed = content.subarray(feedField.contentStart, feedField.end);
+    const feedFields = parseFields(feed);
+    if (!feedFields) return false;
+    for (const f of feedFields) {
+        if (f.no !== 7 || f.wireType !== 2) continue;
+        const kv = feed.subarray(f.contentStart, f.end);
+        const kvFields = parseFields(kv);
+        if (kvFields && fieldString(kv, kvFields, 1) === "card_type" && fieldString(kv, kvFields, 2) === kind) return true;
+    }
+    return false;
+}
+
+function removeUserBadges(body, args, url) {
+    const hidden = {};
+    if (args.hideAccountLevel === 1) { hidden.user_growth_level = 1; hidden.growth_level = 1; }
+    if (args.hideForumLevel === 1) hidden.forum_level = 1;
+    if (args.hideVipIcon === 1) hidden.vip = 1;
+    if (args.hidePersonalIcon === 1) { hidden.personal_icon = 1; hidden.icon = 1; }
+    if (args.hideAchievementIcon === 1) { hidden.achievement_forum_icon = 1; hidden.achievement_forum = 1; }
+    if (!body || !Object.keys(hidden).length) return body;
+    const bytes = body instanceof Uint8Array ? body : new Uint8Array(body);
+    let allowed = null;
+    if (url && url.includes("frs/page")) allowed = [{2:1},{7:1,17:1,126:1},{2:1,154:1,155:1,234:1},{1:1,2:1},{1:1,2:1,7:1},{2:1,5:1},{2:1}];
+    else if (url && url.includes("frs/generalTabList")) allowed = [{2:1},{1:1,3:1,14:1},{1:1,18:1,154:1,155:1},{1:1,2:1,154:1,155:1},{1:1,2:1,7:1},{2:1,5:1},{2:1}];
+    else if (url && url.includes("excellent/personalized")) allowed = [{2:1},{2:1,27:1},{1:1,11:1,18:1,234:1},{1:1,2:1,5:1,7:1,154:1,155:1},{1:1,2:1,5:1,7:1},{1:1,2:1,5:1,7:1},{2:1,5:1}];
+    else if (url && url.includes("pb/page") && !url.includes("302001")) allowed = [{2:1},{1:1,5:1,6:1,7:1},{18:1,81:1,154:1,155:1},{1:1,154:1,155:1},{1:1,2:1},{2:1}];
+    let marks = null;
+    if (!allowed) {
+        const patterns = Object.keys(hidden).map(k => k === "vip" ? "\x03vip" : k);
+        patterns.push("head_tag", "icon_type");
+        let text = "";
+        for (let i = 0; i < bytes.length; i += 8192) text += String.fromCharCode.apply(null, bytes.subarray(i, i + 8192));
+        marks = [];
+        for (const pattern of patterns) {
+            let at = text.indexOf(pattern);
+            while (at >= 0) { marks.push(at); at = text.indexOf(pattern, at + 1); }
         }
-        if (!ok) { kept.push(f); continue; }
-        const rest = entries.filter(e => !containsBytes(e, 'brandLotteryAd'));
-        if (rest.length === entries.length) { kept.push(f); continue; }
-        changed = true;
-        if (rest.length) {
-            const total = rest.reduce((sum, e) => sum + e.length, 0);
-            const prefix = [];
-            let n = total;
-            while (n > 127) { prefix.push((n & 127) | 128); n >>= 7; }
-            prefix.push(n);
-            const rebuilt = new Uint8Array(prefix.length + total);
-            rebuilt.set(prefix, 0);
-            let offset = prefix.length;
-            for (const e of rest) { rebuilt.set(e, offset); offset += e.length; }
-            kept.push({ no: f.no, wireType: f.wireType, data: rebuilt });
+        if (!marks.length) return body;
+        marks.sort((a, b) => a - b);
+    }
+    const edits = [];
+    const lengths = {};
+    collectBadgeEdits(bytes, hidden, marks, 0, 0, allowed, edits, lengths, []);
+    if (!edits.length) return body;
+    const lengthKeys = Object.keys(lengths).sort((a, b) => lengths[b].parents.length - lengths[a].parents.length);
+    for (const key of lengthKeys) {
+        const item = lengths[key];
+        let value = item.value + item.delta;
+        const prefix = [];
+        while (value > 127) { prefix.push((value & 127) | 128); value = Math.floor(value / 128); }
+        prefix.push(value);
+        const sizeDiff = prefix.length - (item.end - Number(key));
+        if (sizeDiff) for (const parent of item.parents) lengths[parent].delta += sizeDiff;
+        edits.push([Number(key), item.end, new Uint8Array(prefix)]);
+    }
+    edits.sort((a, b) => a[0] - b[0]);
+    return applyEdits(bytes, edits);
+}
+
+function collectBadgeEdits(bytes, hidden, marks, base, depth, allowed, edits, lengths, stack) {
+    if (depth > 20) return;
+    let pos = 0;
+    while (pos < bytes.length) {
+        const start = pos;
+        let tag = 0, shift = 0, b;
+        do { if (pos >= bytes.length) return; b = bytes[pos++]; tag += (b & 127) * Math.pow(2, shift); shift += 7; } while (b >= 128);
+        const no = Math.floor(tag / 8);
+        const wireType = tag % 8;
+        if (no < 1 || no > 10000) return;
+        let contentStart = pos;
+        let lenStart = -1, lenValue = 0;
+        if (wireType === 0) {
+            do { if (pos >= bytes.length) return; b = bytes[pos++]; } while (b >= 128);
+        } else if (wireType === 1) pos += 8;
+        else if (wireType === 5) pos += 4;
+        else if (wireType === 2) {
+            lenStart = pos;
+            let shift2 = 0;
+            do { if (pos >= bytes.length) return; b = bytes[pos++]; lenValue += (b & 127) * Math.pow(2, shift2); shift2 += 7; } while (b >= 128);
+            contentStart = pos;
+            pos += lenValue;
+        } else return;
+        if (pos > bytes.length) return;
+        if (wireType !== 2 || (allowed && (depth >= allowed.length || !allowed[depth][no])) || (marks && !hasBadgeMark(marks, base + contentStart, base + pos))) continue;
+        const content = bytes.subarray(contentStart, pos);
+        let replacement = undefined;
+        if (no === 154 && hidden[badgeEntryType(content)]) replacement = null;
+        else if (no === 2 && hidden[componentIconType(content)]) replacement = null;
+        else {
+            const headTag = rewriteHeadTag(content, hidden);
+            if (headTag) replacement = encodeField(no, headTag);
+        }
+        if (replacement !== undefined) {
+            edits.push([base + start, base + pos, replacement]);
+            const delta = (replacement ? replacement.length : 0) - (pos - start);
+            for (const key of stack) lengths[key].delta += delta;
+            continue;
+        }
+        const key = base + lenStart;
+        lengths[key] = { end: base + contentStart, value: lenValue, delta: 0, parents: stack.slice() };
+        stack.push(key);
+        collectBadgeEdits(content, hidden, marks, base + contentStart, depth + 1, allowed, edits, lengths, stack);
+        stack.pop();
+        if (!lengths[key].delta) delete lengths[key];
+    }
+}
+
+function applyEdits(bytes, edits) {
+    if (!edits.length) return bytes;
+    let total = bytes.length;
+    for (const e of edits) total += (e[2] ? e[2].length : 0) - (e[1] - e[0]);
+    const out = new Uint8Array(total);
+    let offset = 0, cursor = 0;
+    for (const e of edits) {
+        out.set(bytes.subarray(cursor, e[0]), offset);
+        offset += e[0] - cursor;
+        if (e[2]) { out.set(e[2], offset); offset += e[2].length; }
+        cursor = e[1];
+    }
+    out.set(bytes.subarray(cursor), offset);
+    return out;
+}
+
+function parseFields(bytes) {
+    const fields = [];
+    let pos = 0;
+    while (pos < bytes.length) {
+        const start = pos;
+        const tag = readVarint(bytes, pos);
+        if (!tag || tag[0] === null) return null;
+        pos = tag[1];
+        const no = Math.floor(tag[0] / 8);
+        const wireType = tag[0] % 8;
+        if (no < 1 || no > 10000) return null;
+        let contentStart = pos;
+        if (wireType === 0) {
+            const v = readVarint(bytes, pos);
+            if (!v) return null;
+            pos = v[1];
+        } else if (wireType === 1) {
+            pos += 8;
+            if (pos > bytes.length) return null;
+        } else if (wireType === 5) {
+            pos += 4;
+            if (pos > bytes.length) return null;
+        } else if (wireType === 2) {
+            const len = readVarint(bytes, pos);
+            if (!len || len[0] === null) return null;
+            pos = len[1];
+            contentStart = pos;
+            pos += len[0];
+            if (pos > bytes.length) return null;
+        } else return null;
+        fields.push({ no, wireType, start, contentStart, end: pos });
+    }
+    return fields.length ? fields : null;
+}
+
+function readVarint(bytes, pos) {
+    let value = 0;
+    let shift = 0;
+    while (pos < bytes.length) {
+        const b = bytes[pos++];
+        if (shift < 35) value += (b & 127) * Math.pow(2, shift);
+        else if (b & 127) value = null;
+        shift += 7;
+        if (b < 128) return [value, pos];
+        if (shift > 70) return null;
+    }
+    return null;
+}
+
+function encodeField(no, content) {
+    const prefix = [];
+    let tag = no * 8 + 2;
+    while (tag > 127) { prefix.push((tag & 127) | 128); tag = Math.floor(tag / 128); }
+    prefix.push(tag);
+    let len = content.length;
+    while (len > 127) { prefix.push((len & 127) | 128); len = Math.floor(len / 128); }
+    prefix.push(len);
+    const out = new Uint8Array(prefix.length + content.length);
+    out.set(prefix, 0);
+    out.set(content, prefix.length);
+    return out;
+}
+
+function byteString(bytes) {
+    let s = "";
+    for (let i = 0; i < bytes.length; i++) s += String.fromCharCode(bytes[i]);
+    return s;
+}
+
+function stringBytes(s) {
+    const out = new Uint8Array(s.length);
+    for (let i = 0; i < s.length; i++) out[i] = s.charCodeAt(i) & 255;
+    return out;
+}
+
+function fieldString(bytes, fields, no) {
+    for (const f of fields) {
+        if (f.no === no && f.wireType === 2 && f.end - f.contentStart <= 64) {
+            return byteString(bytes.subarray(f.contentStart, f.end));
         }
     }
-    if (changed) data[unknownFields] = kept;
-    return changed;
+    return "";
+}
+
+function badgeEntryType(content) {
+    let type = "", has2 = false, has3 = false, pos = 0;
+    while (pos < content.length) {
+        let tag = 0, shift = 0, b;
+        do { if (pos >= content.length) return ""; b = content[pos++]; tag += (b & 127) * Math.pow(2, shift); shift += 7; } while (b >= 128);
+        const no = Math.floor(tag / 8), wireType = tag % 8;
+        if (no < 1 || no > 10000) return "";
+        if (wireType === 0) { do { if (pos >= content.length) return ""; b = content[pos++]; } while (b >= 128); }
+        else if (wireType === 1) pos += 8;
+        else if (wireType === 5) pos += 4;
+        else if (wireType === 2) {
+            let len = 0; shift = 0;
+            do { if (pos >= content.length) return ""; b = content[pos++]; len += (b & 127) * Math.pow(2, shift); shift += 7; } while (b >= 128);
+            if (pos + len > content.length) return "";
+            if (no === 1 && len <= 64) type = byteString(content.subarray(pos, pos + len));
+            if (no === 2) has2 = true;
+            if (no === 3) has3 = true;
+            pos += len;
+        } else return "";
+        if (pos > content.length) return "";
+    }
+    return type && has2 && has3 ? type : "";
+}
+
+function componentIconType(content) {
+    let pos = 0;
+    while (pos < content.length) {
+        let tag = 0, shift = 0, b;
+        do { if (pos >= content.length) return ""; b = content[pos++]; tag += (b & 127) * Math.pow(2, shift); shift += 7; } while (b >= 128);
+        const no = Math.floor(tag / 8), wireType = tag % 8;
+        if (no < 1 || no > 10000) return "";
+        if (wireType === 0) { do { if (pos >= content.length) return ""; b = content[pos++]; } while (b >= 128); }
+        else if (wireType === 1) pos += 8;
+        else if (wireType === 5) pos += 4;
+        else if (wireType === 2) {
+            let len = 0; shift = 0;
+            do { if (pos >= content.length) return ""; b = content[pos++]; len += (b & 127) * Math.pow(2, shift); shift += 7; } while (b >= 128);
+            if (pos + len > content.length) return "";
+            if (no === 8) {
+                const kv = content.subarray(pos, pos + len);
+                const kvFields = parseFields(kv);
+                if (kvFields && fieldString(kv, kvFields, 1) === "icon_type") return fieldString(kv, kvFields, 2);
+            }
+            pos += len;
+        } else return "";
+        if (pos > content.length) return "";
+    }
+    return "";
+}
+
+function rewriteHeadTag(content, hidden) {
+    if (content.length < 10 || content[0] !== 10 || content[1] !== 8) return null;
+    const fields = parseFields(content);
+    if (!fields || fieldString(content, fields, 1) !== "head_tag") return null;
+    let valueField = null;
+    for (const f of fields) if (f.no === 2 && f.wireType === 2) valueField = f;
+    if (!valueField) return null;
+    const valueBytes = content.subarray(valueField.contentStart, valueField.end);
+    for (let i = 0; i < valueBytes.length; i++) if (valueBytes[i] > 127) return null;
+    let list;
+    try { list = JSON.parse(byteString(valueBytes)); } catch (e) { return null; }
+    if (!Array.isArray(list)) return null;
+    const kept = list.filter(item => {
+        try { return !hidden[JSON.parse(item).tag_type]; } catch (e) { return true; }
+    });
+    if (kept.length === list.length) return null;
+    const parts = [];
+    for (const f of fields) {
+        if (f === valueField) parts.push(encodeField(2, stringBytes(JSON.stringify(kept))));
+        else parts.push(content.subarray(f.start, f.end));
+    }
+    const total = parts.reduce((sum, p) => sum + p.length, 0);
+    const out = new Uint8Array(total);
+    let offset = 0;
+    for (const p of parts) { out.set(p, offset); offset += p.length; }
+    return out;
+}
+
+function hasBadgeMark(marks, start, end) {
+    let lo = 0;
+    let hi = marks.length;
+    while (lo < hi) {
+        const mid = Math.floor((lo + hi) / 2);
+        if (marks[mid] < start) lo = mid + 1;
+        else hi = mid;
+    }
+    return lo < marks.length && marks[lo] < end;
 }

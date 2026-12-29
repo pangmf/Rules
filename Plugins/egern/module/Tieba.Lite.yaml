@@ -9,6 +9,9 @@ compat_arguments:
   自动签到时间: '5 0 * * *'
   隐藏推荐页视频帖: 'true'
   隐藏推荐页抽奖帖: 'true'
+  隐藏推荐页游戏推广帖: 'true'
+  隐藏推荐页你可能感兴趣的吧: 'true'
+  隐藏推荐页实时热点: 'true'
   隐藏首页顶栏有料: 'true'
   隐藏首页顶栏直播: 'true'
   隐藏搜索框热词: 'true'
@@ -34,6 +37,11 @@ compat_arguments:
   隐藏侧栏社区工具: 'true'
   隐藏侧栏社区资产: 'true'
   隐藏侧栏休闲娱乐: 'true'
+  隐藏用户账号等级: 'true'
+  隐藏用户吧等级: 'true'
+  隐藏用户 VIP 图标: 'true'
+  隐藏用户印记徽章: 'true'
+  隐藏用户成就徽章: 'true'
 compat_arguments_schema:
   抓取签到参数:
     name: "抓取签到参数"
@@ -58,6 +66,24 @@ compat_arguments_schema:
       - 'false'
   隐藏推荐页抽奖帖:
     name: "隐藏推荐页抽奖帖"
+    default_value: 'true'
+    options:
+      - 'true'
+      - 'false'
+  隐藏推荐页游戏推广帖:
+    name: "隐藏推荐页游戏推广帖"
+    default_value: 'true'
+    options:
+      - 'true'
+      - 'false'
+  隐藏推荐页你可能感兴趣的吧:
+    name: "隐藏推荐页你可能感兴趣的吧"
+    default_value: 'true'
+    options:
+      - 'true'
+      - 'false'
+  隐藏推荐页实时热点:
+    name: "隐藏推荐页实时热点"
     default_value: 'true'
     options:
       - 'true'
@@ -212,6 +238,36 @@ compat_arguments_schema:
     options:
       - 'true'
       - 'false'
+  隐藏用户账号等级:
+    name: "隐藏用户账号等级"
+    default_value: 'true'
+    options:
+      - 'true'
+      - 'false'
+  隐藏用户吧等级:
+    name: "隐藏用户吧等级"
+    default_value: 'true'
+    options:
+      - 'true'
+      - 'false'
+  隐藏用户 VIP 图标:
+    name: "隐藏用户 VIP 图标"
+    default_value: 'true'
+    options:
+      - 'true'
+      - 'false'
+  隐藏用户印记徽章:
+    name: "隐藏用户印记徽章"
+    default_value: 'true'
+    options:
+      - 'true'
+      - 'false'
+  隐藏用户成就徽章:
+    name: "隐藏用户成就徽章"
+    default_value: 'true'
+    options:
+      - 'true'
+      - 'false'
 
 rules:
   - domain:
@@ -266,6 +322,9 @@ scriptings:
         signAll: "{{{每日自动签到}}}"
         hideVideoPost: "{{{隐藏推荐页视频帖}}}"
         hideLotteryPost: "{{{隐藏推荐页抽奖帖}}}"
+        hideGamePromo: "{{{隐藏推荐页游戏推广帖}}}"
+        hideInterestForum: "{{{隐藏推荐页你可能感兴趣的吧}}}"
+        hideHotCard: "{{{隐藏推荐页实时热点}}}"
         hideTopMaterial: "{{{隐藏首页顶栏有料}}}"
         hideTopLive: "{{{隐藏首页顶栏直播}}}"
         hideSearchWord: "{{{隐藏搜索框热词}}}"
@@ -291,6 +350,11 @@ scriptings:
         hideSidebarTools: "{{{隐藏侧栏社区工具}}}"
         hideSidebarAssets: "{{{隐藏侧栏社区资产}}}"
         hideSidebarLeisure: "{{{隐藏侧栏休闲娱乐}}}"
+        hideAccountLevel: "{{{隐藏用户账号等级}}}"
+        hideForumLevel: "{{{隐藏用户吧等级}}}"
+        hideVipIcon: "{{{隐藏用户 VIP 图标}}}"
+        hidePersonalIcon: "{{{隐藏用户印记徽章}}}"
+        hideAchievementIcon: "{{{隐藏用户成就徽章}}}"
   - http_request:
       name: Tieba History Request
       match: '^https?://tieba\.baidu\.com/c/f/forum/gethistoryforum'
@@ -302,6 +366,9 @@ scriptings:
         signAll: "{{{每日自动签到}}}"
         hideVideoPost: "{{{隐藏推荐页视频帖}}}"
         hideLotteryPost: "{{{隐藏推荐页抽奖帖}}}"
+        hideGamePromo: "{{{隐藏推荐页游戏推广帖}}}"
+        hideInterestForum: "{{{隐藏推荐页你可能感兴趣的吧}}}"
+        hideHotCard: "{{{隐藏推荐页实时热点}}}"
         hideTopMaterial: "{{{隐藏首页顶栏有料}}}"
         hideTopLive: "{{{隐藏首页顶栏直播}}}"
         hideSearchWord: "{{{隐藏搜索框热词}}}"
@@ -327,9 +394,14 @@ scriptings:
         hideSidebarTools: "{{{隐藏侧栏社区工具}}}"
         hideSidebarAssets: "{{{隐藏侧栏社区资产}}}"
         hideSidebarLeisure: "{{{隐藏侧栏休闲娱乐}}}"
+        hideAccountLevel: "{{{隐藏用户账号等级}}}"
+        hideForumLevel: "{{{隐藏用户吧等级}}}"
+        hideVipIcon: "{{{隐藏用户 VIP 图标}}}"
+        hidePersonalIcon: "{{{隐藏用户印记徽章}}}"
+        hideAchievementIcon: "{{{隐藏用户成就徽章}}}"
   - http_response:
       name: Tieba Json Filter
-      match: '^https?://(?:(?:tiebac|c\.tieba)\.baidu\.com/c/s/sync$|tiebac\.baidu\.com/(?:c/u/user/profile|c/f/sidebar/home|c/(?:f/(?:search/discover|frs/frsBottom|forum/forumGuide)))|tieba\.baidu\.com/(?:mo/q/search/(?:startPage|getRankList|multsearch)\?|c/f/(?:forum/(?:gethistoryforum|getForumAlbum)|search/discover)))'
+      match: '^https?://(?:(?:tiebac|c\.tieba)\.baidu\.com/c/s/sync$|tiebac\.baidu\.com/(?:c/u/user/profile|c/u/feed/userpost|c/f/sidebar/home|c/(?:f/(?:search/discover|frs/frsBottom|forum/forumGuide)))|tieba\.baidu\.com/(?:mo/q/search/(?:startPage|getRankList|multsearch)\?|c/f/(?:forum/(?:gethistoryforum|getForumAlbum)|search/discover)))'
       script_url: https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/scripts/egern/nekosayax/tieba-lite-json.js
       body_required: true
       max_size: 0
@@ -338,6 +410,9 @@ scriptings:
         signAll: "{{{每日自动签到}}}"
         hideVideoPost: "{{{隐藏推荐页视频帖}}}"
         hideLotteryPost: "{{{隐藏推荐页抽奖帖}}}"
+        hideGamePromo: "{{{隐藏推荐页游戏推广帖}}}"
+        hideInterestForum: "{{{隐藏推荐页你可能感兴趣的吧}}}"
+        hideHotCard: "{{{隐藏推荐页实时热点}}}"
         hideTopMaterial: "{{{隐藏首页顶栏有料}}}"
         hideTopLive: "{{{隐藏首页顶栏直播}}}"
         hideSearchWord: "{{{隐藏搜索框热词}}}"
@@ -363,6 +438,11 @@ scriptings:
         hideSidebarTools: "{{{隐藏侧栏社区工具}}}"
         hideSidebarAssets: "{{{隐藏侧栏社区资产}}}"
         hideSidebarLeisure: "{{{隐藏侧栏休闲娱乐}}}"
+        hideAccountLevel: "{{{隐藏用户账号等级}}}"
+        hideForumLevel: "{{{隐藏用户吧等级}}}"
+        hideVipIcon: "{{{隐藏用户 VIP 图标}}}"
+        hidePersonalIcon: "{{{隐藏用户印记徽章}}}"
+        hideAchievementIcon: "{{{隐藏用户成就徽章}}}"
   - http_response:
       name: Tieba Protobuf Ad Filter
       match: '^https?://(?:tiebac|c\.tieba)\.baidu\.com/c/(?:b/ad/adBid|f/(?:frs/(?:page|threadlist|generalTabList)|ad/getFeedAd|pb/page|excellent/personalized))\?cmd'
@@ -370,11 +450,19 @@ scriptings:
       env:
         hideVideoPost: "{{{隐藏推荐页视频帖}}}"
         hideLotteryPost: "{{{隐藏推荐页抽奖帖}}}"
+        hideGamePromo: "{{{隐藏推荐页游戏推广帖}}}"
+        hideInterestForum: "{{{隐藏推荐页你可能感兴趣的吧}}}"
+        hideHotCard: "{{{隐藏推荐页实时热点}}}"
         hideRecForum: "{{{隐藏吧内热门吧推荐}}}"
         hideHotTopic: "{{{隐藏吧内热点}}}"
         hideHotDiscuss: "{{{隐藏吧内吧友热议}}}"
         hideDailyTopic: "{{{隐藏吧内每日话题}}}"
         hideFrsLotteryPost: "{{{隐藏吧内抽奖帖}}}"
+        hideAccountLevel: "{{{隐藏用户账号等级}}}"
+        hideForumLevel: "{{{隐藏用户吧等级}}}"
+        hideVipIcon: "{{{隐藏用户 VIP 图标}}}"
+        hidePersonalIcon: "{{{隐藏用户印记徽章}}}"
+        hideAchievementIcon: "{{{隐藏用户成就徽章}}}"
       body_required: true
       binary_body: true
       max_size: 0

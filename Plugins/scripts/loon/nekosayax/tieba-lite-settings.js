@@ -3,6 +3,9 @@ const ITEMS = [
   { k: "signAll", n: "每日自动签到" },
   { k: "hideVideoPost", n: "隐藏推荐页视频帖" },
   { k: "hideLotteryPost", n: "隐藏推荐页抽奖帖" },
+  { k: "hideGamePromo", n: "隐藏推荐页游戏推广帖" },
+  { k: "hideInterestForum", n: "隐藏推荐页你可能感兴趣的吧" },
+  { k: "hideHotCard", n: "隐藏推荐页实时热点" },
   { k: "hideTopMaterial", n: "隐藏首页顶栏有料" },
   { k: "hideTopLive", n: "隐藏首页顶栏直播" },
   { k: "hideSearchWord", n: "隐藏搜索框热词" },
@@ -27,12 +30,17 @@ const ITEMS = [
   { k: "hideSidebarPromo", n: "隐藏侧栏推广入口" },
   { k: "hideSidebarTools", n: "隐藏侧栏社区工具" },
   { k: "hideSidebarAssets", n: "隐藏侧栏社区资产" },
-  { k: "hideSidebarLeisure", n: "隐藏侧栏休闲娱乐" }
+  { k: "hideSidebarLeisure", n: "隐藏侧栏休闲娱乐" },
+  { k: "hideAccountLevel", n: "隐藏用户账号等级" },
+  { k: "hideForumLevel", n: "隐藏用户吧等级" },
+  { k: "hideVipIcon", n: "隐藏用户 VIP 图标" },
+  { k: "hidePersonalIcon", n: "隐藏用户印记徽章" },
+  { k: "hideAchievementIcon", n: "隐藏用户成就徽章" }
 ];
 const SETTINGS_KEY = "TiebaConfig";
 const url = $request.url;
 const a = $argument;
-const args = { captureSign: a["抓取签到参数"], signAll: a["每日自动签到"], hideVideoPost: a["隐藏推荐页视频帖"], hideLotteryPost: a["隐藏推荐页抽奖帖"], hideTopMaterial: a["隐藏首页顶栏有料"], hideTopLive: a["隐藏首页顶栏直播"], hideSearchWord: a["隐藏搜索框热词"], hideRank: a["隐藏搜索页热榜"], hideQuickAccess: a["隐藏搜索页快捷访问"], hideSearchHot: a["隐藏搜索结果页实时热点"], hideGuessLike: a["隐藏搜索结果页猜你还想搜"], hideRelatedUser: a["隐藏搜索结果页相关用户"], hideSearchMiniApp: a["隐藏搜索结果页小应用"], hideBang: a["隐藏进吧页吧单来袭"], hideForumHead: a["隐藏吧主页聊天频道与标签"], hideForumActivity: a["隐藏吧主页活动卡"], hideFriendForum: a["隐藏吧主页友情吧"], hideRecForum: a["隐藏吧内热门吧推荐"], hideHotTopic: a["隐藏吧内热点"], hideHotDiscuss: a["隐藏吧内吧友热议"], hideDailyTopic: a["隐藏吧内每日话题"], hideFrsLotteryPost: a["隐藏吧内抽奖帖"], hideAux: a["隐藏我的页辅助功能"], hideProfilePromo: a["隐藏我的页推广入口"], hideCommonFunc: a["隐藏我的页常用功能"], hideSidebarPromo: a["隐藏侧栏推广入口"], hideSidebarTools: a["隐藏侧栏社区工具"], hideSidebarAssets: a["隐藏侧栏社区资产"], hideSidebarLeisure: a["隐藏侧栏休闲娱乐"] };
+const args = { captureSign: a["抓取签到参数"], signAll: a["每日自动签到"], hideVideoPost: a["隐藏推荐页视频帖"], hideLotteryPost: a["隐藏推荐页抽奖帖"], hideGamePromo: a["隐藏推荐页游戏推广帖"], hideInterestForum: a["隐藏推荐页你可能感兴趣的吧"], hideHotCard: a["隐藏推荐页实时热点"], hideTopMaterial: a["隐藏首页顶栏有料"], hideTopLive: a["隐藏首页顶栏直播"], hideSearchWord: a["隐藏搜索框热词"], hideRank: a["隐藏搜索页热榜"], hideQuickAccess: a["隐藏搜索页快捷访问"], hideSearchHot: a["隐藏搜索结果页实时热点"], hideGuessLike: a["隐藏搜索结果页猜你还想搜"], hideRelatedUser: a["隐藏搜索结果页相关用户"], hideSearchMiniApp: a["隐藏搜索结果页小应用"], hideBang: a["隐藏进吧页吧单来袭"], hideForumHead: a["隐藏吧主页聊天频道与标签"], hideForumActivity: a["隐藏吧主页活动卡"], hideFriendForum: a["隐藏吧主页友情吧"], hideRecForum: a["隐藏吧内热门吧推荐"], hideHotTopic: a["隐藏吧内热点"], hideHotDiscuss: a["隐藏吧内吧友热议"], hideDailyTopic: a["隐藏吧内每日话题"], hideFrsLotteryPost: a["隐藏吧内抽奖帖"], hideAux: a["隐藏我的页辅助功能"], hideProfilePromo: a["隐藏我的页推广入口"], hideCommonFunc: a["隐藏我的页常用功能"], hideSidebarPromo: a["隐藏侧栏推广入口"], hideSidebarTools: a["隐藏侧栏社区工具"], hideSidebarAssets: a["隐藏侧栏社区资产"], hideSidebarLeisure: a["隐藏侧栏休闲娱乐"], hideAccountLevel: a["隐藏用户账号等级"], hideForumLevel: a["隐藏用户吧等级"], hideVipIcon: a["隐藏用户 VIP 图标"], hidePersonalIcon: a["隐藏用户印记徽章"], hideAchievementIcon: a["隐藏用户成就徽章"] };
 let saved = {};
 try { const raw = $persistentStore.read(SETTINGS_KEY); if (raw) saved = JSON.parse(raw); } catch (e) {}
 const cur = {};
@@ -338,7 +346,7 @@ function renderSettings(items, cur) {
       });
     }
     renderAccounts();
-    if (D.accounts.length) {
+    if (D.accounts.length && (V.captureSign || V.signAll)) {
       fetch("/tbpure/sign-status?_t=" + Date.now()).then(function(r) { return r.json(); }).then(function(j) {
         if (!j || !j.ok || !Array.isArray(j.accounts)) return;
         var changed = false;
@@ -352,12 +360,13 @@ function renderSettings(items, cur) {
     }
 
     var groups = [
-      { title: "首页", keys: ["hideVideoPost", "hideLotteryPost", "hideTopMaterial", "hideTopLive"] },
+      { title: "首页", keys: ["hideVideoPost", "hideLotteryPost", "hideGamePromo", "hideInterestForum", "hideHotCard", "hideTopMaterial", "hideTopLive"] },
       { title: "搜索", keys: ["hideSearchWord", "hideRank", "hideQuickAccess", "hideSearchHot", "hideGuessLike", "hideRelatedUser", "hideSearchMiniApp"] },
       { title: "进吧", keys: ["hideBang"] },
       { title: "吧内", keys: ["hideForumHead", "hideForumActivity", "hideFriendForum", "hideRecForum", "hideHotTopic", "hideHotDiscuss", "hideDailyTopic", "hideFrsLotteryPost"] },
       { title: "我的", keys: ["hideAux", "hideProfilePromo", "hideCommonFunc"] },
-      { title: "侧栏", keys: ["hideSidebarPromo", "hideSidebarTools", "hideSidebarAssets", "hideSidebarLeisure"] }
+      { title: "侧栏", keys: ["hideSidebarPromo", "hideSidebarTools", "hideSidebarAssets", "hideSidebarLeisure"] },
+      { title: "其他", keys: ["hideAccountLevel", "hideForumLevel", "hideVipIcon", "hidePersonalIcon", "hideAchievementIcon"] }
     ];
 
     var itemsByKey = {};

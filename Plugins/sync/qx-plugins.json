@@ -66,29 +66,29 @@
    "update_interval": 2592000,
    "fetch_ua": null,
    "script_subdir": "NSRingo/WeatherKit",
-   "upstream_sha256": "9a153d575761dda3b25116c751085ec56ad9c312991892cc6d18de58bae89256",
-   "local_sha256": "f3eb3787a98d041aa2f22288633b14890f8dcd39663d6bac098b0a976713eac8",
-   "bytes": 2238,
-   "fetched_at": "2026-12-11T05:13:13.928766+00:00",
+   "upstream_sha256": "fdd8403c7170eb531990e77ecb7e51bbc73f8eead83f3748a55db21e57150fc9",
+   "local_sha256": "5dcbd46fa950550c54ad77dc77ca02ed944cf116dded65bc846c74c33d9a957f",
+   "bytes": 2328,
+   "fetched_at": "2026-12-29T03:25:00+00:00",
    "scripts": [
-    "https://github.com/NSRingo/WeatherKit/releases/download/v3.3.2/request.bundle.js",
-    "https://github.com/NSRingo/WeatherKit/releases/download/v3.3.2/response.bundle.js"
+    "https://github.com/NSRingo/WeatherKit/releases/download/v4.0.0/request.bundle.js",
+    "https://github.com/NSRingo/WeatherKit/releases/download/v4.0.0/response.bundle.js"
    ],
    "notes": null,
    "script_records": [
     {
-     "source_url": "https://github.com/NSRingo/WeatherKit/releases/download/v3.3.2/request.bundle.js",
+     "source_url": "https://github.com/NSRingo/WeatherKit/releases/download/v4.0.0/request.bundle.js",
      "local_path": "Plugins/scripts/shared/NSRingo/request.bundle.js",
      "author": "NSRingo",
-     "sha256": "2cee3efd26374dc501d829fedfe5f0157b895c177338d394498220f2697c5462",
-     "bytes": 180168
+     "sha256": "364719a335904c36d9aa69107f92fb84c7f9fd45ffd57ed7206a800d0a26f50c",
+     "bytes": 265969
     },
     {
-     "source_url": "https://github.com/NSRingo/WeatherKit/releases/download/v3.3.2/response.bundle.js",
+     "source_url": "https://github.com/NSRingo/WeatherKit/releases/download/v4.0.0/response.bundle.js",
      "local_path": "Plugins/scripts/shared/NSRingo/response.bundle.js",
      "author": "NSRingo",
-     "sha256": "495fa3a3f6f80f5d9cf2e7cc97a059d56638ed68a24047c1cea266745e8b8bec",
-     "bytes": 286491
+     "sha256": "f48e0309fb8925ab5e4f2c096567a324c45e5d6340b5e10622e5a4e384a4fd83",
+     "bytes": 460253
     }
    ]
   },

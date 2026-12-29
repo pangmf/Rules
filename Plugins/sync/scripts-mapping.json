@@ -59,16 +59,6 @@
   "bytes": 117536,
   "sha256": "ded5d3650176881f3284379ea78f06d047c255ef0a23c4db9738cf891b91145d"
  },
- "https://github.com/NSRingo/WeatherKit/releases/download/v3.3.2/request.bundle.js": {
-  "path": "Plugins/scripts/shared/NSRingo/request.bundle.2.js",
-  "bytes": 180133,
-  "sha256": "da05af299dd2172e1c25a2bff349cdda268114ee7fc43340cc48da29c76ea033"
- },
- "https://github.com/NSRingo/WeatherKit/releases/download/v3.3.2/response.bundle.js": {
-  "path": "Plugins/scripts/shared/NSRingo/response.bundle.2.js",
-  "bytes": 286476,
-  "sha256": "ce1db90d77c44fce972db0c2e319845fc1d6a276d41d772c0294882e59d7f999"
- },
  "https://raw.githubusercontent.com/MaYIHEI/paperclip/refs/heads/main/app/agentrouter/agentrouter.js": {
   "path": "Plugins/scripts/shared/MaYIHEI/agentrouter.js",
   "bytes": 20977,
@@ -373,23 +363,23 @@
  },
  "https://raw.githubusercontent.com/nekosayax/TiebaLite/main/scripts/loon/proto.js": {
   "path": "Plugins/scripts/loon/nekosayax/tieba-lite-proto.js",
-  "bytes": 85747,
-  "sha256": "99653eac8816e84dff9f2e0a7c07a3346f2202aa1b22275e29943f1349e86aa1"
+  "bytes": 23649,
+  "sha256": "8c9dd7526b5e0285b79aacadca2d051bbb5cac5164012e147e93df170f545f97"
  },
  "https://raw.githubusercontent.com/nekosayax/TiebaLite/main/scripts/loon/settings.js": {
   "path": "Plugins/scripts/loon/nekosayax/tieba-lite-settings.js",
-  "bytes": 18732,
-  "sha256": "0eefe5632b8dfadbe38608c0c1c95d56a1282e0c9319d5d7cb6ea55005b08629"
+  "bytes": 19838,
+  "sha256": "2a734ab772890eb41767ebbe1997d15fae37daa78d9fcf930f5376472f76a0e5"
  },
  "https://raw.githubusercontent.com/nekosayax/TiebaLite/main/scripts/egern/proto.js": {
   "path": "Plugins/scripts/egern/nekosayax/tieba-lite-proto.js",
-  "bytes": 85464,
-  "sha256": "f968345a2adaf87ab3b59236fc51de3894aca52dbf4b586191727a9ee5098654"
+  "bytes": 22992,
+  "sha256": "058b1a084c93db7121602adcbe09bf98824df8d204b911a6ba848b933367a42e"
  },
  "https://raw.githubusercontent.com/nekosayax/TiebaLite/main/scripts/egern/settings.js": {
   "path": "Plugins/scripts/egern/nekosayax/tieba-lite-settings.js",
-  "bytes": 17349,
-  "sha256": "ec58d928e63f15d410c87fa1ec6b3d4127ec93d06289ff10da2e88efc3a012d5"
+  "bytes": 18054,
+  "sha256": "dd796bdefd14ba748160a33b840cf84b6472c0387eebec147323663441bfbdbe"
  },
  "https://raw.githubusercontent.com/xingjiu29/Zhihu/refs/heads/main/Zhihu.js": {
   "path": "Plugins/scripts/shared/xingjiu29/Zhihu.js",
@@ -460,5 +450,65 @@
   "path": "Plugins/scripts/shared/Xiang-0925/taobao-coin-sign.js",
   "bytes": 894,
   "sha256": "b457159481c1a983da25ee49f85ab733616f856475f1578bd02e57d771d579ac"
+ },
+ "https://github.com/NSRingo/WeatherKit/releases/download/v4.0.0/request.bundle.js": {
+  "path": "Plugins/scripts/shared/NSRingo/request.bundle.2.js",
+  "bytes": 265969,
+  "sha256": "364719a335904c36d9aa69107f92fb84c7f9fd45ffd57ed7206a800d0a26f50c"
+ },
+ "https://github.com/NSRingo/WeatherKit/releases/download/v4.0.0/response.bundle.js": {
+  "path": "Plugins/scripts/shared/NSRingo/response.bundle.2.js",
+  "bytes": 460253,
+  "sha256": "f48e0309fb8925ab5e4f2c096567a324c45e5d6340b5e10622e5a4e384a4fd83"
+ },
+ "https://raw.githubusercontent.com/nekosayax/TiebaLite/main/scripts/loon/sign.js": {
+  "path": "Plugins/scripts/loon/nekosayax/tieba-lite-sign.js",
+  "bytes": 12885,
+  "sha256": "7a7c0e96640e5b157aadd9c064ec3d66448aef78eef905e1ac2b699af2baeb6d"
+ },
+ "https://raw.githubusercontent.com/nekosayax/TiebaLite/main/scripts/loon/json.js": {
+  "path": "Plugins/scripts/loon/nekosayax/tieba-lite-json.js",
+  "bytes": 13948,
+  "sha256": "6c226857f557d6cbbdd1dd430eb5096fa6580add27ccf7572b0998f917cf680f"
+ },
+ "https://raw.githubusercontent.com/nekosayax/TiebaLite/main/scripts/egern/sign.js": {
+  "path": "Plugins/scripts/egern/nekosayax/tieba-lite-sign.js",
+  "bytes": 12497,
+  "sha256": "f7511935fd7713384d5f5a26b65fb13666ad71d63e3b7bae290c115e54a84cdc"
+ },
+ "https://raw.githubusercontent.com/nekosayax/TiebaLite/main/scripts/egern/json.js": {
+  "path": "Plugins/scripts/egern/nekosayax/tieba-lite-json.js",
+  "bytes": 12469,
+  "sha256": "aa3987207a5681d575238e59560cfd89ae042e4ea34adac39762639a262ce46e"
+ },
+ "https://raw.githubusercontent.com/nekosayax/TiebaLite/main/scripts/surge/sign.js": {
+  "path": "Plugins/scripts/shared/nekosayax/tieba-lite-sign.js",
+  "bytes": 12787,
+  "sha256": "cd7c46d1e0842cf37e34d6ccd961929a3bdd273e90c884bdb11903a2e423a12a"
+ },
+ "https://raw.githubusercontent.com/nekosayax/TiebaLite/main/scripts/surge/settings.js": {
+  "path": "Plugins/scripts/shared/nekosayax/tieba-lite-settings.js",
+  "bytes": 18082,
+  "sha256": "880f2b338cc350c7aaa2aeb07833ca2372a7a47ead924952f8fb1a5c295768c7"
+ },
+ "https://raw.githubusercontent.com/nekosayax/TiebaLite/main/scripts/surge/json.js": {
+  "path": "Plugins/scripts/shared/nekosayax/tieba-lite-json.js",
+  "bytes": 12669,
+  "sha256": "ee3e894d9f1219637d410d74f3a9dc9e0881dfac3f7e080588be69650b1e1baa"
+ },
+ "https://raw.githubusercontent.com/nekosayax/TiebaLite/main/scripts/surge/proto.js": {
+  "path": "Plugins/scripts/shared/nekosayax/tieba-lite-proto.js",
+  "bytes": 23267,
+  "sha256": "f4ee48f20c5f79fc2cfa477a44415d5c7a3760746e0acf59ba6650c0e0bfdee4"
+ },
+ "https://raw.githubusercontent.com/Hey-sayiwanna/Surge-Modules/main/JD/JDPure.v24.js": {
+  "path": "Plugins/scripts/shared/Hey-sayiwanna/JDPure.v24.js",
+  "bytes": 57789,
+  "sha256": "e65f29827e96661713c3106973ada8847ccdf713ebc839bb83ce18e1bf977e7c"
+ },
+ "https://raw.githubusercontent.com/ZenmoFeiShi/Qx/refs/heads/main/teld.js?v=1.2.0": {
+  "path": "Plugins/scripts/qx/ZenmoFeiShi/teld.js",
+  "bytes": 44152,
+  "sha256": "23ca4cfb9cfcbd5e95a191ceec2e9100ec394f03ec69fc8ec379e4e84356c9e3"
  }
 }

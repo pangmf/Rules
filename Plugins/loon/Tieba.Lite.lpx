@@ -13,6 +13,9 @@
 自动签到时间 = input,"5 0 * * *",tag=自动签到时间
 隐藏推荐页视频帖 = switch,true,tag=隐藏推荐页视频帖
 隐藏推荐页抽奖帖 = switch,true,tag=隐藏推荐页抽奖帖
+隐藏推荐页游戏推广帖 = switch,true,tag=隐藏推荐页游戏推广帖
+隐藏推荐页你可能感兴趣的吧 = switch,true,tag=隐藏推荐页你可能感兴趣的吧
+隐藏推荐页实时热点 = switch,true,tag=隐藏推荐页实时热点
 隐藏首页顶栏有料 = switch,true,tag=隐藏首页顶栏有料
 隐藏首页顶栏直播 = switch,true,tag=隐藏首页顶栏直播
 隐藏搜索框热词 = switch,true,tag=隐藏搜索框热词
@@ -38,6 +41,11 @@
 隐藏侧栏社区工具 = switch,true,tag=隐藏侧栏社区工具
 隐藏侧栏社区资产 = switch,true,tag=隐藏侧栏社区资产
 隐藏侧栏休闲娱乐 = switch,true,tag=隐藏侧栏休闲娱乐
+隐藏用户账号等级 = switch,true,tag=隐藏用户账号等级
+隐藏用户吧等级 = switch,true,tag=隐藏用户吧等级
+隐藏用户 VIP 图标 = switch,true,tag=隐藏用户 VIP 图标
+隐藏用户印记徽章 = switch,true,tag=隐藏用户印记徽章
+隐藏用户成就徽章 = switch,true,tag=隐藏用户成就徽章
 
 [Rule]
 DOMAIN,180.76.76.200,REJECT-DROP
@@ -55,9 +63,9 @@ response if ${url} ~= /^https?:\/\/(?:tiebac|c\.tieba)\.baidu\.com\/c\/f\/frs\/g
 
 [Script]
 request if ${url} ~= /^https?:\/\/tieba\.baidu\.com\/tbpure\/sign-status(?:\?|$)/ then script("https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/scripts/loon/nekosayax/tieba-lite-sign.js", {${抓取签到参数}, ${每日自动签到}}) with tag="tieba-sign-status", timeout=30
-request if ${url} ~= /^https?:\/\/tieba\.baidu\.com\/tbpure\/(?:settings|save|reset|remove-account)?(?:\?|$)/ then script("https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/scripts/loon/nekosayax/tieba-lite-settings.js", {${抓取签到参数}, ${每日自动签到}, ${隐藏推荐页视频帖}, ${隐藏推荐页抽奖帖}, ${隐藏首页顶栏有料}, ${隐藏首页顶栏直播}, ${隐藏搜索框热词}, ${隐藏搜索页热榜}, ${隐藏搜索页快捷访问}, ${隐藏搜索结果页实时热点}, ${隐藏搜索结果页猜你还想搜}, ${隐藏搜索结果页相关用户}, ${隐藏搜索结果页小应用}, ${隐藏进吧页吧单来袭}, ${隐藏吧主页聊天频道与标签}, ${隐藏吧主页活动卡}, ${隐藏吧主页友情吧}, ${隐藏吧内热门吧推荐}, ${隐藏吧内热点}, ${隐藏吧内吧友热议}, ${隐藏吧内每日话题}, ${隐藏吧内抽奖帖}, ${隐藏我的页辅助功能}, ${隐藏我的页推广入口}, ${隐藏我的页常用功能}, ${隐藏侧栏推广入口}, ${隐藏侧栏社区工具}, ${隐藏侧栏社区资产}, ${隐藏侧栏休闲娱乐}}) with tag="tieba-settings"
-response if ${url} ~= /^https?:\/\/(?:(?:tiebac|c\.tieba)\.baidu\.com\/c\/s\/sync$|tiebac\.baidu\.com\/(?:c\/u\/user\/profile|c\/f\/sidebar\/home|c\/(?:f\/(?:search\/discover|frs\/frsBottom|forum\/forumGuide)))|tieba\.baidu\.com\/(?:mo\/q\/search\/(?:startPage|getRankList|multsearch)\?|c\/f\/(?:forum\/(?:gethistoryforum|getForumAlbum)|search\/discover)))/ then script("https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/scripts/loon/nekosayax/tieba-lite-json.js", {${抓取签到参数}, ${每日自动签到}, ${隐藏推荐页视频帖}, ${隐藏推荐页抽奖帖}, ${隐藏首页顶栏有料}, ${隐藏首页顶栏直播}, ${隐藏搜索框热词}, ${隐藏搜索页热榜}, ${隐藏搜索页快捷访问}, ${隐藏搜索结果页实时热点}, ${隐藏搜索结果页猜你还想搜}, ${隐藏搜索结果页相关用户}, ${隐藏搜索结果页小应用}, ${隐藏进吧页吧单来袭}, ${隐藏吧主页聊天频道与标签}, ${隐藏吧主页活动卡}, ${隐藏吧主页友情吧}, ${隐藏吧内热门吧推荐}, ${隐藏吧内热点}, ${隐藏吧内吧友热议}, ${隐藏吧内每日话题}, ${隐藏吧内抽奖帖}, ${隐藏我的页辅助功能}, ${隐藏我的页推广入口}, ${隐藏我的页常用功能}, ${隐藏侧栏推广入口}, ${隐藏侧栏社区工具}, ${隐藏侧栏社区资产}, ${隐藏侧栏休闲娱乐}}) with tag="tieba-json", requires_body=true
-response if ${url} ~= /^https?:\/\/(?:tiebac|c\.tieba)\.baidu\.com\/c\/(?:b\/ad\/adBid|f\/(?:frs\/(?:page|threadlist|generalTabList)|ad\/getFeedAd|pb\/page|excellent\/personalized))\?cmd/ then script("https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/scripts/loon/nekosayax/tieba-lite-proto.js", {${隐藏推荐页视频帖}, ${隐藏推荐页抽奖帖}, ${隐藏吧内热门吧推荐}, ${隐藏吧内热点}, ${隐藏吧内吧友热议}, ${隐藏吧内每日话题}, ${隐藏吧内抽奖帖}}) with tag="tieba-proto", requires_body=true, binary_body_mode=true
+request if ${url} ~= /^https?:\/\/tieba\.baidu\.com\/tbpure\/(?:settings|save|reset|remove-account)?(?:\?|$)/ then script("https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/scripts/loon/nekosayax/tieba-lite-settings.js", {${抓取签到参数}, ${每日自动签到}, ${隐藏推荐页视频帖}, ${隐藏推荐页抽奖帖}, ${隐藏推荐页游戏推广帖}, ${隐藏推荐页你可能感兴趣的吧}, ${隐藏推荐页实时热点}, ${隐藏首页顶栏有料}, ${隐藏首页顶栏直播}, ${隐藏搜索框热词}, ${隐藏搜索页热榜}, ${隐藏搜索页快捷访问}, ${隐藏搜索结果页实时热点}, ${隐藏搜索结果页猜你还想搜}, ${隐藏搜索结果页相关用户}, ${隐藏搜索结果页小应用}, ${隐藏进吧页吧单来袭}, ${隐藏吧主页聊天频道与标签}, ${隐藏吧主页活动卡}, ${隐藏吧主页友情吧}, ${隐藏吧内热门吧推荐}, ${隐藏吧内热点}, ${隐藏吧内吧友热议}, ${隐藏吧内每日话题}, ${隐藏吧内抽奖帖}, ${隐藏我的页辅助功能}, ${隐藏我的页推广入口}, ${隐藏我的页常用功能}, ${隐藏侧栏推广入口}, ${隐藏侧栏社区工具}, ${隐藏侧栏社区资产}, ${隐藏侧栏休闲娱乐}, ${隐藏用户账号等级}, ${隐藏用户吧等级}, ${隐藏用户 VIP 图标}, ${隐藏用户印记徽章}, ${隐藏用户成就徽章}}) with tag="tieba-settings"
+response if ${url} ~= /^https?:\/\/(?:(?:tiebac|c\.tieba)\.baidu\.com\/c\/s\/sync$|tiebac\.baidu\.com\/(?:c\/u\/user\/profile|c\/u\/feed\/userpost|c\/f\/sidebar\/home|c\/(?:f\/(?:search\/discover|frs\/frsBottom|forum\/forumGuide)))|tieba\.baidu\.com\/(?:mo\/q\/search\/(?:startPage|getRankList|multsearch)\?|c\/f\/(?:forum\/(?:gethistoryforum|getForumAlbum)|search\/discover)))/ then script("https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/scripts/loon/nekosayax/tieba-lite-json.js", {${抓取签到参数}, ${每日自动签到}, ${隐藏推荐页视频帖}, ${隐藏推荐页抽奖帖}, ${隐藏推荐页游戏推广帖}, ${隐藏推荐页你可能感兴趣的吧}, ${隐藏推荐页实时热点}, ${隐藏首页顶栏有料}, ${隐藏首页顶栏直播}, ${隐藏搜索框热词}, ${隐藏搜索页热榜}, ${隐藏搜索页快捷访问}, ${隐藏搜索结果页实时热点}, ${隐藏搜索结果页猜你还想搜}, ${隐藏搜索结果页相关用户}, ${隐藏搜索结果页小应用}, ${隐藏进吧页吧单来袭}, ${隐藏吧主页聊天频道与标签}, ${隐藏吧主页活动卡}, ${隐藏吧主页友情吧}, ${隐藏吧内热门吧推荐}, ${隐藏吧内热点}, ${隐藏吧内吧友热议}, ${隐藏吧内每日话题}, ${隐藏吧内抽奖帖}, ${隐藏我的页辅助功能}, ${隐藏我的页推广入口}, ${隐藏我的页常用功能}, ${隐藏侧栏推广入口}, ${隐藏侧栏社区工具}, ${隐藏侧栏社区资产}, ${隐藏侧栏休闲娱乐}, ${隐藏用户账号等级}, ${隐藏用户吧等级}, ${隐藏用户 VIP 图标}, ${隐藏用户印记徽章}, ${隐藏用户成就徽章}}) with tag="tieba-json", requires_body=true
+response if ${url} ~= /^https?:\/\/(?:tiebac|c\.tieba)\.baidu\.com\/c\/(?:b\/ad\/adBid|f\/(?:frs\/(?:page|threadlist|generalTabList)|ad\/getFeedAd|pb\/page|excellent\/personalized))\?cmd/ then script("https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/scripts/loon/nekosayax/tieba-lite-proto.js", {${隐藏推荐页视频帖}, ${隐藏推荐页抽奖帖}, ${隐藏推荐页游戏推广帖}, ${隐藏推荐页你可能感兴趣的吧}, ${隐藏推荐页实时热点}, ${隐藏吧内热门吧推荐}, ${隐藏吧内热点}, ${隐藏吧内吧友热议}, ${隐藏吧内每日话题}, ${隐藏吧内抽奖帖}, ${隐藏用户账号等级}, ${隐藏用户吧等级}, ${隐藏用户 VIP 图标}, ${隐藏用户印记徽章}, ${隐藏用户成就徽章}}) with tag="tieba-proto", requires_body=true, binary_body_mode=true
 
 request if ${url} ~= /^https?:\/\/(?:tiebac|c\.tieba)\.baidu\.com\/(?:c\/u\/user\/profile)(?:\?|$)/ then script("https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/scripts/loon/nekosayax/tieba-lite-sign.js", {${抓取签到参数}, ${每日自动签到}}) with tag="tieba-sign-req", requires_body=true
 cron ${自动签到时间} then script("https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/scripts/loon/nekosayax/tieba-lite-sign.js", {${抓取签到参数}, ${每日自动签到}}) with timeout=300, tag="tieba-sign-cron"

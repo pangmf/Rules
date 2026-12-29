@@ -997,8 +997,8 @@
     "kind": "native",
     "path": "Plugins/loon/Meituan.lpx",
     "source_url": "https://raw.githubusercontent.com/Xiang-0925/Loon-Plugins/main/meituan.plugin",
-    "upstream_sha256": "3673684b8fc7783398086571a8b319e11a2ec8909efd23f3fc39fd3c7aeba0b2",
-    "note": "Xiang-0925 上游完全同步（2026-12-28），jq 反引号转引号、reject body 转 mock 脚本、旅行脚本本地化"
+    "upstream_sha256": "79d3c14e53bb5b1d79471bae94d2b2036f91edbb16e3b97a67631673f1c66926",
+    "note": "Xiang-0925 上游同步（2026-12-29 纯 jq 版跟进）：功能与本地等效，保留旅行页脚本本地化、mock-response 转 reject(200,body)、jq 引号转换、MeiTuan.png 图标、homepage，loon_version 压回 3.5.1(998) 不用上游 3.5.5"
    },
    "egern": {
     "kind": "reference",
@@ -2128,23 +2128,30 @@
     "kind": "native",
     "path": "Plugins/loon/iRingo.WeatherKit.lpx",
     "source_url": "https://github.com/NSRingo/WeatherKit/releases/latest/download/iRingo.WeatherKit.lpx",
-    "upstream_sha256": "e994f11d8eb987b81bda0c682e95287d4ee166cabf8a5563d2fa8aa4bdfe3e24"
+    "upstream_sha256": "d709c799e0001a7c8e268509cb8130c014399d19c78d89bf57ceac57f270720a",
+    "note": "WeatherKit 4.0.0（2026-12-29 同步）：新增 api/v3、Storage 参数语义变更；bundle 镜像本地化（含 qweather 网格本地引用），tag 保留「功能增强」"
    },
    "egern": {
     "kind": "native",
     "path": "Plugins/egern/module/iRingo.WeatherKit.Rewrite.yaml",
-    "note": "上游原生 Egern module（NSRingo WeatherKit）"
+    "note": "上游原生 Egern Rewrite module（NSRingo WeatherKit，2026-12-29 核对与上游一致）",
+    "source_url": "https://raw.githubusercontent.com/NSRingo/WeatherKit/main/modules/iRingo.WeatherKit.Rewrite.yaml",
+    "upstream_sha256": "ff8c41609e42338af01e4ab6e2d28206f90b2998e4b5c4e676c4a52b25f52828"
    },
    "qx": {
     "kind": "native",
     "path": "Plugins/qx/iRingo.WeatherKit.conf",
     "source_url": "https://github.com/NSRingo/WeatherKit/releases/latest/download/iRingo.WeatherKit.snippet",
-    "upstream_sha256": "9a153d575761dda3b25116c751085ec56ad9c312991892cc6d18de58bae89256",
-    "manifest_type": "native"
+    "upstream_sha256": "fdd8403c7170eb531990e77ecb7e51bbc73f8eead83f3748a55db21e57150fc9",
+    "manifest_type": "native",
+    "note": "WeatherKit 4.0.0（2026-12-29 同步）：新增 api/v3；bundle 镜像本地化（含 qweather 网格本地引用）"
    },
    "surge": {
     "kind": "native",
-    "path": "Plugins/surge/iRingo.WeatherKit.Rewrite.sgmodule"
+    "path": "Plugins/surge/iRingo.WeatherKit.Rewrite.sgmodule",
+    "source_url": "https://raw.githubusercontent.com/NSRingo/WeatherKit/main/modules/iRingo.WeatherKit.Rewrite.sgmodule",
+    "upstream_sha256": "ebde2886d28b5b2c25de2b3cc5ff40d3f44e571ae02913d3477b6c67e58cf7cf",
+    "note": "上游原生 Surge Rewrite module（2026-12-29 核对，category 保留本地「功能增强」）"
    },
    "exclusive": null
   },
@@ -2592,8 +2599,8 @@
     "kind": "native",
     "path": "Plugins/loon/JDPure.lpx",
     "source_url": "https://raw.githubusercontent.com/Hey-sayiwanna/Surge-Modules/main/JDPure.plugin",
-    "note": "上游 Loon 原版 JDPure.plugin",
-    "upstream_sha256": "f7b612bc30fc93a4d1905cccab31c58c2a1b04bee98701084f10646bdd6959b7"
+    "note": "上游 Loon 原版 JDPure.plugin v23（2026-12-29）：插件参数已删、开关进 App 内设置；脚本镜像 JDPure.v24.js 本地化，header-del 拆行保留 Reka 适配，图标保留本地",
+    "upstream_sha256": "453d74ebdc97e6483ab845f5350b6d86dbe837172800824679107cb5edf3a7bb"
    },
    "egern": {
     "kind": "reference",
@@ -2603,11 +2610,14 @@
     "kind": "native",
     "path": "Plugins/qx/JDPure.qx.conf",
     "source_url": "https://raw.githubusercontent.com/Hey-sayiwanna/Surge-Modules/main/JDPure.qx.conf",
-    "upstream_sha256": "13e38ba8b8bb2805f2679053af1c78434b6681dab76e05c51cde34803f57ce41"
+    "upstream_sha256": "48c48236c56f32d14fab27506192191ba3442f9a604f59010aa34012cdddc584"
    },
    "surge": {
     "kind": "native",
-    "path": "Plugins/surge/JDPure.sgmodule"
+    "path": "Plugins/surge/JDPure.sgmodule",
+    "source_url": "https://raw.githubusercontent.com/Hey-sayiwanna/Surge-Modules/main/JDPure.sgmodule",
+    "upstream_sha256": "7dbdc065ad2e6f4da9384f149e0da085019a4aab1117d13a8bf3446c9d2eefc7",
+    "note": "上游 Surge 原版 v23（2026-12-29 参数已删、新增 jd.local 阻断），脚本 JDPure.v24.js 本地化，category 改「去广告」、图标保留本地"
    },
    "exclusive": null
   },
@@ -2622,15 +2632,15 @@
     "kind": "native",
     "path": "Plugins/loon/Tieba.Lite.lpx",
     "source_url": "https://raw.githubusercontent.com/nekosayax/TiebaLite/main/Tieba.Lite.lpx",
-    "upstream_sha256": "42df0f625904eb8d77965068121349d540ea59dc25038ea6a2e2f204e1542434",
-    "note": "上游原生 Loon 版（贴吧 Lite），脚本镜像至 Plugins/scripts/loon/nekosayax/；默认不进主配置，与 BaiduTieba 两版并存二选一"
+    "upstream_sha256": "2853c528e17a46ccbac7d2a553de153b6a8935777af8a679d5965fab4bd1dbaf",
+    "note": "上游原生 Loon 版（贴吧 Lite，2026-12-29 新增 8 开关），脚本镜像至 Plugins/scripts/loon/nekosayax/ 并本地化引用，tag 改「去广告」；默认不进主配置，与 BaiduTieba 两版并存二选一"
    },
    "egern": {
     "kind": "native",
     "path": "Plugins/egern/module/Tieba.Lite.yaml",
     "source_url": "https://raw.githubusercontent.com/nekosayax/TiebaLite/main/Tieba.Lite.yaml",
-    "upstream_sha256": "4394e6a34a603577a6e6aee668cc54e0cc15222c050b60c942da4c1e207852ce",
-    "note": "上游原生 Egern module（贴吧 Lite），脚本镜像至 Plugins/scripts/egern/nekosayax/"
+    "upstream_sha256": "5400e2ce9e2be20b0c353b261441e1ee9692fc6e325761a9e06c157b4dd2ca2b",
+    "note": "上游原生 Egern module（贴吧 Lite，2026-12-29 新增 8 开关），脚本镜像至 Plugins/scripts/egern/nekosayax/ 并本地化引用"
    },
    "qx": {
     "kind": "none",
@@ -2638,7 +2648,10 @@
    },
    "surge": {
     "kind": "native",
-    "path": "Plugins/surge/Tieba.Lite.sgmodule"
+    "path": "Plugins/surge/Tieba.Lite.sgmodule",
+    "source_url": "https://raw.githubusercontent.com/nekosayax/TiebaLite/main/Tieba.Lite.sgmodule",
+    "upstream_sha256": "a58f094e041ade0830953bb8a83f0044419c1613924aa5e4a0dc3c8106100800",
+    "note": "上游原生 Surge 版（2026-12-29 新增 8 开关），脚本镜像 shared/nekosayax 并本地化，category 改「去广告」、图标保留本地"
    },
    "exclusive": null
   },
@@ -2890,8 +2903,8 @@
     "kind": "native",
     "path": "Plugins/qx/teld.conf",
     "source_url": "https://raw.githubusercontent.com/ZenmoFeiShi/Qx/main/docs/qx/teld.snippet",
-    "upstream_sha256": "03f9a90a0334b610c8c95d1db0cd41baf0e8e5375fb9923459a21ac3d9921ee9",
-    "note": "ZenmoFeiShi QX 原版（2026-12-26 站点同步），脚本镜像本仓库"
+    "upstream_sha256": "27e6fffbe8d146bd5ce08273f09835e75b51b4316f3c30f445327f8386ab6759",
+    "note": "ZenmoFeiShi QX 原版 v1.2.0（2026-12-29 同步），脚本镜像本仓库，本地 desc/category/任务订阅注释保留"
    },
    "surge": {
     "kind": "none",
@@ -4430,8 +4443,8 @@
     "kind": "native",
     "path": "Plugins/loon/TaobaoCoinSign.lpx",
     "source_url": "https://xiang-0925.github.io/Loon-Plugins/taobao-coin-sign.plugin",
-    "upstream_sha256": "725b0494aeb2756a0cb7e67f8f01cd58ea8c94323d43b2088de0b80d546ff6b0",
-    "note": "每天 8:40 自动签到，首次手动签一次存请求；脚本本地化并剥离 accept-encoding 重放；已并入自用签到/Cookie 合集"
+    "upstream_sha256": "3397fb134d34f9605ff37b9600a0a3c638e5b41293d8037668a6e15cd0c4a371",
+    "note": "每天 8:40 自动签到，首次手动签一次存请求；脚本本地化并剥离 accept-encoding 重放；已并入自用签到/Cookie 合集；2026-12-29 上游 loon_version=3.5.5 不跟进（压回/省略）、tag 保留「签到」"
    },
    "egern": {
     "kind": "reference",

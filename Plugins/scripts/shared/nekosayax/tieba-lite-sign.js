@@ -64,6 +64,14 @@ function loadSignData() {
 function saveSignData(data) {
   $persistentStore.write(JSON.stringify(data), SIGN_KEY);
 }
+function saveSignResult(id, name, lastResult) {
+  const data = loadSignData();
+  const acct = data.accounts[id];
+  if (!acct) return;
+  if (name) acct.name = name;
+  acct.lastResult = lastResult;
+  saveSignData(data);
+}
 function captureAccount(uid, pick) {
   const data = loadSignData();
   let acct = data.accounts[uid];
@@ -84,7 +92,8 @@ function fetchTbs(params, cb) {
     url: "https://tiebac.baidu.com/c/s/login",
     headers: { "Content-Type": "application/x-www-form-urlencoded", "User-Agent": "bdtb for Android 22.6.5.1" },
     body: encodeForm(fields),
-    timeout: 10
+    timeout: 10,
+    "auto-cookie": false
   }, (err, resp, body) => {
     let tbs = null, uid = null, name = null;
     try {
@@ -97,7 +106,8 @@ function fetchTbs(params, cb) {
     $httpClient.get({
       url: "https://tieba.baidu.com/dc/common/tbs",
       headers: { "User-Agent": UA, "Cookie": cookieOf(params) },
-      timeout: 10
+      timeout: 10,
+      "auto-cookie": false
     }, (err2, resp2, body2) => {
       let tbs2 = null;
       try {
@@ -118,7 +128,8 @@ function fetchUnsigned(params, cb) {
     url: "https://tiebac.baidu.com/c/f/forum/getforumlist",
     headers: { "Content-Type": "application/x-www-form-urlencoded", "User-Agent": UA, "Cookie": cookieOf(params) },
     body: encodeForm(fields),
-    timeout: 15
+    timeout: 15,
+    "auto-cookie": false
   }, (err, resp, body) => {
     let unsigned = null, signedCount = 0;
     try {
@@ -145,7 +156,8 @@ function signWave(params, chunk, cb) {
       url: "https://c.tieba.baidu.com/c/c/forum/sign",
       headers: { "Content-Type": "application/x-www-form-urlencoded", "User-Agent": UA, "Cookie": cookieOf(params) },
       body: encodeForm(fields),
-      timeout: 15
+      timeout: 15,
+      "auto-cookie": false
     }, (err, resp, body) => {
       let signed = false, gain = 0;
       try {
@@ -181,11 +193,7 @@ function signAccount(acct, cb) {
         let queue = unsigned, failedList = [];
         const finish = () => {
           const fail = failedList.length;
-          acct.params = params;
-          acct.lastResult = { date: todayStr(), signed: signedCount + ok };
-          const data = loadSignData();
-          data.accounts[acct.id] = acct;
-          saveSignData(data);
+          saveSignResult(acct.id, acct.name || "", { date: todayStr(), signed: signedCount + ok });
           if (!signedCount && !unsigned.length) cb(label + "：未关注任何吧");
           else if (!unsigned.length) cb(label + "：关注的吧今日均已签到");
           else cb(label + "：成功 " + ok + " 个吧" + (fail ? "，失败 " + fail + " 个" : "") + (exp ? "，获得 " + exp + " 点经验" : ""));
@@ -237,11 +245,13 @@ function refreshSignStatus() {
   const results = [];
   let finished = 0;
   const finishAll = () => {
-    const fresh = loadSignData();
-    for (const acct of accounts) if (fresh.accounts[acct.id]) fresh.accounts[acct.id] = acct;
-    saveSignData(fresh);
     $done({ response: { status: 200, headers: { "Content-Type": "application/json" }, body: JSON.stringify({ ok: true, accounts: results }) } });
   };
+  if (!captureSign && !signAll) {
+    for (const acct of accounts) results.push({ id: acct.id, username: acct.name || "", signedForums: acct.lastResult && acct.lastResult.date === todayStr() ? acct.lastResult.signed || 0 : 0 });
+    finishAll();
+    return;
+  }
   if (!accounts.length) { finishAll(); return; }
   for (const acct of accounts) {
     const baseParams = acct.params || {};
@@ -252,8 +262,7 @@ function refreshSignStatus() {
         fetchUnsigned(params, (unsigned, signedCount) => {
           if (unsigned === null && fallback) { tryList(fallback, null); return; }
           if (unsigned !== null) {
-            acct.params = params;
-            acct.lastResult = { date: todayStr(), signed: signedCount };
+            saveSignResult(acct.id, acct.name || "", { date: todayStr(), signed: signedCount });
             results.push({ id: acct.id, username: acct.name || "", signedForums: signedCount });
           }
           if (++finished === accounts.length) finishAll();

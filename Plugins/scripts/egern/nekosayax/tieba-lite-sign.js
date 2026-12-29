@@ -57,6 +57,14 @@ function loadSignData(ctx) {
 function saveSignData(ctx, data) {
   ctx.storage.set(SIGN_KEY, JSON.stringify(data));
 }
+function saveSignResult(ctx, id, name, lastResult) {
+  const data = loadSignData(ctx);
+  const acct = data.accounts[id];
+  if (!acct) return;
+  if (name) acct.name = name;
+  acct.lastResult = lastResult;
+  saveSignData(ctx, data);
+}
 function captureAccount(ctx, uid, pick) {
   const data = loadSignData(ctx);
   let acct = data.accounts[uid];
@@ -176,11 +184,7 @@ async function signAccount(ctx, acct) {
       break;
     }
     const fail = failedList.length;
-    acct.params = params;
-    acct.lastResult = { date: todayStr(), signed: signedCount + ok };
-    const data = loadSignData(ctx);
-    data.accounts[acct.id] = acct;
-    saveSignData(ctx, data);
+    saveSignResult(ctx, acct.id, acct.name || "", { date: todayStr(), signed: signedCount + ok });
     if (!signedCount && !unsigned.length) return label + "：未关注任何吧";
     if (!unsigned.length) return label + "：关注的吧今日均已签到";
     return label + "：成功 " + ok + " 个吧" + (fail ? "，失败 " + fail + " 个" : "") + (exp ? "，获得 " + exp + " 点经验" : "");
@@ -211,6 +215,10 @@ export default async function (ctx) {
     const data = loadSignData(ctx);
     const accounts = Object.keys(data.accounts).map(id => data.accounts[id]).filter(a => a && a.params && a.params.BDUSS);
     const results = [];
+    if (!captureSign && !signAll) {
+      for (const acct of accounts) results.push({ id: acct.id, username: acct.name || "", signedForums: acct.lastResult && acct.lastResult.date === todayStr() ? acct.lastResult.signed || 0 : 0 });
+      return ctx.respond({ status: 200, headers: { "Content-Type": "application/json" }, body: JSON.stringify({ ok: true, accounts: results }) });
+    }
     await Promise.all(accounts.map(async acct => {
       const baseParams = acct.params || {};
       const fresh = await fetchTbs(ctx, baseParams);
@@ -220,22 +228,18 @@ export default async function (ctx) {
         const { unsigned, signedCount } = await fetchUnsigned(ctx, params);
         if (unsigned === null && fallback) return tryList(fallback, null);
         if (unsigned !== null) {
-          acct.params = params;
-          acct.lastResult = { date: todayStr(), signed: signedCount };
+          saveSignResult(ctx, acct.id, acct.name || "", { date: todayStr(), signed: signedCount });
           results.push({ id: acct.id, username: acct.name || "", signedForums: signedCount });
         }
       };
       if (fresh.tbs && fresh.tbs !== baseParams.tbs) await tryList(Object.assign({}, baseParams, { tbs: fresh.tbs }), baseParams);
       else await tryList(baseParams, null);
     }));
-    const freshData = loadSignData(ctx);
-    for (const acct of accounts) if (freshData.accounts[acct.id]) freshData.accounts[acct.id] = acct;
-    saveSignData(ctx, freshData);
     return ctx.respond({ status: 200, headers: { "Content-Type": "application/json" }, body: JSON.stringify({ ok: true, accounts: results }) });
   }
-  let reqText = "";
-  try { reqText = await ctx.request.text(); } catch (e) {}
   if (captureSign && url.includes("/c/u/user/profile")) {
+    let reqText;
+    try { reqText = await ctx.request.text(); } catch (e) { return {}; }
     const body = parseForm(reqText);
     const pick = {};
     const bduss = body.BDUSS;
@@ -247,6 +251,7 @@ export default async function (ctx) {
       if (body[k]) pick[k] = body[k];
     }
     if (pick.BDUSS && body.uid) captureAccount(ctx, String(body.uid), pick);
+    return { body: reqText };
   }
-  return { body: reqText };
+  return {};
 }

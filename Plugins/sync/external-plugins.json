@@ -124,16 +124,16 @@
   {
    "name": " iRingo: 🌤 WeatherKit",
    "source_url": "https://github.com/NSRingo/WeatherKit/releases/latest/download/iRingo.WeatherKit.lpx",
-   "resolved_url": "https://github.com/NSRingo/WeatherKit/releases/download/v3.3.2/iRingo.WeatherKit.lpx",
-   "version": "3.3.2",
+   "resolved_url": "https://github.com/NSRingo/WeatherKit/releases/download/v4.0.0/iRingo.WeatherKit.lpx",
+   "version": "4.0.0",
    "local_path": "Plugins/loon/iRingo.WeatherKit.lpx",
-   "upstream_sha256": "e994f11d8eb987b81bda0c682e95287d4ee166cabf8a5563d2fa8aa4bdfe3e24",
-   "bytes": 5740,
-   "fetched_at": "2026-12-11T03:05:29+00:00",
+   "upstream_sha256": "d709c799e0001a7c8e268509cb8130c014399d19c78d89bf57ceac57f270720a",
+   "bytes": 6340,
+   "fetched_at": "2026-12-29T03:25:00+00:00",
    "enabled_in_conf": true,
    "refs": [
-    "https://github.com/NSRingo/WeatherKit/releases/download/v3.3.2/request.bundle.js",
-    "https://github.com/NSRingo/WeatherKit/releases/download/v3.3.2/response.bundle.js"
+    "https://github.com/NSRingo/WeatherKit/releases/download/v4.0.0/request.bundle.js",
+    "https://github.com/NSRingo/WeatherKit/releases/download/v4.0.0/response.bundle.js"
    ]
   },
   {
@@ -179,9 +179,9 @@
    "resolved_url": "https://raw.githubusercontent.com/Xiang-0925/Loon-Plugins/main/meituan.plugin",
    "version": null,
    "local_path": "Plugins/loon/Meituan.lpx",
-   "upstream_sha256": "3673684b8fc7783398086571a8b319e11a2ec8909efd23f3fc39fd3c7aeba0b2",
-   "bytes": 8174,
-   "fetched_at": "2026-12-28T05:29:24+00:00",
+   "upstream_sha256": "79d3c14e53bb5b1d79471bae94d2b2036f91edbb16e3b97a67631673f1c66926",
+   "bytes": 8169,
+   "fetched_at": "2026-12-29T03:25:00+00:00",
    "enabled_in_conf": true,
    "refs": [
     "https://raw.githubusercontent.com/Xiang-0925/Loon-Plugins/main/meituan-travel-req.js",

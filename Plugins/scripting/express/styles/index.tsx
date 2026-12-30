@@ -4,6 +4,7 @@ import { getDefaults } from "../look"
 import type { Family, Paint } from "../look"
 import { Large, Medium, Small } from "./board"
 import { DenseL, FlowL, TableL, TableM, TableS } from "./data"
+import { Huge, Wide } from "./huge"
 import { CodesS, LockCodes, LockCount, LockLine, LockRoad, RouteM, StationL, StationM } from "./one"
 import { C, setPaint } from "./parts"
 import type { P } from "./parts"
@@ -12,7 +13,7 @@ import { FilmL, FilmM, MapL, TicketL, TicketM, TicketS } from "./show"
 export type Kind = "全景" | "美观" | "数据" | "单一用途"
 export type Style = { name: string; kind: Kind; text: string; views: Partial<Record<Family, (p: P) => any>> }
 export const STYLES: Style[] = [
-  { name: "全景看板", kind: "全景", text: "四类各几件，最该取的一件，在路上的走到哪了。点数字换一类，点一件展开", views: { systemSmall: Small, systemMedium: Medium, systemLarge: Large } },
+  { name: "全景看板", kind: "全景", text: "最该看的一件写大，其他的排在旁边或下面，件多改成两列。点上面换一类，点一件展开", views: { systemSmall: Small, systemMedium: Medium, systemLarge: Large, systemExtraLarge: Wide, systemExtraLargePortrait: Huge } },
   { name: "取件票", kind: "美观", text: "像一张登机牌，上面是取件码，下面是路线", views: { systemSmall: TicketS, systemMedium: TicketM, systemLarge: TicketL } },
   { name: "大片", kind: "美观", text: "商品图占一大块，点小图换一件", views: { systemMedium: FilmM, systemLarge: FilmL } },
   { name: "路线图", kind: "美观", text: "在路上的一件经过了哪些城市，按真实位置连成线。还没走过两个城市时换成取件票", views: { systemLarge: MapL } },
@@ -30,29 +31,17 @@ export const defaultOf = (f: Family): Style => { const all = stylesFor(f), id = 
 /** 桌面参数里写样式名. 没写、写错或这个尺寸没有的, 用默认的 */
 export const styleOf = (param: string | null | undefined, f: Family) => stylesFor(f).find(s => s.name === param?.trim()) ?? defaultOf(f)
 
-// 本地修正，同步保留: 素净走系统材质 widgetBackground (Clear/Tinted 下系统换液态玻璃), 自定义纯色仍走 widgetBackground;
-// 图片模式 paint.back 只是 #000 垫底, 必须把 paint.photo 画出来, 否则背景纯黑
+const Backdrop = ({ paint }: { paint: Paint }) => paint.photo ? <ZStack><Image image={paint.photo.img} resizable scaleToFill blur={paint.photo.blur} /><Rectangle fill="black" opacity={paint.photo.dim} /></ZStack> : <Rectangle fill="clear" />
 /** 画一个小组件. App 里预览时自己画底色和圆角 */
 export function draw(style: Style, family: Family, paint: Paint, p: P) {
   setPaint(paint)
   const View = style.views[family]!, node = <View {...p} />
   if (family.startsWith("accessory")) return node
   const shown = { frame: { maxWidth: "infinity", maxHeight: "infinity" } as const, foregroundStyle: C.label }
-  const photo = paint.photo
-  // 图片作 ZStack 首层铺满 + dim 黑罩. 桌面 ignoresSafeArea 扩到小组件边缘
-  // (widgetBackground 只画在内容边距内, 不扩会留黑边); 预览不扩, 靠根 clipShape 裁进圆角.
-  // blur 会让边缘透出垫底色, 负 padding 放大一圈再裁 (同 parts 的 Cover)
-  const backdrop = photo ? (
-    <>
-      <Image image={photo.img} resizable scaleToFill blur={photo.blur} padding={-photo.blur * 2}
-        frame={{ maxWidth: "infinity", maxHeight: "infinity" }} ignoresSafeArea={paint.inApp ? undefined : true} />
-      <Rectangle fill="#000000" opacity={photo.dim}
-        frame={{ maxWidth: "infinity", maxHeight: "infinity" }} ignoresSafeArea={paint.inApp ? undefined : true} />
-    </>
-  ) : null
-  if (!paint.inApp) return <ZStack {...shown} widgetBackground={paint.back ?? "regularMaterial"} clipped>{backdrop}{node}</ZStack>
+  // 本地修正，同步保留: 素净走系统材质 widgetBackground (Clear/Tinted 下系统换液态玻璃)
+  if (!paint.inApp) return <ZStack {...shown} widgetBackground={paint.back ?? "regularMaterial"} background={<Backdrop paint={paint} />} clipped>{node}</ZStack>
   return (
-    <ZStack {...shown} background={photo ? undefined : <Rectangle fill={paint.back ?? "regularMaterial"} />} clipShape={{ type: "rect", cornerRadius: 24, style: "continuous" }}
-      overlay={<RoundedRectangle cornerRadius={24} style="continuous" stroke={{ shapeStyle: "separator", strokeStyle: { lineWidth: 0.5 } }} />}>{backdrop}{node}</ZStack>
+    <ZStack {...shown} background={<ZStack><Rectangle fill={paint.back ?? "regularMaterial"} /><Backdrop paint={paint} /></ZStack>} clipShape={{ type: "rect", cornerRadius: 24, style: "continuous" }}
+      overlay={<RoundedRectangle cornerRadius={24} style="continuous" stroke={{ shapeStyle: "separator", strokeStyle: { lineWidth: 0.5 } }} />}>{node}</ZStack>
   )
 }

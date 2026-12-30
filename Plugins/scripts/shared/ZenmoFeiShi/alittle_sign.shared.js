@@ -1,9 +1,10 @@
-//2026/12/24
+//2026/12/29
 /*
 @Name：一点点奶茶签到
 @Author：TG@ZenMoFiShi
-@Version：1.0.0
+@Version：1.0.1
 @Desc：一点点奶茶（alittleTea+）小程序每日签到与连签天数奖励核对、自动补签（仅消耗已有次数、不自动下单）、订阅保持50积分领取与分享积分任务（周上限100积分），自动获取并用 openid+unionid 自动刷新 CK（打开小程序我的/签到页一次即可捕获）
+@Params：任务 URL 的 ?v=1.0.1 后可追加参数。示例：#autoProfile=false&autoResign=false&shareTask=false。
 [rewrite_local]
 ^https:\/\/crmapi\.alittle-group\.cn\/ url script-request-header https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/scripts/shared/ZenmoFeiShi/alittle_sign.shared.js
 
@@ -15,7 +16,7 @@ hostname = crmapi.alittle-group.cn
 */
 
 /* ══════════ 本地适配（自用签到合集版）══════════
- * 上游 v1.0.0（2026/12/24）为 QX 原生 API（$prefs/$task.fetch/$notify）。
+ * 上游 v1.0.1（2026/12/29）为 QX 原生 API（$prefs/$task.fetch/$notify）。
  * Loon/Egern/Reka 下把缺失的全局量映射到 $persistentStore/$httpClient/$notification；
  * QX 下原样使用上游逻辑。请求头剥离 accept-encoding：Reka legacy $httpClient
  * 不自动解压 gzip/br，带上会拿到压缩体解析失败（pingme/wetalk 同坑）。
@@ -235,17 +236,23 @@ function alSleep(ms) { return new Promise(function (resolve) { setTimeout(resolv
 function alArgs() {
   var def = { autoProfile: true, autoResign: true, shareTask: true, shareCap: 100, birthday: "2000-01-01", gender: "3", nickName: "", province: "上海市", city: "上海市", area: "徐汇区" };
   var given = {};
-  if (typeof $argument === "string" && $argument) {
-    var pairs = alParseQuery($argument);
-    for (var k in pairs) {
-      given[k] = true;
-      var v = pairs[k];
-      if (v === "true") def[k] = true;
-      else if (v === "false") def[k] = false;
-      else if (k === "shareCap") def[k] = parseInt(v, 10) || 100;
-      else def[k] = v;
+  var vars = typeof $environment !== "undefined" && $environment && $environment.variables || {};
+  Object.keys(def).forEach(function (k) {
+    if (!Object.prototype.hasOwnProperty.call(vars, k) || typeof vars[k] !== "string") return;
+    var v = vars[k].trim();
+    if (!v) return;
+    if (typeof def[k] === "boolean") {
+      if (/^(true|1)$/i.test(v)) def[k] = true;
+      else if (/^(false|0)$/i.test(v)) def[k] = false;
+      else return;
+    } else if (k === "shareCap") {
+      if (!/^\d+$/.test(v) || !Number.isSafeInteger(Number(v))) return;
+      def[k] = Number(v);
+    } else {
+      def[k] = v;
     }
-  }
+    given[k] = true;
+  });
   def._given = given;
   return def;
 }

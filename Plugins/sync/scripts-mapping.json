@@ -510,5 +510,20 @@
   "path": "Plugins/scripts/qx/ZenmoFeiShi/teld.js",
   "bytes": 44152,
   "sha256": "23ca4cfb9cfcbd5e95a191ceec2e9100ec394f03ec69fc8ec379e4e84356c9e3"
+ },
+ "https://raw.githubusercontent.com/ZenmoFeiShi/Qx/main/XClean.js?v=1.3.1": {
+  "path": "Plugins/scripts/qx/ZenmoFeiShi/XClean.js",
+  "bytes": 210926,
+  "sha256": "5b3ffc1423f5ac07c96092838b2b7795f759eefc3112af80aba501238a875f1d"
+ },
+ "https://raw.githubusercontent.com/ZenmoFeiShi/Qx/refs/heads/main/alittle_sign.js?v=1.0.1": {
+  "path": "Plugins/scripts/qx/ZenmoFeiShi/alittle_sign.js",
+  "bytes": 28429,
+  "sha256": "4feec09152e9da1e9860ea6e3bdb3d14ae8e1f2b8894e41f645af1e0a886dec3"
+ },
+ "https://raw.githubusercontent.com/ZenmoFeiShi/Qx/refs/heads/main/ncxs.js?v=1.0.1": {
+  "path": "Plugins/scripts/qx/ZenmoFeiShi/ncxs.js",
+  "bytes": 32378,
+  "sha256": "82cf18e61acb384f34ed18fbbfced41c2a9d5f9653b6690bed63485f12ed4a0c"
  }
 }

@@ -525,5 +525,50 @@
   "path": "Plugins/scripts/qx/ZenmoFeiShi/ncxs.js",
   "bytes": 32378,
   "sha256": "82cf18e61acb384f34ed18fbbfced41c2a9d5f9653b6690bed63485f12ed4a0c"
+ },
+ "https://raw.githubusercontent.com/nekosayax/bilibiliEx/main/scripts/loon/request.js": {
+  "path": "Plugins/scripts/loon/nekosayax/bilibili-ex-request.js",
+  "bytes": 10014,
+  "sha256": "41ae052a637233176e96ce02c1d9f6e640565d5c549690cc20a8c0df21c2d829"
+ },
+ "https://raw.githubusercontent.com/nekosayax/bilibiliEx/main/scripts/loon/response.js": {
+  "path": "Plugins/scripts/loon/nekosayax/bilibili-ex-response.js",
+  "bytes": 50604,
+  "sha256": "72fad87b2947de094d2ceda3919530bf0135880982f13f8aaedbfa3dd644b909"
+ },
+ "https://raw.githubusercontent.com/nekosayax/bilibiliEx/main/scripts/loon/settings.js": {
+  "path": "Plugins/scripts/loon/nekosayax/bilibili-ex-settings.js",
+  "bytes": 22586,
+  "sha256": "4082d3aef169a7646e10076eb77635c06a576ed38dd08c30f1496a4981f0f1b3"
+ },
+ "https://raw.githubusercontent.com/nekosayax/bilibiliEx/main/scripts/egern/request.js": {
+  "path": "Plugins/scripts/egern/nekosayax/bilibili-ex-request.js",
+  "bytes": 9275,
+  "sha256": "19e9da902d5380029af751f23808e2df6b3d7d539e7acfdb5d530723382222a5"
+ },
+ "https://raw.githubusercontent.com/nekosayax/bilibiliEx/main/scripts/egern/response.js": {
+  "path": "Plugins/scripts/egern/nekosayax/bilibili-ex-response.js",
+  "bytes": 51183,
+  "sha256": "fe577abef09cc14ba79a19cd9bfb12579422bab98319fa3b33ee5cf69decc97e"
+ },
+ "https://raw.githubusercontent.com/nekosayax/bilibiliEx/main/scripts/egern/settings.js": {
+  "path": "Plugins/scripts/egern/nekosayax/bilibili-ex-settings.js",
+  "bytes": 22106,
+  "sha256": "e1216bb08ec9e0de479e4f5fec77a661acdac4b00f7066497c8fac6207ec3a74"
+ },
+ "https://raw.githubusercontent.com/nekosayax/bilibiliEx/main/scripts/surge/request.js": {
+  "path": "Plugins/scripts/shared/nekosayax/bilibili-ex-request.js",
+  "bytes": 8675,
+  "sha256": "474d63229a7e9f657490cd8645ca6db162eea11fa2226fbab0bb7531a6762e8a"
+ },
+ "https://raw.githubusercontent.com/nekosayax/bilibiliEx/main/scripts/surge/response.js": {
+  "path": "Plugins/scripts/shared/nekosayax/bilibili-ex-response.js",
+  "bytes": 48573,
+  "sha256": "0ba2c8423715caa769da7e74c686475767db7742117d7a2e28f118d177cb6195"
+ },
+ "https://raw.githubusercontent.com/nekosayax/bilibiliEx/main/scripts/surge/settings.js": {
+  "path": "Plugins/scripts/shared/nekosayax/bilibili-ex-settings.js",
+  "bytes": 21238,
+  "sha256": "46f07b2cc8a457aa7d8a58343266687636f1db14b1c26c08f3935f60af8602b0"
  }
 }

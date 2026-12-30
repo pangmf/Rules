@@ -1,0 +1,491 @@
+name: bilibiliEx
+description: 哔哩哔哩轻量增强：去广告、UI 精简、CDN 优化、空降助手（与 ADBlock+Enhanced 二选一，勿同开）
+author: nekosayax
+homepage: https://github.com/nekosayax/bilibiliEx
+icon: https://raw.githubusercontent.com/nekosayax/bilibiliEx/main/icon/bilibili.png
+
+compat_arguments:
+  过滤推荐页视频流: 'true'
+  过滤推荐页竖屏视频: 'true'
+  隐藏直播页顶部轮播图: 'true'
+  直播强制最高画质: 'true'
+  隐藏搜索页热搜: 'true'
+  隐藏搜索框热词: 'true'
+  隐藏搜索页搜索发现: 'true'
+  隐藏搜索结果页游戏推广: 'true'
+  隐藏搜索结果页相关搜索: 'true'
+  隐藏播放结束页广告: 'true'
+  隐藏交互式弹幕: 'true'
+  空降助手: 'true'
+  空降弹幕: 'true'
+  进度条标记: 'true'
+  空降助手服务器: 'bsb.prts.cc'
+  隐藏关注页热门话题: 'true'
+  隐藏关注页最常访问: 'true'
+  关注页最常访问仅显示直播: 'false'
+  隐藏我的页创作中心: 'true'
+  隐藏我的页开通会员: 'true'
+  CDN优化: 'true'
+  CDN主机名: '0 阿里云 mirrorali'
+
+compat_arguments_schema:
+  过滤推荐页视频流:
+    name: '过滤推荐页视频流'
+    default_value: 'true'
+    options:
+      - 'true'
+      - 'false'
+  过滤推荐页竖屏视频:
+    name: '过滤推荐页竖屏视频'
+    default_value: 'true'
+    options:
+      - 'true'
+      - 'false'
+  隐藏直播页顶部轮播图:
+    name: '隐藏直播页顶部轮播图'
+    default_value: 'true'
+    options:
+      - 'true'
+      - 'false'
+  直播强制最高画质:
+    name: '直播强制最高画质'
+    default_value: 'true'
+    options:
+      - 'true'
+      - 'false'
+  隐藏搜索页热搜:
+    name: '隐藏搜索页热搜'
+    default_value: 'true'
+    options:
+      - 'true'
+      - 'false'
+  隐藏搜索框热词:
+    name: '隐藏搜索框热词'
+    default_value: 'true'
+    options:
+      - 'true'
+      - 'false'
+  隐藏搜索页搜索发现:
+    name: '隐藏搜索页搜索发现'
+    default_value: 'true'
+    options:
+      - 'true'
+      - 'false'
+  隐藏搜索结果页游戏推广:
+    name: '隐藏搜索结果页游戏推广'
+    default_value: 'true'
+    options:
+      - 'true'
+      - 'false'
+  隐藏搜索结果页相关搜索:
+    name: '隐藏搜索结果页相关搜索'
+    default_value: 'true'
+    options:
+      - 'true'
+      - 'false'
+  隐藏播放结束页广告:
+    name: '隐藏播放结束页广告'
+    default_value: 'true'
+    options:
+      - 'true'
+      - 'false'
+  隐藏交互式弹幕:
+    name: '隐藏交互式弹幕'
+    default_value: 'true'
+    options:
+      - 'true'
+      - 'false'
+  空降助手:
+    name: '空降助手'
+    default_value: 'true'
+    options:
+      - 'true'
+      - 'false'
+  空降弹幕:
+    name: '空降弹幕'
+    default_value: 'true'
+    options:
+      - 'true'
+      - 'false'
+  进度条标记:
+    name: '进度条标记'
+    default_value: 'true'
+    options:
+      - 'true'
+      - 'false'
+  空降助手服务器:
+    name: '空降助手服务器'
+    default_value: 'bsb.prts.cc'
+  隐藏关注页热门话题:
+    name: '隐藏关注页热门话题'
+    default_value: 'true'
+    options:
+      - 'true'
+      - 'false'
+  隐藏关注页最常访问:
+    name: '隐藏关注页最常访问'
+    default_value: 'true'
+    options:
+      - 'true'
+      - 'false'
+  关注页最常访问仅显示直播:
+    name: '关注页最常访问仅显示直播'
+    default_value: 'false'
+    options:
+      - 'true'
+      - 'false'
+  隐藏我的页创作中心:
+    name: '隐藏我的页创作中心'
+    default_value: 'true'
+    options:
+      - 'true'
+      - 'false'
+  隐藏我的页开通会员:
+    name: '隐藏我的页开通会员'
+    default_value: 'true'
+    options:
+      - 'true'
+      - 'false'
+  CDN优化:
+    name: 'CDN优化'
+    default_value: 'true'
+    options:
+      - 'true'
+      - 'false'
+  CDN主机名:
+    name: 'CDN主机名'
+    default_value: '0 阿里云 mirrorali'
+    options:
+      - '0 阿里云 mirrorali'
+      - '1 阿里云 mirroralib'
+      - '2 阿里云 mirroralio1'
+      - '3 阿里云 mirroraliov（海外）'
+      - '4 腾讯云 mirrorcos'
+      - '5 腾讯云 mirrorcosb'
+      - '6 腾讯云 mirrorcoso1'
+      - '7 腾讯云 mirrorcosov（海外）'
+
+rules:
+  - dest_port:
+      match: '4480'
+      policy: REJECT-DROP
+  - dest_port:
+      match: '4483'
+      policy: REJECT-DROP
+  - dest_port:
+      match: '9102'
+      policy: REJECT-DROP
+
+map_locals:
+  - match: '^https?:\/\/api\.bili(bili\.com|api\.net)\/x\/vip\/ads\/materials\?'
+    status_code: 200
+    headers:
+      Content-Type: application/json
+    body: '{"code":-404,"message":"-404","ttl":1,"data":null}'
+  - match: '^https?:\/\/app\.bili(bili\.com|api\.(net|com))\/x\/v2\/splash\/list\?'
+    status_code: 200
+    headers:
+      Content-Type: application/json
+    body: '{"code":0,"message":"OK","ttl":1,"data":{"max_time":0,"min_interval":31536000,"pull_interval":31536000,"keep_ids":[],"show":[],"list":[{}],"splash_request_id":""}}'
+  - match: '^https?:\/\/manga\.bilibili\.com\/twirp\/comic\.v\d\.Comic\/Flash(\?|$)'
+    status_code: 200
+    headers:
+      Content-Type: application/json
+    body: '{}'
+  - match: '^https?:\/\/manga\.bilibili\.com\/twirp\/comic\.v\d\.Comic\/ListFlash(\?|$)'
+    status_code: 200
+    headers:
+      Content-Type: application/json
+    body: '{}'
+  - match: '^https?:\/\/api\.live\.bilibili\.com\/xlive\/e-commerce-interface\/v1\/ecommerce-user\/get_shopping_info\?'
+    status_code: 200
+    headers:
+      Content-Type: application/json
+    body: '{}'
+  - match: '^https:\/\/api\.bilibili\.com\/pgc\/activity\/deliver\/material\/receive\?'
+    status_code: 200
+    headers:
+      Content-Type: application/json
+    body: '{"code":0,"data":{"closeType":"close_win","container":[],"showTime":""},"message":"success"}'
+
+body_rewrites:
+  - response_jq:
+      match: '^https?:\/\/app\.bili(bili\.com|api\.(net|com))\/x\/v2\/splash\/(show|event\/list2)(\?|$)'
+      filter: 'if (.data|type)=="object" then (if (.data|has("account")) then .data.account=null else . end) | (if (.data|has("event_list")) then .data.event_list=[] else . end) | (if (.data|has("preload")) then .data.preload=null else . end) | (if (.data|has("show")) then .data.show=null else . end) | if (.data|has("max_time")) then .data.max_time=0 else . end | if (.data|has("min_interval")) then .data.min_interval=31536000 else . end | if (.data|has("pull_interval")) then .data.pull_interval=31536000 else . end else . end'
+  - response_jq:
+      match: '^https?:\/\/app\.bili(bili\.com|api\.(net|com))\/x\/v2\/splash\/brand\/list(\?|$)'
+      filter: 'if (.data|type)=="object" then (if (.data|has("account")) then .data.account=null else . end) | (if (.data|has("event_list")) then .data.event_list=[] else . end) | (if (.data|has("preload")) then .data.preload=null else . end) | (if (.data|has("show")) then .data.show=null else . end) | if (.data|has("max_time")) then .data.max_time=0 else . end | if (.data|has("min_interval")) then .data.min_interval=31536000 else . end | if (.data|has("pull_interval")) then .data.pull_interval=31536000 else . end | if (.data.list|type)=="array" then .data.list=[] else . end else . end'
+  - response_jq:
+      match: '^https?:\/\/api\.bili(bili\.com|api\.net)\/x\/web-interface\/wbi\/index\/top\/feed\/rcmd\?'
+      filter: 'if (.data.item|type)=="array" then .data.item|=map(select(type!="object" or .goto!="ad")) else . end'
+  - response_jq:
+      match: '^https?:\/\/api\.bili(bili\.com|api\.net)\/pgc\/page\/(bangumi|cinema\/tab\?)'
+      filter: 'if (.result.modules|type)=="array" then .result.modules|=map(if type=="object" and (.style|type)=="string" and (.items|type)=="array" then if (.style|startswith("banner")) then .items|=map(select((.link|type)=="string" and (.link|contains("play")))) elif (.style|startswith("function")) then .items|=map(select((.blink|type)=="string" and (.blink|startswith("bilibili")))) elif ((.module_id as $id|[241,1283,1284,1441]|index($id)) or (.style|startswith("tip"))) then .items=[] else . end else . end) else . end'
+  - response_jq:
+      match: '^https?:\/\/api\.live\.bilibili\.com\/xlive\/app-room\/v1\/index\/getInfoByRoom(\?|$)'
+      filter: 'if (.data|type)=="object" then (if (.data|has("activity_banner_info")) then .data.activity_banner_info=null else . end) | (if (.data|has("big_card_info")) then .data.big_card_info=null else . end) | (if (.data|has("function_card")) then .data.function_card=null else . end) | (if (.data|has("progress_for_widget")) then .data.progress_for_widget=null else . end) | if (.data|has("shopping_info")) then .data.shopping_info=null else . end | if (.data.new_tab_info|type)=="object" then (if (.data.new_tab_info.outer_list|type)=="array" then .data.new_tab_info.outer_list|=map(select(type!="object" or .biz_id!=33)) else . end) | (if (.data.new_tab_info.candidate_list|type)=="array" then .data.new_tab_info.candidate_list|=map(select(type!="object" or (.biz_id!=33 and .biz_id!=36 and .biz_id!=162 and .biz_id!=186))) else . end) | (if (.data.new_tab_info.v2_outer_list|type)=="array" then .data.new_tab_info.v2_outer_list|=map(if (type=="object" and (.indices|type)=="array") then .indices|=map(select(.!=33 and .!=36 and .!=162 and .!=186)) else . end) else . end) else . end else . end'
+  - response_jq:
+      match: '^https?:\/\/api\.live\.bilibili\.com\/xlive\/app-room\/v1\/index\/getInfoByUser(\?|$)'
+      filter: 'if (.data|type)=="object" then (if (.data|has("play_together_info")) then .data.play_together_info=null else . end) | (if (.data|has("play_together_info_v2")) then .data.play_together_info_v2=null else . end) | (if (.data|has("function_card")) then .data.function_card=null else . end) else . end'
+  - response_jq:
+      match: '^https?:\/\/app\.bili(bili\.com|api\.(net|com))\/x\/v2\/feed\/index(\/(relate\/)?story)(\?|$)'
+      filter: 'if (.data.items|type)=="array" then .data.items|=map(select(type=="object" and ((.card_type|type)!="string" or (.card_type|startswith("cm_")|not)) and ((.card_goto|type)!="string" or (.card_goto|startswith("ad_")|not)) and .goto!="ad" and (.is_ad!=true and .is_ad!=1 and .is_ad!="1") and (.card_goto as $g|["vertical_ad_av","vertical_ad_picture","vertical_ad_live","vertical_pgc"]|index($g)|not))) else . end'
+  - response_jq:
+      match: '^https?:\/\/api\.live\.bilibili\.com\/xlive\/app-interface\/v2\/room\/recList(\?|$)'
+      filter: 'def explicit: .==true or .==1 or .=="1"; def livead: if type!="object" then false else ((.is_ad|explicit) or (.show_ad_icon|explicit) or (.ad_transparent_content|if type=="string" then test("\\S") elif type=="object" or type=="array" then length>0 else .==true or (type=="number" and .!=0) end)) end; if (.data.list|type)=="array" then .data.list|=map(select(livead|not)) else . end'
+
+scriptings:
+  - http_request:
+      name: bilibili-teenagers
+      match: '^https:\/\/(grpc|app)\.bili(bili\.com|api\.(net|com))\/bilibili\.app\.interface\.v1\.Teenagers\/ModeStatus$'
+      script_url: https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/scripts/egern/nekosayax/bilibili-ex-request.js
+  - http_request:
+      name: bilibili-play-pause
+      match: '^https?:\/\/(grpc|app)\.bili(bili\.com|api\.(net|com))\/bilibili\.app\.viewunite\.v1\.View\/PlayPause$'
+      script_url: https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/scripts/egern/nekosayax/bilibili-ex-request.js
+  - http_response:
+      name: bilibili-view
+      match: '^https?:\/\/(grpc|app)\.bili(bili\.com|api\.(net|com))\/bilibili\.app\.(view\.v1\.View\/(View|TFInfo|RelatesFeed|PlayerRelates|ViewProgress)|viewunite\.v1\.View\/(View|RelatesFeed|AIRelateAsync|ViewProgress)|playerunite\.v1\.Player\/PlayViewUnite)$'
+      script_url: https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/scripts/egern/nekosayax/bilibili-ex-response.js
+      body_required: true
+      binary_body: true
+      max_size: 0
+      env:
+        cdnOptimize: "{{{CDN优化}}}"
+        pcdnHost: "{{{CDN主机名}}}"
+        airborne: "{{{空降助手}}}"
+        airborneProgress: "{{{进度条标记}}}"
+  - http_response:
+      name: bilibili-dynamic
+      match: '^https?:\/\/(grpc|app)\.bili(bili\.com|api\.(net|com))\/bilibili\.app\.dynamic\.v2\.Dynamic\/Dyn(All|Video)(Personal)?$'
+      script_url: https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/scripts/egern/nekosayax/bilibili-ex-response.js
+      body_required: true
+      binary_body: true
+      max_size: 0
+      env:
+        cdnOptimize: "{{{CDN优化}}}"
+        pcdnHost: "{{{CDN主机名}}}"
+        followingHotTopics: "{{{隐藏关注页热门话题}}}"
+        followingMostVisited: "{{{隐藏关注页最常访问}}}"
+        followingMostVisitedLiveOnly: "{{{关注页最常访问仅显示直播}}}"
+  - http_response:
+      name: bilibili-history
+      match: '^https?:\/\/(grpc|app)\.bili(bili\.com|api\.(net|com))\/bilibili\.app\.interface\.v1\.History\/CursorV2$'
+      script_url: https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/scripts/egern/nekosayax/bilibili-ex-response.js
+      body_required: true
+      binary_body: true
+      max_size: 0
+      env:
+        cdnOptimize: "{{{CDN优化}}}"
+        pcdnHost: "{{{CDN主机名}}}"
+  - http_response:
+      name: bilibili-popular
+      match: '^https?:\/\/(grpc|app)\.bili(bili\.com|api\.(net|com))\/bilibili\.app\.show\.v1\.Popular\/Index$'
+      script_url: https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/scripts/egern/nekosayax/bilibili-ex-response.js
+      body_required: true
+      binary_body: true
+      max_size: 0
+      env:
+        cdnOptimize: "{{{CDN优化}}}"
+        pcdnHost: "{{{CDN主机名}}}"
+  - http_response:
+      name: bilibili-playurl
+      match: '^https?:\/\/(grpc|app)\.bili(bili\.com|api\.(net|com))\/bilibili\.app\.playurl\.v1\.PlayURL\/PlayView$'
+      script_url: https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/scripts/egern/nekosayax/bilibili-ex-response.js
+      body_required: true
+      binary_body: true
+      max_size: 0
+      env:
+        cdnOptimize: "{{{CDN优化}}}"
+        pcdnHost: "{{{CDN主机名}}}"
+  - http_response:
+      name: bilibili-search
+      match: '^https?:\/\/(grpc|app)\.bili(bili\.com|api\.(net|com))\/bilibili\.polymer\.app\.search\.v1\.Search\/SearchAll$'
+      script_url: https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/scripts/egern/nekosayax/bilibili-ex-response.js
+      body_required: true
+      binary_body: true
+      max_size: 0
+      env:
+        cdnOptimize: "{{{CDN优化}}}"
+        pcdnHost: "{{{CDN主机名}}}"
+        hideSearchGamePromo: "{{{隐藏搜索结果页游戏推广}}}"
+        hideSearchRelated: "{{{隐藏搜索结果页相关搜索}}}"
+  - http_response:
+      name: bilibili-dm
+      match: '^https:\/\/(grpc|app)\.bili(bili\.com|api\.(net|com))\/bilibili\.community\.service\.dm\.v1\.DM\/(DmView|DmSegMobile)$'
+      script_url: https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/scripts/egern/nekosayax/bilibili-ex-response.js
+      body_required: true
+      binary_body: true
+      max_size: 0
+      env:
+        dmCommand: "{{{隐藏交互式弹幕}}}"
+        airborne: "{{{空降助手}}}"
+        airborneDanmaku: "{{{空降弹幕}}}"
+  - http_response:
+      name: bilibili-reply
+      match: '^https:\/\/(grpc|app)\.bili(bili\.com|api\.(net|com))\/bilibili\.main\.community\.reply\.v1\.Reply\/(MainList|DetailList|ReplyInfo)$'
+      script_url: https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/scripts/egern/nekosayax/bilibili-ex-response.js
+      body_required: true
+      binary_body: true
+      max_size: 0
+  - http_response:
+      name: bilibili-reply-editor
+      match: '^https:\/\/(grpc|app)\.bili(bili\.com|api\.(net|com))\/bilibili\.main\.community\.reply\.v2\.Reply\/SubjectDescription$'
+      script_url: https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/scripts/egern/nekosayax/bilibili-ex-response.js
+      body_required: true
+      binary_body: true
+      max_size: 0
+  - http_response:
+      name: bilibili-pgc-playurl
+      match: '^https:\/\/(grpc|app)\.bili(bili\.com|api\.(net|com))\/bilibili\.pgc\.gateway\.player\.v2\.PlayURL\/PlayView$'
+      script_url: https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/scripts/egern/nekosayax/bilibili-ex-response.js
+      body_required: true
+      binary_body: true
+      max_size: 0
+  - http_response:
+      name: bilibili-tab
+      match: '^https?:\/\/app\.bili(bili\.com|api\.(net|com))\/x\/resource\/show\/tab\/v2\?'
+      script_url: https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/scripts/egern/nekosayax/bilibili-ex-response.js
+      body_required: true
+      max_size: 0
+  - http_response:
+      name: bilibili-mine
+      match: '^https?:\/\/app\.bili(bili\.com|api\.(net|com))\/x\/v2\/account\/mine(\/ipad)?\?'
+      script_url: https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/scripts/egern/nekosayax/bilibili-ex-response.js
+      body_required: true
+      max_size: 0
+      env:
+        hideCreatorCenter: "{{{隐藏我的页创作中心}}}"
+        hideMineVip: "{{{隐藏我的页开通会员}}}"
+  - http_response:
+      name: bilibili-search-square
+      match: '^https?:\/\/app\.bili(bili\.com|api\.(net|com))\/x\/v2\/search\/square(\?|$)'
+      script_url: https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/scripts/egern/nekosayax/bilibili-ex-response.js
+      body_required: true
+      max_size: 0
+      env:
+        hideSearchTrending: "{{{隐藏搜索页热搜}}}"
+        hideSearchDiscover: "{{{隐藏搜索页搜索发现}}}"
+  - http_request:
+      name: bilibili-search-words-req
+      match: '^(https:\/\/(grpc\.biliapi\.net|app\.biliapi\.net|app\.bilibili\.com|app\.biliapi\.com)\/bilibili\.app\.interface\.v1\.Search\/DefaultWords$|https?:\/\/api\.vc\.bilibili\.com\/search_svr\/v\d+\/Search\/recommend_words(\?|$))'
+      script_url: https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/scripts/egern/nekosayax/bilibili-ex-request.js
+      env:
+        hideSearchDefaultWords: "{{{隐藏搜索框热词}}}"
+  - http_response:
+      name: bilibili-live-feed
+      match: '^https?:\/\/api\.live\.bili(bili\.com|api\.net)\/xlive\/app-interface\/v2\/index\/feed(\?|$)'
+      script_url: https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/scripts/egern/nekosayax/bilibili-ex-response.js
+      body_required: true
+      max_size: 0
+      env:
+        hideLiveBanner: "{{{隐藏直播页顶部轮播图}}}"
+  - http_request:
+      name: bilibili-live-quality-req
+      match: '^https?:\/\/api\.live\.bili(bili\.com|api\.net)\/xlive\/app-room\/v2\/index\/getRoomPlayInfo(\?|$)'
+      script_url: https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/scripts/egern/nekosayax/bilibili-ex-request.js
+      env:
+        liveHighestQuality: "{{{直播强制最高画质}}}"
+  - http_response:
+      name: bilibili-feed
+      match: '^https?:\/\/app\.bili(bili\.com|api\.(net|com))\/x\/v2\/feed\/index(\/story)?(\?|$)'
+      script_url: https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/scripts/egern/nekosayax/bilibili-ex-response.js
+      body_required: true
+      max_size: 0
+      env:
+        cdnOptimize: "{{{CDN优化}}}"
+        pcdnHost: "{{{CDN主机名}}}"
+        feedVideoOnly: "{{{过滤推荐页视频流}}}"
+        hideFeedVertical: "{{{过滤推荐页竖屏视频}}}"
+  - http_request:
+      name: bilibili-view-end-req
+      match: '^https?:\/\/(grpc|app)\.bili(bili\.com|api\.(net|com))\/bilibili\.app\.viewunite\.v1\.View\/ViewEndPage$'
+      script_url: https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/scripts/egern/nekosayax/bilibili-ex-request.js
+      env:
+        hideViewEndPage: "{{{隐藏播放结束页广告}}}"
+  - http_response:
+      name: bilibili-topic
+      match: '^https?:\/\/api\.vc\.bilibili\.com\/topic_svr\/v1\/topic_svr(\?|$)'
+      script_url: https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/scripts/egern/nekosayax/bilibili-ex-response.js
+      body_required: true
+      max_size: 0
+      env:
+        followingHotTopics: "{{{隐藏关注页热门话题}}}"
+  - http_response:
+      name: bilibili-uplist
+      match: '^https?:\/\/api\.vc\.bilibili\.com\/dynamic_svr\/v1\/dynamic_svr\/mix_uplist(\?|$)'
+      script_url: https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/scripts/egern/nekosayax/bilibili-ex-response.js
+      body_required: true
+      max_size: 0
+      env:
+        followingMostVisited: "{{{隐藏关注页最常访问}}}"
+        followingMostVisitedLiveOnly: "{{{关注页最常访问仅显示直播}}}"
+  - http_request:
+      name: bilibili-view-progress-req
+      match: '^https?:\/\/(grpc|app)\.bili(bili\.com|api\.(net|com))\/bilibili\.app\.(view\.v1|viewunite\.v1)\.View\/ViewProgress$'
+      script_url: https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/scripts/egern/nekosayax/bilibili-ex-request.js
+      timeout: 10
+      body_required: true
+      binary_body: true
+      max_size: 0
+      env:
+        airborne: "{{{空降助手}}}"
+        airborneDanmaku: "{{{空降弹幕}}}"
+        airborneProgress: "{{{进度条标记}}}"
+        airborneServer: "{{{空降助手服务器}}}"
+  - http_request:
+      name: bilibili-dm-seg-req
+      match: '^https?:\/\/(grpc|app)\.bili(bili\.com|api\.(net|com))\/bilibili\.community\.service\.dm\.v1\.DM\/DmSegMobile$'
+      script_url: https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/scripts/egern/nekosayax/bilibili-ex-request.js
+      timeout: 10
+      body_required: true
+      binary_body: true
+      max_size: 0
+      env:
+        airborne: "{{{空降助手}}}"
+        airborneDanmaku: "{{{空降弹幕}}}"
+        airborneServer: "{{{空降助手服务器}}}"
+  - http_request:
+      name: bilibili-settings
+      match: '^https?:\/\/app\.bili(bili\.com|api\.(net|com))\/bilibiliEx\/'
+      script_url: https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/scripts/egern/nekosayax/bilibili-ex-settings.js
+      timeout: 30
+      body_required: true
+      max_size: 0
+      env:
+        dmCommand: "{{{隐藏交互式弹幕}}}"
+        followingHotTopics: "{{{隐藏关注页热门话题}}}"
+        followingMostVisited: "{{{隐藏关注页最常访问}}}"
+        followingMostVisitedLiveOnly: "{{{关注页最常访问仅显示直播}}}"
+        hideCreatorCenter: "{{{隐藏我的页创作中心}}}"
+        hideMineVip: "{{{隐藏我的页开通会员}}}"
+        hideSearchTrending: "{{{隐藏搜索页热搜}}}"
+        hideSearchDefaultWords: "{{{隐藏搜索框热词}}}"
+        hideSearchDiscover: "{{{隐藏搜索页搜索发现}}}"
+        hideSearchGamePromo: "{{{隐藏搜索结果页游戏推广}}}"
+        hideSearchRelated: "{{{隐藏搜索结果页相关搜索}}}"
+        hideViewEndPage: "{{{隐藏播放结束页广告}}}"
+        feedVideoOnly: "{{{过滤推荐页视频流}}}"
+        hideFeedVertical: "{{{过滤推荐页竖屏视频}}}"
+        hideLiveBanner: "{{{隐藏直播页顶部轮播图}}}"
+        liveHighestQuality: "{{{直播强制最高画质}}}"
+        cdnOptimize: "{{{CDN优化}}}"
+        pcdnHost: "{{{CDN主机名}}}"
+        airborne: "{{{空降助手}}}"
+        airborneDanmaku: "{{{空降弹幕}}}"
+        airborneProgress: "{{{进度条标记}}}"
+        airborneServer: "{{{空降助手服务器}}}"
+
+mitm:
+  hostnames:
+    - manga.bilibili.com
+    - api.live.bilibili.com
+    - api.vc.bilibili.com
+    - app.bilibili.com
+    - app.biliapi.net
+    - app.biliapi.com
+    - api.bilibili.com
+    - api.biliapi.net
+    - grpc.biliapi.net
+    - grpc.bilibili.com
+    - api.live.biliapi.net

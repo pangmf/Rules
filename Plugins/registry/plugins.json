@@ -4463,6 +4463,40 @@
     "kind": "none"
    },
    "exclusive": null
+  },
+  {
+   "id": "bilibiliex",
+   "name": "bilibiliEx",
+   "author": "nekosayax",
+   "category": [
+    "去广告"
+   ],
+   "loon": {
+    "kind": "native",
+    "path": "Plugins/loon/bilibiliEx.lpx",
+    "source_url": "https://raw.githubusercontent.com/nekosayax/bilibiliEx/main/bilibiliEx.lpx",
+    "upstream_sha256": "112114af9eacd8d97e89db5e3337efd432b8ac0971f1e9d7482aab374feb8901",
+    "note": "上游原生 Loon 版（轻量 B站增强，2026-12-30 入库），脚本镜像至 Plugins/scripts/loon/nekosayax/ 并本地化引用，tag 改「去广告」；8 条 mock+header 链式表达式转 mock-response.js 适配 Reka（本地修正，同步保留）；默认不进主配置，与 ADBlock+Enhanced 二选一勿同开"
+   },
+   "egern": {
+    "kind": "native",
+    "path": "Plugins/egern/module/bilibiliEx.yaml",
+    "source_url": "https://raw.githubusercontent.com/nekosayax/bilibiliEx/main/bilibiliEx.yaml",
+    "upstream_sha256": "4f4170751fcf324b243357c80c363e4518632ff6fdc57cb56943c5f42a2d75d1",
+    "note": "上游原生 Egern module，脚本镜像至 Plugins/scripts/egern/nekosayax/ 并本地化引用"
+   },
+   "qx": {
+    "kind": "none",
+    "note": "上游无 QX 版；转写版已删，只留原生 QX 插件"
+   },
+   "surge": {
+    "kind": "native",
+    "path": "Plugins/surge/bilibiliEx.sgmodule",
+    "source_url": "https://raw.githubusercontent.com/nekosayax/bilibiliEx/main/bilibiliEx.sgmodule",
+    "upstream_sha256": "81a9134cea028a1b8237db2f20ee293ce435f38a997a4db489c1c5ce9659e0c2",
+    "note": "上游原生 Surge 版，脚本镜像 shared/nekosayax 并本地化，category 改「去广告」"
+   },
+   "exclusive": null
   }
  ]
 }

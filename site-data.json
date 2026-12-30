@@ -1,11 +1,11 @@
 {
- "total": 240,
- "registry": 159,
+ "total": 243,
+ "registry": 160,
  "counts": {
-  "loon": 97,
+  "loon": 98,
   "qx": 89,
-  "egern": 8,
-  "surge": 33,
+  "egern": 9,
+  "surge": 34,
   "scripting": 7,
   "reka": 6
  },
@@ -165,6 +165,18 @@
    "raw": "https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/loon/BiliBili.ADBlock.lpx",
    "import": "https://www.nsloon.com/openloon/import?plugin=https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/loon/BiliBili.ADBlock.lpx",
    "source": "https://github.com/Biliverse/ADBlock/releases/latest/download/BiliBili.ADBlock.plugin"
+  },
+  {
+   "client": "loon",
+   "name": "bilibiliEx",
+   "desc": "哔哩哔哩轻量增强：去广告、UI 精简、CDN 优化、空降助手（与 ADBlock+Enhanced 二选一，勿同开）",
+   "author": "nekosayax",
+   "category": "去广告",
+   "icon": "https://raw.githubusercontent.com/nekosayax/bilibiliEx/main/icon/bilibili.png",
+   "path": "Plugins/loon/bilibiliEx.lpx",
+   "raw": "https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/loon/bilibiliEx.lpx",
+   "import": "https://www.nsloon.com/openloon/import?plugin=https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/loon/bilibiliEx.lpx",
+   "source": "https://raw.githubusercontent.com/nekosayax/bilibiliEx/main/bilibiliEx.lpx"
   },
   {
    "client": "loon",
@@ -2268,6 +2280,18 @@
   },
   {
    "client": "egern",
+   "name": "bilibiliEx",
+   "desc": "哔哩哔哩轻量增强：去广告、UI 精简、CDN 优化、空降助手（与 ADBlock+Enhanced 二选一，勿同开）",
+   "author": "nekosayax",
+   "category": "去广告",
+   "icon": "https://raw.githubusercontent.com/nekosayax/bilibiliEx/main/icon/bilibili.png",
+   "path": "Plugins/egern/module/bilibiliEx.yaml",
+   "raw": "https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/egern/module/bilibiliEx.yaml",
+   "import": "https://egernapp.com/modules/new?name=bilibiliEx&url=https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/egern/module/bilibiliEx.yaml",
+   "source": "https://raw.githubusercontent.com/nekosayax/bilibiliEx/main/bilibiliEx.yaml"
+  },
+  {
+   "client": "egern",
    "name": "🪐 Biliverse: ⚙️ Enhanced",
    "desc": "哔哩哔哩：增强模式 中国站功能增强及UI自定义",
    "author": "VirgilClyne",
@@ -2409,6 +2433,18 @@
    "raw": "https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/surge/BiliBili.ADBlock.sgmodule",
    "import": "https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/surge/BiliBili.ADBlock.sgmodule",
    "source": ""
+  },
+  {
+   "client": "surge",
+   "name": "bilibiliEx",
+   "desc": "哔哩哔哩轻量增强：去广告、UI 精简、CDN 优化、空降助手（与 ADBlock+Enhanced 二选一，勿同开）",
+   "author": "nekosayax",
+   "category": "去广告",
+   "icon": "https://raw.githubusercontent.com/nekosayax/bilibiliEx/main/icon/bilibili.png",
+   "path": "Plugins/surge/bilibiliEx.sgmodule",
+   "raw": "https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/surge/bilibiliEx.sgmodule",
+   "import": "https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/surge/bilibiliEx.sgmodule",
+   "source": "https://raw.githubusercontent.com/nekosayax/bilibiliEx/main/bilibiliEx.sgmodule"
   },
   {
    "client": "surge",

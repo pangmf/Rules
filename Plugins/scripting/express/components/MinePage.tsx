@@ -1,5 +1,5 @@
 // 我的: 上面是账号, 有问题的单独提出来, 下面是收了几件和两组设置
-import { Button, HStack, Image, NavigationLink, NavigationStack, Rectangle, RoundedRectangle, Script, Spacer, Text, VStack, ZStack, useEffect, useState } from 'scripting'
+import { Button, HStack, Image, NavigationLink, NavigationStack, Rectangle, RoundedRectangle, Script, Spacer, Text, VStack, Widget, ZStack, useEffect, useState } from 'scripting'
 import { accounts } from '../accounts'
 import { getAvatar } from '../avatar'
 import type { Avatar, Mood } from '../avatar'
@@ -10,10 +10,13 @@ import { ACCENT, ActionRow, Card, Chevron, Group, NavRow, Page, PickerRow, Rows,
 import { keepShot, mapOf } from '../map'
 import { readAt } from '../parcels'
 import { people } from '../people'
+import { hasKey, setKey, tryWay, whyOf } from '../roads'
 import { GAP_TOP, RING, wayOf } from '../sink'
 import { stationName, stations } from '../stations'
 import { sample } from '../styles/sample'
+import { installUpdate, newVersion } from '../update'
 import { loadWidgetData } from '../widgetData'
+import { everyText } from '../utils'
 import { agoOf, clockOf } from '../words'
 import { AccountsPage } from './AccountsPage'
 import { PeoplePage } from './PeoplePage'
@@ -86,15 +89,43 @@ const Stops = (props: { way: number; lift: number }) => (
     <Spacer minLength={0} />
   </VStack>
 )
-export function MinePage(props: { onClose: () => void; active: boolean }) {
-  const { items, loading, ready } = useFeed(), { cfg, change, again } = useConfig(), [open, setOpen] = useState(false), [avatar, setOwn] = useState(getAvatar), [drawn, setDrawn] = useState(''), { sink, full, scroll } = useSink()
+export function MinePage(props: { onClose: () => void; active: boolean; newer: string | null; onNewer: (v: string | null) => void }) {
+  const { items, loading, ready } = useFeed(), { cfg, change, again } = useConfig(), [open, setOpen] = useState(false), [avatar, setOwn] = useState(getAvatar), [drawn, setDrawn] = useState(''), [fresh, setFresh] = useState(''), { sink, full, scroll } = useSink()
   useEffect(() => { if (!ready) reread() }, [])
-  const named = people(items).filter(p => p.name), n = stations().length, sms = items.filter(x => x.from === 'sms').length
+  const named = people(items).filter(p => p.name), n = stations().length, sms = items.filter(x => x.from === 'sms' && x.group === 'pickup').length
   async function redraw() {
     setDrawn('正在刷新')
-    const lack = await redrawWidgets().catch(e => { console.error(e); return -1 })
-    if (!lack) HapticFeedback.notificationSuccess()
-    setDrawn(lack < 0 ? '没刷新成' : lack ? `还缺 ${lack} 张图` : `${clockOf(Date.now())} 已刷新`)
+    const now = await redrawWidgets().catch(e => { console.error(e); return null })
+    if (now?.done && !now.lack) HapticFeedback.notificationSuccess()
+    setDrawn(!now ? '没刷新成' : now.lack ? `还缺 ${now.lack} 张图` : now.done ? `${clockOf(Date.now())} 已刷新` : '回到桌面就更新')
+  }
+  async function checkUpdate() {
+    setFresh('正在检查')
+    try {
+      const v = await newVersion()
+      props.onNewer(v)
+      if (!v) return setFresh('已是最新')
+      setFresh(`有新版 ${v}`)
+      if (!await Dialog.confirm({ title: `有新版 ${v}`, message: `现在是 ${Script.metadata.version}。登录、备注和设置都会保留。`, confirmLabel: '更新', cancelLabel: '以后再说' })) return
+      setFresh('正在更新')
+      await installUpdate(v)
+      Widget.reloadAll()
+      const home = Script.env === 'home_screen'
+      setFresh(`已更新到 ${v}`)
+      props.onNewer(null)
+      await Dialog.alert({ title: `已更新到 ${v}`, message: home ? '长按 Scripting 底部的首页图标，点 Reload 换成新版。' : '点确定退出，再打开就是新版。' })
+      if (!home) Script.exit()
+    } catch (e) {
+      setFresh('')
+      Dialog.alert({ title: '没更新成', message: (e as Error).message })
+    }
+  }
+  /** 自己填几分钟. 再短系统也不会来叫 */
+  async function ownEvery() {
+    const text = await Dialog.prompt({ title: '多少分钟更新一次', message: '最短 10 分钟，最长 1440 分钟（一天）。间隔越短查得越勤，平台可能要求验证，系统也会限制小组件一天更新的次数。', defaultValue: String(Math.round(cfg.every * 60)), selectAll: true, keyboardType: 'numberPad', cancelLabel: '取消', confirmLabel: '好' })
+    const n = Math.round(Number(text))
+    if (text === null || !(n > 0)) return change({})          // 菜单换回原来那个
+    change({ every: Math.min(1440, Math.max(10, n)) / 60 })
   }
   /** 打开时先截一张, 没有 PRO 就不开. 没有在路上的件时截示例那条. 报 take failed 是有 PRO、苹果地图没给图: 照样打开, 每次更新包裹会再截 */
   async function realMap(on: boolean) {
@@ -107,6 +138,30 @@ export function MinePage(props: { onClose: () => void; active: boolean }) {
     }
     change({ realMap: on })
     if (late) Dialog.alert({ title: '已打开，地图还没截到', message: '苹果地图这次没给图，和 PRO 没关系。先用原来画的路线，下次更新包裹时会自动再试。开着代理的话，可以关掉后点右上角更新一次。' })
+  }
+  /** 打开时先试一条, 没有 PRO 就不开 */
+  async function appleRoad(on: boolean) {
+    if (on) try { await tryWay('apple') } catch (e) {
+      again()
+      const why = whyOf(e)
+      return void Dialog.alert({ title: '没打开', message: /PRO/i.test(why) ? `苹果地图路线要 Scripting PRO。\n${why}` : `苹果地图这次没给路线，过一会再打开。\n${why}` })
+    }
+    change({ appleRoad: on })
+  }
+  /** 填高德的 Key, 试过能用才存. 清空是删掉 */
+  async function typeKey(): Promise<boolean> {
+    const text = await Dialog.prompt({ title: '高德 Key', message: `在 lbs.amap.com 登录，到「应用管理」创建应用、添加 Key，服务平台选「Web 服务」。Key 只存在这台设备的钥匙串里，只发给高德。${hasKey() ? '\n什么都不填就是删掉现在的 Key。' : ''}`, placeholder: '粘贴 Key', cancelLabel: '取消', confirmLabel: '好' }), key = text?.trim()
+    if (key === undefined || (!key && !hasKey())) return false
+    try {
+      if (key) await tryWay('amap', key)
+      setKey(key)
+    } catch (e) { await Dialog.alert({ title: '没存，用这个 Key 没查到路线', message: whyOf(e) }); return false }
+    if (!key) change({ amapRoad: false })
+    return !!key
+  }
+  async function amapRoad(on: boolean) {
+    if (on && !hasKey() && !await typeKey()) return again()
+    change({ amapRoad: on })
   }
   const inside = <Rectangle fill="rgba(0,0,0,0)" frame={{ width: 0, height: 0 }} navigationDestination={{ isPresented: open, onChanged: (v: boolean) => { setOpen(v); if (!v) setOwn(getAvatar()) }, content: <AccountsPage /> }} />
   return (
@@ -126,13 +181,19 @@ export function MinePage(props: { onClose: () => void; active: boolean }) {
           <ToggleRow icon="lock.iphone" title="取件码放锁屏" value={cfg.autoLock} onChanged={v => { change({ autoLock: v }) }} />
         </Group>
         <Group title="小组件" note="到时间就去各平台查一次包裹和物流，不只是重画。具体几点由系统决定，常会晚一些。">
-          <ActionRow icon="arrow.clockwise" title="立即刷新小组件" sub="马上重画，补上缺的商品图" value={drawn} disabled={drawn === '正在刷新'} action={() => { redraw() }} />
+          <ActionRow icon="arrow.clockwise" title="立即刷新小组件" sub="补上缺的商品图，让桌面重画" value={drawn} disabled={drawn === '正在刷新'} action={() => { redraw() }} />
           <NavRow icon="square.grid.2x2" title="样式库和外观" value={lookName()} destination={<WidgetsPage />} />
           <ToggleRow icon="map" title="真实地图" pro sub="「路线图」那款用" value={cfg.realMap} onChanged={realMap} />
-          <PickerRow icon="clock" title="更新间隔" value={cfg.every} options={[1, 2, 4, 6].map(h => [h, `${h} 小时`] as [number, string])} onChanged={h => { change({ every: h }) }} />
+          <ToggleRow icon="point.topleft.down.to.point.bottomright.curvepath" title="苹果地图路线" pro sub="平台没给路线的，在物流详情里画示意路线" value={cfg.appleRoad} onChanged={appleRoad} />
+          <ToggleRow icon="road.lanes" title="高德路线" sub="同上，不用 Pro，要自己申请高德 Key" value={cfg.amapRoad} onChanged={amapRoad} />
+          {hasKey() ? <ActionRow icon="key" title="高德 Key" value="已填" more action={() => { typeKey() }} /> : null}
+          <ToggleRow icon="arrow.down.app" title="打开脚本就更新" sub="关掉后下拉才更新，小组件照常自己更新" value={cfg.openLook} onChanged={v => { change({ openLook: v }) }} />
+          <PickerRow icon="clock" title="更新间隔" value={cfg.every} options={[...[...new Set([1, 2, 4, 6, cfg.every])].sort((a, b) => a - b).map(h => [h, everyText(h)] as [number, string]), [0, '自定义…']]} onChanged={h => { h ? change({ every: h }) : ownEvery() }} />
         </Group>
-        <Rows><NavRow icon="gearshape" title="更多设置" destination={<MorePage />} /></Rows>
-        <Text font={FONT.tag} foregroundStyle="tertiaryLabel" padding={{ top: 8 }} frame={{ maxWidth: 'infinity' }}>{`版本 ${Script.metadata.version}`}</Text>
+        <Rows>
+          <NavRow icon="gearshape" title="更多设置" destination={<MorePage />} />
+          <ActionRow icon="arrow.down.circle" title="检查更新" value={fresh || (props.newer ? `有新版 ${props.newer}` : `版本 ${Script.metadata.version}`)} dot={!!props.newer} disabled={/^正在/.test(fresh)} action={() => { checkUpdate() }} />
+        </Rows>
       </Page>
     </NavigationStack>
   )

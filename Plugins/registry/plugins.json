@@ -2546,7 +2546,7 @@
     "kind": "native",
     "path": "Plugins/loon/Taobao.lpx",
     "source_url": "https://raw.githubusercontent.com/xingjiu29/Taobao/refs/heads/main/Taobao.plugin",
-    "upstream_sha256": "658afbccc96356e2545e55128b65a42576ec8e752ae9d653b689897c197612dd"
+    "upstream_sha256": "7bfeb1f90e00f6b05e2bc4b9c88897821c794f4a2b7df975eabcaf292003f3be"
    },
    "egern": {
     "kind": "reference",
@@ -2561,7 +2561,7 @@
     "kind": "native",
     "path": "Plugins/surge/Taobao.sgmodule",
     "source_url": "https://raw.githubusercontent.com/xingjiu29/Taobao/refs/heads/main/Taobao.sgmodule",
-    "upstream_sha256": "3923e20eecf4cea0ad44cfa030de3482dca8ff65205b70bba2d500ae1d3f519a"
+    "upstream_sha256": "a944825266aea8bf60e36dcb121d8d5f62442401ee0a65b896d354129b195f24"
    },
    "exclusive": null
   },
@@ -2847,7 +2847,7 @@
     "kind": "native",
     "path": "Plugins/qx/ncxs.conf",
     "source_url": "https://raw.githubusercontent.com/ZenmoFeiShi/Qx/main/docs/qx/ncxs.snippet",
-    "upstream_sha256": "f4ef66144fe94a2c88988cad82b74821d6e78fd2a4a24d2550866da35df14199",
+    "upstream_sha256": "f0664eefe36af04dda18811eadaba6541df535ff5320993eb359bffb215164ae",
     "note": "ZenmoFeiShi QX 原版（2026-12-26 站点同步），脚本镜像本仓库"
    },
    "surge": {
@@ -2959,7 +2959,7 @@
     "kind": "native",
     "path": "Plugins/qx/alittle.conf",
     "source_url": "https://raw.githubusercontent.com/ZenmoFeiShi/Qx/main/docs/qx/alittle.snippet",
-    "upstream_sha256": "71fc570e10211ae55d80345e3486b1bfa7dcb2514fe01ea66ad0cb0859f208f9",
+    "upstream_sha256": "3d38eea7103d73a0795a656e6370b91bf75a7f87e13030baa12b380ee7a7d4e8",
     "note": "ZenmoFeiShi QX 原版（2026-12-26 站点同步），脚本镜像本仓库"
    },
    "surge": {
@@ -3155,7 +3155,7 @@
     "kind": "native",
     "path": "Plugins/qx/XClean.conf",
     "source_url": "https://raw.githubusercontent.com/ZenmoFeiShi/Qx/main/XClean.snippet",
-    "upstream_sha256": "2c825bb0da9759c29a2d12bf76b50338ec472c3b233b0863e76de625a4eb4ada",
+    "upstream_sha256": "ee4f631e1935048cd6e0817723269fdcda6e7424bffd8f541a833c2a39cb4388",
     "note": "ZenmoFeiShi QX 原版（2026-12-26 站点同步），脚本镜像本仓库"
    },
    "surge": {
@@ -4215,7 +4215,7 @@
     "kind": "native",
     "path": "Plugins/scripting/express/",
     "source_url": "https://github.com/MaYIHEI/patch/tree/main/scripting/express",
-    "note": "Scripting 组件 v3.10.14（本地液态玻璃修正，同步保留），remoteResource 改指本仓库 imarkr zip；本地修正同步保留：错误兜底视图挂根 widgetBackground 消黑边、图片背景画回 paint.photo（ZStack 首层铺满 blur+dim 黑罩，预览裁进圆角）修纯黑背景"
+    "note": "Scripting 组件 v3.27.17（本地液态玻璃修正，同步保留），remoteResource/update 改指本仓库 imarkr zip；本地修正同步保留：素净 widgetBackground regularMaterial、卡片 glassEffect/regularMaterial、错误兜底挂根 widgetBackground；上游已自带图片背景 Backdrop"
    },
    "exclusive": null,
    "reka": {

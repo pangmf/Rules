@@ -1,10 +1,10 @@
 {
- "total": 243,
- "registry": 160,
+ "total": 242,
+ "registry": 159,
  "counts": {
   "loon": 98,
   "qx": 89,
-  "egern": 9,
+  "egern": 8,
   "surge": 34,
   "scripting": 7,
   "reka": 6
@@ -2324,18 +2324,6 @@
    "path": "Plugins/egern/module/script-hub.egern.yaml",
    "raw": "https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/egern/module/script-hub.egern.yaml",
    "import": "https://egernapp.com/modules/new?name=Script%20Hub&url=https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/egern/module/script-hub.egern.yaml",
-   "source": ""
-  },
-  {
-   "client": "egern",
-   "name": "中国移动",
-   "desc": "\"桌面/锁屏小组件：剩余话费 + 流量/其他流量/语音半圆仪表 + 近 7 天流量柱状图、今日已用、日均可用、用完预测。先在「中国移动」App 用短信验证码登录一次自动捕获参数\"",
-   "author": "",
-   "category": "功能增强",
-   "icon": "https://raw.githubusercontent.com/sooyaaabo/IconLibrary/main/App/ChinaMobile.png",
-   "path": "Plugins/egern/module/ChinaMobile.yaml",
-   "raw": "https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/egern/module/ChinaMobile.yaml",
-   "import": "https://egernapp.com/modules/new?name=%E4%B8%AD%E5%9B%BD%E7%A7%BB%E5%8A%A8&url=https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/egern/module/ChinaMobile.yaml",
    "source": ""
   },
   {

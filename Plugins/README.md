@@ -12,7 +12,7 @@
 
 ## 总览
 
-注册表共 160 条。各端原生：Loon 98 / Quantumult X 89 / Egern 9 / Surge 34 / Scripting 7 / Reka 6。
+注册表共 159 条。各端原生：Loon 98 / Quantumult X 89 / Egern 8 / Surge 34 / Scripting 7 / Reka 6。
 
 ## Loon 原生（98）
 
@@ -215,9 +215,9 @@
 | 随乐游 签到 | 随乐游公众号每日签到 | [导入](https://quantumult.app/x/open-app/add-resource?remote-resource=%7B%22rewrite_remote%22%3A%20%5B%22https%3A%2F%2Fraw.githubusercontent.com%2Fpangmf%2FRules%2Fmaster%2FPlugins%2Fqx%2Fsuileyoo.conf%2C%20tag%3D%E9%9A%8F%E4%B9%90%E6%B8%B8%20%E7%AD%BE%E5%88%B0%2C%20enabled%3Dfalse%22%5D%7D) | https://raw.githubusercontent.com/ZenmoFeiShi/Qx/main/docs/qx/suileyoo.snippet |
 | 首旅如家去广告 | 移除弹窗广告 移除如盒商城弹窗、首页顶部营销轮播、腰部跨界推广横幅、酒店列表榜单插卡、酒店详情周边软广/房型横幅、我的页生活卡广告与下拉二楼及第三方统计埋点 | [导入](https://quantumult.app/x/open-app/add-resource?remote-resource=%7B%22rewrite_remote%22%3A%20%5B%22https%3A%2F%2Fraw.githubusercontent.com%2Fpangmf%2FRules%2Fmaster%2FPlugins%2Fqx%2FBTGHomeinns.conf%2C%20tag%3D%E9%A6%96%E6%97%85%E5%A6%82%E5%AE%B6%E5%8E%BB%E5%B9%BF%E5%91%8A%2C%20enabled%3Dfalse%22%5D%7D) | https://raw.githubusercontent.com/xingjiu29/BTG-Homeinns/refs/heads/main/BTG-Homeinns.snippet |
 
-## Egern 原生（9）
+## Egern 原生（8）
 
-只列 Egern 原生 module；其余插件 Egern 引用 Loon .lpx 版，见 Loon 节。`Plugins/egern/module/` 共 9 个文件；widget 脚本在 `Plugins/egern/widget/`（Almanac、ChinaMobile、NetWork、Oil_Widget）。
+只列 Egern 原生 module；其余插件 Egern 引用 Loon .lpx 版，见 Loon 节。`Plugins/egern/module/` 共 8 个文件；widget 脚本在 `Plugins/egern/widget/`（Almanac、Oil_Widget）。
 
 | 名称 | 用途简述 | 导入 | 源地址 |
 |---|---|---|---|
@@ -227,7 +227,6 @@
 | 🪐 Biliverse: ⚙️ Enhanced | 哔哩哔哩：增强模式 中国站功能增强及UI自定义 | [导入](https://egernapp.com/modules/new?name=%F0%9F%AA%90%20Biliverse%3A%20%E2%9A%99%EF%B8%8F%20Enhanced&url=https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/egern/module/Biliverse.Enhanced.yaml) | — |
 |  iRingo: 🌤 WeatherKit | iOS 18 & macOS 15 & watchOS 11 1.解锁全部天气功能 2.修改空气质量数据 3.修改下一小… | [导入](https://egernapp.com/modules/new?name=%EF%A3%BF%20iRingo%3A%20%F0%9F%8C%A4%20%EF%A3%BFWeatherKit&url=https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/egern/module/iRingo.WeatherKit.Rewrite.yaml) | https://raw.githubusercontent.com/NSRingo/WeatherKit/main/modules/iRingo.WeatherKit.Rewrite.yaml |
 | Script Hub | 重写 & 规则集转换，使用前请在本插件的详情页面为[PROXY]项分配代理策略。 | [导入](https://egernapp.com/modules/new?name=Script%20Hub&url=https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/egern/module/script-hub.egern.yaml) | — |
-| 中国移动 | "桌面/锁屏小组件：剩余话费 + 流量/其他流量/语音半圆仪表 + 近 7 天流量柱状图、今日已用、日均可用、用完预测。先在「中国移动」App 用短信验证码登录一次自动捕获参数" | [导入](https://egernapp.com/modules/new?name=ChinaMobile.yaml&url=https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/egern/module/ChinaMobile.yaml) | — |
 | 岁时黄历 | 农历黄历小组件: 干支生肖、农历日期、二十四节气倒数、宜忌冲煞与运势, 顶部角标支持星座/周次与教学周, 小/中/大号及锁屏, 系统液态玻璃风格。 | [导入](https://egernapp.com/modules/new?name=Almanac.yaml&url=https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/egern/module/Almanac.yaml) | — |
 | 油价 | 桌面显示 92/95/98/柴油价格、调价倒计时与下轮预测、加满一箱的花费，系统液态玻璃风格。 | [导入](https://egernapp.com/modules/new?name=Oil_Widget.yaml&url=https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/egern/module/Oil_Widget.yaml) | — |
 

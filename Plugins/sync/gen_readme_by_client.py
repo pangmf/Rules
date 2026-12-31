@@ -108,10 +108,9 @@ def main():
             entry = it.get(client) or {}
             if entry.get("kind") in kinds and entry.get("path"):
                 name = it["name"]
-                display = {"Almanac.yaml": "岁时黄历", "Oil_Widget.yaml": "今日油价",
-                           "ChinaMobile.yaml": "中国移动"}.get(name, name)
-                desc = (header_desc(entry["path"]) if name == "ChinaMobile.yaml"
-                        else desc_old.get(display) or header_desc(entry["path"]))
+                display = {"Almanac.yaml": "岁时黄历",
+                           "Oil_Widget.yaml": "今日油价"}.get(name, name)
+                desc = desc_old.get(display) or header_desc(entry["path"])
                 source = entry.get("source_url") or "—"
                 rows.append((name, clean(desc),
                              import_link(client, name, entry["path"]),
@@ -123,7 +122,7 @@ def main():
     qx = sorted(qx, key=sort_key)
     egern = rows_for("egern", kinds=("native", "exclusive"))
     # Egern 独占项 registry 名称是文件名，换成模块内名称
-    egern = [({"Almanac.yaml": "岁时黄历", "ChinaMobile.yaml": "中国移动",
+    egern = [({"Almanac.yaml": "岁时黄历",
                "Oil_Widget.yaml": "油价"}.get(n, n), d, i, s)
              for n, d, i, s in egern]
     egern = sorted(egern, key=sort_key)
@@ -186,7 +185,7 @@ def main():
 
 ## Egern 原生（{counts['egern']}）
 
-只列 Egern 原生 module；其余插件 Egern 引用 Loon .lpx 版，见 Loon 节。`Plugins/egern/module/` 共 {file_counts['egern']} 个文件；widget 脚本在 `Plugins/egern/widget/`（Almanac、ChinaMobile、NetWork、Oil_Widget）。
+只列 Egern 原生 module；其余插件 Egern 引用 Loon .lpx 版，见 Loon 节。`Plugins/egern/module/` 共 {file_counts['egern']} 个文件；widget 脚本在 `Plugins/egern/widget/`（Almanac、Oil_Widget）。
 
 {table(egern)}
 

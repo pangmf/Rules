@@ -115,7 +115,6 @@ def main():
                 name = it["name"]
                 if client == "egern":
                     name = {"Almanac.yaml": "岁时黄历",
-                            "ChinaMobile.yaml": "中国移动",
                             "Oil_Widget.yaml": "油价"}.get(name, name)
                 if client in ("reka", "scripting"):
                     name = {"Almanac.yaml": "岁时黄历",

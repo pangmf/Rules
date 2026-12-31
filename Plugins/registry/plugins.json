@@ -5,8 +5,8 @@
  "counts": {
   "entries": 159,
   "loon": {
-   "native": 97,
-   "none": 58,
+   "native": 98,
+   "none": 57,
    "converted": 4
   },
   "qx": {
@@ -15,13 +15,13 @@
   },
   "egern": {
    "reference": 96,
-   "native": 5,
+   "native": 6,
    "none": 55,
-   "exclusive": 3
+   "exclusive": 2
   },
   "surge": {
-   "none": 126,
-   "native": 33
+   "none": 125,
+   "native": 34
   },
   "scripting": {
    "none": 152,
@@ -2421,29 +2421,6 @@
     "path": "Plugins/scripting/almanac/",
     "note": "Scripting 组件 v1.0.12，本地由 Egern 岁时黄历小组件转换，背景只保留系统原生液态玻璃（根 widgetBackground regularMaterial，不垫自定义填充层，负 padding 扩边层已删）；remoteResource 指本仓库 imarkr zip；本地修正同步保留：中号宜忌限1行/大号限3行截断省略、折行按词条切不拆节气名、小号角标8pt可收缩/农历11pt/底部行限宽防溢出、大号角标11pt+本年短文案+星星钳制0-5、教学周仅周次模式显示星座模式不显示、中大号周次+教学周长角标时日期角标降一档防日期截断、大号留白三 Spacer 均分防底栏留空、kit 只留实际用到的组件、无外观选项页"
    }
-  },
-  {
-   "id": "chinamobile-egern-widget",
-   "name": "ChinaMobile.yaml",
-   "author": null,
-   "category": [
-    "功能增强"
-   ],
-   "loon": {
-    "kind": "none"
-   },
-   "egern": {
-    "kind": "exclusive",
-    "path": "Plugins/egern/module/ChinaMobile.yaml"
-   },
-   "qx": {
-    "kind": "none"
-   },
-   "surge": {
-    "kind": "none",
-    "note": "上游无 Surge 原版"
-   },
-   "exclusive": "egern"
   },
   {
    "id": "oilwidget",

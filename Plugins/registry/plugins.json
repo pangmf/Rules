@@ -26,10 +26,6 @@
   "scripting": {
    "none": 152,
    "native": 7
-  },
-  "reka": {
-   "none": 153,
-   "native": 6
   }
  },
  "plugins": [
@@ -2411,11 +2407,6 @@
     "note": "上游无 Surge 原版"
    },
    "exclusive": null,
-   "reka": {
-    "kind": "native",
-    "path": "Plugins/reka/Almanac.rkmod",
-    "note": "本地由 Egern 小组件转换，Home 面板液态玻璃"
-   },
    "scripting": {
     "kind": "native",
     "path": "Plugins/scripting/almanac/",
@@ -2445,11 +2436,6 @@
     "note": "上游无 Surge 原版"
    },
    "exclusive": null,
-   "reka": {
-    "kind": "native",
-    "path": "Plugins/reka/Oil_Widget.rkmod",
-    "note": "本地由 Egern 小组件转换，Home 面板液态玻璃"
-   },
    "scripting": {
     "kind": "native",
     "path": "Plugins/scripting/oil-price/",
@@ -4196,12 +4182,7 @@
     "source_url": "https://github.com/MaYIHEI/patch/tree/main/scripting/express",
     "note": "Scripting 组件 v3.27.17（本地液态玻璃修正，同步保留），remoteResource/update 改指本仓库 imarkr zip；本地修正同步保留：素净 widgetBackground regularMaterial、卡片 glassEffect/regularMaterial、错误兜底挂根 widgetBackground；上游已自带图片背景 Backdrop"
    },
-   "exclusive": null,
-   "reka": {
-    "kind": "native",
-    "path": "Plugins/reka/Express.rkmod",
-    "note": "本地由 Scripting 快递取件转换，菜鸟 Cookie 查包裹 Home 面板液态玻璃"
-   }
+   "exclusive": null
   },
   {
    "id": "sanwang",
@@ -4232,12 +4213,7 @@
     "source_url": "https://github.com/MaYIHEI/patch/tree/main/scripting/sanwang",
     "note": "Scripting 组件 v3.1.3（本地液态玻璃修正，同步保留），remoteResource 改指本仓库 imarkr zip；本地修正同步保留：预测中号/自适应大号三项压缩防裁底、语音满一万分缩写万分并改窄格全量处、灰字与红绿橙对比度达 4.5:1、恢复自定义图片背景层（模糊+暗化，素净/纯色不变）"
    },
-   "exclusive": null,
-   "reka": {
-    "kind": "native",
-    "path": "Plugins/reka/Sanwang.rkmod",
-    "note": "本地由 Scripting 三网组件转换，三网余额流量 Home 面板液态玻璃，凭证填模块参数"
-   }
+   "exclusive": null
   },
   {
    "id": "loon-panel",
@@ -4270,12 +4246,7 @@
     "source_url": "https://github.com/MaYIHEI/patch/tree/main/scripting/loon-panel",
     "note": "Scripting 组件 v1.0.11（本地液态玻璃修正，同步保留），remoteResource 改指本仓库 imarkr zip；本地修正同步保留：小组件各尺寸溢出修复（用量环/当前节点/解锁/策略组卡片/全景看板/线路体检/今日时段）、标题防挤压、节点名中间省略保尾号、恢复自定义图片背景层"
    },
-   "exclusive": null,
-   "reka": {
-    "kind": "native",
-    "path": "Plugins/reka/RekaPanel.rkmod",
-    "note": "本地由 Scripting Loon 面板转换，Reka 策略组/节点+机场用量 Home 面板液态玻璃"
-   }
+   "exclusive": null
   },
   {
    "id": "reka-panel",
@@ -4305,11 +4276,7 @@
     "path": "Plugins/scripting/reka-panel/",
     "note": "Scripting 组件 v1.0.1，以 MaYIHEI loon-panel 为蓝本本地转换，数据走 Reka MCP（本机 127.0.0.1:9090/mcp 或 Tailscale），系统液态玻璃；remoteResource 改指本仓库 imarkr zip，同步保留；本地修正同步保留：小组件各尺寸溢出修复（用量环/当前节点/解锁/策略组卡片/全景看板/线路体检/今日时段）、标题防挤压、节点名中间省略保尾号、恢复自定义图片背景层"
    },
-   "exclusive": null,
-   "reka": {
-    "kind": "none",
-    "note": "Scripting 组件，经 MCP 调 Reka"
-   }
+   "exclusive": null
   },
   {
    "id": "sgcc-mod",
@@ -4340,12 +4307,7 @@
     "source_url": "https://github.com/jpcnmm2/Scripting/tree/master/SGCC_Mod",
     "note": "Scripting 组件 v1.3.14，国网 App 官方直连免代理重写；remoteResource 改指本仓库 imarkr zip；本地修正系统液态玻璃 (regularMaterial+glassEffect) + 大/中/小号及锁屏尺寸适配 + BoxJS 导入签到合集账号 + 小/中/大三尺寸预设样式库卡片内直接预览+自定义组合实时预览（自定义组合置顶）+大号 lowerMetrics 未定义致整块不显示修复 + 账户长 ID 显示修复 + 近日用电数据丢失修复（日用电与缓存按日合并防空列表覆盖、去重降序、本月查询结束日钳到今天），同步保留；背景挂根 widgetBackground 消黑边 + 大数值单行缩放，同步保留；阶梯条超宽/图表溢出/Logo 超高/简洁悬空分隔线/大号空白与图表重复/红绿字与底槽对比修复，同步保留"
    },
-   "exclusive": null,
-   "reka": {
-    "kind": "native",
-    "path": "Plugins/reka/SGCC_Mod.rkmod",
-    "note": "本地由 Scripting SGCC_Mod 转换，Home 面板液态玻璃，国网 App 官方直连；凭证填模块参数"
-   }
+   "exclusive": null
   },
   {
    "id": "chinamobile-tag36",

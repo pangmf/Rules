@@ -12,7 +12,7 @@
 
 ## 总览
 
-注册表共 159 条。各端原生：Loon 98 / Quantumult X 89 / Egern 8 / Surge 34 / Scripting 7 / Reka 6。
+注册表共 159 条。各端原生：Loon 98 / Quantumult X 89 / Egern 8 / Surge 34 / Scripting 7。
 
 ## Loon 原生（98）
 
@@ -283,20 +283,6 @@ Scripting 组件包在 `Plugins/scripting/<组件>/`，导入链接经 imarkr �
 | 网上国网 |  | [导入](scripting://import_scripts?urls=%5B%22https%3A%2F%2Fwww.imarkr.com%2Fapi%2Fgithub%2Fdownload%2Fpangmf%2FRules%2FPlugins%2Fscripting%2FSGCC_Mod.zip%3Fbranch%3Dmaster%22%5D) | https://github.com/jpcnmm2/Scripting/tree/master/SGCC_Mod |
 | 三网组件 | 在桌面显示中国移动、联通、电信的话费余额和流量剩余。 | [导入](scripting://import_scripts?urls=%5B%22https%3A%2F%2Fwww.imarkr.com%2Fapi%2Fgithub%2Fdownload%2Fpangmf%2FRules%2FPlugins%2Fscripting%2Fsanwang.zip%3Fbranch%3Dmaster%22%5D) | https://github.com/MaYIHEI/patch/tree/main/scripting/sanwang |
 | 岁时黄历 | 农历黄历小组件: 干支生肖、农历日期、二十四节气倒数、宜忌冲煞与运势, 顶部角标支持星座/周次与教学周, 小/中/大号及锁屏, 系统液态玻璃风格。 | [导入](scripting://import_scripts?urls=%5B%22https%3A%2F%2Fwww.imarkr.com%2Fapi%2Fgithub%2Fdownload%2Fpangmf%2FRules%2FPlugins%2Fscripting%2Falmanac.zip%3Fbranch%3Dmaster%22%5D) | — |
-
-## Reka 原生（6）
-
-Reka 原生模块（.rkmod）在 `Plugins/reka/`，Home 面板液态玻璃（系统 frost/well 材质）；导入为 raw 地址，复制到 Reka 添加模块。`Plugins/reka/` 共 6 个文件。
-
-| 名称 | 用途简述 | 导入 | 源地址 |
-|---|---|---|---|
-| 今日油价 | 桌面显示 92/95/98/柴油价格、调价倒计时与下轮预测、加满一箱的花费，系统液态玻璃风格。 | [raw](https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/reka/Oil_Widget.rkmod) | — |
-| 快递取件 | 淘宝、京东、拼多多、抖音、顺丰、丰巢和小米、华为商城的包裹放在一起，有取件码、物流和桌面小组件。 | [raw](https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/reka/Express.rkmod) | — |
-| Loon 面板 | 给 Scripting「Loon 面板」小组件提供数据：定时体检节点（延迟、出口、解锁），网络切换后自动复测，节点挂了发通知或自动切换，锁定的策略组被还原时改回来；小组件可切换模式… | [raw](https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/reka/RekaPanel.rkmod) | — |
-| 网上国网 | 网上国网账户余额、本月/上月/年度电费电量、近日用电、阶梯档位与本月电费估算（浙江峰谷价），Home 面板液态玻璃（系统 well 材质）。官方直连协议（SM2/SM3/SM4 +… | [raw](https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/reka/SGCC_Mod.rkmod) | — |
-| 三网组件 | 在桌面显示中国移动、联通、电信的话费余额和流量剩余。 | [raw](https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/reka/Sanwang.rkmod) | — |
-| 岁时黄历 | 农历黄历小组件: 干支生肖、农历日期、二十四节气倒数、宜忌冲煞与运势, 顶部角标支持星座/周次与教学周, 小/中/大号及锁屏, 系统液态玻璃风格。 | [raw](https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/reka/Almanac.rkmod) | — |
-
 
 ## 维护说明
 

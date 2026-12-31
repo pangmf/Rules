@@ -1,13 +1,12 @@
 {
- "total": 242,
+ "total": 236,
  "registry": 159,
  "counts": {
   "loon": 98,
   "qx": 89,
   "egern": 8,
   "surge": 34,
-  "scripting": 7,
-  "reka": 6
+  "scripting": 7
  },
  "modules": [
   {
@@ -2840,78 +2839,6 @@
    "path": "Plugins/scripting/almanac/",
    "raw": "",
    "import": "scripting://import_scripts?urls=%5B%22https%3A%2F%2Fwww.imarkr.com%2Fapi%2Fgithub%2Fdownload%2Fpangmf%2FRules%2FPlugins%2Fscripting%2Falmanac.zip%3Fbranch%3Dmaster%22%5D",
-   "source": ""
-  },
-  {
-   "client": "reka",
-   "name": "今日油价",
-   "desc": "92/95/98/柴油实时油价、调价倒计时与预测、加满一箱花费，Home 面板液态玻璃（系统 frost 液态玻璃材质）。由 Egern 小组件转换。",
-   "author": "pangmf",
-   "category": "功能增强",
-   "icon": "",
-   "path": "Plugins/reka/Oil_Widget.rkmod",
-   "raw": "https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/reka/Oil_Widget.rkmod",
-   "import": "https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/reka/Oil_Widget.rkmod",
-   "source": ""
-  },
-  {
-   "client": "reka",
-   "name": "快递取件",
-   "desc": "淘宝、京东、拼多多、抖音、顺丰、丰巢和小米、华为商城的包裹放在一起，有取件码、物流和桌面小组件。",
-   "author": "MaYIHEI",
-   "category": "工具",
-   "icon": "",
-   "path": "Plugins/reka/Express.rkmod",
-   "raw": "https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/reka/Express.rkmod",
-   "import": "https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/reka/Express.rkmod",
-   "source": ""
-  },
-  {
-   "client": "reka",
-   "name": "Loon 面板",
-   "desc": "给 Scripting「Loon 面板」小组件提供数据：定时体检节点（延迟、出口、解锁），网络切换后自动复测，节点挂了发通知或自动切换，锁定的策略组被还原时改回来；小组件可切换模式…",
-   "author": "MaYIHEI",
-   "category": "工具",
-   "icon": "",
-   "path": "Plugins/reka/RekaPanel.rkmod",
-   "raw": "https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/reka/RekaPanel.rkmod",
-   "import": "https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/reka/RekaPanel.rkmod",
-   "source": ""
-  },
-  {
-   "client": "reka",
-   "name": "网上国网",
-   "desc": "网上国网账户余额、本月/上月/年度电费电量、近日用电、阶梯档位与本月电费估算（浙江峰谷价），Home 面板液态玻璃（系统 well 材质）。官方直连协议（SM2/SM3/SM4 + Turing 设备令牌），凭证填在模块参数里。由 Scripting SGCC_Mod 转换。",
-   "author": "jpcnmm",
-   "category": "工具",
-   "icon": "",
-   "path": "Plugins/reka/SGCC_Mod.rkmod",
-   "raw": "https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/reka/SGCC_Mod.rkmod",
-   "import": "https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/reka/SGCC_Mod.rkmod",
-   "source": ""
-  },
-  {
-   "client": "reka",
-   "name": "三网组件",
-   "desc": "在桌面显示中国移动、联通、电信的话费余额和流量剩余。",
-   "author": "MaYIHEI",
-   "category": "工具",
-   "icon": "",
-   "path": "Plugins/reka/Sanwang.rkmod",
-   "raw": "https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/reka/Sanwang.rkmod",
-   "import": "https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/reka/Sanwang.rkmod",
-   "source": ""
-  },
-  {
-   "client": "reka",
-   "name": "岁时黄历",
-   "desc": "农历干支生肖、宜忌冲煞运势、二十四节气，Home 面板液态玻璃（系统 frost 液态玻璃材质）。由 Egern 小组件转换。",
-   "author": "pangmf",
-   "category": "功能增强",
-   "icon": "",
-   "path": "Plugins/reka/Almanac.rkmod",
-   "raw": "https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/reka/Almanac.rkmod",
-   "import": "https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/reka/Almanac.rkmod",
    "source": ""
   }
  ]

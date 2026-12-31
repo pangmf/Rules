@@ -2400,7 +2400,8 @@
    },
    "egern": {
     "kind": "exclusive",
-    "path": "Plugins/egern/module/Almanac.yaml"
+    "path": "Plugins/egern/module/Almanac.yaml",
+    "note": "本地小组件，背景只保留系统原生液态玻璃（透明根视图，无自定义填充层/渐变/高光带，无 STYLE 参数）；内嵌行单层半透明语义色；本地修正同步保留"
    },
    "qx": {
     "kind": "none"
@@ -2456,7 +2457,8 @@
    },
    "egern": {
     "kind": "exclusive",
-    "path": "Plugins/egern/module/Oil_Widget.yaml"
+    "path": "Plugins/egern/module/Oil_Widget.yaml",
+    "note": "本地小组件，背景只保留系统原生液态玻璃（透明根视图，无自定义填充层/渐变/高光带，无 STYLE 参数）；油价卡单层半透明燃料语义色；本地修正同步保留"
    },
    "qx": {
     "kind": "none"

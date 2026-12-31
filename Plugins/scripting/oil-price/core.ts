@@ -27,19 +27,9 @@ const QYJ_SLUGS: Record<string, string> = {
   '22': 'jilin', '64': 'ningxia', '61': 'shanxi-3', '23': 'heilongjiang', '54': 'xizang', '63': 'qinghai', '62': 'gansu',
 }
 
-const NAMES: [string, string][] = [
-  ['GAS_92', '92#'], ['GAS_95', '95#'], ['GAS_98', '98#'],
-  ['E92', 'E92#'], ['E95', 'E95#'],
-  ['AIPAO95', '爱跑95#'], ['AIPAO98', '爱跑98#'],
-  ['AIPAOE92', '爱跑E92#'], ['AIPAOE95', '爱跑E95#'], ['AIPAOE98', '爱跑E98#'],
-  ['CHAI_0', '0#'], ['CHAI_10', '-10#'], ['CHAI_20', '-20#'], ['CHAI_35', '-35#'],
-]
-const KEY_MAP: Record<string, string> = {
-  CHAI_0: 'CHECHAI_0', CHAI_10: 'CHECHAI_10',
-  AIPAO95: 'AIPAO_GAS_95', AIPAO98: 'AIPAO_GAS_98',
-  AIPAOE92: 'AIPAO_GAS_E92', AIPAOE95: 'AIPAO_GAS_E95', AIPAOE98: 'AIPAO_GAS_E98',
-}
+// 只取这四类油号 (98 优先 GAS_98, 无则爱跑98); 接口字段名与展示键的映射
 const TARGET_FUELS = ['GAS_92', 'GAS_95', 'GAS_98', 'AIPAO98', 'CHAI_0']
+const KEY_MAP: Record<string, string> = { CHAI_0: 'CHECHAI_0', AIPAO98: 'AIPAO_GAS_98' }
 
 // ────────────────────────────────────────────────────────────
 // 燃料与设置
@@ -107,26 +97,23 @@ export function normalizeFuel(value: string | null | undefined): FuelId | null {
 
 const SETTINGS_KEY = 'oil-price.settings.v1'
 
-export function getSettings(): Settings {
-  const saved = readJSON<Partial<Settings>>(SETTINGS_KEY)
-  const s = { ...DEFAULT_SETTINGS, ...(saved ?? {}) }
+function normalizeSettings(s: Partial<Settings>, keepEmptyCity = false): Settings {
+  const tank = Number(s.tank)
   return {
-    province: normalizeProvince(s.province),
-    city: String(s.city || '').trim() || DEFAULT_SETTINGS.city,
+    province: normalizeProvince(s.province ?? ''),
+    city: String(s.city || '').trim() || (keepEmptyCity ? '' : DEFAULT_SETTINGS.city),
     myFuel: normalizeFuel(s.myFuel) ?? DEFAULT_SETTINGS.myFuel,
-    tank: Number.isFinite(Number(s.tank)) && Number(s.tank) >= 1 ? Number(s.tank) : DEFAULT_SETTINGS.tank,
+    tank: Number.isFinite(tank) && tank >= 1 ? tank : DEFAULT_SETTINGS.tank,
     title: String(s.title || '').trim(),
   }
 }
 
+export function getSettings(): Settings {
+  return normalizeSettings({ ...DEFAULT_SETTINGS, ...(readJSON<Partial<Settings>>(SETTINGS_KEY) ?? {}) })
+}
+
 export function saveSettings(s: Settings): Settings {
-  const next: Settings = {
-    province: normalizeProvince(s.province),
-    city: String(s.city || '').trim(),
-    myFuel: normalizeFuel(s.myFuel) ?? DEFAULT_SETTINGS.myFuel,
-    tank: Number.isFinite(Number(s.tank)) && Number(s.tank) >= 1 ? Number(s.tank) : DEFAULT_SETTINGS.tank,
-    title: String(s.title || '').trim(),
-  }
+  const next = normalizeSettings(s, true)
   writeJSON(SETTINGS_KEY, next)
   return next
 }
@@ -282,8 +269,7 @@ function extractItems(current: any, history: any, province: string, areaIndex: n
     : (history.data || {}).provinceData || []
   ).slice().reverse()
   const items: { rawKey: string; price: any; offset: number; series: number[] }[] = []
-  for (const [rawKey] of NAMES) {
-    if (!TARGET_FUELS.includes(rawKey)) continue
+  for (const rawKey of TARGET_FUELS) {
     if (provinceCheck?.[rawKey] === 'Y') {
       const key = KEY_MAP[rawKey] || rawKey
       const offset = Number(provinceData?.[`${key}_STATUS`] ?? 0)

@@ -3,7 +3,7 @@
 // 系统液态玻璃: 根走 widgetBackground regularMaterial, Clear/Tinted 下系统自动换玻璃;
 // 内嵌卡片只用半透明语义色填充, 不用实色底盖住玻璃
 
-import { VStack, HStack, ZStack, Text, Image, Spacer, Capsule, Rectangle, RoundedRectangle, Widget } from 'scripting'
+import { VStack, HStack, ZStack, Text, Image, Spacer, Capsule, RoundedRectangle } from 'scripting'
 import type { DynamicShapeStyle } from 'scripting'
 
 import { splitTextToLines, type AlmanacData } from './core'
@@ -53,17 +53,11 @@ function Root(props: { inApp?: boolean; padding: number; spacing: number; childr
       </ZStack>
     )
   }
-  // 本地修正，同步保留: widgetBackground 只画在系统内容边距内, 小/中/大号
-  // 四周留黑边 (真机实测). 背景层 Rectangle regularMaterial 负 padding -24
-  // 扩过内容边距 + ignoresSafeArea 铺满整个小组件, 根不 clipped (clipped
-  // 会把扩边层裁回边距内); 系统容器圆角负责裁边. 透明/模糊/模拟透明
-  // 模式系统已画底衬, 跳过背景层不盖液态玻璃。
-  const sysBackdrop = Widget.isTransparentMode || Widget.isBlurMode || Widget.isTransparentBackground
+  // 本地修正，同步保留: 背景只保留系统原生液态玻璃 widgetBackground
+  // regularMaterial, 不垫任何自定义填充层 (负 padding 扩边层已删, 它正是
+  // 桌面灰框/黑边反复的来源); Clear/Tinted/透明模式由系统自动换玻璃底衬。
   return (
-    <ZStack frame={{ maxWidth: 'infinity', maxHeight: 'infinity' }} widgetBackground="regularMaterial">
-      {sysBackdrop ? null : (
-        <Rectangle fill="regularMaterial" frame={{ maxWidth: 'infinity', maxHeight: 'infinity' }} padding={-24} ignoresSafeArea allowsHitTesting={false} />
-      )}
+    <ZStack frame={{ maxWidth: 'infinity', maxHeight: 'infinity' }} widgetBackground="regularMaterial" clipped>
       {content}
     </ZStack>
   )
@@ -79,29 +73,16 @@ function Badge(props: { data: AlmanacData; size: number; compact?: boolean; padH
   const top = props.compact ? d.topTextShort : d.topText
   const label = teach ? `${teach} · ${top}` : top
   // 本地修正，同步保留: 小号角标限宽 92 + 文字可收缩, 周次+教学周 fixedSize
-  // 总宽超小号内容宽 (136-日期-间距), 之前文字溢出边界
-  if (props.shrink) {
-    return (
-      <HStack
-        spacing={3}
-        padding={{ horizontal: props.padH ?? 8, vertical: 3 }}
-        background={<Capsule fill={dyn(TINT.gold)} />}
-        frame={{ maxWidth: 92 }}
-      >
-        <Image systemName={teach ? 'book.closed' : d.topIcon} font={props.size} foregroundStyle={dyn(GOLD)} />
-        <Text font={props.size} fontWeight="bold" foregroundStyle="label" lineLimit={1} minScaleFactor={0.6}>{label}</Text>
-      </HStack>
-    )
-  }
+  // 总宽超小号内容宽 (136-日期-间距), 之前文字溢出边界; 其余尺寸 fixedSize 定宽
   return (
     <HStack
       spacing={3}
       padding={{ horizontal: props.padH ?? 8, vertical: 3 }}
       background={<Capsule fill={dyn(TINT.gold)} />}
-      fixedSize
+      {...(props.shrink ? { frame: { maxWidth: 92 } } : { fixedSize: true })}
     >
       <Image systemName={teach ? 'book.closed' : d.topIcon} font={props.size} foregroundStyle={dyn(GOLD)} />
-      <Text font={props.size} fontWeight="bold" foregroundStyle="label" lineLimit={1} fixedSize>{label}</Text>
+      <Text font={props.size} fontWeight="bold" foregroundStyle="label" lineLimit={1} {...(props.shrink ? { minScaleFactor: 0.6 } : { fixedSize: true })}>{label}</Text>
     </HStack>
   )
 }

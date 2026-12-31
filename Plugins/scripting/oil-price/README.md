@@ -18,7 +18,7 @@
 
 ## 外观
 
-小组件根走系统材质 `widgetBackground="regularMaterial"`，随系统深浅色与 Clear/Tinted 自动换液态玻璃；内嵌油价卡为半透明燃料语义色填充，不盖实色底。App 内卡片 iOS 26+ 用 `glassEffect`，低版本用 `regularMaterial`。
+背景只保留系统原生液态玻璃：小组件根走 `widgetBackground="regularMaterial"`，不垫任何自定义填充层，随系统深浅色与 Clear/Tinted/透明模式由系统自动换玻璃底衬；内嵌油价卡为半透明燃料语义色填充，不盖实色底。App 内卡片 iOS 26+ 用 `glassEffect`，低版本用 `regularMaterial`。
 
 ## 文件
 

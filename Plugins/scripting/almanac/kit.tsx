@@ -1,8 +1,7 @@
-// kit.tsx — 复制自 sanwang/kit.tsx (三网配置页同款): 系统底色 + 分组卡片 + 行. 只给 App 页面用, 不进小组件
-// 本地修正，同步保留: Round 的未定义 CARD 改 regularMaterial
+// kit.tsx — 参照 sanwang/kit.tsx 精简: 只保留黄历配置页实际用到的页面/卡片/行组件
 
 import {
-  Button, Circle, HStack, Image, NavigationLink, Picker, Rectangle, RoundedRectangle, ScrollView, Spacer, Text, Toggle, VStack, ZStack,
+  Button, HStack, Image, NavigationLink, Picker, Rectangle, RoundedRectangle, ScrollView, Spacer, Text, Toggle, VStack,
 } from 'scripting'
 import type { Color } from 'scripting'
 
@@ -43,23 +42,6 @@ export function Card(props: { radius?: number; inner?: number; tall?: number; ch
   )
 }
 
-/** 两列网格 */
-export function Grid(props: { children?: any }) {
-  const items = (Array.isArray(props.children) ? props.children : [props.children]).flat().filter(Boolean)
-  const rows: any[][] = []
-  for (let i = 0; i < items.length; i += 2) rows.push(items.slice(i, i + 2))
-  return (
-    <VStack spacing={10}>
-      {rows.map(row => (
-        <HStack spacing={10} alignment="top">
-          <VStack frame={{ maxWidth: 'infinity' }}>{row[0]}</VStack>
-          <VStack frame={{ maxWidth: 'infinity' }}>{row[1] ?? null}</VStack>
-        </HStack>
-      ))}
-    </VStack>
-  )
-}
-
 /** 小标题 + 任意内容 + 说明; 内容不套卡片, 网格用 */
 export function Block(props: { title?: string; note?: string; children?: any }) {
   return (
@@ -68,56 +50,6 @@ export function Block(props: { title?: string; note?: string; children?: any }) 
       {props.children}
       {props.note ? <Text font={12} foregroundStyle="secondaryLabel" padding={{ horizontal: MARGIN }}>{props.note}</Text> : null}
     </VStack>
-  )
-}
-
-/** 小标题 + 一张带内边距的卡片, 放图表和控件 */
-export function Panel(props: { title?: string; note?: string; children?: any }) {
-  return (
-    <Block title={props.title} note={props.note}>
-      <Card inner={14}><VStack alignment="leading" spacing={12} frame={{ maxWidth: 'infinity', alignment: 'leading' }}>{props.children}</VStack></Card>
-    </Block>
-  )
-}
-
-/** 一个数字 */
-export function StatTile(props: { label: string; value: string; sub?: string; color?: Color }) {
-  return (
-    <Card inner={14} tall={84}>
-      <VStack alignment="leading" spacing={3}>
-        <Text font={12} foregroundStyle="secondaryLabel" lineLimit={1}>{props.label}</Text>
-        <Text font={20} fontWeight="semibold" fontDesign="rounded" monospacedDigit foregroundStyle={props.color ?? 'label'} lineLimit={1} minScaleFactor={0.6}>{props.value}</Text>
-        {props.sub ? <Text font={11} foregroundStyle="secondaryLabel" lineLimit={1}>{props.sub}</Text> : null}
-      </VStack>
-    </Card>
-  )
-}
-
-/** 网格里的开关 */
-export function ToggleTile(props: { icon: string; title: string; sub?: string; value: boolean; onChanged: (v: boolean) => void; disabled?: boolean }) {
-  return (
-    <Card inner={14} tall={104}>
-      <VStack alignment="leading" spacing={3}>
-        <HStack padding={{ bottom: 6 }}>
-          <Image systemName={props.icon} font={18} foregroundStyle="systemBlue" />
-          <Spacer />
-          <Toggle title={props.title} labelsHidden value={props.value} onChanged={props.onChanged} disabled={props.disabled} />
-        </HStack>
-        <Text font={15} foregroundStyle="label" lineLimit={1}>{props.title}</Text>
-        {props.sub ? <Text font={12} foregroundStyle="secondaryLabel" lineLimit={1}>{props.sub}</Text> : null}
-      </VStack>
-    </Card>
-  )
-}
-
-/** 名字和值 */
-export function KV(props: { k: string; v: string; color?: Color }) {
-  return (
-    <HStack spacing={12} padding={{ horizontal: 14, vertical: 11 }}>
-      <Text font={14} foregroundStyle="label">{props.k}</Text>
-      <Spacer />
-      <Text font={13} foregroundStyle={props.color ?? 'secondaryLabel'} lineLimit={2} multilineTextAlignment="trailing">{props.v}</Text>
-    </HStack>
   )
 }
 
@@ -134,27 +66,6 @@ export function NavTile(props: { icon: string; title: string; value?: string; de
       </Card>
     </NavigationLink>
   )
-}
-
-function Round(props: { icon: string; title: string }) {
-  return (
-    <VStack spacing={6}>
-      <ZStack frame={{ width: 52, height: 52 }}>
-        <Circle fill="regularMaterial" />
-        <Image systemName={props.icon} font={20} foregroundStyle="systemBlue" />
-      </ZStack>
-      <Text font={12} foregroundStyle="secondaryLabel" lineLimit={1}>{props.title}</Text>
-    </VStack>
-  )
-}
-
-/** 圆形操作按钮, 放在一行里平分宽度 */
-export function RoundButton(props: { icon: string; title: string; action: () => void; disabled?: boolean }) {
-  return <Button action={props.action} buttonStyle="plain" disabled={props.disabled} frame={{ maxWidth: 'infinity' }}><Round icon={props.icon} title={props.title} /></Button>
-}
-
-export function RoundLink(props: { icon: string; title: string; destination: any }) {
-  return <NavigationLink destination={props.destination} buttonStyle="plain" frame={{ maxWidth: 'infinity' }}><Round icon={props.icon} title={props.title} /></NavigationLink>
 }
 
 /** 舞台: 预览居中, 和桌面上一样直接放在底色上 */
@@ -206,34 +117,9 @@ function Line(props: Label & { children?: any }) {
   )
 }
 
-const Chevron = () => <Image systemName="chevron.right" font={13} fontWeight="semibold" foregroundStyle="tertiaryLabel" />
-
 /** 只显示信息 */
 export function InfoRow(props: Label & { value?: string }) {
   return <Line {...props}>{props.value ? <Text font={15} foregroundStyle="secondaryLabel" lineLimit={1}>{props.value}</Text> : null}</Line>
-}
-
-/** 进下一页 */
-export function NavRow(props: Label & { value?: string; destination: any }) {
-  return (
-    <NavigationLink destination={props.destination} buttonStyle="plain">
-      <Line {...props}>
-        {props.value ? <Text font={15} foregroundStyle="secondaryLabel" lineLimit={1}>{props.value}</Text> : null}
-        <Chevron />
-      </Line>
-    </NavigationLink>
-  )
-}
-
-/** 点一下执行 */
-export function ActionRow(props: Label & { value?: string; action: () => void; disabled?: boolean; destructive?: boolean }) {
-  return (
-    <Button action={props.action} buttonStyle="plain" disabled={props.disabled}>
-      <Line {...props}>
-        {props.value ? <Text font={15} foregroundStyle="secondaryLabel" lineLimit={1}>{props.value}</Text> : null}
-      </Line>
-    </Button>
-  )
 }
 
 export function ToggleRow(props: Label & { value: boolean; onChanged: (v: boolean) => void; disabled?: boolean }) {

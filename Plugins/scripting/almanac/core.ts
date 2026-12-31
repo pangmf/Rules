@@ -133,11 +133,6 @@ function teachingWeekText(s: Settings, y: number, m: number, d: number): string 
   return diffDays >= 0 ? `教学第${Math.floor(diffDays / 7) + 1}周` : '未开学'
 }
 
-function teachingWeekShortText(s: Settings, y: number, m: number, d: number): string {
-  const full = teachingWeekText(s, y, m, d)
-  return full.replace(/^教学第(\d+)周$/, '教学$1周')
-}
-
 function weekParts(now: Date): { weekNo: number; dayOfYear: number; yearDays: number } {
   const d = new Date(Date.UTC(now.getFullYear(), now.getMonth(), now.getDate()))
   const dayNum = d.getUTCDay() || 7
@@ -163,6 +158,7 @@ export function localAlmanac(s: Settings): AlmanacData {
   const obj = parseLunar(Y, M, D)
   const shichen = '子丑寅卯辰巳午未申酉戌亥'[Math.floor(((now.getHours() + 1) % 24) / 2)] + '时'
   const wp = weekParts(now)
+  const teaching = teachingWeekText(s, Y, M, D)
 
   const todayMs = new Date(Y, M - 1, D).getTime()
   const allTerms: { name: string; date: Date }[] = []
@@ -171,17 +167,12 @@ export function localAlmanac(s: Settings): AlmanacData {
       allTerms.push({ name: TERM_NAMES[i - 1], date: new Date(Y + offset, Math.floor((i - 1) / 2), getTerm(Y + offset, i)) })
     }
   }
-  let upcomingTerms: string[] = [], upcomingTermsLarge: string[] = []
-  for (let i = 0; i < allTerms.length; i++) {
-    const diff = Math.round((allTerms[i].date.getTime() - todayMs) / 86400000)
-    if (diff >= 0) {
-      const startIdx = diff === 0 ? i + 1 : i
-      const mapFn = (t: { name: string; date: Date }) => `${t.name} ${Math.round((t.date.getTime() - todayMs) / 86400000)}天`
-      upcomingTerms = allTerms.slice(startIdx, startIdx + 4).map(mapFn)
-      upcomingTermsLarge = allTerms.slice(startIdx, startIdx + 6).map(mapFn)
-      break
-    }
-  }
+  const diffOf = (t: { date: Date }) => Math.round((t.date.getTime() - todayMs) / 86400000)
+  const first = allTerms.findIndex(t => diffOf(t) >= 0)
+  const startIdx = first < 0 ? allTerms.length : diffOf(allTerms[first]) === 0 ? first + 1 : first
+  const termText = allTerms.slice(startIdx, startIdx + 6).map(t => `${t.name} ${diffOf(t)}天`)
+  const upcomingTerms = termText.slice(0, 4)
+  const upcomingTermsLarge = termText
 
   return {
     year: Y, month: M, day: D, weekday,
@@ -191,8 +182,8 @@ export function localAlmanac(s: Settings): AlmanacData {
     topIcon: s.mode === 'week' ? 'list.number' : 'sparkles',
     topText: s.mode === 'week' ? `本年第${wp.weekNo}周 · 第${wp.dayOfYear}天` : obj.astro,
     topTextShort: s.mode === 'week' ? `第${wp.weekNo}周` : obj.astro,
-    teachingWeek: teachingWeekText(s, Y, M, D),
-    teachingWeekShort: teachingWeekShortText(s, Y, M, D),
+    teachingWeek: teaching,
+    teachingWeekShort: teaching.replace(/^教学第(\d+)周$/, '教学$1周'),
     weekNo: wp.weekNo, dayOfYear: wp.dayOfYear, yearDays: wp.yearDays,
     yi: '', ji: '',
     chongsha: localChongsha(Y, M, D),

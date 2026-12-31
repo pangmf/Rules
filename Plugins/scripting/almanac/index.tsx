@@ -1,6 +1,6 @@
 // almanac / index.tsx
 // App 页面 — 参照三网组件 (sanwang) 配置页: 底栏两页
-// 小组件 (尺寸切换 / 舞台预览 / 立即刷新 / 其他尺寸 / 样式与外观入口) / 设置 (角标、教学周、关于)
+// 小组件 (尺寸切换 / 舞台预览 / 立即刷新 / 其他尺寸 / 样式入口) / 设置 (角标、教学周、关于); 背景只保留系统原生液态玻璃, 无外观选项
 
 import {
   Button, HStack, Navigation, NavigationStack, Picker, ScrollView,
@@ -10,7 +10,7 @@ import {
 
 import { getSettings, loadAlmanac, localAlmanac, setSettings, type AlmanacData, type Mode, type Settings } from './core'
 import { AlmanacView, type Family } from './ui'
-import { Block, Chip, Grid, Group, InfoRow, NavTile, Page, PickerRow, SmallButton, Stage, ToggleRow } from './kit'
+import { Block, Chip, Group, InfoRow, NavTile, Page, PickerRow, SmallButton, Stage, ToggleRow } from './kit'
 
 async function main() {
   await Navigation.present({ element: <Home />, modalPresentationStyle: 'fullScreen', swipeBackBehavior: 'dismiss' })
@@ -104,7 +104,7 @@ const GALLERY: Partial<Record<Family, number>> = { systemSmall: 0.8, systemMediu
 const SIZES: Family[] = ['systemSmall', 'systemMedium', 'systemLarge', 'accessoryRectangular']
 
 // ─────────────────────────────────────────────────────────────
-// 小组件页: 尺寸切换 + 舞台预览 + 立即刷新 + 其他尺寸 + 样式/外观
+// 小组件页: 尺寸切换 + 舞台预览 + 立即刷新 + 其他尺寸 + 样式
 // ─────────────────────────────────────────────────────────────
 function WidgetTab(props: { shared: Shared; close: any }) {
   const { shared } = props
@@ -150,10 +150,8 @@ function WidgetTab(props: { shared: Shared; close: any }) {
         </ScrollView>
       </Block>
       <VStack alignment="leading" spacing={8}>
-        <Grid>
-          <NavTile icon="square.grid.2x2" title="换个样式" value={shared.settings.mode === 'astro' ? '星座角标' : '周次角标'} destination={<StylePage shared={shared} />} />
-          <NavTile icon="paintpalette" title="外观" value="素净" destination={<AppearancePage shared={shared} />} />
-        </Grid>
+        {/* 背景只保留系统原生液态玻璃, 无外观选项页 */}
+        <NavTile icon="square.grid.2x2" title="换个样式" value={shared.settings.mode === 'astro' ? '星座角标' : '周次角标'} destination={<StylePage shared={shared} />} />
         <Text font={12} foregroundStyle="secondaryLabel" padding={{ horizontal: 20 }}>
           加到桌面: 长按桌面空白处 → + → 搜 Scripting → 选「岁时黄历」; 单个小组件也可在参数里填 astro / week 覆盖角标模式。
         </Text>
@@ -204,27 +202,6 @@ function StylePage(props: { shared: Shared }) {
             multilineTextAlignment="trailing"
           />
         </HStack>
-      </Group>
-    </Page>
-  )
-}
-
-/** 外观: 系统液态玻璃素净, 无自定义背景 (同三网素净模式) */
-function AppearancePage(props: { shared: Shared }) {
-  const [family, setFamily] = useState<Family>('systemMedium')
-  return (
-    <Page title="外观">
-      <Stage>
-        <Preview family={family} data={props.shared.data} scale={family === 'systemLarge' ? 0.8 : 1} />
-        <Text font={12} foregroundStyle="secondaryLabel">{`岁时黄历 · ${FAMILY_NAME[family]}`}</Text>
-      </Stage>
-      <Picker title="尺寸" value={family} onChanged={(v: any) => setFamily(v as Family)} pickerStyle="segmented">
-        <Text tag="systemSmall">小</Text>
-        <Text tag="systemMedium">中</Text>
-        <Text tag="systemLarge">大</Text>
-      </Picker>
-      <Group title="外观" note="素净: 背景走系统材质 regularMaterial, 浅色白底、深色深灰底, 跟随系统; 桌面 Clear/Tinted 模式下系统自动换液态玻璃, 不盖自定义背景。">
-        <InfoRow icon="paintpalette" title="外观" value="素净" />
       </Group>
     </Page>
   )

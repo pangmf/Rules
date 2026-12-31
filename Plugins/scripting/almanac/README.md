@@ -1,6 +1,6 @@
 # 岁时黄历 (Almanac)
 
-农历黄历小组件, 由 Egern 版 `Plugins/egern/widget/Almanac.js` 转换到 Scripting, 系统液态玻璃风格 (根走 `widgetBackground="regularMaterial"`, Clear/Tinted 下系统自动换玻璃; 内嵌卡片为半透明语义色填充)。
+农历黄历小组件, 由 Egern 版 `Plugins/egern/widget/Almanac.js` 转换到 Scripting, 背景只保留系统原生液态玻璃 (根走 `widgetBackground="regularMaterial"`, 不垫任何自定义填充层, Clear/Tinted/透明模式由系统自动换玻璃底衬; 内嵌卡片为半透明语义色填充)。
 
 ## 功能
 
@@ -13,7 +13,7 @@
 
 ## 设置
 
-在 Scripting 里运行「岁时黄历」打开配置页 (参照三网组件: 底栏「小组件 / 设置」, 小组件页可切换小/中/大/锁屏尺寸预览、立即刷新, 「换个样式」改角标与教学周, 「外观」为系统液态玻璃素净), 设置存 Storage, 改完自动刷新桌面小组件:
+在 Scripting 里运行「岁时黄历」打开配置页 (参照三网组件: 底栏「小组件 / 设置」, 小组件页可切换小/中/大/锁屏尺寸预览、立即刷新, 「换个样式」改角标与教学周; 背景只保留系统原生液态玻璃, 无外观选项), 设置存 Storage, 改完自动刷新桌面小组件:
 
 - 顶部角标: 星座 / 周次
 - 显示教学周: 开关
@@ -24,7 +24,8 @@
 ## 文件
 
 - `script.json` — 包元信息
-- `index.tsx` — 设置页 + 中号预览
+- `index.tsx` — 配置页 (尺寸预览 / 样式 / 设置)
+- `kit.tsx` — 配置页组件 (精简版, 只留实际用到的)
 - `widget.tsx` — 小组件入口
 - `core.ts` — 农历引擎、远程宜忌与降级、设置存取
 - `ui.tsx` — 小/中/大/锁屏视图 (小组件与预览共用)

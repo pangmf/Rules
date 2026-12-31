@@ -997,8 +997,8 @@
     "kind": "native",
     "path": "Plugins/loon/Meituan.lpx",
     "source_url": "https://raw.githubusercontent.com/Xiang-0925/Loon-Plugins/main/meituan.plugin",
-    "upstream_sha256": "79d3c14e53bb5b1d79471bae94d2b2036f91edbb16e3b97a67631673f1c66926",
-    "note": "Xiang-0925 上游同步（2026-12-29 纯 jq 版跟进）：功能与本地等效，保留旅行页脚本本地化、mock-response 转 reject(200,body)、jq 引号转换、MeiTuan.png 图标、homepage，loon_version 压回 3.5.1(998) 不用上游 3.5.5"
+    "upstream_sha256": "ea997ff794f98c921bb57e41b8bfdcb9e17e897461915cf69927599aeb387f73",
+    "note": "Xiang-0925 上游同步（2026-12-31）：新增首页 11 图标/更多服务 15 入口隐藏开关（默认开）；保留旅行页脚本本地化、mock-response 转 reject(200,body)、jq 引号转换、MeiTuan.png 图标、homepage，loon_version 压回 3.5.1(998) 不用上游 3.5.5"
    },
    "egern": {
     "kind": "reference",
@@ -2128,8 +2128,8 @@
     "kind": "native",
     "path": "Plugins/loon/iRingo.WeatherKit.lpx",
     "source_url": "https://github.com/NSRingo/WeatherKit/releases/latest/download/iRingo.WeatherKit.lpx",
-    "upstream_sha256": "d709c799e0001a7c8e268509cb8130c014399d19c78d89bf57ceac57f270720a",
-    "note": "WeatherKit 4.0.0（2026-12-29 同步）：新增 api/v3、Storage 参数语义变更；bundle 镜像本地化（含 qweather 网格本地引用），tag 保留「功能增强」"
+    "upstream_sha256": "50150a7a54e153fdec45bd413c3c36b440c8952f6281e49f52ff97b8304881a1",
+    "note": "WeatherKit 4.1.1（2026-12-31 同步）：Storage 默认 PersistentStore、PreferencePanes 设置页（mock_file 链式转 mock-response 脚本适配 Reka）；bundle 镜像本地化（含 qweather 网格本地引用），tag 保留「功能增强」"
    },
    "egern": {
     "kind": "native",
@@ -2142,9 +2142,9 @@
     "kind": "native",
     "path": "Plugins/qx/iRingo.WeatherKit.conf",
     "source_url": "https://github.com/NSRingo/WeatherKit/releases/latest/download/iRingo.WeatherKit.snippet",
-    "upstream_sha256": "fdd8403c7170eb531990e77ecb7e51bbc73f8eead83f3748a55db21e57150fc9",
+    "upstream_sha256": "b135b088dafe758029a4ba9f1afc95d6a773fe36c221e5ef16a52f54aa21a28f",
     "manifest_type": "native",
-    "note": "WeatherKit 4.0.0（2026-12-29 同步）：新增 api/v3；bundle 镜像本地化（含 qweather 网格本地引用）"
+    "note": "WeatherKit 4.1.1（2026-12-31 同步）：PreferencePanes 设置页；bundle 镜像本地化（含 qweather 网格本地引用）"
    },
    "surge": {
     "kind": "native",
@@ -2599,8 +2599,8 @@
     "kind": "native",
     "path": "Plugins/loon/JDPure.lpx",
     "source_url": "https://raw.githubusercontent.com/Hey-sayiwanna/Surge-Modules/main/JDPure.plugin",
-    "note": "上游 Loon 原版 JDPure.plugin v23（2026-12-29）：插件参数已删、开关进 App 内设置；脚本镜像 JDPure.v24.js 本地化，header-del 拆行保留 Reka 适配，图标保留本地",
-    "upstream_sha256": "453d74ebdc97e6483ab845f5350b6d86dbe837172800824679107cb5edf3a7bb"
+    "note": "上游 Loon 原版 JDPure.plugin v30（2026-12-31）：「我的」页去空白条/上滑搜索框、收藏关注页去悬浮广告与种草分栏；脚本镜像 JDPure.v31.js 本地化，header-del 拆行保留 Reka 适配，图标保留本地",
+    "upstream_sha256": "a9625c541723ac56cdeee97f5b9e5679568525409d0825374e3fdae8e04ec473"
    },
    "egern": {
     "kind": "reference",
@@ -2610,14 +2610,14 @@
     "kind": "native",
     "path": "Plugins/qx/JDPure.qx.conf",
     "source_url": "https://raw.githubusercontent.com/Hey-sayiwanna/Surge-Modules/main/JDPure.qx.conf",
-    "upstream_sha256": "48c48236c56f32d14fab27506192191ba3442f9a604f59010aa34012cdddc584"
+    "upstream_sha256": "1fe10a0a464928fe9cdbc5bfe948472aa0d01a220facb39fe774f54a08de37ef"
    },
    "surge": {
     "kind": "native",
     "path": "Plugins/surge/JDPure.sgmodule",
     "source_url": "https://raw.githubusercontent.com/Hey-sayiwanna/Surge-Modules/main/JDPure.sgmodule",
-    "upstream_sha256": "7dbdc065ad2e6f4da9384f149e0da085019a4aab1117d13a8bf3446c9d2eefc7",
-    "note": "上游 Surge 原版 v23（2026-12-29 参数已删、新增 jd.local 阻断），脚本 JDPure.v24.js 本地化，category 改「去广告」、图标保留本地"
+    "upstream_sha256": "5f5ee988dd90f74ff08654f9411753947a5b6e6d737864a8a0afba92c7f2e60a",
+    "note": "上游 Surge 原版 v30（2026-12-31），脚本 JDPure.v31.js 本地化，category 改「去广告」、图标保留本地"
    },
    "exclusive": null
   },

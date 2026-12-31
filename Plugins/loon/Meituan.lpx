@@ -1,11 +1,19 @@
 #!name = 美团去广告精简稳定版
-#!desc = jq 精简 + 旅行页脚本（Xiang-0925 上游）：开屏、底栏视频/小团、搜索热词、购物车推荐流，隐藏我的页钱包与工具栏，首页会员惊喜日横幅与红色皮肤，酒店/机票/火车页只留搜索框。
+#!desc = jq 精简 + 旅行页脚本（Xiang-0925 上游）：可分别隐藏首页 11 个图标和「更多服务」15 个入口（默认开），开屏、底栏视频/小团、搜索热词、购物车推荐流，隐藏我的页钱包与工具栏，首页会员惊喜日横幅与红色皮肤，酒店/机票/火车页只留搜索框。已使用「美团 更多服务精简」的用户请停用旧插件。
 #!author = nono
 #!homepage = https://github.com/Xiang-0925/Loon-Plugins
 #!tag = 去广告
 #!loon_version = 3.5.1(998)
 #!icon = https://raw.githubusercontent.com/sooyaaabo/IconLibrary/main/App/MeiTuan.png
-#!date = 2026-12-19
+#!date = 2026-12-30
+
+[Argument]
+# 首页保留「更多服务」「酒店/旅行」「机票火车票」等入口。
+# 隐藏小说赚钱、宠物、家居装修、免费水果、天天现金、游戏中心、商场购物、养车用车、手机家电、民宿公寓、运动健身。
+mt_hide_home_1277 = switch,true,tag=隐藏首页 11 个图标
+# 在「更多服务」中隐藏小说赚钱、商场购物、宠物、家居装修、免费水果、天天现金、游戏中心、运动健身、
+# 歪马送酒、亲子乐园、生活服务、学习培训、结婚母婴、借钱、妙蛙兼职。仅当过滤后整组变空时移除组标题。
+mt_hide_more_1277 = switch,true,tag=隐藏「更多服务」15 个入口
 
 [Rule]
 DOMAIN,shark-mt.meituan.com,REJECT
@@ -57,6 +65,8 @@ IP-CIDR6,2402:4e00:40:40::2:373/128,REJECT,no-resolve
 
 [Rewrite]
 response if ${url} ~= /^https?:\/\/apimobile\.meituan\.com\/aggroup\/homepage\/(?:display|moduleRefreshV3)/i then response.json.jq("if (.data.modules|type)==\"array\" then .data.modules |= map(select((type!=\"object\") or ((.name as $n | [\"indexSimplifiedPromotion\",\"MTSkinChange\"] | index($n)) == null))) else . end")
+response if ${mt_hide_home_1277} == true && ${url} ~= /^https?:\/\/apimobile\.meituan\.com(?::443)?\/aggroup\/homepage\/(?:display|moduleRefreshV3)\/?(?:\?|$)/i && ${response.status} == 200 then response.json.jq("def keep_home: if type==\"object\" then (.id|tostring) as $id | ([\"400514\",\"20691\",\"20179\",\"21418\",\"21540\",\"21528\",\"4\",\"27\",\"400660\",\"20966\",\"20252\"]|index($id))==null else true end; if (try (.data.modules|type) catch \"\")==\"array\" then .data.modules |= map(if type==\"object\" and .name==\"cateCategory\" and (try (.proxyData.data.homepage|type) catch \"\")==\"array\" then .proxyData.data.homepage |= map(select(keep_home)) else . end) else . end")
+response if ${mt_hide_more_1277} == true && ${url} ~= /^https:\/\/apimobile\.meituan\.com(?::443)?\/aggroup\/category\/moreicon\/?(?:\?|$)/i && ${response.status} == 200 then response.json.jq("def keep_icon: if type==\"object\" then (.id|tostring) as $id | ([\"400514\",\"4\",\"20691\",\"20179\",\"21418\",\"21540\",\"21528\",\"20252\",\"400583\",\"20007\",\"3\",\"20285\",\"20178\",\"21380\",\"400847\"]|index($id))==null else true end; if (try (.data.moreCate|type) catch \"\")==\"array\" then .data.moreCate |= map(if (try (.displayCates|type) catch \"\")==\"array\" and (.displayCates|length)>0 then .displayCates |= map(select(keep_icon)) | select((.displayCates|length)>0) else . end) else . end")
 response if ${url} ~= /^https?:\/\/feedguess\.meituan\.com\/lycoris\/scene\/(gwc_feed1_2265|personalcenter_2154)(?:\?|$)/i then response.json.jq("if (.data|type)==\"array\" then .data=[] | .bottom=true | (if (.ext|type)==\"object\" then .ext.forbidByExp=true else .ext={forbidByExp:true} end) else . end")
 response if ${url} ~= /^https?:\/\/mop\.meituan\.com\/api\/entryModule\/startupPicture/i then response.json.jq("def cleararea($k): if type==\"object\" then (if (.resourcesMap|type)==\"object\" and (.resourcesMap[$k]|type)==\"array\" then .resourcesMap[$k]=[] else . end) | (if (.resource|type)==\"object\" and (.resource[$k]|type)==\"array\" then .resource[$k]=[] else . end) else . end; cleararea(\"startupPicArea\") | (if (.data|type)==\"object\" then .data |= cleararea(\"startupPicArea\") else . end)")
 response if ${url} ~= /^https?:\/\/mop\.meituan\.com\/mop\/entry\/shoppingCartEntry/i then response.json.jq("def cleararea($k): if type==\"object\" then (if (.resourcesMap|type)==\"object\" and (.resourcesMap[$k]|type)==\"array\" then .resourcesMap[$k]=[] else . end) | (if (.resource|type)==\"object\" and (.resource[$k]|type)==\"array\" then .resource[$k]=[] else . end) else . end; cleararea(\"topBannerArea\") | (if (.data|type)==\"object\" then .data |= cleararea(\"topBannerArea\") else . end)")
@@ -69,9 +79,9 @@ response if ${url} ~= /^https?:\/\/apimobile\.meituan\.com\/group\/v1\/deal\/sea
 response if ${url} ~= /^https:\/\/apihotel\.meituan\.com(?::443)?\/naruto\/hotel\/core\/router\/poiinfo\/?(?:\?|$)/i && ${response.status} == 200 then response.json.jq("if (.results?|type)==\"array\" then .results |= map(if (try (.data.data|type) catch null)==\"object\" then .data.data |= ((if (.navigation?|type)==\"object\" then del(.navigation.liveInfo) else . end) | (if .im.title?==\"问一问\" then del(.im) else . end)) else . end) else . end")
 
 [Script]
-# 上游 reject(200, body) 三条，Reka 不支持，改 mock-response 脚本返回同 body
+# 上游 reject(200, body) 三条，Reka 不支持，改 mock-response 脚本返回同 body（本地修正，同步保留）
 http-response ^https:\/\/apihotel\.meituan\.com\/channel\/strategic\/adBanner script-path=https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/scripts/shared/Biliverse/mock-response.js, requires-body=false, timeout=5, argument=eyJiIjogImV5SnpkV05qWlhOelpuVnNJanAwY25WbExDSmpiMlJsSWpvaU1qQXdNREFpTENKdFpYTnpZV2RsSWpvaVQwc2lMQ0prWVhSaElqcDdJbUpwZWxSNWNHVWlPaUl4SWl3aWMzVmlRbWw2Vkhsd1pTSTZJakV3TURFaUxDSmhaRTF2WkdVaU9pSXhJaXdpWVdSSmJtWnZjeUk2VzExOWZRPT0iLCAiaCI6IHsiQ29udGVudC1UeXBlIjogImFwcGxpY2F0aW9uL2pzb24ifSwgInMiOiAyMDB9, tag=Meituan.mock.1
-http-response ^https:\/\/apihotel\.meituan\.com\/api\/altas\/delivery\/queryTrafficDiscountInfo script-path=https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/scripts/shared/Biliverse/mock-response.js, requires-body=false, timeout=5, argument=eyJiIjogImV5SnpkR0YwZFhNaU9qQXNJbTFsYzNOaFoyVWlPaUpjZFRZeU1UQmNkVFV5T1dZaUxDSmtZWFJoSWpwN0ltTnZaR1VpT2pRd01Td2liV1Z6YzJGblpTSTZJbHgxTjJWa00xeDFOamM1WTF4MU5HVXpZVngxTjJFM1lTSXNJbVJsYkdsMlpYSjVRbUZ6YVdOSmJtWnZJanA3ZlN3aVpHVnNhWFpsY25sRGIyNTBaVzUwVEdsemRDSTZXMTE5ZlE9PSIsICJoIjogeyJDb250ZW50LVR5cGUiOiAiYXBwbGljYXRpb24vanNvbiJ9LCAicyI6IDIwMH0=, tag=Meituan.mock.2
+http-response ^https:\/\/apihotel\.meituan\.com\/api\/altas\/delivery\/queryTrafficDiscountInfo script-path=https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/scripts/shared/Biliverse/mock-response.js, requires-body=false, timeout=5, argument=eyJiIjogImV5SnpkR0YwZFhNaU9qQXNJbTFsYzNOaFoyVWlPaUxtaUpEbGlwOGlMQ0prWVhSaElqcDdJbU52WkdVaU9qUXdNU3dpYldWemMyRm5aU0k2SXVlN2srYWVuT1M0dXVlcHVpSXNJbVJsYkdsMlpYSjVRbUZ6YVdOSmJtWnZJanA3ZlN3aVpHVnNhWFpsY25sRGIyNTBaVzUwVEdsemRDSTZXMTE5ZlE9PSIsICJoIjogeyJDb250ZW50LVR5cGUiOiAiYXBwbGljYXRpb24vanNvbiJ9LCAicyI6IDIwMH0=, tag=Meituan.mock.2
 http-response ^https:\/\/apihotel\.meituan\.com\/channel\/strategic\/bottom-bar\/assist script-path=https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/scripts/shared/Biliverse/mock-response.js, requires-body=false, timeout=5, argument=eyJiIjogImV5SnpkV05qWlhOelpuVnNJanAwY25WbExDSmpiMlJsSWpvaU1qQXdNREFpTENKdFpYTnpZV2RsSWpvaVQwc2lMQ0prWVhSaElqcDdmWDA9IiwgImgiOiB7IkNvbnRlbnQtVHlwZSI6ICJhcHBsaWNhdGlvbi9qc29uIn0sICJzIjogMjAwfQ==, tag=Meituan.mock.3
 http-request ^https:\/\/apihotel\.meituan\.com\/channel\/homepage\/(accommodation|traffic) script-path=https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/scripts/shared/Xiang-0925/meituan-travel-req.js, requires-body=true, timeout=10, tag=MeituanTravelReq
 http-response ^https:\/\/apihotel\.meituan\.com\/channel\/homepage\/(accommodation|traffic) script-path=https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/scripts/shared/Xiang-0925/meituan-travel-trim.js, requires-body=true, timeout=10, tag=MeituanTravelTrim

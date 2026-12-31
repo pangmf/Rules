@@ -451,16 +451,6 @@
   "bytes": 894,
   "sha256": "b457159481c1a983da25ee49f85ab733616f856475f1578bd02e57d771d579ac"
  },
- "https://github.com/NSRingo/WeatherKit/releases/download/v4.0.0/request.bundle.js": {
-  "path": "Plugins/scripts/shared/NSRingo/request.bundle.2.js",
-  "bytes": 265969,
-  "sha256": "364719a335904c36d9aa69107f92fb84c7f9fd45ffd57ed7206a800d0a26f50c"
- },
- "https://github.com/NSRingo/WeatherKit/releases/download/v4.0.0/response.bundle.js": {
-  "path": "Plugins/scripts/shared/NSRingo/response.bundle.2.js",
-  "bytes": 460253,
-  "sha256": "f48e0309fb8925ab5e4f2c096567a324c45e5d6340b5e10622e5a4e384a4fd83"
- },
  "https://raw.githubusercontent.com/nekosayax/TiebaLite/main/scripts/loon/sign.js": {
   "path": "Plugins/scripts/loon/nekosayax/tieba-lite-sign.js",
   "bytes": 12885,
@@ -570,5 +560,25 @@
   "path": "Plugins/scripts/shared/nekosayax/bilibili-ex-settings.js",
   "bytes": 21238,
   "sha256": "46f07b2cc8a457aa7d8a58343266687636f1db14b1c26c08f3935f60af8602b0"
+ },
+ "https://raw.githubusercontent.com/Hey-sayiwanna/Surge-Modules/main/JD/JDPure.v31.js": {
+  "path": "Plugins/scripts/shared/Hey-sayiwanna/JDPure.v31.js",
+  "bytes": 78576,
+  "sha256": "92a7cf57540299cee15db563a5550db1a3f1e4b4ea25145252c687da6e109cae"
+ },
+ "https://github.com/NSRingo/WeatherKit/releases/download/v4.1.1/request.bundle.js": {
+  "path": "Plugins/scripts/shared/NSRingo/request.bundle.2.js",
+  "bytes": 437726,
+  "sha256": "b02c8be366dcc52fb1bc75f3c7cba19d2e17ff062e1622c9d79ce2a69ae375ca"
+ },
+ "https://github.com/NSRingo/WeatherKit/releases/download/v4.1.1/response.bundle.js": {
+  "path": "Plugins/scripts/shared/NSRingo/response.bundle.2.js",
+  "bytes": 447034,
+  "sha256": "7f7fc7c107c3b0712bbf84db67a6f5b89ccdf1f0f17fba61a79d8bcec496a175"
+ },
+ "https://github.com/NSRingo/WeatherKit/releases/download/v4.1.1/iRingo.WeatherKit.PreferencePanes.json": {
+  "path": "Plugins/scripts/shared/NSRingo/iRingo.WeatherKit.PreferencePanes.json",
+  "bytes": 4404,
+  "sha256": "6e1e763a01f18bdcfc80289c6a520c26e205438bdf9ba3e1024833eb72cb28ef"
  }
 }

@@ -1,13 +1,13 @@
 #!name =  iRingo: 🌤 WeatherKit
 #!desc = iOS 18 & macOS 15 & watchOS 11\n1.解锁全部天气功能\n2.修改空气质量数据\n3.修改下一小时降水数据\n4.修改天气数据\n5.修改天气预警数据
-#!openUrl = http://boxjs.com/#/app/iRingo.WeatherKit
+#!openUrl = https://nsringo.github.io/preferences/
 #!author = VirgilClyne[https://github.com/VirgilClyne],WordlessEcho[https://github.com/WordlessEcho],001[https://github.com/001ProMax],hhh2210[https://github.com/hhh2210]
 #!homepage = https://NSRingo.github.io/guide/Weather/weather-kit
 #!icon = https://developer.apple.com/assets/elements/icons/weatherkit/weatherkit-128x128.png
 #!tag = 功能增强
 #!system = iOS,iPadOS,macOS,watchOS
-#!date = 2026-12-28 15:49:20
-#!version = 4.0.0
+#!date = 2026-12-31 04:06:27
+#!version = 4.1.1
 #!system_version = 18
 
 [Argument]
@@ -21,7 +21,7 @@ API.ColorfulClouds.Token = input,"",tag=[API] 彩云天气令牌,desc=彩云天�
 API.QWeather.Host = input,"devapi.qweather.com",tag=[API] 和风天气主机,desc=和风天气 API 使用的主机名
 API.QWeather.Token = input,"",tag=[API] 和风天气令牌,desc=和风天气 API 令牌
 API.WAQI.Token = input,"",tag=[API] WAQI 令牌,desc=WAQI API 令牌，填写此字段将自动使用WAQI高级API
-Storage = select,"Argument","PersistentStore","database",tag=[储存] 配置类型,desc=仅可通过 $argument 设置。默认使用 Argument，配置优先级为 database -> PersistentStore (BoxJs) -> $argument；选择 PersistentStore 时为 database -> $argument -> PersistentStore (BoxJs)。
+Storage = select,"PersistentStore","Argument","database",tag=[储存] 配置类型,desc=仅可通过模块参数设置。默认使用 PersistentStore，未设置的选项依次使用模块参数和脚本默认值。
 LogLevel = select,"WARN","OFF","ERROR","INFO","DEBUG","ALL",tag=[调试] 日志等级,desc=选择脚本日志的输出等级，低于所选等级的日志将全部输出。
 
 [Rule]
@@ -31,6 +31,9 @@ DOMAIN,tether.edge.apple,REJECT-DROP
 AND,((OR,((IP-ASN,714,no-resolve),(IP-ASN,6185,no-resolve))),(PROTOCOL,QUIC),(NOT,((DOMAIN,mask-api.icloud.com)))),REJECT-DROP
 
 [Script]
+# 上游 response.body.mock_file + header.add 链式表达式 Reka 不支持，改 mock-response 脚本返回同 body/headers（本地修正，同步保留）
+http-request ^https:\/\/nsringo\.github\.io\/api\/WeatherKit(?:\?.*)?$ script-path=https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/scripts/shared/Biliverse/mock-response.js, requires-body=false, timeout=5, argument=eyJ1IjogImh0dHBzOi8vcmF3LmdpdGh1YnVzZXJjb250ZW50LmNvbS9wYW5nbWYvUnVsZXMvbWFzdGVyL1BsdWdpbnMvc2NyaXB0cy9zaGFyZWQvTlNSaW5nby9pUmluZ28uV2VhdGhlcktpdC5QcmVmZXJlbmNlUGFuZXMuanNvbiIsICJoIjogeyJDb250ZW50LVR5cGUiOiAiYXBwbGljYXRpb24vanNvbiIsICJYLVByZWZlcmVuY2VQYW5lcy1WZXJzaW9uIjogIjQuMS4xIiwgIkNhY2hlLUNvbnRyb2wiOiAibm8tc3RvcmUifSwgInMiOiAyMDB9, tag=WeatherKit.PreferencePanes
+http-request ^https:\/\/nsringo\.github\.io\/api\/(?:get|set|delete)(?:\?.*)?$ requires-body=1, script-path=https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/scripts/shared/NSNanoCat/api.js, tag=PreferencePanes.API
 http-response ^https?:\/\/weatherkit\.apple\.com\/api\/v1\/availability\/ requires-body=1, script-path=https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/scripts/shared/NSRingo/response.bundle.2.js, tag=🌤 WeatherKit.api.v1.availability.response, argument=[{DataSets},{Weather.Provider},{WeatherAlerts.Provider},{NextHour.Provider},{AirQuality.Current.Pollutants.Provider},{AirQuality.Calculate.Algorithm},{API.ColorfulClouds.Token},{API.QWeather.Host},{API.QWeather.Token},{API.WAQI.Token},{Storage},{LogLevel}]
 http-request ^https?:\/\/weatherkit\.apple\.com\/api\/v1\/airQualityScale\/ script-path=https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/scripts/shared/NSRingo/request.bundle.2.js, tag=🌤 WeatherKit.api.v1.airQualityScale.request, argument=[{DataSets},{Weather.Provider},{WeatherAlerts.Provider},{NextHour.Provider},{AirQuality.Current.Pollutants.Provider},{AirQuality.Calculate.Algorithm},{API.ColorfulClouds.Token},{API.QWeather.Host},{API.QWeather.Token},{API.WAQI.Token},{Storage},{LogLevel}]
 http-request ^https?:\/\/weatherkit\.apple\.com\/api\/v1\/weatherAlerts\?[^#]*&ids=[^&#]*-[0-9]{9}(?:&|$) script-path=https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/scripts/shared/NSRingo/request.bundle.2.js, tag=🌤 WeatherKit.api.v1.weatherAlerts.html.request, argument=[{DataSets},{Weather.Provider},{WeatherAlerts.Provider},{NextHour.Provider},{AirQuality.Current.Pollutants.Provider},{AirQuality.Calculate.Algorithm},{API.ColorfulClouds.Token},{API.QWeather.Host},{API.QWeather.Token},{API.WAQI.Token},{Storage},{LogLevel}]
@@ -39,4 +42,4 @@ http-response ^https?:\/\/weatherkit\.apple\.com\/api\/v2\/weather\/ requires-bo
 http-response ^https?:\/\/weatherkit\.apple\.com\/api\/v3\/weather\/ requires-body=1, binary-body-mode=1, script-path=https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/scripts/shared/NSRingo/response.bundle.2.js, tag=🌤 WeatherKit.api.v3.weather.response, argument=[{DataSets},{Weather.Provider},{WeatherAlerts.Provider},{NextHour.Provider},{AirQuality.Current.Pollutants.Provider},{AirQuality.Calculate.Algorithm},{API.ColorfulClouds.Token},{API.QWeather.Host},{API.QWeather.Token},{API.WAQI.Token},{Storage},{LogLevel}]
 
 [MITM]
-hostname = weatherkit.apple.com
+hostname = weatherkit.apple.com, nsringo.github.io

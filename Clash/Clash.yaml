@@ -1,6 +1,6 @@
 # @ConfigName      pangmf 的 Clash 配置文件
 # @Author          pangmf
-# @UpdateTime      2027/01/01 20:59UTC/GMT +8
+# @UpdateTime      2027/01/01 23:43UTC/GMT +8
 # @ConfigURL       https://raw.githubusercontent.com/pangmf/Rules/refs/heads/master/Clash/Clash.yaml
 # @Function        通用配置（iOS / Android / Windows 客户端通用，Mihomo 内核），智能分流、自动优选
 # @Tips            请参考对应的注释或Tag，注释行默认不生效，去掉开头注释符后生效
@@ -466,6 +466,14 @@ rule-providers:
     url: "https://raw.githubusercontent.com/Valiumlove/MultiClientProxyCore/refs/heads/main/rules/Mihomo/AdvertisingLite.yaml"
     path: ./ruleset/advertisinglite.yaml
     interval: 2592000
+  # 秋风纯广告补充（国内 App 广告 SDK/开屏/PCDN，镜像自 TG-Twilight/AWAvenue-Ads-Rule Only.Ads）
+  awavenueads:
+    type: http
+    behavior: classical
+    format: yaml
+    url: "https://raw.githubusercontent.com/pangmf/Rules/master/Clash/rules/AWAvenueAds.yaml"
+    path: ./ruleset/awavenueads.yaml
+    interval: 2592000
   wechat:
     type: http
     behavior: classical
@@ -740,6 +748,7 @@ rules:
   - AND,((NETWORK,UDP),(DST-PORT,443)),REJECT
   # 顺序同 Egern：国内优先，AmazonCloud 在 Global 之前
   - RULE-SET,advertisinglite,ADs,no-resolve
+  - RULE-SET,awavenueads,ADs,no-resolve
   - RULE-SET,wechat,DIRECT,no-resolve
   - RULE-SET,direct,DIRECT,no-resolve
   - RULE-SET,china,DIRECT,no-resolve

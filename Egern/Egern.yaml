@@ -1,6 +1,6 @@
 # @ConfigName      pangmf 的 Egern 配置文件
 # @Author          pangmf
-# @UpdateTime: 2027/01/01 21:02UTC/GMT +8
+# @UpdateTime: 2027/01/01 23:43UTC/GMT +8
 # @ConfigURL       https://raw.githubusercontent.com/pangmf/Rules/refs/heads/master/Egern/Egern.yaml
 # @Function        去开屏广告、应用净化、超级VIP、智能分流、自动优选
 # @Tips            请参考对应的注释或Tag，注释行默认不生效，去掉开头注释符后生效
@@ -198,6 +198,11 @@ rules:
       policy: DIRECT
   - rule_set:
       match: https://raw.githubusercontent.com/Valiumlove/MultiClientProxyCore/refs/heads/main/rules/Egern/AdvertisingLite.yaml
+      policy: ADs
+      update_interval: 2592000
+  # 秋风纯广告补充（国内 App 广告 SDK/开屏/PCDN，镜像自 TG-Twilight/AWAvenue-Ads-Rule Only.Ads）
+  - rule_set:
+      match: https://raw.githubusercontent.com/pangmf/Rules/master/Egern/rules/AWAvenueAds.yaml
       policy: ADs
       update_interval: 2592000
   # ---------- 2. 国内直连 ----------

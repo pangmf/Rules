@@ -26,6 +26,14 @@ rule-sets:
     url: https://raw.githubusercontent.com/Valiumlove/MultiClientProxyCore/refs/heads/main/rules/Egern/AdvertisingLite.yaml
     interval: 86400
     hash: 9c92f2fdf47374dcb1eaa095179b8557741e33452d8fab1961417c3a8876c24c
+  # 秋风纯广告补充（国内 App 广告 SDK/开屏/PCDN，镜像自 TG-Twilight/AWAvenue-Ads-Rule Only.Ads）
+  awavenueads:
+    name: AWAvenueAds
+    behavior: classical
+    format: egern
+    url: https://raw.githubusercontent.com/pangmf/Rules/master/Egern/rules/AWAvenueAds.yaml
+    interval: 86400
+    hash: 4484cb924a7affce9813b9c1164bd006dbfa1e0ee7136ce5894d1bdf766166c0
 
   wechat:
     name: WeChat
@@ -343,6 +351,7 @@ rules:
   - DOMAIN-SUFFIX, ts.net, direct
   - DOMAIN-SUFFIX, agentrouter.org, ai
   - RULE-SET, advertisinglite, ads
+  - RULE-SET, awavenueads, ads
   - RULE-SET, wechat, direct
   - RULE-SET, direct, direct, no-resolve
   - RULE-SET, china, direct

@@ -1,6 +1,6 @@
 # @ConfigName      pangmf 的 Reka 配置文件
 # @Author          pangmf
-# @UpdateTime: 2027-01-01 20:59
+# @UpdateTime: 2027-01-01 23:43
 # @ConfigURL       https://raw.githubusercontent.com/pangmf/Rules/refs/heads/master/Reka/Reka.yaml
 # @Function        去开屏广告、应用净化、超级VIP、智能分流、自动优选
 # @Tips            请参考对应的注释或Tag，注释行默认不生效，去掉开头注释符后生效
@@ -350,6 +350,14 @@ rule-sets:
     url: https://raw.githubusercontent.com/Valiumlove/MultiClientProxyCore/refs/heads/main/rules/Egern/AdvertisingLite.yaml
     interval: 86400
     hash: c45e16d8ffdb5885d0698ae8264e10de3d645f404a1c9d53c77fe32141ea71e5
+  # 秋风纯广告补充（国内 App 广告 SDK/开屏/PCDN，镜像自 TG-Twilight/AWAvenue-Ads-Rule Only.Ads）
+  awavenueads:
+    name: AWAvenueAds
+    behavior: classical
+    format: egern
+    url: https://raw.githubusercontent.com/pangmf/Rules/master/Egern/rules/AWAvenueAds.yaml
+    interval: 86400
+    hash: 4484cb924a7affce9813b9c1164bd006dbfa1e0ee7136ce5894d1bdf766166c0
   wechat:
     name: WeChat
     behavior: classical
@@ -627,6 +635,7 @@ rules:
 - GEOIP, LAN, direct, no-resolve
 - DOMAIN-SUFFIX, ts.net, direct
 - RULE-SET, advertisinglite, ads
+- RULE-SET, awavenueads, ads
 - RULE-SET, wechat, direct
 - RULE-SET, direct, direct, no-resolve
 - RULE-SET, china, direct

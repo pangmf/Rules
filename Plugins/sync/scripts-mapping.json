@@ -580,10 +580,5 @@
   "path": "Plugins/scripts/shared/NSRingo/iRingo.WeatherKit.PreferencePanes.json",
   "bytes": 4404,
   "sha256": "6e1e763a01f18bdcfc80289c6a520c26e205438bdf9ba3e1024833eb72cb28ef"
- },
- "https://kelee.one/Resource/JQLang/smzdm/home_smzdm_remove_ads.jq": {
-  "path": "Plugins/scripts/shared/kelee/home_smzdm_remove_ads.jq",
-  "bytes": 1874,
-  "sha256": "3de9198beea48ef56bd0cb948fbfc6ca592348e0d3633a75d422ef7a63f08b0a"
  }
 }

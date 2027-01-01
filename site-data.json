@@ -1,8 +1,8 @@
 {
- "total": 236,
- "registry": 159,
+ "total": 239,
+ "registry": 161,
  "counts": {
-  "loon": 98,
+  "loon": 101,
   "qx": 89,
   "egern": 8,
   "surge": 34,
@@ -383,6 +383,18 @@
   },
   {
    "client": "loon",
+   "name": "广告平台拦截器",
+   "desc": "此插件是所有去广告插件的依赖，只针对广告平台处理。你依然需要安装其他去广告插件来搭配使用，并确保此插件始终排序在顶部。\\n\\n支持拦截腾讯、字节跳动、快手、百度、邑盟、倍孜、艾狄墨…",
+   "author": "可莉🅥",
+   "category": "去广告",
+   "icon": "https://raw.githubusercontent.com/luestr/IconResource/main/Website_icon/120px/TencentAd.png",
+   "path": "Plugins/loon/BlockAdvertisers.lpx",
+   "raw": "https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/loon/BlockAdvertisers.lpx",
+   "import": "https://www.nsloon.com/openloon/import?plugin=https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/loon/BlockAdvertisers.lpx",
+   "source": "https://kelee.one/Tool/Loon/Lpx/BlockAdvertisers.lpx"
+  },
+  {
+   "client": "loon",
    "name": "哈啰净化",
    "desc": "净化弹窗、首页推荐流、借钱入口与会员横条，隐藏我的页推广（ZenmoFeiShi 版）",
    "author": "ZenmoFeiShi",
@@ -464,6 +476,18 @@
    "raw": "https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/loon/XiaocanPure.lpx",
    "import": "https://www.nsloon.com/openloon/import?plugin=https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/loon/XiaocanPure.lpx",
    "source": "https://raw.githubusercontent.com/Hey-sayiwanna/Surge-Modules/main/Xiaocan/XiaocanPure.plugin"
+  },
+  {
+   "client": "loon",
+   "name": "HTTPDNS拦截器",
+   "desc": "此插件是所有去广告插件的依赖，拦截常见的HTTPDNS服务，以确保这些请求都能够在Loon的DNS框架下工作。",
+   "author": "可莉🅥, VirgilClyne",
+   "category": "去广告",
+   "icon": "https://raw.githubusercontent.com/luestr/IconResource/main/Other_icon/120px/HTTPDNS.png",
+   "path": "Plugins/loon/Block_HTTPDNS.lpx",
+   "raw": "https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/loon/Block_HTTPDNS.lpx",
+   "import": "https://www.nsloon.com/openloon/import?plugin=https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/loon/Block_HTTPDNS.lpx",
+   "source": "https://kelee.one/Tool/Loon/Lpx/Block_HTTPDNS.lpx"
   },
   {
    "client": "loon",
@@ -848,6 +872,18 @@
    "raw": "https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/loon/CamScanner.lpx",
    "import": "https://www.nsloon.com/openloon/import?plugin=https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/loon/CamScanner.lpx",
    "source": "https://loon.103516.xyz/Plugin/CamScanner.lpx"
+  },
+  {
+   "client": "loon",
+   "name": "什么值得买净化",
+   "desc": "什么值得买净化：广告拦截、好价列表去横幅与广告行、搜索过滤、更新提示",
+   "author": "ZenmoFeiShi, 可莉🅥",
+   "category": "去广告",
+   "icon": "https://raw.githubusercontent.com/luestr/IconResource/main/App_icon/120px/smzdm.png",
+   "path": "Plugins/loon/smzdm_remove_ads.lpx",
+   "raw": "https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/loon/smzdm_remove_ads.lpx",
+   "import": "https://www.nsloon.com/openloon/import?plugin=https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/loon/smzdm_remove_ads.lpx",
+   "source": "https://kelee.one/Tool/Loon/Lpx/smzdm_remove_ads.lpx"
   },
   {
    "client": "loon",
@@ -1741,7 +1777,7 @@
    "client": "qx",
    "name": "什么值得买净化",
    "desc": "什么值得买净化：广告拦截、好价列表去横幅与广告行、搜索过滤、更新提示",
-   "author": "ZenmoFeiShi",
+   "author": "ZenmoFeiShi, 可莉🅥",
    "category": "去广告",
    "icon": "",
    "path": "Plugins/qx/Smzdm.conf",

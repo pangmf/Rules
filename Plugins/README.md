@@ -12,11 +12,11 @@
 
 ## 总览
 
-注册表共 159 条。各端原生：Loon 98 / Quantumult X 89 / Egern 8 / Surge 34 / Scripting 7。
+注册表共 161 条。各端原生：Loon 101 / Quantumult X 89 / Egern 8 / Surge 34 / Scripting 7。
 
-## Loon 原生（98）
+## Loon 原生（101）
 
-`Plugins/loon/` 共 102 个文件，另有 4 个转写版（拼多多打卡、蔚来签到与惊喜商城、中国移动 · 净化与签到（Tag36）、中国联通 · 净化与签到（Tag36））不在本节。
+`Plugins/loon/` 共 105 个文件，另有 4 个转写版（拼多多打卡、蔚来签到与惊喜商城、中国移动 · 净化与签到（Tag36）、中国联通 · 净化与签到（Tag36））不在本节。
 
 | 名称 | 用途简述 | 导入 | 源地址 |
 |---|---|---|---|
@@ -51,6 +51,7 @@
 | GitHub | 解决GitHub 429请求频繁问题 | [导入](https://www.nsloon.com/openloon/import?plugin=https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/loon/GitHub.lpx) | https://loon.103516.xyz/Plugin/GitHub.lpx |
 | GLaDOS | GLaDOS每日签到。访问网页登录账号，进入账户页面后，手动刷新一次网页自动获取保存Cookie。Cookie存在有效期… | [导入](https://www.nsloon.com/openloon/import?plugin=https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/loon/GLaDOS.lpx) | https://loon.103516.xyz/Plugin/GLaDOS.lpx |
 | Google区域搜索重定向 | 将Google各地区域名自动重定向至Google主站，并保留完整搜索参数 | [导入](https://www.nsloon.com/openloon/import?plugin=https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/loon/Google-Redirect.lpx) | https://loon.103516.xyz/Plugin/Google-Redirect.lpx |
+| 广告平台拦截器 | 此插件是所有去广告插件的依赖，只针对广告平台处理。你依然需要安装其他去广告插件来搭配使用，并确保此插件始终排序在顶部。\n\n支持拦截腾讯、字节跳动、快手、百度、邑盟、倍孜、艾狄墨… | [导入](https://www.nsloon.com/openloon/import?plugin=https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/loon/BlockAdvertisers.lpx) | https://kelee.one/Tool/Loon/Lpx/BlockAdvertisers.lpx |
 | 哈啰净化 | 净化弹窗、首页推荐流、借钱入口与会员横条，隐藏我的页推广（ZenmoFeiShi 版） | [导入](https://www.nsloon.com/openloon/import?plugin=https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/loon/hellobike.lpx) | https://raw.githubusercontent.com/MaYIHEI/paperclip/refs/heads/main/loon/hellobike/hellobike.lpx |
 | Hey高德地图！ | v7：支持高德地图 17.06.0。新增：去掉「我的」页水豚噜噜这类活动横幅。 | [导入](https://www.nsloon.com/openloon/import?plugin=https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/loon/AmapPure.lpx) | https://raw.githubusercontent.com/Hey-sayiwanna/Surge-Modules/main/Amap/AmapPure.plugin |
 | Hey拼多多！ | v19：支持拼多多 8.36.0。主要功能：去除开屏广告及各类弹窗广告，精简首页、商品页和个人中心。自定义：拼多多「个人中心 → 服务区最后一个 → 去广告设置」。 | [导入](https://www.nsloon.com/openloon/import?plugin=https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/loon/PDDPure.lpx) | https://raw.githubusercontent.com/Hey-sayiwanna/Surge-Modules/main/PDDPure.plugin |
@@ -58,6 +59,7 @@
 | Hey微博！ | v28：支持微博 16.12.0、微博轻享版 7.2.9。主要功能：去除开屏广告及点赞领钱等各类弹窗广告，去信息流、评论区广告，封掉任务中心，精简首页和我的页面。自定义：插件参数（… | [导入](https://www.nsloon.com/openloon/import?plugin=https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/loon/WeiboPure.lpx) | https://raw.githubusercontent.com/Hey-sayiwanna/Surge-Modules/main/WeiboPure.plugin |
 | Hey闲鱼！ | v10：支持闲鱼 7.29.60。新增：去掉消息页底部「你感兴趣」推荐玩家。自定义：我的 → 去广告设置。 | [导入](https://www.nsloon.com/openloon/import?plugin=https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/loon/XianyuPure.lpx) | https://raw.githubusercontent.com/Hey-sayiwanna/Surge-Modules/main/Xianyu/XianyuPure.plugin |
 | Hey小蚕霸王餐！ | v17：支持小蚕霸王餐 3.23.8。修复：收窄拦截范围，避免影响地铁乘车码等其他 App，补上 QuanX 漏拦的广告图。自定义：插件参数「去掉首页金刚区」「金刚区保留」。 | [导入](https://www.nsloon.com/openloon/import?plugin=https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/loon/XiaocanPure.lpx) | https://raw.githubusercontent.com/Hey-sayiwanna/Surge-Modules/main/Xiaocan/XiaocanPure.plugin |
+| HTTPDNS拦截器 | 此插件是所有去广告插件的依赖，拦截常见的HTTPDNS服务，以确保这些请求都能够在Loon的DNS框架下工作。 | [导入](https://www.nsloon.com/openloon/import?plugin=https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/loon/Block_HTTPDNS.lpx) | https://kelee.one/Tool/Loon/Lpx/Block_HTTPDNS.lpx |
 | 虎扑去广告 | 移除虎扑开屏/插屏/信息流广告、运营横幅、游戏推广、搜索榜单与首页推荐流AI工坊游戏帖 | [导入](https://www.nsloon.com/openloon/import?plugin=https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/loon/HUPU.lpx) | https://raw.githubusercontent.com/Masamisuki/Tool/refs/heads/main/Sgmodule/%E8%99%8E%E6%89%91%E5%8E%BB%E5%B9%BF%E5%91%8A.sgmodule |
 | IP 检测工具箱（并发版） | 并行聚合 CleanIP、CheckMyIP、cdnping、IPPure、Net.Coffee、ping123、IPFinal 七站检测节点出口 IP 纯净度，另提供并行解锁检测… | [导入](https://www.nsloon.com/openloon/import?plugin=https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/loon/IPToolbox.lpx) | — |
 |  iRingo: 🌤 WeatherKit | iOS 18 & macOS 15 & watchOS 11 1.解锁全部天气功能 2.修改空气质量数据 3.修改下一小… | [导入](https://www.nsloon.com/openloon/import?plugin=https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/loon/iRingo.WeatherKit.lpx) | https://github.com/NSRingo/WeatherKit/releases/latest/download/iRingo.WeatherKit.lpx |
@@ -90,6 +92,7 @@
 | Redirect | 针对部分网站进行重定向 | [导入](https://www.nsloon.com/openloon/import?plugin=https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/loon/Redirect.lpx) | https://loon.103516.xyz/Plugin/Redirect.lpx |
 | RevenueCat | 支持解锁RevenueCat、Superwall和Adapty（Adapty需卸载重装后生效）。\n遇到解锁后报错或闪退的 App，可在插件设置中填入名称跳过；默认「-」表示全部 … | [导入](https://www.nsloon.com/openloon/import?plugin=https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/loon/RevenueCat_baby.lpx) | https://loon.103516.xyz/Plugin/RevenueCat_baby.lpx |
 | 扫描全能王 | 解锁黄金会员 | [导入](https://www.nsloon.com/openloon/import?plugin=https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/loon/CamScanner.lpx) | https://loon.103516.xyz/Plugin/CamScanner.lpx |
+| 什么值得买净化 | 什么值得买净化：广告拦截、好价列表去横幅与广告行、搜索过滤、更新提示 | [导入](https://www.nsloon.com/openloon/import?plugin=https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/loon/smzdm_remove_ads.lpx) | https://kelee.one/Tool/Loon/Lpx/smzdm_remove_ads.lpx |
 | 顺丰速运 | 过滤顺丰速运广告 | [导入](https://www.nsloon.com/openloon/import?plugin=https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/loon/SF-Express.lpx) | https://loon.103516.xyz/Plugin/SF-Express.lpx |
 | Spotify | 移除Spotify广告并解锁部分高级功能。音质无法设置为“极高（Very High）”。设置中Protobuf脚本只能启用其中一个，不能同时启用。启用插件后，请重新登录以应用完整配… | [导入](https://www.nsloon.com/openloon/import?plugin=https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/loon/Spotify_CN.lpx) | https://raw.githubusercontent.com/devchristian1337/loon-plugins/main/Plugins/Spotify.lpx |
 | 淘宝去广告 | 移除开屏广告与弹窗广告 移除「首页」金刚区图标栏、信息流广告与营销卡片、支持自定义顶栏频道 移除底栏视频角标 移除「消息… | [导入](https://www.nsloon.com/openloon/import?plugin=https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/loon/Taobao.lpx) | https://raw.githubusercontent.com/xingjiu29/Taobao/refs/heads/main/Taobao.plugin |

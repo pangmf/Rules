@@ -283,6 +283,42 @@
    "refs": [
     "https://raw.githubusercontent.com/MaYIHEI/paperclip/refs/heads/main/app/unicom/unicom.js"
    ]
+  },
+  {
+   "name": "什么值得买去广告",
+   "source_url": "https://kelee.one/Tool/Loon/Lpx/smzdm_remove_ads.lpx",
+   "resolved_url": "https://kelee.one/Tool/Loon/Lpx/smzdm_remove_ads.lpx",
+   "version": null,
+   "local_path": "Plugins/loon/smzdm_remove_ads.lpx",
+   "upstream_sha256": "b95cb1fd9c0fd28649e5a7c234ae2b7915c6cbb3caa9e8f9b5c4173cdd381c38",
+   "bytes": 5349,
+   "fetched_at": "2027-01-01T17:25:28.211081+08:00",
+   "enabled_in_conf": false,
+   "refs": []
+  },
+  {
+   "name": "广告平台拦截器",
+   "source_url": "https://kelee.one/Tool/Loon/Lpx/BlockAdvertisers.lpx",
+   "resolved_url": "https://kelee.one/Tool/Loon/Lpx/BlockAdvertisers.lpx",
+   "version": null,
+   "local_path": "Plugins/loon/BlockAdvertisers.lpx",
+   "upstream_sha256": "b8169901d94df075753cccb7471d5194bf1cbc86c48a5de28f6ec976b9c740f0",
+   "bytes": 17921,
+   "fetched_at": "2027-01-01T17:25:28.211081+08:00",
+   "enabled_in_conf": false,
+   "refs": []
+  },
+  {
+   "name": "HTTPDNS拦截器",
+   "source_url": "https://kelee.one/Tool/Loon/Lpx/Block_HTTPDNS.lpx",
+   "resolved_url": "https://kelee.one/Tool/Loon/Lpx/Block_HTTPDNS.lpx",
+   "version": null,
+   "local_path": "Plugins/loon/Block_HTTPDNS.lpx",
+   "upstream_sha256": "19eae93d2bedb688c05395e1163bc98f0232499548f871df20ee47b89bcad2f4",
+   "bytes": 14688,
+   "fetched_at": "2027-01-01T17:25:28.211081+08:00",
+   "enabled_in_conf": false,
+   "refs": []
   }
  ]
 }

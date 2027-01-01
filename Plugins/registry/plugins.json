@@ -3,28 +3,28 @@
  "generated_from": "master a986e0b",
  "note": "阶段1注册表：四端对照（Loon/Egern/QX/Surge），kind 判定见 README",
  "counts": {
-  "entries": 159,
+  "entries": 161,
   "loon": {
-   "native": 98,
-   "none": 57,
+   "native": 101,
+   "none": 56,
    "converted": 4
   },
   "qx": {
-   "none": 70,
+   "none": 72,
    "native": 89
   },
   "egern": {
-   "reference": 96,
+   "reference": 99,
    "native": 6,
-   "none": 55,
+   "none": 54,
    "exclusive": 2
   },
   "surge": {
-   "none": 125,
+   "none": 127,
    "native": 34
   },
   "scripting": {
-   "none": 152,
+   "none": 154,
    "native": 7
   }
  },
@@ -3664,17 +3664,21 @@
   {
    "id": "smzdm",
    "name": "什么值得买净化",
-   "author": "ZenmoFeiShi[https://github.com/ZenmoFeiShi]",
+   "author": "ZenmoFeiShi[https://github.com/ZenmoFeiShi], 可莉🅥[https://github.com/luestr/ProxyResource/blob/main/README.md]",
    "category": [
     "去广告"
    ],
    "loon": {
-    "kind": "none",
-    "note": "QX 原生，暂无 Loon 版"
+    "kind": "native",
+    "path": "Plugins/loon/smzdm_remove_ads.lpx",
+    "source_url": "https://kelee.one/Tool/Loon/Lpx/smzdm_remove_ads.lpx",
+    "upstream_sha256": "b95cb1fd9c0fd28649e5a7c234ae2b7915c6cbb3caa9e8f9b5c4173cdd381c38",
+    "note": "可莉 Loon 原版（2027-01-01 同步），依赖 BlockAdvertisers+Block_HTTPDNS 排序顶部；jq_file 本地化，author 内网地址规范化，同步保留"
    },
    "egern": {
-    "kind": "none",
-    "note": "QX 原生，暂无 Egern 版"
+    "kind": "reference",
+    "ref": "loon",
+    "note": "引用 Loon .lpx"
    },
    "qx": {
     "kind": "native",
@@ -4436,6 +4440,62 @@
     "source_url": "https://raw.githubusercontent.com/nekosayax/bilibiliEx/main/bilibiliEx.sgmodule",
     "upstream_sha256": "81a9134cea028a1b8237db2f20ee293ce435f38a997a4db489c1c5ce9659e0c2",
     "note": "上游原生 Surge 版，脚本镜像 shared/nekosayax 并本地化，category 改「去广告」"
+   },
+   "exclusive": null
+  },
+  {
+   "id": "blockadvertisers",
+   "name": "广告平台拦截器",
+   "author": "可莉🅥[https://github.com/luestr/ProxyResource/blob/main/README.md]",
+   "category": [
+    "去广告"
+   ],
+   "loon": {
+    "kind": "native",
+    "path": "Plugins/loon/BlockAdvertisers.lpx",
+    "source_url": "https://kelee.one/Tool/Loon/Lpx/BlockAdvertisers.lpx",
+    "upstream_sha256": "b8169901d94df075753cccb7471d5194bf1cbc86c48a5de28f6ec976b9c740f0",
+    "note": "可莉去广告依赖（2027-01-01 随什么值得买入库），须排序顶部；author 内网地址规范化，同步保留"
+   },
+   "egern": {
+    "kind": "reference",
+    "ref": "loon"
+   },
+   "qx": {
+    "kind": "none",
+    "note": "Loon 依赖插件，无 QX 版"
+   },
+   "surge": {
+    "kind": "none",
+    "note": "上游无 Surge 原版"
+   },
+   "exclusive": null
+  },
+  {
+   "id": "block-httpdns",
+   "name": "HTTPDNS拦截器",
+   "author": "可莉🅥[https://github.com/luestr/ProxyResource/blob/main/README.md], VirgilClyne[https://github.com/VirgilClyne]",
+   "category": [
+    "去广告"
+   ],
+   "loon": {
+    "kind": "native",
+    "path": "Plugins/loon/Block_HTTPDNS.lpx",
+    "source_url": "https://kelee.one/Tool/Loon/Lpx/Block_HTTPDNS.lpx",
+    "upstream_sha256": "19eae93d2bedb688c05395e1163bc98f0232499548f871df20ee47b89bcad2f4",
+    "note": "可莉去广告依赖（2027-01-01 随什么值得买入库），须排序顶部；author 内网地址规范化，同步保留"
+   },
+   "egern": {
+    "kind": "reference",
+    "ref": "loon"
+   },
+   "qx": {
+    "kind": "none",
+    "note": "Loon 依赖插件，无 QX 版"
+   },
+   "surge": {
+    "kind": "none",
+    "note": "上游无 Surge 原版"
    },
    "exclusive": null
   }

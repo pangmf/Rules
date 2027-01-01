@@ -1,8 +1,9 @@
 #!/usr/bin/env python3
-"""Generate Plugins/README.md grouped by each client's native modules.
+"""Generate Plugins/README.md grouped by each client's modules.
 
-Data source: Plugins/registry/plugins.json (kind == native; Egern
-exclusive counts as Egern native) cross-checked against the actual
+Data source: Plugins/registry/plugins.json (kind == native, plus Loon
+converted entries in their own subsection; Egern exclusive counts as
+Egern native) cross-checked against the actual
 files in Plugins/{loon,qx,egern/module,surge}.
 Descriptions are taken from the previous README rows when available,
 else from the plugin file header (#!desc / yaml description).
@@ -118,6 +119,7 @@ def main():
         return sorted(rows, key=sort_key)
 
     loon = rows_for("loon")
+    loon_converted_rows = rows_for("loon", kinds=("converted",))
     qx = rows_for("qx")
     qx = sorted(qx, key=sort_key)
     egern = rows_for("egern", kinds=("native", "exclusive"))
@@ -141,8 +143,6 @@ def main():
         "scripting": len([d for d in (ROOT / "Plugins/scripting").glob("*")
                           if d.is_dir()]) if (ROOT / "Plugins/scripting").exists() else 0,
     }
-    loon_converted = [it["name"] for it in items
-                      if (it.get("loon") or {}).get("kind") == "converted"]
     print("rows", counts, "files", file_counts)
 
     def table(rows):
@@ -154,7 +154,7 @@ def main():
 
 仅个人自用，禁止一切网络分发。
 
-按各端原生模块分组，只列该端原生版（registry `kind: native`，Egern 独占项算 Egern 原生）。注册表见 `registry/plugins.json`，同步工具见 `sync/README.md`。本文件由 `python3 Plugins/sync/gen_readme_by_client.py` 生成，增删插件后重跑。
+按各端模块分组：列该端原生版（registry `kind: native`，Egern 独占项算 Egern 原生），Loon 转写版（`kind: converted`）在 Loon 节下单列并标明。注册表见 `registry/plugins.json`，同步工具见 `sync/README.md`。本文件由 `python3 Plugins/sync/gen_readme_by_client.py` 生成，增删插件后重跑。
 
 ## 导入说明
 
@@ -164,13 +164,19 @@ def main():
 
 ## 总览
 
-注册表共 {len(items)} 条。各端原生：Loon {counts['loon']} / Quantumult X {counts['qx']} / Egern {counts['egern']} / Surge {counts['surge']} / Scripting {counts['scripting']}。
+注册表共 {len(items)} 条。各端：Loon {counts['loon'] + len(loon_converted_rows)}（原生 {counts['loon']} + 转写版 {len(loon_converted_rows)}）/ Quantumult X {counts['qx']} / Egern {counts['egern']} / Surge {counts['surge']} / Scripting {counts['scripting']}。
 
 ## Loon 原生（{counts['loon']}）
 
-`Plugins/loon/` 共 {file_counts['loon']} 个文件，另有 {len(loon_converted)} 个转写版（{'、'.join(loon_converted)}）不在本节。
+`Plugins/loon/` 共 {file_counts['loon']} 个文件（原生 {counts['loon']} + 转写版 {len(loon_converted_rows)}）。
 
 {table(loon)}
+
+### Loon 转写版（{len(loon_converted_rows)}）
+
+由其他端版本转写而来、无 Loon 原生版的插件，与同 App 原生版二选一、不要同时启用。
+
+{table(loon_converted_rows)}
 
 ## Quantumult X 原生（{counts['qx']}）
 
@@ -200,7 +206,7 @@ Scripting 组件包在 `Plugins/scripting/<组件>/`，导入链接经 imarkr �
 - 新增上游先登记 `registry/sync-queue.md`，审计后同步入库，默认不进主配置
 - 同步纯手动，命令见 `sync/README.md`
 - 同 App 多版本以作者名后缀区分，两版并存、勿同时启用
-- 本文件按端原生分组、节内按 App 首字母（拼音）A–Z 排序，由 `Plugins/sync/gen_readme_by_client.py` 生成，不要手改表格
+- 本文件按端分组（Loon 转写版单列小节）、节内按 App 首字母（拼音）A–Z 排序，由 `Plugins/sync/gen_readme_by_client.py` 生成，不要手改表格
 """
     README.write_text(md, encoding="utf-8")
     print("written", README, len(md.splitlines()), "lines")

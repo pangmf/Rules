@@ -2,7 +2,7 @@
 
 仅个人自用，禁止一切网络分发。
 
-按各端原生模块分组，只列该端原生版（registry `kind: native`，Egern 独占项算 Egern 原生）。注册表见 `registry/plugins.json`，同步工具见 `sync/README.md`。本文件由 `python3 Plugins/sync/gen_readme_by_client.py` 生成，增删插件后重跑。
+按各端模块分组：列该端原生版（registry `kind: native`，Egern 独占项算 Egern 原生），Loon 转写版（`kind: converted`）在 Loon 节下单列并标明。注册表见 `registry/plugins.json`，同步工具见 `sync/README.md`。本文件由 `python3 Plugins/sync/gen_readme_by_client.py` 生成，增删插件后重跑。
 
 ## 导入说明
 
@@ -12,11 +12,11 @@
 
 ## 总览
 
-注册表共 159 条。各端原生：Loon 98 / Quantumult X 89 / Egern 8 / Surge 34 / Scripting 7。
+注册表共 159 条。各端：Loon 103（原生 98 + 转写版 5）/ Quantumult X 89 / Egern 8 / Surge 34 / Scripting 7。
 
 ## Loon 原生（98）
 
-`Plugins/loon/` 共 103 个文件，另有 5 个转写版（拼多多打卡、蔚来签到与惊喜商城、什么值得买净化、中国移动 · 净化与签到（Tag36）、中国联通 · 净化与签到（Tag36））不在本节。
+`Plugins/loon/` 共 103 个文件（原生 98 + 转写版 5）。
 
 | 名称 | 用途简述 | 导入 | 源地址 |
 |---|---|---|---|
@@ -118,6 +118,18 @@
 | 自用 · Cookie 获取合集 | 部分app签到脚本获取Cookie | [导入](https://www.nsloon.com/openloon/import?plugin=https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/loon/Cookie.lpx) | https://loon.103516.xyz/Plugin/Cookie.lpx |
 | 自用 · 签到合集 | 四个签到脚本合成一个插件：极氪、PingMe、WeTalk、拼多多打卡各一个开关。打开「统一通知」后各脚本不再单独弹通知，每天只发… | [导入](https://www.nsloon.com/openloon/import?plugin=https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/loon/Checkin.lpx) | https://loon.103516.xyz/Plugin/Checkin.lpx |
 | 首旅如家去广告 | 移除弹窗广告 移除如盒商城弹窗、首页顶部营销轮播、腰部跨界推广横幅、酒店列表榜单插卡、酒店详情周边软广/房型横幅、我的页生活卡广告与下拉二楼及第三方统计埋点 | [导入](https://www.nsloon.com/openloon/import?plugin=https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/loon/BTGHomeinns.lpx) | https://raw.githubusercontent.com/xingjiu29/BTG-Homeinns/refs/heads/main/BTG-Homeinns.plugin |
+
+### Loon 转写版（5）
+
+由其他端版本转写而来、无 Loon 原生版的插件，与同 App 原生版二选一、不要同时启用。
+
+| 名称 | 用途简述 | 导入 | 源地址 |
+|---|---|---|---|
+| 拼多多打卡 | 拼多多打卡签到，自动获取 CK，每天 8:18 自动打卡 | [导入](https://www.nsloon.com/openloon/import?plugin=https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/loon/pdddk.lpx) | https://raw.githubusercontent.com/ZenmoFeiShi/Qx/main/docs/qx/pdddk.snippet |
+| 什么值得买净化 | 什么值得买净化：广告拦截、好价列表去横幅与广告行、搜索过滤、更新提示 | [导入](https://www.nsloon.com/openloon/import?plugin=https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/loon/Smzdm.lpx) | https://raw.githubusercontent.com/ZenmoFeiShi/Qx/main/Smzdm.snippet |
+| 蔚来签到与惊喜商城 | 蔚来签到与惊喜商城（每日 08:40，先在 App 内签到页抓包） | [导入](https://www.nsloon.com/openloon/import?plugin=https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/loon/NIO.lpx) | https://raw.githubusercontent.com/ZenmoFeiShi/Qx/refs/heads/main/NIO.js |
+| 中国联通 · 净化与签到（Tag36） | Tag36 Surge 版转换：去广告净化 + 每日多账号自动签到，内置净化开关与签到账号管理面板（我的 → 我的订单旁 → 净化设置）。与现有「中国联通」签到二选一，不要同时启用… | [导入](https://www.nsloon.com/openloon/import?plugin=https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/loon/ChinaUnicom.Tag36.lpx) | https://raw.githubusercontent.com/Tag36/Surge/refs/heads/main/unicom.sgmodule |
+| 中国移动 · 净化与签到（Tag36） | Tag36 Surge 版转换：全方位去广告净化 + 每日多账号自动签到二合一，内置「我的 → 我的服务 → 净化设置」开关与账号管理。与现有「中国移动」净化、「中国移动签到」二选… | [导入](https://www.nsloon.com/openloon/import?plugin=https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/loon/ChinaMobile.Tag36.lpx) | https://raw.githubusercontent.com/Tag36/Surge/refs/heads/main/cmcc.sgmodule |
 
 ## Quantumult X 原生（89）
 
@@ -289,4 +301,4 @@ Scripting 组件包在 `Plugins/scripting/<组件>/`，导入链接经 imarkr �
 - 新增上游先登记 `registry/sync-queue.md`，审计后同步入库，默认不进主配置
 - 同步纯手动，命令见 `sync/README.md`
 - 同 App 多版本以作者名后缀区分，两版并存、勿同时启用
-- 本文件按端原生分组、节内按 App 首字母（拼音）A–Z 排序，由 `Plugins/sync/gen_readme_by_client.py` 生成，不要手改表格
+- 本文件按端分组（Loon 转写版单列小节）、节内按 App 首字母（拼音）A–Z 排序，由 `Plugins/sync/gen_readme_by_client.py` 生成，不要手改表格

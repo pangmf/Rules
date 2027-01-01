@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Rules 模块库 · pangmf</title>
-<meta name="description" content="pangmf/Rules 各端原生模块：Loon / Quantumult X / Egern / Surge，搜索、一键导入。仅个人自用，禁止一切网络分发。">
+<meta name="description" content="pangmf/Rules 各端模块（Loon 含转写版）：Loon / Quantumult X / Egern / Surge / Scripting，搜索、一键导入。仅个人自用，禁止一切网络分发。">
 <meta name="theme-color" content="#f2f2f7" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
 <style>
@@ -90,7 +90,7 @@ function render(){
                      :`<div class="icon ph">${esc(m.name.slice(0,1))}</div>`;
     return `<article class="card"><div class="top">${icon}<div>
       <div class="name">${esc(m.name)}</div>
-      <div class="meta">${esc(label)} · ${esc(m.category)}${m.author?" · "+esc(m.author):""}</div></div></div>
+      <div class="meta">${esc(label)}${m.kind==="converted"?" · 转写版":""} · ${esc(m.category)}${m.author?" · "+esc(m.author):""}</div></div></div>
       <p class="desc">${esc(m.desc)}</p>
       <div class="actions">
         <a class="btn primary" href="${esc(m.import)}">一键导入</a>
@@ -108,7 +108,7 @@ function render(){
 $("q").addEventListener("input",e=>{query=e.target.value;render()});
 fetch("site-data.json").then(r=>r.json()).then(d=>{
   data=d;
-  $("subtitle").textContent=`各端原生模块共 ${d.total} 条（注册表 ${d.registry} 条）· Loon ${d.counts.loon} / QX ${d.counts.qx} / Egern ${d.counts.egern} / Surge ${d.counts.surge} / Scripting ${d.counts.scripting||0}`;
+  $("subtitle").textContent=`各端模块共 ${d.total} 条（注册表 ${d.registry} 条）· Loon ${d.counts.loon}（含转写版 ${d.modules.filter(m=>m.kind==="converted").length}）/ QX ${d.counts.qx} / Egern ${d.counts.egern} / Surge ${d.counts.surge} / Scripting ${d.counts.scripting||0}`;
   render();
 }).catch(()=>{$("subtitle").textContent="数据加载失败，请刷新重试"});
 </script>

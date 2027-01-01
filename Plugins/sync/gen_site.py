@@ -1,8 +1,9 @@
 #!/usr/bin/env python3
 """Generate site-data.json for the GitHub Pages module site (index.html).
 
-Data source: Plugins/registry/plugins.json (kind == native; Egern
-exclusive counts as Egern native), cross-checked against actual files.
+Data source: Plugins/registry/plugins.json (kind == native or converted;
+Egern exclusive counts as Egern native), cross-checked against actual files.
+Converted entries carry kind="converted" so the site can label them 转写版.
 Descriptions/icons come from the plugin file headers, falling back to
 Plugins/README.md rows. Import URLs match gen_readme_by_client.py.
 Run from repo root after any plugin add/remove/sync:
@@ -96,9 +97,10 @@ def main():
     desc_old = old_descriptions()
     modules = []
 
-    def add(client, name, desc, author, category, path, source):
+    def add(client, name, desc, author, category, path, source, kind="native"):
         modules.append({
-            "client": client, "name": name, "desc": clean(desc, 140),
+            "client": client, **({"kind": kind} if kind == "converted" else {}),
+            "name": name, "desc": clean(desc, 140),
             "author": author, "category": category,
             "icon": (lambda v: v if v.startswith("http") else "")(header_field(path, "icon")),
             "path": path, "raw": RAW + path if not path.endswith("/") else "",
@@ -108,7 +110,7 @@ def main():
         })
 
     for client in CLIENTS:
-        kinds = ("native", "exclusive") if client == "egern" else ("native",)
+        kinds = ("native", "exclusive") if client == "egern" else ("native", "converted")
         for it in items:
             entry = it.get(client) or {}
             if entry.get("kind") in kinds and entry.get("path"):
@@ -128,7 +130,7 @@ def main():
                 add(client, name, desc,
                     author_of(it, entry["path"]),
                     category_of(it, entry["path"]),
-                    entry["path"], entry.get("source_url"))
+                    entry["path"], entry.get("source_url"), entry.get("kind"))
 
     missing = [m["path"] for m in modules
                if not (ROOT / m["path"]).exists()]

@@ -1,8 +1,8 @@
 {
- "total": 236,
+ "total": 241,
  "registry": 159,
  "counts": {
-  "loon": 98,
+  "loon": 103,
   "qx": 89,
   "egern": 8,
   "surge": 34,
@@ -791,6 +791,19 @@
   },
   {
    "client": "loon",
+   "kind": "converted",
+   "name": "拼多多打卡",
+   "desc": "拼多多打卡签到，自动获取 CK，每天 8:18 自动打卡",
+   "author": "TG@ZenMoFiShi",
+   "category": "签到",
+   "icon": "https://raw.githubusercontent.com/sooyaaabo/IconLibrary/main/App/PinDuoDuo.png",
+   "path": "Plugins/loon/pdddk.lpx",
+   "raw": "https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/loon/pdddk.lpx",
+   "import": "https://www.nsloon.com/openloon/import?plugin=https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/loon/pdddk.lpx",
+   "source": "https://raw.githubusercontent.com/ZenmoFeiShi/Qx/main/docs/qx/pdddk.snippet"
+  },
+  {
+   "client": "loon",
    "name": "QQ音乐去广告",
    "desc": "过滤QQ音乐广告",
    "author": "可莉🅥",
@@ -848,6 +861,19 @@
    "raw": "https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/loon/CamScanner.lpx",
    "import": "https://www.nsloon.com/openloon/import?plugin=https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/loon/CamScanner.lpx",
    "source": "https://loon.103516.xyz/Plugin/CamScanner.lpx"
+  },
+  {
+   "client": "loon",
+   "kind": "converted",
+   "name": "什么值得买净化",
+   "desc": "什么值得买净化：广告拦截、好价列表去横幅与广告行、搜索过滤、更新提示",
+   "author": "ZenmoFeiShi",
+   "category": "去广告",
+   "icon": "https://raw.githubusercontent.com/luestr/IconResource/main/App_icon/120px/smzdm.png",
+   "path": "Plugins/loon/Smzdm.lpx",
+   "raw": "https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/loon/Smzdm.lpx",
+   "import": "https://www.nsloon.com/openloon/import?plugin=https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/loon/Smzdm.lpx",
+   "source": "https://raw.githubusercontent.com/ZenmoFeiShi/Qx/main/Smzdm.snippet"
   },
   {
    "client": "loon",
@@ -968,6 +994,19 @@
    "raw": "https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/loon/wyy.lpx",
    "import": "https://www.nsloon.com/openloon/import?plugin=https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/loon/wyy.lpx",
    "source": "https://raw.githubusercontent.com/Yu9191/NeteasemusicAd/main/wyy.lpx"
+  },
+  {
+   "client": "loon",
+   "kind": "converted",
+   "name": "蔚来签到与惊喜商城",
+   "desc": "蔚来签到与惊喜商城（每日 08:40，先在 App 内签到页抓包）",
+   "author": "ZenmoFeiShi",
+   "category": "签到",
+   "icon": "",
+   "path": "Plugins/loon/NIO.lpx",
+   "raw": "https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/loon/NIO.lpx",
+   "import": "https://www.nsloon.com/openloon/import?plugin=https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/loon/NIO.lpx",
+   "source": "https://raw.githubusercontent.com/ZenmoFeiShi/Qx/refs/heads/main/NIO.js"
   },
   {
    "client": "loon",
@@ -1127,6 +1166,19 @@
   },
   {
    "client": "loon",
+   "kind": "converted",
+   "name": "中国联通 · 净化与签到（Tag36）",
+   "desc": "Tag36 Surge 版转换：去广告净化 + 每日多账号自动签到，内置净化开关与签到账号管理面板（我的 → 我的订单旁 → 净化设置）。与现有「中国联通」签到二选一，不要同时启用…",
+   "author": "Tag36",
+   "category": "去广告",
+   "icon": "https://raw.githubusercontent.com/sooyaaabo/IconLibrary/main/App/ChinaUnicom.png",
+   "path": "Plugins/loon/ChinaUnicom.Tag36.lpx",
+   "raw": "https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/loon/ChinaUnicom.Tag36.lpx",
+   "import": "https://www.nsloon.com/openloon/import?plugin=https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/loon/ChinaUnicom.Tag36.lpx",
+   "source": "https://raw.githubusercontent.com/Tag36/Surge/refs/heads/main/unicom.sgmodule"
+  },
+  {
+   "client": "loon",
    "name": "中国移动",
    "desc": "过滤中国移动广告，可自定义。 支持Scripting中国移动小组件（https://www.imarkr.com/api…",
    "author": "ccyykk666, sooyaaabo, MaYIHEI, Tag36",
@@ -1148,6 +1200,19 @@
    "raw": "https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/loon/cmcc.lpx",
    "import": "https://www.nsloon.com/openloon/import?plugin=https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/loon/cmcc.lpx",
    "source": "https://raw.githubusercontent.com/MaYIHEI/paperclip/refs/heads/main/loon/cmcc/cmcc.lpx"
+  },
+  {
+   "client": "loon",
+   "kind": "converted",
+   "name": "中国移动 · 净化与签到（Tag36）",
+   "desc": "Tag36 Surge 版转换：全方位去广告净化 + 每日多账号自动签到二合一，内置「我的 → 我的服务 → 净化设置」开关与账号管理。与现有「中国移动」净化、「中国移动签到」二选…",
+   "author": "Tag36",
+   "category": "去广告",
+   "icon": "https://raw.githubusercontent.com/sooyaaabo/IconLibrary/main/App/ChinaMobile.png",
+   "path": "Plugins/loon/ChinaMobile.Tag36.lpx",
+   "raw": "https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/loon/ChinaMobile.Tag36.lpx",
+   "import": "https://www.nsloon.com/openloon/import?plugin=https://raw.githubusercontent.com/pangmf/Rules/master/Plugins/loon/ChinaMobile.Tag36.lpx",
+   "source": "https://raw.githubusercontent.com/Tag36/Surge/refs/heads/main/cmcc.sgmodule"
   },
   {
    "client": "loon",

@@ -1,6 +1,6 @@
 # @ConfigName      pangmf 的 Reka 配置文件
 # @Author          pangmf
-# @UpdateTime: 2027-01-01 20:52
+# @UpdateTime: 2027-01-01 20:59
 # @ConfigURL       https://raw.githubusercontent.com/pangmf/Rules/refs/heads/master/Reka/Reka.yaml
 # @Function        去开屏广告、应用净化、超级VIP、智能分流、自动优选
 # @Tips            请参考对应的注释或Tag，注释行默认不生效，去掉开头注释符后生效
@@ -19,7 +19,7 @@ dns:
   - https://doh.pub/dns-query
   - https://dns.alidns.com/dns-query
   direct-nameserver-follow-policy: true
-  enhanced-mode: fake-ip
+  enhanced-mode: redir-host
   fake-ip-filter:
   - +.lan
   - +.local

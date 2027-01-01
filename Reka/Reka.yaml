@@ -1,6 +1,6 @@
 # @ConfigName      pangmf 的 Reka 配置文件
 # @Author          pangmf
-# @UpdateTime: 2026-12-26 12:38
+# @UpdateTime: 2027-01-01 20:52
 # @ConfigURL       https://raw.githubusercontent.com/pangmf/Rules/refs/heads/master/Reka/Reka.yaml
 # @Function        去开屏广告、应用净化、超级VIP、智能分流、自动优选
 # @Tips            请参考对应的注释或Tag，注释行默认不生效，去掉开头注释符后生效
@@ -44,6 +44,10 @@ dns:
   - +.stun.playstation.net
   - xbox.*.microsoft.com
   - +.xboxlive.com
+  - +.weixin.qq.com
+  - +.qpic.cn
+  - +.wx.qq.com
+  - +.wechat.com
   fake-ip-range: 198.18.0.1/16
   ipv6: false
   max-concurrent-upstreams: 2
@@ -678,6 +682,11 @@ sniff:
   - Mijia Cloud
   - +.apple.com
   - +.icloud.com
+  - +.weixin.qq.com
+  - +.qpic.cn
+  - +.wx.qq.com
+  - +.wechat.com
+  - +.qq.com
 mitm:
   hostnames:
   - -consumer.fcbox.com

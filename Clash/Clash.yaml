@@ -1,6 +1,6 @@
 # @ConfigName      pangmf 的 Clash 配置文件
 # @Author          pangmf
-# @UpdateTime      2026/12/25 13:53UTC/GMT +8
+# @UpdateTime      2027/01/01 20:52UTC/GMT +8
 # @ConfigURL       https://raw.githubusercontent.com/pangmf/Rules/refs/heads/master/Clash/Clash.yaml
 # @Function        通用配置（iOS / Android / Windows 客户端通用，Mihomo 内核），智能分流、自动优选
 # @Tips            请参考对应的注释或Tag，注释行默认不生效，去掉开头注释符后生效
@@ -57,6 +57,11 @@ sniffer:
   skip-domain:
     - "Mijia Cloud"
     - "+.push.apple.com"
+    - "+.weixin.qq.com"
+    - "+.qpic.cn"
+    - "+.wx.qq.com"
+    - "+.wechat.com"
+    - "+.qq.com"
 
 # ==================== DNS ====================
 # 原配置为三段式 DNS（DIRECT-DNS / PROXY-DNS / GLOBAL-DNS）+ 按规则集分流。
@@ -88,6 +93,10 @@ dns:
     - "stun.*.*"
     - "stun.*.*.*"
     - "*.mcdn.bilivideo.cn"
+    - "+.weixin.qq.com"
+    - "+.qpic.cn"
+    - "+.wx.qq.com"
+    - "+.wechat.com"
   default-nameserver:
     - 223.5.5.5
     - 119.29.29.29

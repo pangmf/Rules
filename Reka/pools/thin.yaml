@@ -9,7 +9,7 @@ sniff:
   enabled: true
   override-destination: true
   protocols: [http, tls, quic]
-  skip-domains: [Mijia Cloud, +.apple.com, +.icloud.com]
+  skip-domains: [Mijia Cloud, +.apple.com, +.icloud.com, +.weixin.qq.com, +.qpic.cn, +.wx.qq.com, +.wechat.com, +.qq.com]
 
 dns:
   cache-size: 512
@@ -23,7 +23,8 @@ dns:
     +.pool.ntp.org, stun.*.*, stun.*.*.*, +.stun.*.*, +.stun.*.*.*,
     +.stun.*.*.*.*, localhost.ptlogin2.qq.com, +.music.163.com, +.126.net,
     +.srv.nintendo.net, +.stun.playstation.net, xbox.*.microsoft.com,
-    +.xboxlive.com]
+    +.xboxlive.com, +.weixin.qq.com, +.qpic.cn, +.wx.qq.com,
+    +.wechat.com]
   fake-ip-range: 198.18.0.1/16
   fallback: [system]
   ipv6: false

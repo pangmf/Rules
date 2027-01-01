@@ -6,17 +6,17 @@
   "entries": 159,
   "loon": {
    "native": 98,
-   "none": 57,
-   "converted": 4
+   "none": 56,
+   "converted": 5
   },
   "qx": {
    "none": 70,
    "native": 89
   },
   "egern": {
-   "reference": 96,
+   "reference": 97,
    "native": 6,
-   "none": 55,
+   "none": 54,
    "exclusive": 2
   },
   "surge": {
@@ -3669,12 +3669,15 @@
     "去广告"
    ],
    "loon": {
-    "kind": "none",
-    "note": "QX 原生，暂无 Loon 版"
+    "kind": "converted",
+    "path": "Plugins/loon/Smzdm.lpx",
+    "source_url": "https://raw.githubusercontent.com/ZenmoFeiShi/Qx/main/Smzdm.snippet",
+    "upstream_sha256": "faf1d16dc81346221f44e1587fa82db47d801c74a331eb80dfc3ce8526e2cb78",
+    "note": "QX 版转写 Loon（2027-01-01，Pan 选定无依赖版）：jq 补空值/类型防护、首页精简与钱包精简加开关（默认开），同步保留本地转写，勿用上游 QX 原文覆盖"
    },
    "egern": {
-    "kind": "none",
-    "note": "QX 原生，暂无 Egern 版"
+    "kind": "reference",
+    "ref": "loon"
    },
    "qx": {
     "kind": "native",

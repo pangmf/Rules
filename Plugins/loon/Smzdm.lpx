@@ -1,0 +1,32 @@
+#!name = 什么值得买净化
+#!desc = 什么值得买净化（QX 版转写 Loon，无依赖）：广告拦截、好价列表去横幅与广告行、首页广告 cell 清理、搜索过滤、VIP 页清理；首页精简与钱包精简可开关（默认开）
+#!author = ZenmoFeiShi[https://github.com/ZenmoFeiShi]
+#!homepage = https://github.com/ZenmoFeiShi/Qx
+#!tag = 去广告
+#!date = 2027-01-01
+
+[Argument]
+# 首页功能入口只留消息、组件只留轮播/固定横幅/筛选/列表；关掉恢复全部入口与组件
+smzdm_home_slim = switch,true,tag=首页精简（入口只留消息）
+# 钱包首页只留余额与优惠券；关掉恢复全部钱包功能
+smzdm_wallet_slim = switch,true,tag=钱包精简（只留余额/优惠券）
+
+[Rewrite]
+# 本地转写：由仓库 QX 版 Plugins/qx/Smzdm.conf（ZenmoFeiShi 上游）转写，jq 补空值/类型防护、首页与钱包精简加开关，同步保留
+request if ${url} ~= /^https:\/\/haojia\.m\.smzdm\.com\/detail_modul\/(other_modul|wiki_related_modul)/i then reject_dict(200)
+request if ${url} ~= /^https:\/\/s3\.zdmimg\.com\/third\/index/i then reject_dict(200)
+request if ${url} ~= /^https:\/\/app-api\.smzdm\.com\/util\/loading/i then reject_dict(200)
+response if ${url} ~= /^https:\/\/haojia-api\.smzdm\.com\/home\/list/i then response.json.jq("if (.data|type)==\"object\" then del(.data.banner_v2, .data.widget) | if (.data.rows|type)==\"array\" then .data.rows |= map(select(type!=\"object\" or ((has(\"ad_banner_id\")|not) and .ad!=\"ad_campaign_id_\" and .ad!=\"ad_campaign_name\" and .ad!=\"abs_position\"))) else . end else . end")
+response if ${url} ~= /^https:\/\/app-api\.smzdm\.com\/util\/update/i then response.json.jq("if (.data|type)==\"object\" then del(.data.ad_black_list, .data.operation_float, .data.haojia_widget) else . end")
+response if ${url} ~= /^https:\/\/homepage-api\.smzdm\.com\/v3\/home/i then response.json.jq("def clean: if type==\"array\" then map(clean) | map(select(.!=null)) elif type==\"object\" then if .cell_type==\"23008\" or .cell_type==\"23005\" or .cell_type==\"23024\" then null else with_entries(.value |= clean) end else . end; if (.data|type)==\"object\" or (.data|type)==\"array\" then .data |= clean | if (.data|type)==\"object\" then del(.data.widget, .data.operation_float_screen) else . end else . end")
+response if ${smzdm_home_slim} == true && ${url} ~= /^https:\/\/homepage-api\.smzdm\.com\/v3\/home/i then response.json.jq("if (.data|type)==\"object\" then (if (.data.functions|type)==\"array\" then .data.functions |= map(select(type==\"object\" and .type==\"message\")) else . end) | (if (.data.component|type)==\"array\" then .data.component |= map(select(type==\"object\" and (.zz_type==\"circular_banner\" or .zz_type==\"fixed_banner\" or .zz_type==\"filter\" or .zz_type==\"list\"))) else . end) else . end")
+response if ${url} ~= /^https:\/\/s-api\.smzdm\.com\/sou\/list_v10/i then response.json.jq("if (.data|type)==\"object\" and (.data.rows|type)==\"array\" then .data.rows |= map(select(type!=\"object\" or (.model_type!=\"ads\" and .article_tag!=\"广告\" and .tag!=\"广告\" and .left_tag!=\"广告\" and .expose_sct!=\"广告\" and .promotion_type!=3))) else . end")
+response if ${url} ~= /^https:\/\/user-api\.smzdm\.com\/vip/i then response.json.jq("if (.data|type)==\"object\" then del(.data.big_banner, .data.top_banner, .data.yaoqingshaiwu) else . end")
+response if ${url} ~= /^https:\/\/user-api\.smzdm\.com\/vip\/bottom_card_list/i then response.json.jq("if (.data|type)==\"object\" then del(.data.rows) else . end")
+response if ${url} ~= /^https:\/\/article-api\.smzdm\.com\/publish\/get_bubble/i then response.json.jq("if type==\"object\" then .data=null else . end")
+response if ${smzdm_wallet_slim} == true && ${url} ~= /^https:\/\/qianbao\.smzdm\.com\/v\d\/app\/home/i then response.json.jq("if (.data|type)==\"array\" then .data |= map(select(type==\"object\" and (.id==\"40\" or .id==\"20\"))) else . end")
+response if ${url} ~= /^https:\/\/haojia\.m\.smzdm\.com\/detail_modul\/user_related_modul/i then response.json.jq("if (.data|type)==\"object\" then del(.data.super_coupon) else . end")
+response if ${url} ~= /^https:\/\/post\.m\.smzdm\.com\/ajax_app\/ajax_get_footer_list/i then response.json.jq("if (.data|type)==\"object\" and (.data.activity_banner|type)==\"object\" and (.data.activity_banner.hot_widget|type)==\"array\" then .data.activity_banner.hot_widget |= map(if type==\"object\" then del(.pic_url) else . end) else . end")
+
+[MitM]
+hostname = haojia-api.smzdm.com, s-api.smzdm.com, homepage-api.smzdm.com, app-api.smzdm.com, user-api.smzdm.com, article-api.smzdm.com, qianbao.smzdm.com, s3.zdmimg.com, post.m.smzdm.com, haojia.m.smzdm.com
